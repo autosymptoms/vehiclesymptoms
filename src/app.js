@@ -106,7 +106,7 @@ function snapshot(v,year,list){
   const serious=list.filter(i=>i.sev==='high').length,tiles=[];
   tiles.push(list.length?`<div class="tile"><span class="tl">Problems documented${year?' for '+year:''}</span><span class="tv">${list.length}</span><span class="tn">${serious?serious+' rated serious':'None on file rated serious'}</span></div>`:`<div class="tile"><span class="tl">Problems documented${year?' for '+year:''}</span><span class="tv sm2">Not yet</span><span class="tn">We haven't documented issues for this year yet. Not a reliability rating.</span></div>`);
   tiles.push(`<div class="tile" id="recTile"><span class="tl">Safety recalls</span><span class="tv">${year?'…':'—'}</span><span class="tn">${year?'Checking NHTSA':'Pick a year'}</span></div>`);
-  return `<section class="snap"><div class="snap-h"><h2>At a glance</h2></div><div class="tiles">${tiles.join('')}</div><p class="snap-note">${SNAP_NOTE}</p></section>`;
+  return `<section class="snap"><div class="snap-h"><h2>By the numbers</h2></div><div class="tiles">${tiles.join('')}</div><p class="snap-note">${SNAP_NOTE}</p></section>`;
 }
 // ---- Outbound links (owner approved nhtsa.gov links, Nov 27 2026). Everything else comes from the build's source whitelist. ----
 const NHTSA_RECALLS='https://www.nhtsa.gov/recalls';
