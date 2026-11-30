@@ -50,8 +50,8 @@ const clarifications=[
   ['my car smells strange','What does the smell remind you of?','/symptoms/rotten-egg-smell/'],
   ['my car is leaking','Where do you see the fluid?','/symptoms/fluid-leak-under-car/'],
   ['a red dashboard light just came on','Which dashboard symbol do you see?','/warning-lights/'],
-  ['my 2012 Honda Civic shakes','When do you feel the shaking?','/symptoms/car-shakes-when-braking/?v=honda-civic&y=2012'],
-  ['my 2012 Ford F150 makes a weird noise','What does the noise sound like?','/symptoms/grinding-brakes/?v=ford-f-150&y=2012']
+  ['my 2012 Honda Civic shakes','When do you feel the shaking?','/symptoms/car-shakes-when-braking/#v=honda-civic&y=2012'],
+  ['my 2012 Ford F150 makes a weird noise','What does the noise sound like?','/symptoms/grinding-brakes/#v=ford-f-150&y=2012']
 ];
 for(const [query,question,href] of clarifications){
   const result=submit(query);
@@ -63,7 +63,7 @@ for(const [query,question,href] of clarifications){
 submit('P0301 battery light');
 assert.equal(location.href,'/codes/?q=P0301');
 submit('2012 Honda Civic the red battery picture came on');
-assert.equal(location.href,'/symptoms/battery-light-on/?v=honda-civic&y=2012');
+assert.equal(location.href,'/symptoms/battery-light-on/#v=honda-civic&y=2012');
 assert.match(submit('my oil is black').textContent,/couldn't match/i);
 {const r=submit('pineapple 2012 Honda Civic');assert.ok([...r.querySelectorAll('a')].some(a=>/^\/vehicles\/honda-civic\/2012\/$/.test(a.getAttribute('href'))),'vehicle link on no-match');
  assert.ok(r.firstElementChild.classList.contains('roadline'),'no-match starts with the roadside line');}
@@ -73,7 +73,7 @@ for(const query of ['battery low voltage','voltage warning','a 12 volt battery l
 }
 for(const query of ['2016 Volt battery light','2016 Chevrolet Volt battery light']){
   submit(query);
-  assert.equal(location.href,'/symptoms/battery-light-on/?v=chevrolet-volt&y=2016',query);
+  assert.equal(location.href,'/symptoms/battery-light-on/#v=chevrolet-volt&y=2016',query);
 }
 assert.equal(submit('').textContent,'');
 assert.equal(document.getElementById('helpStatus').textContent,'');

@@ -180,7 +180,7 @@ async function quote(qs,term,amount,state){const p=load('/price-check/',{est:EST
  p.dom.window.close();
 }
 
-} else T('PRC-OFF','Price check is not published (no estimator on /price-check/) and /price-check/ redirects home',JSON.parse(fs.readFileSync(path.join(__dirname,'../vercel.json'),'utf8')).redirects.some(r=>r.source==='/price-check'&&r.destination==='/'),'')
+} else T('PRC-OFF','Price check is not published (no estimator on /price-check/) and /price-check/ redirects home',JSON.parse(fs.readFileSync(path.join(__dirname,'../vercel.json'),'utf8')).redirects.some(r=>r.source==='/:section(price-check|sounds|repair-animations)/(.*)'&&r.destination==='/'),'')
 // ---- Price display: no withheld numbers or charts in public output ----
 {const p=load('/vehicles/toyota-camry/2015/',{});await sleep(300);const h=p.doc.getElementById('vehicleView').innerHTML;
  T('PRC-07','Vehicle page shows no price bars, ranges or dollar figures',h.length>500&&!/class="pg-bar"/.test(h)&&!/\$\d/.test(h),h.length+' chars')

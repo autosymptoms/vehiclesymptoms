@@ -44,6 +44,17 @@ test('a shared result carries the chosen outcome, the safety action and only the
   assert.equal(get('shareText').hidden, true);
 });
 
+test('the vehicle comes from a #v= fragment (current links) as well as an older ?v= query', async t => {
+  for (const link of ['#v=toyota-camry&y=2015', '?v=toyota-camry&y=2015']) {
+    const { w, choose } = openGuide(t, link);
+    let shared;
+    w.navigator.share = async data => { shared = data; };
+    choose(1);
+    await w.document.getElementById('shareResult').onclick();
+    assert.ok(shared.text.includes('2015 Toyota Camry'), link);
+  }
+});
+
 test('clipboard fallback follows changed answers and keeps the mechanic copy and print controls', async t => {
   const { w, get, choose } = openGuide(t);
   let copied;

@@ -26,7 +26,8 @@ const btn = (href, label, bg = '#0A84FF') => `<table role="presentation" cellpad
 module.exports = function buildEmail({ j, r, steps, v, y, vehicleId }) {
   const u = URG[r.urgency] || URG.check;
   const vname = v ? (y ? y + ' ' : '') + v.name : '';
-  const q = v ? '?v=' + encodeURIComponent(vehicleId) + (y ? '&y=' + y : '') : '';
+  // Vehicle context in the fragment, like the site's own guide links (one URL per guide).
+  const q = v ? '#v=' + encodeURIComponent(vehicleId) + (y ? '&y=' + y : '') : '';
   const guideLink = SITE + '/symptoms/' + j.id + '/' + q;
   const vehLink = v ? SITE + '/vehicles/' + vehicleId + '/' + (y ? y + '/' : '') : SITE + '/#vehicle';
   const plan2 = r.urgency === 'diy' ? ['Do the simple checks', 'Try the checks you can do yourself, listed below.']
