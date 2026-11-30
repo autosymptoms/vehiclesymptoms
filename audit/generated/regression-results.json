@@ -1,5 +1,5 @@
 {
- "ran": "2026-11-29T04:05:56.921Z",
+ "ran": "2026-11-30T19:01:17.942Z",
  "results": [
   {
    "id": "REC-01",
@@ -168,6 +168,12 @@
    "desc": "A name NHTSA answers with HTTP 400 counts as no records once another name answered",
    "pass": true,
    "detail": "1 safety recall filed for the 2021 Chrysler PacificaThese are campaigns NHTSA lists for this model year. Not every vehicle is included in every campaign, and th"
+  },
+  {
+   "id": "YEAR-REDIRECTS",
+   "desc": "vercel.json redirects every not-sold model year to its model page (run node tools/gen-year-redirects.js after data changes)",
+   "pass": true,
+   "detail": "stale or missing"
   },
   {
    "id": "LEX-IS-2011",

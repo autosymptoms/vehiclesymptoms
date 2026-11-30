@@ -103,6 +103,11 @@ T('PRIV-01','Result email no longer writes to a contact list',!/api\.resend\.com
  const p=load('/vehicles/chrysler-pacifica/2021/',{fetch:nh(k=>/PLUG-IN/.test(k)?{status:400}:{Count:1,Message:'ok',results:[{NHTSACampaignNumber:'21V111000',Make:'CHRYSLER',Model:k.split('|')[1],ModelYear:'2021',Component:'X',Summary:'s',Remedy:'r'}]})});await sleep(400);
  const t=p.doc.getElementById('nhtsa').textContent;
  T('REC-400-NONE','A name NHTSA answers with HTTP 400 counts as no records once another name answered',/safety recall/.test(t)&&!/may be incomplete|lookup unavailable/i.test(t),t.slice(0,160))}
+{// Search Console Nov 30: old addresses for years a model wasn't sold redirect to the model page instead of a 404.
+ const gy=require('./gen-year-redirects.js'),vj=JSON.parse(fs.readFileSync(path.join(__dirname,'..','vercel.json'),'utf8'));
+ const have=JSON.stringify(vj.redirects.filter(gy.isGen)),want=JSON.stringify(gy.rules());
+ const ck=vj.redirects.find(r=>r.source.startsWith('/vehicles/jeep-cherokee/:year('));
+ T('YEAR-REDIRECTS','vercel.json redirects every not-sold model year to its model page (run node tools/gen-year-redirects.js after data changes)',have===want&&!!ck&&/\b2012\b/.test(ck.source)&&!fs.existsSync(D('vehicles/jeep-cherokee/2012/index.html'))&&fs.existsSync(D('vehicles/jeep-cherokee/2014/index.html')),'stale or missing');}
 // ---- Audit Nov 27: Lexus IS names, partial counts, year names ----
 {// Campaign ids per NHTSA name for the 2011 Lexus IS, as NHTSA answered on 2026-11-27 (the bare "IS" name finds only one).
  const L11={'IS 250':['19V741000','19V005000','16V340000','13V030000'],'IS 350':['19V005000','19V741000','18V432000','16V340000','14V647000','13V395000','13V030000'],
