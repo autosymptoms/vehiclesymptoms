@@ -476,12 +476,13 @@ if(hf){
     e.preventDefault();
     const q=hi.value.trim();
     if(!q){out.innerHTML='';out.classList.remove('show');if(status)status.textContent='';return}
-    // Trouble codes as people type them: "po300" (letter O), "p 0171", "b-1318", "p171", "code 420" or "420 code" (audit Dec 2, P5).
-    const qc=q.replace(/\b([pbcu])o(\d{3})\b/ig,(m,l,d)=>l+'0'+d).replace(/\b(?:([pu]) |([pbcu])-)([0-3][0-9a-f]{3})\b/ig,(m,a,b,r)=>(a||b)+r)
-      .replace(/\bp(\d{3})\b/ig,(m,d)=>'P0'+d).replace(/\bcode (\d{3})\b|\b(\d{3}) code\b/ig,(m,a,b)=>'P0'+(a||b));
-    const cm=qc.match(/\b([PBCU][0-3][0-9A-F]{3})\b/i);
+    // Trouble codes as people type them: "po300" (letter O), "p 0171", "b-1318", "p171", "code 420" or "420 code" (audit Dec 2, P5),
+    // with the make when given ("p1456 honda", "honda code 1456", "civic p1456"), so carmaker codes open that make's meaning.
+    const cq=VG.codeQuery(q),cm=cq?[cq.text,cq.code]:null;
+    const cmk=cq?(cq.make||cq.group||((findVehicle(q)||{}).vehicle||{}).make||''):'';
+    const codeHref=cm?'/codes/?q='+cm[1]+(cmk?'&make='+encodeURIComponent(cmk):''):'';
     // A code alone goes to code lookup; a code plus a danger sign ("P0300 and the light is flashing") shows the safety step first.
-    if(cm&&!VG.emergency(q)){go('/codes/?q='+cm[1].toUpperCase(),'guide','code');return}
+    if(cm&&!VG.emergency(q)){go(codeHref,'guide','code');return}
     // An oil change or oil life reminder is routine, not the red oil pressure warning. A danger sign always wins:
     // "I just got an oil change and my car is on fire" gets the fire step, not the reminder page.
     if(/\boil (?:change|life)\b|\bchange (?:the |my |engine )?oil\b|\boil service\b|\bmaint(?:enance)? (?:reqd|required)\b/i.test(q)&&!VG.emergency(q)&&!/\bpressure\b|\bred\b|\blow oil\b|\bflicker/i.test(q)){go('/warning-lights/'+(/maint/i.test(q)?'maintenance-required-light':'oil-change-light')+'/','guide','light');return}
@@ -505,7 +506,7 @@ if(hf){
       out.innerHTML=`<div class="safety urgentnow" role="alert"><b>Do this first</b><p>${esc(urgent.now)}</p>${urgent.also.map(t=>`<p>${esc(t)}</p>`).join('')}${srcLine(urgent.src)}</div>`+
         pageCards(urgent.pages||[])+(ask?askHtml(ask,qs,true):gs.length||cm?
         `<p><b>${urgent.pages&&urgent.pages.length?'Related guides:':'Then follow the guide:'}</b></p><div class="glist">${gs.map((g,i)=>`<a class="gcard${i===0&&!(urgent.pages||[]).length?' first':''}" href="${gurl(g.id)}${qs}"><b>${esc(label(g)?label(g)[0]:g.title)}</b><span>${esc(label(g)?label(g)[1]:g.h1)}</span></a>`).join('')}`+
-        `${cm?`<a class="gcard" href="/codes/?q=${cm[1].toUpperCase()}"><b>Look up ${esc(cm[1].toUpperCase())}</b><span>What this trouble code means</span></a>`:''}</div>`:'');
+        `${cm?`<a class="gcard" href="${esc(codeHref)}"><b>Look up ${esc(cm[1].toUpperCase())}</b><span>What this trouble code means</span></a>`:''}</div>`:'');
       out.classList.add('show');outcome('urgent');
       if(status)status.textContent='Urgent safety step shown first. '+urgent.now+(ask?' '+ask.question:'');
       return;
@@ -568,21 +569,38 @@ showMy();
 // Code lookup hub search
 (function(){const f=document.getElementById('codeForm');if(!f||!window.CODE_INDEX)return;const qi=document.getElementById('codeQ'),out=document.getElementById('codeRes');
   const MFR=/^(?:P1|P3[0-3]|[BCU][1-3])/i,MFRLINE='This code is in a range set by the carmaker, so its meaning depends on your make. A shop or dealer scanner can read the exact description.';
-  const run=q=>{q=q.trim();if(!q){out.innerHTML='';return}let Q=q.toUpperCase().replace(/\s+/g,'');if(/^[0-3][0-9A-F]{3}$/.test(Q))Q='P'+Q;// "0442" means P0442
-    const exact=CODE_INDEX.find(c=>c[0]===Q);if(exact){location.href='/codes/'+exact[0].toLowerCase()+'/';return}
+  // Carmaker meanings (r4): [code, group, title, sys, section anchor, makes]. "P1456 honda" opens /codes/p1456/#make-honda.
+  const OEMI=window.CODE_OEM||[],VG=window.VS_GUIDES;
+  const run=(q,mk)=>{q=q.trim();if(!q){out.innerHTML='';return}let Q=q.toUpperCase().replace(/\s+/g,'');if(/^[0-3][0-9A-F]{3}$/.test(Q))Q='P'+Q;// "0442" means P0442
+    const cq=VG.codeQuery&&VG.codeQuery(q);if(cq)Q=cq.code;const want=mk||(cq&&(cq.make||cq.group));
+    const exact=CODE_INDEX.find(c=>c[0]===Q),oem=OEMI.filter(c=>c[0]===Q);
+    if(exact||oem.length){const o=VG.oemFor(oem,Q,want);location.href='/codes/'+Q.toLowerCase()+'/'+(o?'#'+o[4]:'');return}
     const words=q.toLowerCase().split(/\s+/).filter(Boolean);
-    const hits=CODE_INDEX.filter(c=>c[0].startsWith(Q)||words.every(w=>(c[1]+' '+c[2]).toLowerCase().includes(w))).slice(0,30);
-    out.innerHTML=hits.length?hits.map(c=>`<a class="gcard" href="/codes/${c[0].toLowerCase()}/"><b>${c[0]}</b><span>${esc(c[1])}</span></a>`).join(''):(!/^[PBCU][0-3][0-9A-F]{3}$/.test(Q)&&/^[A-Z]?\d/.test(Q)&&Q.length>=5?`<p class="muted">${esc(q)} isn't a valid trouble code. Codes are a letter (P, B, C or U) followed by four characters, like P0420. Check the scanner screen again.</p>`
+    const hits=CODE_INDEX.filter(c=>c[0].startsWith(Q)||words.every(w=>(c[1]+' '+c[2]).toLowerCase().includes(w))).slice(0,30)
+      .map(c=>[c[0],c[1],'/codes/'+c[0].toLowerCase()+'/'])
+      .concat(OEMI.filter(c=>c[0].startsWith(Q)||words.every(w=>(c[2]+' '+c[3]+' '+c[5].join(' ')).toLowerCase().includes(w))).slice(0,20)
+        .map(c=>[c[0],c[5].join(', ')+': '+c[2],'/codes/'+c[0].toLowerCase()+'/#'+c[4]]));
+    out.innerHTML=hits.length?hits.map(c=>`<a class="gcard" href="${c[2]}"><b>${c[0]}</b><span>${esc(c[1])}</span></a>`).join(''):(!/^[PBCU][0-3][0-9A-F]{3}$/.test(Q)&&/^[A-Z]?\d/.test(Q)&&Q.length>=5?`<p class="muted">${esc(q)} isn't a valid trouble code. Codes are a letter (P, B, C or U) followed by four characters, like P0420. Check the scanner screen again.</p>`
       // TC-06: carmaker ranges (P1, P30-P33, B/C/U 1-3) get the carmaker line; C codes always get the brake-safety line.
       :/^C/.test(Q)?`<p class="muted">We don't have ${esc(q)} yet. C codes are chassis codes, often ABS, traction or steering. If the red brake light is on, the pedal feels wrong or steering is heavy, pull over safely and have it towed. Otherwise normal brakes usually still work; get it checked soon.${MFR.test(Q)?' '+MFRLINE:''} <a href="/warning-lights/abs-light/">ABS light guide</a>.</p>`
       :/^B/.test(Q)?`<p class="muted">We don't have ${esc(q)} yet. B codes are body codes, and many (B00xx) are airbag faults: if the airbag light is on, have it checked right away.${MFR.test(Q)?' '+MFRLINE:''} <a href="/warning-lights/airbag-light/">Airbag light guide</a>.</p>`
       :MFR.test(Q)?`<p class="muted">We don't have ${esc(q)} yet. ${MFRLINE} Meanwhile, <a href="/symptoms/">start with what the car is doing</a>.</p>`
       :`<p class="muted">We don't have ${esc(q)} yet. Try the first letters, like P04, or <a href="/symptoms/">start with what the car is doing</a>.</p>`)};
   f.onsubmit=e=>{e.preventDefault();run(qi.value)};qi.oninput=()=>{if(qi.value.trim().length>=2&&!/^[pbcu]\d{4}$/i.test(qi.value.trim()))run(qi.value)};
-  const q0=new URLSearchParams(location.search).get('q');if(q0){qi.value=q0;run(q0)}})();
+  const sp=new URLSearchParams(location.search),q0=sp.get('q');if(q0){qi.value=q0;run(q0,sp.get('make'))}})();
 // personal touch on code pages
 (function(){const box=document.getElementById('codeMy');if(!box)return;const g=getG();if(!g.length)return;
   box.innerHTML=`<div class="codemy"><span>Your ${g.length>1?'vehicles':'vehicle'}:</span>${g.map(m=>`<a href="${carUrl(m)}">${esc(carName(m))} ›</a>`).join('')}</div>`})();
+// Carmaker code pages (r4): highlight the driver's make. #make-<group> from search wins; otherwise the first saved
+// vehicle whose make has a section, and that section moves to the top so it's read first.
+(function(){const secs=[...document.querySelectorAll('.oem-sec')];if(!secs.length)return;
+  const h=decodeURIComponent((location.hash||'').slice(1));let t=/^make-[a-z0-9-]+$/.test(h)?document.getElementById(h):null,why='';
+  if(!t)for(const m of getG()){const v=V.find(x=>x.id===m.id);const s=v&&secs.find(x=>(x.dataset.makes||'').split('|').includes(v.make));if(s){t=s;why=v.make;break}}
+  if(!t||!t.classList.contains('oem-sec'))return;
+  t.classList.add('oem-you');const tag=document.createElement('p');tag.className='oem-you-tag';tag.textContent=why?'Your '+why:'Your make';t.insertBefore(tag,t.firstChild);
+  document.querySelectorAll('.oem-pick a').forEach(a=>{if(a.getAttribute('href')==='#'+t.id)a.classList.add('oem-you')});
+  if(!why)return;if(secs.length>1&&secs[0]!==t)secs[0].parentNode.insertBefore(t,secs[0]);
+  const p=document.querySelector('.oem-pick');if(p){const a=p.querySelector('a.oem-you');if(a&&a.parentNode.firstChild!==a)a.parentNode.insertBefore(a,a.parentNode.firstChild)}})();
 // warning light hub filter
 (function(){const f=document.getElementById('lfilter');if(!f)return;f.querySelectorAll('button').forEach(b=>b.onclick=()=>{f.querySelectorAll('button').forEach(x=>{x.classList.toggle('on',x===b);x.setAttribute('aria-pressed',String(x===b))});const c=b.dataset.c;
   document.querySelectorAll('#lgrid .lcard').forEach(a=>{const k=a.dataset.c;a.hidden=!(c==='all'||k===c||(c==='info'&&(k==='green'||k==='blue')))});

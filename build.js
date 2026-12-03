@@ -559,6 +559,10 @@ function urgShort(u){
   if(/cuts out while you're driving/i.test(u))return 'if the engine cuts out while driving, get to the side of the road and have it towed.';
   if(/temperature gauge climbs/i.test(u))return 'a climbing temperature gauge or steam means pull over; never open a hot coolant cap.';
   if(/won't speed up or drops to idle/i.test(u))return 'a car that suddenly won\'t speed up means get off the road.';
+  // Groups added with the carmaker codes (r4): stall at a stop, gear display mismatch, hybrid power loss.
+  if(/suddenly loses power|hybrid or EV system warning/i.test(u))return 'a sudden loss of power or a red hybrid warning means get off the road.';
+  if(/doesn't match the shifter|won't stay in Park/i.test(u))return 'a gear display that doesn\'t match the shifter or a car that won\'t stay in Park means stop and have it towed.';
+  if(/stalls?(?: or nearly stalls)? when you (?:come to a stop|slow down|stop)/i.test(u))return 'an engine that stalls when you slow down or stop means don\'t keep driving in traffic.';
   if(/parking brake won't hold/i.test(u))return 'a parking brake that won\'t hold or release means park on level ground in Park.';
   if(/flashing|shaking hard/i.test(u))return 'flashing check engine light or hard shaking means get off the road.';
   if(/brake pedal|red brake/i.test(u))return 'a hard or sinking brake pedal or a red brake light means pull off the road.';
@@ -614,20 +618,36 @@ const CODEREAD='<section class="card csec coderead"><h2>How to get your code rea
 const JT=Object.fromEntries(J.map(j=>[j.id,j]));
 // The stop box lists this code's own stop-driving signs; these other signs always mean stop too.
 const URG_ALSO='Also stop if the brakes or steering feel wrong, or you notice overheating, smoke or a burning smell.';
+// ---------- carmaker-specific codes (src/codes-oem/<group>.json; format in tools/codes-oem/FORMAT.md) ----------
+// Each entry is one code's meaning for one make group. It gets the same stop/overheat/fire/brake/airbag boxes as
+// generic codes (matched on its own meaning, never on the generic code number). CODES_OEM_SAMPLE=1 adds _sample.json.
+const OEMLIB=require('./tools/codes-oem/lib.js');
+const OEM=OEMLIB.load('src/codes-oem',{samples:process.env.CODES_OEM_SAMPLE==='1'});
+{const known=new Set(V.map(v=>v.make));for(const f of fs.readdirSync('src/deep').filter(f=>f.endsWith('.json'))){try{const d=JSON.parse(fs.readFileSync('src/deep/'+f,'utf8'));if(d&&d.make)known.add(d.make)}catch{}}
+ const errs=OEMLIB.validate(OEM,{knownMakes:known});if(errs.length)throw new Error('Carmaker code data (src/codes-oem), see tools/codes-oem/FORMAT.md:\n  '+errs.slice(0,40).join('\n  ')+(errs.length>40?'\n  …and '+(errs.length-40)+' more':''))}
+const OEM_H={escH,CURG,URG_ALSO,WEAK_SRC:WEAK_CODE_SRC,srcHost,sourceName,codeSafety,isDEF,DEF_LINE,OVERHEAT_IF,FIRE_IF,MISFIRE_IF:(CODEBY.get('P0300')||{}).urgent_if||'',
+  stopFirst:c=>c.sev==='stop'&&!c.urgent_if?STOP_FIRST_DEFAULT:'',defaultDrive};
+for(const e of OEM)OEMLIB.enrich(e,OEM_H);
+const OEMBY=OEMLIB.byCode(OEM),OEM_ONLY=[...OEMBY.keys()].filter(k=>!CODEBY.has(k)).sort();
+const oemHref=e=>'/codes/'+e.code.toLowerCase()+'/#'+e.anchor;
+const oemChip=e=>`<a href="${oemHref(e)}"><b>${e.code}</b> ${escH(OEMLIB.GROUPS[e.group].name)}: ${escH(e.title)}</a>`;
+// "On GM vehicles this code means…" above the standard meaning, on pages that have both.
+const oemBlock=list=>`<div class="oem-wrap">${list.length>1?OEMLIB.pickHtml(list,OEM_H):''}${list.map(e=>OEMLIB.sectionHtml(e,OEM_H,{generic:true})).join('\n')}</div>`;
+const oemFaq=(code,list)=>list.map(e=>({q:`What does ${code} mean on ${OEMLIB.whoName(e)} vehicles?`,a:e.title+'. '+e.plain+(e.urgent_if?' '+e.urgent_if:e.sev==='stop'?' '+OEM_H.stopFirst(e):'')}));
 for(let k=0;k<CODES.length;k++){const c=CODES[k],low=c.code.toLowerCase(),u=CURG[c.sev];
-  const fam=relatedCodes(c);
+  const fam=relatedCodes(c),oem=OEMBY.get(c.code)||[];
   const veh=(codeVeh[c.code]||[]).slice(0,10);const g=c.guide&&JT[c.guide];
   const drive=c.drive||defaultDrive(c),sf=stopFirst(c);
   // With an urgent condition shown first, the "Otherwise" text must only cover the non-urgent case.
   const otherwise=c.urgent_if?(drive.split(/(?<=\.)\s+/).filter(x=>!/flash|blink|shak|stall|overheat/i.test(x)).join(' ').replace(/^Otherwise,?\s+/i,'').replace(/^./,m=>m.toUpperCase())||'If none of that applies and the car drives normally, drive gently and get it checked in the next few days.'):drive;
   const testFirst=c.test_first||'A shop should confirm the fault with a scan tool and a few tests before replacing parts. The code points to where to test, not to a confirmed failed part.';
-  const faq=[{q:`What does ${c.code} mean?`,a:c.plain},{q:`Can I drive with code ${c.code}?`,a:(c.urgent_if?c.urgent_if+' Otherwise: '+otherwise:drive)},{q:`What causes ${c.code}?`,a:'Common possibilities to test include: '+c.causes.slice(0,4).map(x=>x.name.toLowerCase()).join('; ')+'. A shop should confirm the cause before replacing parts.'}];
+  const faq=[{q:`What does ${c.code} mean?`,a:c.plain},{q:`Can I drive with code ${c.code}?`,a:(c.urgent_if?c.urgent_if+' Otherwise: '+otherwise:drive)},{q:`What causes ${c.code}?`,a:'Common possibilities to test include: '+c.causes.slice(0,4).map(x=>x.name.toLowerCase()).join('; ')+'. A shop should confirm the cause before replacing parts.'},...oemFaq(c.code,oem)];
   const ld='<script type="application/ld+json">'+JSON.stringify({'@context':'https://schema.org','@type':'FAQPage',mainEntity:faq.map(f=>({'@type':'Question',name:f.q,acceptedAnswer:{'@type':'Answer',text:f.a}}))}).replace(/</g,'\\u003c')+'</script>\n';
   const inner=`<div class="crumb"><a href="/">Home</a> › <a href="/codes/">Code lookup</a> › ${c.code}</div>
 <div class="ghead"><div class="eyebrow">${escH(famName(c.code))} code · ${escH(c.sys)}</div><h1><span class="code-big">${c.code}</span> ${escH(c.title)}</h1></div>
 ${c.urgent_if?`<div class="urg-first" role="alert"><b class="urg-first-h">Stop-driving signs:</b> ${escH(c.urgent_if)} ${escH(URG_ALSO)}</div>`:sf?`<div class="urg-first" role="alert"><b class="urg-first-h">Stop driving:</b> ${escH(sf)} ${escH(URG_ALSO)}</div>`:''}<div class="urg ${u[1]}"><b>How urgent?</b> ${c.urgent_if?'Otherwise: ':''}${escH(u[0])}</div>
 ${BYLINE}<div id="codeMy"></div>
-<section class="card csec"><h2>What it means</h2><p class="lead2">${escH(c.plain)}</p>${bankNote(c)}</section>
+${oem.length?oemBlock(oem):''}<section class="card csec"><h2>${oem.length?'Standard meaning (other makes)':'What it means'}</h2>${oem.length?`<p class="muted oem-std">The rest of this page covers the standard (SAE) meaning of ${c.code}, used by makes not listed above.</p>`:''}<p class="lead2">${escH(c.plain)}</p>${bankNote(c)}</section>
 ${CODEREAD}
 <section class="card csec drivebox" style="border-left-color:${c.sev==='stop'||c.urgent_if?'#C62F37':c.sev==='soon'?'#D08700':'#0B63CE'}"><h2>Can I keep driving?</h2>${c.urgent_if?`<p><b>${escH(c.urgent_if)}</b></p><p>Otherwise: ${escH(otherwise)}</p>`:`<p>${escH(drive)}</p>`}</section>
 <section class="card csec"><h2>What to test before replacing parts</h2><p>${escH(testFirst)}</p><ol class="nums">${c.checks.map(x=>`<li>${escH(x).replace(/the Bulletins page/g,'<a href="/bulletins/">the Bulletins page</a>')}</li>`).join('')}</ol></section>
@@ -643,25 +663,67 @@ ${g?`<a class="walk big" href="/symptoms/${g.id}/">Walk through it step by step:
 ${fam.length?`<section class="csec"><h2 style="font-size:18px">Related codes</h2><div class="codechips">${fam.map(x=>`<a href="/codes/${x.code.toLowerCase()}/"><b>${x.code}</b> ${escH(x.title)}</a>`).join('')}</div></section>`:''}
 ${codeSources(c)}
 <div class="trust">Trouble codes point to where a problem was detected, not always to the failed part. A scan and a few tests confirm the cause before parts are replaced. This is a general guide, not a diagnosis.</div>`;
-  urls.push(page('/codes/'+low+'/',`${c.code}: ${c.title} — Can I Drive? | VehicleSymptoms.com`,codeMeta(c),{inner,pageData:ld}));
+  // With carmaker meanings, the title and search description name them too (a GM owner searching C0035 sees the GM meaning).
+  const oemT=oem.length===1?` (${OEMLIB.GROUPS[oem[0].group].name}: ${oem[0].title})`:oem.length?' (meaning varies by make)':'';
+  const oemM=oem.length&&!c.meta?`${c.code}: ${oem.map(e=>`on ${OEMLIB.whoName(e)} vehicles, ${e.title}`).join('; ')}. Standard meaning: ${c.title}.`:'';
+  urls.push(page('/codes/'+low+'/',`${c.code}: ${c.title}${oemT} — Can I Drive? | VehicleSymptoms.com`,oemM||codeMeta(c),{inner,pageData:ld}));
+}
+// Codes that exist only as carmaker codes: one page, "Pick your make" first, then one full section per make group.
+for(const code of OEM_ONLY){const list=OEMBY.get(code),low=code.toLowerCase(),one=list.length===1?list[0]:null;
+  const sys=[...new Set(list.map(e=>e.sys))],veh=(codeVeh[code]||[]).slice(0,10),who=OEMLIB.whoName;
+  const groupNames=[...new Set(list.map(e=>OEMLIB.GROUPS[e.group].name))];
+  const rel=[];for(const e of list)for(const r of e.related||[]){const R=String(r).toUpperCase();if(R===code||rel.some(x=>x.code===R))continue;
+    const g=CODEBY.get(R);if(g)rel.push({code:R,href:'/codes/'+R.toLowerCase()+'/',t:g.title});else if(OEMBY.has(R)){const o=OEMBY.get(R).find(x=>x.group===e.group)||OEMBY.get(R)[0];rel.push({code:R,href:oemHref(o),t:OEMLIB.GROUPS[o.group].name+': '+o.title})}}
+  const g=list.map(e=>e.guide).find(id=>id&&JT[id]),gd=g&&JT[g];
+  const faq=[{q:`What does ${code} mean?`,a:one?`${code} is a carmaker code. On ${who(one)} vehicles it means: ${one.title}. ${one.plain} On other makes it may mean something else.`:`${code} is a carmaker code, so it means different things on different makes. `+list.map(e=>`On ${who(e)} vehicles${e.years?' ('+e.years+')':''}: ${e.title}.`).join(' ')},
+    ...list.map(e=>{const d=e.drive||defaultDrive(e),sf=OEM_H.stopFirst(e);return {q:`Can I drive with code ${code} on ${who(e)} vehicles${e.years?' ('+e.years+')':''}?`,a:e.urgent_if?e.urgent_if+' Otherwise: '+d:sf?sf+' '+d:d}})];
+  const ld='<script type="application/ld+json">'+JSON.stringify({'@context':'https://schema.org','@type':'FAQPage',mainEntity:faq.map(f=>({'@type':'Question',name:f.q,acceptedAnswer:{'@type':'Answer',text:f.a}}))}).replace(/</g,'\\u003c')+'</script>\n';
+  const inner=`<div class="crumb"><a href="/">Home</a> › <a href="/codes/">Code lookup</a> › ${code}</div>
+<div class="ghead"><div class="eyebrow">Carmaker code · ${escH(sys.join(', '))}</div><h1><span class="code-big">${code}</span> ${one?escH(one.title):'Meaning depends on your make'}</h1>
+<p class="sub">${one?`${code} is set by the carmaker. This is its meaning on ${escH(who(one))} vehicles${one.years?' ('+escH(one.years)+')':''}; on other makes it may mean something else.`:`${code} is set by each carmaker, so it means something different on ${escH(OEMLIB.andList(groupNames))} vehicles. Pick your make to see what it means and how urgent it is.`}</p></div>
+${BYLINE}<div id="codeMy"></div>
+${one?'':OEMLIB.pickHtml(list,OEM_H)}
+${list.map(e=>OEMLIB.sectionHtml(e,OEM_H,{only:!!one})).join('\n')}
+<p class="muted oem-other">Not one of these makes? Carmakers set their own meanings for ${code}. A shop or dealer-level scanner can read the exact description for your car. Until then, <a href="/symptoms/">start with what the car is doing</a>, and pull over if it overheats, smokes, loses power or the brakes or steering feel wrong.</p>
+${CODEREAD}
+${veh.length?`<section class="card csec"><h2>Known on these vehicles</h2><div class="glist">${veh.map(({v,i})=>`<a class="gcard" href="/vehicles/${v.id}/${firstSold(v,i)||''}${firstSold(v,i)?'/':''}"><b>${escH(v.make+' '+v.model)} ${i.y[0]===i.y[1]?i.y[0]:i.y[0]+'–'+i.y[1]}</b><span>${escH(i.t)}</span></a>`).join('')}</div></section>`:''}
+${gd?`<a class="walk big" href="/symptoms/${gd.id}/">Walk through it step by step: ${escH(gd.title)} →</a>`:''}
+<section class="csec"><h2 style="font-size:18px">Common questions</h2>${faq.map(f=>`<details class="faq"><summary>${escH(f.q)}</summary><p>${escH(f.a)}</p></details>`).join('')}</section>
+${rel.length?`<section class="csec"><h2 style="font-size:18px">Related codes</h2><div class="codechips">${rel.slice(0,8).map(r=>`<a href="${r.href}"><b>${r.code}</b> ${escH(r.t)}</a>`).join('')}</div></section>`:''}
+${recallLine()}
+<div class="trust">Carmaker codes point to where the car's computer detected a problem, not always to the failed part, and their meaning can change by make and model year. A scan and a few tests confirm the cause before parts are replaced. This is a general guide, not a diagnosis.</div>`;
+  const title=one?`${code} (${one.makes.length<=3?one.makes.join(', '):OEMLIB.GROUPS[one.group].name}): ${one.title} — Can I Drive? | VehicleSymptoms.com`:`${code} Code Meaning by Make (${groupNames.join(', ')}) — Can I Drive? | VehicleSymptoms.com`;
+  const up=t=>t.charAt(0).toUpperCase()+t.slice(1),stopM=e=>e.urgent_if?up(urgShort(e.urgent_if)):e.sev==='stop'?"Stop driving as soon as it's safe.":'';
+  const meta=one?(one.meta||[`${code} on ${who(one)}: ${one.title}.`,stopM(one),String(one.plain).split(/(?<=[.!?])\s+/)[0]].filter(Boolean).reduce((m,x)=>(m+' '+x).length<=155?m+' '+x:m)):`${code} means different things by make. `+list.map(e=>`${OEMLIB.GROUPS[e.group].name}: ${e.title}.`).join(' ');
+  urls.push(page('/codes/'+low+'/',title,meta,{inner,pageData:ld}));
 }
 // TC-05: say plainly which kinds of codes aren't here yet (worked out from the codes that are).
 function codeCoverage(){const n=re=>CODES.filter(c=>re.test(c.code)).length,b=n(/^B/),cc=n(/^C/),hy=n(/^P0[A-D]/),miss=[];
-  if(b<50)miss.push((b?'Most body':'Body')+' (B) codes such as airbag faults');if(cc<50)miss.push('most chassis (C) codes such as ABS');if(hy<20)miss.push((hy?'most ':'')+'hybrid battery codes');miss.push('carmaker-specific codes');
+  if(b<50)miss.push((b?'Most body':'Body')+' (B) codes such as airbag faults');if(cc<50)miss.push('most chassis (C) codes such as ABS');if(hy<20)miss.push((hy?'most ':'')+'hybrid battery codes');if(!OEM.length)miss.push('carmaker-specific codes');
   const list=miss.length>1?miss.slice(0,-1).join(', ')+' and '+miss[miss.length-1]:miss[0];
-  return `${CODES.length.toLocaleString('en-US')} ${b+cc<50?'standard engine, transmission and network':'standard'} codes so far. ${list.charAt(0).toUpperCase()+list.slice(1)} aren't here yet.`}
+  const oemLine=OEM.length?` Carmaker-specific meanings so far: ${OEM.length.toLocaleString('en-US')}, for ${OEMLIB.andList(OEMLIB.GROUP_IDS.filter(g=>OEM.some(e=>e.group===g)).map(g=>OEMLIB.GROUPS[g].name))} vehicles.`:'';
+  return `${CODES.length.toLocaleString('en-US')} ${b+cc<50?'standard engine, transmission and network':'standard'} codes so far.${oemLine}${miss.length?' '+list.charAt(0).toUpperCase()+list.slice(1)+" aren't here yet.":''}`}
+// Carmaker codes on the code lookup page: common ones first, then one closed list per make group (keeps the page short).
+function oemIndexHtml(){if(!OEM.length)return '';const common=OEM.filter(e=>e.common).sort((a,b)=>a.code.localeCompare(b.code)||OEMLIB.GROUP_IDS.indexOf(a.group)-OEMLIB.GROUP_IDS.indexOf(b.group));
+  return `<section class="csec" id="carmaker"><h2>Carmaker codes (P1, B1, C1, U1 and others)</h2><p class="muted" style="font-size:14px">Carmakers set their own meanings for these codes, so the same code can mean different things on a Honda and a Ford. Pick your make.</p>
+${common.length?`<div class="codechips">${common.map(oemChip).join('')}</div>`:''}
+${OEMLIB.GROUP_IDS.filter(g=>OEM.some(e=>e.group===g)).map(g=>{const l=OEM.filter(e=>e.group===g).sort((a,b)=>a.code.localeCompare(b.code));const G=OEMLIB.GROUPS[g];
+  return `<details class="mk" id="carmaker-${g}"><summary>${escH(G.name)} <small>${escH(G.makes.slice(0,4).join(', '))}${G.makes.length>4?'…':''}</small> <span>${l.length} ${l.length===1?'code':'codes'}</span></summary><div class="codechips">${l.map(e=>`<a href="${oemHref(e)}"><b>${e.code}</b> ${escH(e.title)}${e.years?' ('+escH(e.years)+')':''}</a>`).join('')}</div></details>`}).join('')}</section>`}
 if(CODES.length){
   const groups={};for(const c of CODES){const k=c.code.slice(0,3);(groups[k]=groups[k]||[]).push(c)}
   const common=CODES.filter(c=>c.common);
-  const idx='window.CODE_INDEX='+JSON.stringify(CODES.map(c=>[c.code,c.title,c.sys])).replace(/</g,'\\u003c')+';';
+  const idx='window.CODE_INDEX='+JSON.stringify(CODES.map(c=>[c.code,c.title,c.sys])).replace(/</g,'\\u003c')+';'+
+    // Carmaker meanings: [code, group, title, sys, section anchor, makes]. Search uses it to open the right make's section.
+    'window.CODE_OEM='+JSON.stringify(OEM.map(e=>[e.code,e.group,e.title,e.sys,e.anchor,e.makes])).replace(/</g,'\\u003c')+';';
   fs.writeFileSync('dist/codes-index.js',idx);
   urls.push(page('/codes/',`Car Trouble Code Lookup (OBD-II): ${CODES.length.toLocaleString('en-US')} Codes Explained | VehicleSymptoms.com`,'Look up OBD-II trouble codes like P0420 or P0300. Plain-English meaning, how urgent it is, common causes, and what to check first.',{pageData:'<script src="/codes-index.js"></script>\n',inner:`<div class="crumb"><a href="/">Home</a> › Code lookup</div>
-<div class="ghead"><div class="eyebrow">Code lookup</div><h1>What does your trouble code mean?</h1><p class="sub">Type the code from your scanner or parts-store scan, like <b>P0420</b> or <b>P0300</b>. You'll get the meaning in plain English, how urgent it is, the likely causes and what to check first.</p></div>
+<div class="ghead"><div class="eyebrow">Code lookup</div><h1>What does your trouble code mean?</h1><p class="sub">Type the code from your scanner or parts-store scan, like <b>P0420</b> or <b>P0300</b>. You'll get the meaning in plain English, how urgent it is, the likely causes and what to check first.${OEM.length?((ex=>` For a carmaker code, add your make, like <b>${ex.code} ${escH(ex.makes[0])}</b>.`)(OEM.find(e=>e.common)||OEM[0])):''}</p></div>
 <form class="codesearch" id="codeForm" autocomplete="off"><input id="codeQ" type="search" placeholder="Enter a code, e.g. P0420, or a word like misfire" aria-label="Trouble code"><button class="btn" type="submit">Look it up</button></form>
 <div id="codeRes" class="glist" style="margin-top:12px"></div>
 <p class="muted" style="font-size:14px">${codeCoverage()}</p>
 <section class="csec"><h2>Common codes, in number order</h2><div class="codechips">${common.map(c=>`<a href="/codes/${c.code.toLowerCase()}/"><b>${c.code}</b> ${escH(c.title)}</a>`).join('')}</div></section>
-<section class="csec"><h2>Browse all codes</h2>${Object.entries(groups).map(([k,l])=>`<details class="mk"><summary>${k}xx codes <span>${l.length} codes</span></summary><div class="codechips">${l.map(c=>`<a href="/codes/${c.code.toLowerCase()}/"><b>${c.code}</b> ${escH(c.title)}</a>`).join('')}</div></details>`).join('')}</section>
+${oemIndexHtml()}
+<section class="csec"><h2>Browse all ${OEM.length?'standard ':''}codes</h2>${Object.entries(groups).map(([k,l])=>`<details class="mk"><summary>${k}xx codes <span>${l.length} codes</span></summary><div class="codechips">${l.map(c=>`<a href="/codes/${c.code.toLowerCase()}/"><b>${c.code}</b> ${escH(c.title)}</a>`).join('')}</div></details>`).join('')}</section>
 <div class="trust">A code tells you which system detected a problem. It doesn't always name the failed part, so a few checks before buying parts can save money.</div>`}));
 }
 console.log(`${CODES.length} trouble codes`);
@@ -999,6 +1061,8 @@ ${mk.map(m=>`<section class="csec" id="${ms(m)}"><h2>${escH(m)}</h2><div class="
 const SAFE=[];{const grp=t=>'t:'+EV.slug(t).slice(0,70)+':'+require('crypto').createHash('sha1').update(String(t).toLowerCase().replace(/\s+/g,' ').trim()).digest('hex').slice(0,10);
  const add=(text,context,kind)=>{if(text)SAFE.push({group:grp(text),text,context,kind})};
  for(const c of CODES){const r='/codes/'+c.code.toLowerCase()+'/';if(c.urgent_if){add(c.urgent_if,r+'#urgent-first','code-urgent-if');add(URG_ALSO,r+'#urgent-first','code-urgent-also');add(c.urgent_if,r+'#faq','code-urgent-if')}if(stopFirst(c)){add(stopFirst(c),r+'#urgent-first','code-stop-first');add(URG_ALSO,r+'#urgent-first','code-urgent-also')}if(c.sev==='stop'){add(CURG.stop[0],r+'#badge','code-badge');add(c.drive||'default-stop-drive',r+'#drive','code-drive')}}
+ // Carmaker meanings: each make section has its own stop box, badge and driving advice.
+ for(const e of OEM){const r='/codes/'+e.code.toLowerCase()+'/#'+e.anchor,sf=OEM_H.stopFirst(e);if(e.urgent_if){add(e.urgent_if,r,'code-oem-urgent-if');add(URG_ALSO,r,'code-urgent-also')}if(sf){add(sf,r,'code-oem-stop-first');add(URG_ALSO,r,'code-urgent-also')}if(e.sev==='stop'){add(CURG.stop[0],r,'code-oem-badge');add(e.drive||'default-stop-drive',r,'code-oem-drive')}}
  for(const l of LIGHTS)if(l.sev==='stop'||l.sev==='soon'){const r='/warning-lights/'+l.id+'/';add(lsev(l)[0],r+'#badge','light-badge');add(l.drive,r+'#drive','light-drive');const d=LDEEP[l.id]||{};if(d.flash)add(d.flash,r+'#flash','light-flash')}
  for(const j of J){const r='/symptoms/'+j.id+'/';j.safety.forEach((t,k)=>add(t,r+'#safety-'+k,'guide-safety'));for(const [nid,n] of Object.entries(j.nodes))if(n.result&&(n.result.urgency==='stop'||n.result.urgency==='soon'))add(n.result.now,r+'#'+nid,'guide-result-'+n.result.urgency)}
  for(const v of V)for(const i of v.issues)if(i.sev==='high')add(i.next,'/vehicles/'+v.id+'/#'+EV.slug(i.t),'vehicle-high-severity')}
