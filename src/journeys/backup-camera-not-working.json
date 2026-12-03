@@ -1,0 +1,477 @@
+{
+ "id": "backup-camera-not-working",
+ "title": "Backup camera or parking sensors not working",
+ "h1": "Why is my backup camera or parking sensor not working?",
+ "metaDesc": "Backup camera black, blurry or flickering, or parking sensors beeping for no reason? Find the likely cause, simple checks, and how to back up safely meanwhile.",
+ "group": "drive",
+ "cat": "Driving",
+ "synonyms": [
+  "backup camera not working",
+  "back up camera not working",
+  "rear view camera not working",
+  "reverse camera not working",
+  "backup camera black screen",
+  "backup camera blurry",
+  "backup camera flickering",
+  "backup camera blue screen",
+  "rear camera unavailable",
+  "backup camera cuts out",
+  "parking sensors not working",
+  "parking sensor beeping constantly",
+  "park assist not working",
+  "reverse sensor beeping for no reason",
+  "backup sensor not working",
+  "bakup camera not working"
+ ],
+ "intro": "A backup camera helps you see the area right behind the car, where small children and pets are hardest to spot. When it goes black, blurry or flickers, the cause is often a dirty lens, a worn wire near the trunk or liftgate, or a software glitch. Some of these have been fixed by safety recalls. Answer the questions below to narrow it down.",
+ "safety": [
+  "Until it's fixed, check your mirrors and turn to look before and while you back up. Walk around the car first if children or pets could be nearby.",
+  "Even a working camera doesn't show everything behind the car. Always check directly too.",
+  "Never clean the camera or sensors while the car is moving. Park somewhere safe first."
+ ],
+ "start": "q_what",
+ "nodes": {
+  "q_what": {
+   "q": "What happens when you shift into Reverse?",
+   "opts": [
+    {
+     "a": "The screen is black, blue, or says the camera is unavailable",
+     "go": "q_when"
+    },
+    {
+     "a": "The picture is blurry, foggy, dim or streaky",
+     "go": "r_lens"
+    },
+    {
+     "a": "The picture flickers, rolls, freezes or cuts in and out",
+     "go": "r_wiring"
+    },
+    {
+     "a": "The picture is late, upside down, or the guide lines are wrong",
+     "go": "r_software"
+    },
+    {
+     "a": "The parking sensors beep for no reason, never beep, or show a warning",
+     "go": "q_sensors"
+    },
+    {
+     "a": "I'm not sure",
+     "go": "q_when"
+    }
+   ]
+  },
+  "q_when": {
+   "q": "Which of these fits best?",
+   "opts": [
+    {
+     "a": "It comes and goes, often after opening and closing the trunk or liftgate",
+     "go": "r_wiring"
+    },
+    {
+     "a": "It started after a battery change, a jump-start or a software update",
+     "go": "r_software"
+    },
+    {
+     "a": "It started after a car wash, a bump, or work on the rear bumper or trunk",
+     "go": "r_damage"
+    },
+    {
+     "a": "The whole screen (radio, maps) is blank or frozen too",
+     "go": "r_screen"
+    },
+    {
+     "a": "I'm not sure",
+     "go": "r_general"
+    }
+   ]
+  },
+  "q_sensors": {
+   "q": "What are the parking sensors doing?",
+   "help": "Parking sensors are the small round dots in the bumper. They beep faster as you get closer to something.",
+   "opts": [
+    {
+     "a": "Beeping all the time, even with nothing there",
+     "go": "r_sensor_dirty"
+    },
+    {
+     "a": "Not beeping at all, sometimes with a warning message",
+     "go": "r_sensor_dirty"
+    },
+    {
+     "a": "It started after bumper work, new paint, a hitch, a bike rack or a new plate frame",
+     "go": "r_sensor_fault"
+    },
+    {
+     "a": "It stays wrong even with clean, dry sensors in good weather",
+     "go": "r_sensor_fault"
+    },
+    {
+     "a": "I'm not sure",
+     "go": "r_sensor_dirty"
+    }
+   ]
+  },
+  "r_lens": {
+   "result": {
+    "title": "The camera lens may be dirty, wet or fogged",
+    "urgency": "diy",
+    "now": "Park, then gently wipe the small camera lens (usually near the license plate or trunk handle) with a soft, damp cloth. Avoid harsh cleaners and scraping.",
+    "if": [
+     "If the picture stays blurry when the lens is clean and dry, or fog shows inside the lens, book a check. Water may be getting into the camera.",
+     "If it only blurs on cold mornings or with the engine running in a closed space, exhaust or condensation may be the cause. Let it clear before relying on it."
+    ],
+    "why": "The camera sits low at the back of the car, where road spray, dirt, salt and snow build up. Even a thin film makes the picture blurry. On cold days, exhaust can fog the view for a moment.",
+    "causes": [
+     {
+      "name": "Dirt, salt, snow or water on the lens",
+      "clues": "It's worse after rain, snow or dirt roads, and clears after wiping.",
+      "against": ""
+     },
+     {
+      "name": "Exhaust or condensation",
+      "clues": "It blurs on cold mornings and clears as the car warms up.",
+      "against": ""
+     },
+     {
+      "name": "Water inside the camera or a scratched lens",
+      "clues": "Fog or droplets behind the lens, or blur that never clears.",
+      "against": ""
+     }
+    ],
+    "confirm": {
+     "you": [
+      "Look at the lens closely for dirt, scratches or fog inside.",
+      "Wipe it clean and test again."
+     ],
+     "shop": [
+      "Camera inspection",
+      "Camera replacement if water got inside"
+     ]
+    }
+   }
+  },
+  "r_wiring": {
+   "result": {
+    "title": "A worn wire or connection near the trunk or liftgate may be cutting the signal",
+    "urgency": "check",
+    "now": "Check your VIN for open recalls first. Then book a check and tell the shop when it cuts out. Until it's fixed, check your mirrors and look behind you before and while backing up.",
+    "if": [
+     "If there's a recall, the dealer will fix it at no cost.",
+     "If the screen also shows other warnings, mention them. The camera may share wiring with other parts."
+    ],
+    "why": "The camera wire runs through the hinge of the trunk or liftgate, where it bends every time you open it. Over time the wires can wear or a connector can loosen, so the picture flickers or drops out. Carmakers have recalled cars for exactly this kind of worn camera wiring.",
+    "causes": [
+     {
+      "name": "Cracked wiring where it bends at the trunk or liftgate",
+      "clues": "It cuts out when the trunk or liftgate moves, or over bumps.",
+      "against": ""
+     },
+     {
+      "name": "Loose or corroded connector",
+      "clues": "It's worse in wet weather or after a car wash.",
+      "against": ""
+     },
+     {
+      "name": "Failing camera",
+      "clues": "The picture breaks up even when the car is still.",
+      "against": ""
+     }
+    ],
+    "confirm": {
+     "you": [
+      "Check your VIN for open recalls.",
+      "Note whether opening the trunk or liftgate changes the picture."
+     ],
+     "shop": [
+      "Camera wiring and connector inspection",
+      "Camera signal test",
+      "Recall or bulletin check"
+     ]
+    }
+   }
+  },
+  "r_software": {
+   "result": {
+    "title": "A screen or camera software glitch may be stopping the picture",
+    "urgency": "check",
+    "now": "Park, turn the car fully off, wait a few minutes and start it again. Then check your VIN for open recalls and software updates.",
+    "if": [
+     "If it keeps happening, book a check and ask the dealer about software updates for the screen or camera.",
+     "If the picture shows up too late to be useful, don't rely on it. Use your mirrors and look behind you."
+    ],
+    "why": "The camera picture goes through the car's screen and its software. A glitch, a dead battery or a failed update can stop the picture or make it slow. Carmakers have issued recalls with software fixes for camera pictures that show up late.",
+    "causes": [
+     {
+      "name": "Screen or camera software glitch",
+      "clues": "It comes back after a full restart.",
+      "against": ""
+     },
+     {
+      "name": "Settings lost after battery work",
+      "clues": "Other settings, like the clock or radio presets, reset too.",
+      "against": ""
+     },
+     {
+      "name": "Known problem with a recall or software fix",
+      "clues": "Your VIN shows an open recall or the dealer knows of an update.",
+      "against": ""
+     }
+    ],
+    "confirm": {
+     "you": [
+      "Restart the car fully and test again.",
+      "Check your VIN for open recalls."
+     ],
+     "shop": [
+      "Screen and camera code scan",
+      "Software update",
+      "Recall or bulletin check"
+     ]
+    }
+   }
+  },
+  "r_damage": {
+   "result": {
+    "title": "The camera or its wiring may have been damaged or unplugged",
+    "urgency": "check",
+    "now": "Look at the camera for cracks or a loose fit. If it started after repair work, go back to that shop first. Otherwise, book a check.",
+    "if": [
+     "If the trunk or liftgate doesn't close or latch properly after the bump, get that fixed soon."
+    ],
+    "why": "The camera and its connector are easy to knock loose during a minor bump, a car wash or bumper and trunk repairs. A connector that wasn't plugged back in fully is a common cause after body work.",
+    "causes": [
+     {
+      "name": "Connector unplugged or loose after repairs",
+      "clues": "It stopped right after body or trunk work.",
+      "against": ""
+     },
+     {
+      "name": "Camera cracked or knocked out of place",
+      "clues": "Visible damage, or the picture is tilted.",
+      "against": ""
+     },
+     {
+      "name": "Water got in after a high-pressure wash",
+      "clues": "It stopped after a car wash, and may come back when dry.",
+      "against": ""
+     }
+    ],
+    "confirm": {
+     "you": [
+      "Look at the camera and the area around it for damage."
+     ],
+     "shop": [
+      "Camera and connector inspection",
+      "Camera replacement and calibration if needed"
+     ]
+    }
+   }
+  },
+  "r_screen": {
+   "result": {
+    "title": "The screen or its power supply may be the problem, not the camera",
+    "urgency": "check",
+    "now": "Park, turn the car fully off for a few minutes and restart it. If the screen stays blank, check the radio or display fuse in your owner's manual, then book a check.",
+    "links": [
+     {
+      "t": "Electrical accessories not working",
+      "u": "/symptoms/electrical-accessories-not-working/"
+     }
+    ],
+    "if": [
+     "If the dash lights flicker or the car is slow to start too, have the battery tested. A weak battery can cause odd screen problems.",
+     "If you can't see the defroster or climate controls because the screen is blank, check your owner's manual for the buttons that still work."
+    ],
+    "why": "On most newer cars, the backup camera shows on the main screen. If that screen, its fuse or its software fails, the camera picture goes with it.",
+    "causes": [
+     {
+      "name": "Screen software freeze",
+      "clues": "It comes back after a restart.",
+      "against": ""
+     },
+     {
+      "name": "Blown fuse or power problem",
+      "clues": "The radio and screen are both completely dead.",
+      "against": ""
+     },
+     {
+      "name": "Failed screen or head unit",
+      "clues": "It stays blank after restarts and the fuse is good.",
+      "against": ""
+     }
+    ],
+    "confirm": {
+     "you": [
+      "Restart the car fully.",
+      "Check the fuse using your owner's manual."
+     ],
+     "shop": [
+      "Screen and head unit code scan",
+      "Fuse and power supply check",
+      "Software update or screen repair"
+     ]
+    }
+   }
+  },
+  "r_general": {
+   "result": {
+    "title": "The backup camera has a fault that needs a closer look",
+    "urgency": "check",
+    "now": "Wipe the camera lens and restart the car fully. If it still doesn't work, check your VIN for open recalls and book a check.",
+    "if": [
+     "If there's an open recall, the dealer will fix it at no cost.",
+     "Until it's fixed, use your mirrors and look behind you before and while backing up."
+    ],
+    "why": "A camera that doesn't show a picture can be the lens, the wiring, the camera, the screen or the software. A shop can test each one in turn.",
+    "causes": [
+     {
+      "name": "Wiring or connector problem",
+      "clues": "It comes and goes.",
+      "against": ""
+     },
+     {
+      "name": "Failed camera",
+      "clues": "It's black every time, but the screen works for everything else.",
+      "against": ""
+     },
+     {
+      "name": "Screen or software problem",
+      "clues": "Other screen features act up too.",
+      "against": ""
+     }
+    ],
+    "confirm": {
+     "you": [
+      "Check your VIN for open recalls.",
+      "Wipe the lens and restart the car."
+     ],
+     "shop": [
+      "Camera and screen code scan",
+      "Wiring and camera tests",
+      "Recall or bulletin check"
+     ]
+    }
+   }
+  },
+  "r_sensor_dirty": {
+   "result": {
+    "title": "The parking sensors may be dirty, wet or iced over",
+    "urgency": "diy",
+    "now": "Park, then wipe each round sensor in the bumper with a soft, damp cloth. Clear off snow, ice, mud or bugs, and test again once they're dry.",
+    "if": [
+     "If they still act up when clean and dry in good weather, book a check.",
+     "If something is mounted near the sensors, like a bike rack or hitch cover, take it off and test again."
+    ],
+    "why": "Parking sensors send out sound waves and listen for echoes. Water, ice, snow or dirt on the sensor confuses them, so they beep for nothing or stop working. Heavy rain, high-pressure washing and rough roads can also set them off for a while.",
+    "causes": [
+     {
+      "name": "Dirt, snow, ice or water on a sensor",
+      "clues": "It's worse in bad weather or after a car wash, and clears when dry.",
+      "against": ""
+     },
+     {
+      "name": "Something mounted near the sensors",
+      "clues": "A bike rack, hitch, trailer or plate frame close to the bumper.",
+      "against": ""
+     },
+     {
+      "name": "A failed sensor",
+      "clues": "It keeps beeping in good weather with clean sensors.",
+      "against": ""
+     }
+    ],
+    "confirm": {
+     "you": [
+      "Clean each sensor and test again.",
+      "Remove anything mounted near the bumper and test again."
+     ],
+     "shop": [
+      "Parking sensor code scan",
+      "Individual sensor test"
+     ]
+    }
+   }
+  },
+  "r_sensor_fault": {
+   "result": {
+    "title": "A parking sensor may be damaged, misaligned or blocked",
+    "urgency": "check",
+    "now": "Book a check. If it started after bumper or paint work, go back to that shop first. Until it's fixed, use your mirrors and look behind you when parking.",
+    "if": [
+     "If a sensor looks pushed in, cracked or loose, mention it. It may just need to be reseated."
+    ],
+    "why": "Parking sensors need to sit at the right angle to work. Bumper repairs or repainting, a moved license plate or added accessories can confuse them. A cracked or loose sensor can also fail.",
+    "causes": [
+     {
+      "name": "Sensor knocked loose or out of angle",
+      "clues": "It started after a bump or bumper repair.",
+      "against": ""
+     },
+     {
+      "name": "Repainted or modified bumper",
+      "clues": "It started after paint or body work.",
+      "against": ""
+     },
+     {
+      "name": "Failed sensor or wiring",
+      "clues": "A warning message names the parking sensor system.",
+      "against": ""
+     }
+    ],
+    "confirm": {
+     "you": [
+      "Look for a sensor that sits differently from the others."
+     ],
+     "shop": [
+      "Parking sensor code scan",
+      "Sensor and wiring tests",
+      "Sensor replacement or reseating"
+     ]
+    }
+   }
+  }
+ },
+ "related": [
+  "driver-assist-warning",
+  "electrical-accessories-not-working",
+  "battery-keeps-dying"
+ ],
+ "issueMatch": {
+  "cats": [
+   "Driving",
+   "Warning Lights"
+  ],
+  "words": [
+   "rearview camera",
+   "rear view camera",
+   "backup camera",
+   "camera",
+   "parking sensor",
+   "park assist",
+   "rear visibility"
+  ]
+ },
+ "sources": [
+  {
+   "u": "https://www.transportation.gov/briefing-room/nhtsa-announces-final-rule-requiring-rear-visibility-technology",
+   "t": "NHTSA final rule requiring rear visibility technology"
+  },
+  {
+   "u": "https://ownersmanual.kia.com/full_webhelp/SK3/2024/en_US/topics/t00457.html",
+   "t": "Limitations of the rear view monitor"
+  },
+  {
+   "u": "https://ownersmanual.kia.com/full_webhelp/SK3/2024/en_US/topics/t00488.html",
+   "t": "Limitations of parking distance warning"
+  },
+  {
+   "u": "https://www.cars.com/articles/356000-tesla-model-3-sedans-recalled-for-rearview-camera-connection-445422",
+   "t": "Recall: rearview camera cable worn by trunk opening"
+  },
+  {
+   "u": "https://auto-recalls.justia.com/tesla/model-3/2018/22v169000",
+   "t": "Recall 22V-169: delayed rearview camera image fixed by software"
+  },
+  "https://www.nhtsa.gov/recalls"
+ ]
+}

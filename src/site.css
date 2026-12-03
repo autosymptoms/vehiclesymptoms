@@ -214,6 +214,11 @@ details.allm>summary{cursor:pointer;color:var(--blue2);font-weight:600;font-size
 .srcs{font-size:13px;color:var(--muted);word-break:break-all}
 .hubsec{margin:26px 0}
 .hubsec h2{font-size:20px;margin:0 0 12px}
+/* Hub sections reached from the homepage chips: heading clear of the sticky header, safety line first, urgent guides tagged (audit ux-home H3). */
+.hubsec{scroll-margin-top:5rem}@media (max-width:720px){.hubsec{scroll-margin-top:8rem}}
+.hub-safe{margin:0 0 12px;padding:10px 14px;border-radius:12px;background:#FFF1F0;border:1px solid #E9A39C;font-size:15px;line-height:1.5}
+.hub-safe b{color:#A82830}.hub-safe a{white-space:nowrap;font-weight:700;color:var(--blue2)}
+.gcard .hub-tag{display:inline-block;margin-top:6px;font-size:12px;font-weight:800;letter-spacing:.3px;text-transform:uppercase;color:#A82830}
 @media print{header,footer,.flow-nav,.row-btns,.picker,.shortcuts,#gvm,.fullguide,#emailbox{display:none!important}body{background:#fff;color:#000}.card,.summary{border:0;background:#fff;color:#000}}
 /* mobile fixes */
 .split>*{min-width:0}

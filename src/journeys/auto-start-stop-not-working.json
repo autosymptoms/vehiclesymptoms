@@ -1,0 +1,680 @@
+{
+ "id": "auto-start-stop-not-working",
+ "title": "Auto start-stop: engine shuts off at stops",
+ "h1": "Why does my engine shut off at stops, or why did auto start-stop stop working?",
+ "metaDesc": "Engine turns off at red lights, or auto start-stop quit working? Tell normal start-stop from a stall, check the 12-volt battery, and know when to stop driving.",
+ "group": "start",
+ "cat": "Starting Problems",
+ "synonyms": [
+  "auto start stop not working",
+  "start stop not working",
+  "auto stop not working",
+  "stop start system not working",
+  "auto start stop wont work",
+  "engine shuts off at red light and restarts",
+  "engine turns off at stop light by itself",
+  "engine shuts off at stops then starts again",
+  "car turns off at red light then turns back on",
+  "auto start stop light on",
+  "auto stop unavailable",
+  "start stop unavailable",
+  "start stop system fault",
+  "idle stop not working",
+  "isg not working",
+  "auto start stop did not restart",
+  "engine turns off at red lights",
+  "car turns off at stop lights",
+  "engine turns off when stopped then turns back on",
+  "eco idle stop not working"
+ ],
+ "intro": "Many newer cars turn the engine off by themselves at a stop to save fuel, then start it again when you lift your foot off the brake. That's normal. It isn't normal if the engine won't restart by itself, shuts off while you're moving, or start-stop quits along with a warning light. Answer the questions below to tell which one you have and how soon to act.",
+ "safety": [
+  "If the engine stops at a light and doesn't restart when you lift off the brake, turn on your hazard lights, shift to Park and start it the normal way. If it won't start, stay buckled in and call for help.",
+  "If the engine shuts off while the car is moving, that's a stall, not start-stop. Steering and brakes get much heavier. Hold the wheel firmly, press the brake hard and steer to a safe spot.",
+  "If the red battery light comes on or the lights dim, turn off everything you don't need and get off the road at the first safe spot.",
+  "Before you get out or open the hood, put the car in Park and switch it off. An engine that stopped by itself can restart on its own."
+ ],
+ "start": "q_what",
+ "nodes": {
+  "q_what": {
+   "q": "What is the engine doing?",
+   "help": "Auto start-stop usually shows a green or white letter A inside a curved arrow when it has stopped the engine. The button to switch it off has the same symbol.",
+   "opts": [
+    {
+     "a": "It shuts off when I stop, then starts again by itself when I lift off the brake",
+     "go": "r_normal"
+    },
+    {
+     "a": "It shut off at a stop and did NOT start again by itself",
+     "go": "q_restart"
+    },
+    {
+     "a": "It shut off while the car was still moving",
+     "go": "r_stall_moving"
+    },
+    {
+     "a": "It used to stop at lights, but now it never does",
+     "go": "q_why_off"
+    },
+    {
+     "a": "A start-stop warning light or message is on (for example, an amber A symbol or \"Auto stop unavailable\")",
+     "go": "q_warning"
+    },
+    {
+     "a": "It restarts with a clunk, a shudder or a slow, struggling crank",
+     "go": "r_restart_rough"
+    },
+    {
+     "a": "I'm not sure",
+     "go": "q_restart"
+    }
+   ]
+  },
+  "q_restart": {
+   "q": "When the engine stayed off, what happened next?",
+   "opts": [
+    {
+     "a": "I started it with the key or button and it ran normally",
+     "go": "r_restart_fail"
+    },
+    {
+     "a": "It wouldn't start, or it died again soon after",
+     "go": "r_stall"
+    },
+    {
+     "a": "It started again when I lifted off the brake or pressed the gas",
+     "go": "r_normal"
+    },
+    {
+     "a": "I'm not sure",
+     "go": "r_stall"
+    }
+   ]
+  },
+  "q_why_off": {
+   "q": "Which of these fits best?",
+   "opts": [
+    {
+     "a": "The start-stop button light shows it's switched OFF",
+     "go": "r_switched_off"
+    },
+    {
+     "a": "It only skips stops in very hot or cold weather, on short trips, or with the A/C or defroster on high",
+     "go": "r_conditions"
+    },
+    {
+     "a": "It stopped working after the 12-volt battery was replaced, disconnected or jump-started",
+     "go": "r_battery_replaced"
+    },
+    {
+     "a": "It works less and less, and the battery is a few years old",
+     "go": "r_weak_battery"
+    },
+    {
+     "a": "I'm not sure",
+     "go": "r_conditions"
+    }
+   ]
+  },
+  "q_warning": {
+   "q": "Is anything else on or acting different?",
+   "opts": [
+    {
+     "a": "The red battery light is on, or the lights and gauges dim or flicker",
+     "go": "r_charging"
+    },
+    {
+     "a": "The check engine light is on too",
+     "go": "r_cel"
+    },
+    {
+     "a": "No, just the start-stop light or message",
+     "go": "r_ss_fault"
+    },
+    {
+     "a": "I'm not sure",
+     "go": "r_ss_fault"
+    }
+   ]
+  },
+  "r_normal": {
+   "result": {
+    "title": "This sounds like normal auto start-stop",
+    "urgency": "diy",
+    "now": "Nothing needs fixing. Keep your foot on the brake while the engine is stopped. It starts again when you lift off the brake or press the gas. If you'd rather it didn't, press the button with the A-and-arrow symbol to turn it off for that trip.",
+    "if": [
+     "If the engine ever fails to start again by itself, or shuts off while the car is moving, that's a stall, not start-stop. Get it checked before relying on the car in traffic.",
+     "If a warning light comes on with it, or it restarts with a clunk or a slow crank, have the 12-volt battery tested soon.",
+     "Before you get out, put it in Park and switch the car off as usual. An auto-stopped engine can restart on its own."
+    ],
+    "why": "Start-stop saves fuel by turning the engine off when the car is stopped. The radio, lights and other systems keep running on the battery. The engine starts again when you lift off the brake, and sometimes sooner, for example if the battery runs low or the cabin gets too warm.",
+    "causes": [
+     {
+      "name": "Normal start-stop at work",
+      "clues": "A green or white A-with-arrow symbol shows while the engine is off, and it restarts quickly when you lift off the brake.",
+      "against": "If it doesn't restart by itself, or it shuts off while moving, this isn't normal start-stop."
+     },
+     {
+      "name": "Start-stop restarting early to keep the cabin comfortable or the battery charged",
+      "clues": "It restarts on its own at a long light, with your foot still on the brake.",
+      "against": ""
+     }
+    ],
+    "confirm": {
+     "you": [
+      "Look for the A-with-arrow symbol on the dash the next time the engine stops at a light.",
+      "Read the start-stop section of your owner's manual. It lists when your car will and won't stop the engine."
+     ],
+     "shop": [
+      "Start-stop system check and code scan, if you're unsure",
+      "12-volt battery test"
+     ]
+    }
+   }
+  },
+  "r_restart_fail": {
+   "result": {
+    "title": "Start-stop shut the engine off but couldn't start it again (often a weak 12-volt battery or starter)",
+    "urgency": "soon",
+    "now": "Turn start-stop off with its button every time you drive until it's checked, and get it checked in the next few days. Ask the shop to test the 12-volt battery and the starter first.",
+    "if": [
+     "If it ever won't start with the key or button, see our guide on a car that won't start.",
+     "If it stalls again with start-stop switched off, that's a stall. Stop driving it and have it towed.",
+     "If the red battery light comes on, turn off everything you don't need and get off the road at the first safe spot."
+    ],
+    "why": "The car only stops the engine when it thinks the battery and starter can bring it back. A weak battery, a worn starter or a faulty battery sensor can fool it. Being stuck with the engine off in an intersection is a real risk, so switch the feature off until it's fixed.",
+    "causes": [
+     {
+      "name": "Weak or worn 12-volt battery",
+      "clues": "The battery is a few years old, or start-stop has been working less often.",
+      "against": "A battery that just tested good makes this less likely."
+     },
+     {
+      "name": "Worn starter motor",
+      "clues": "A click or grinding when it tries to restart.",
+      "against": ""
+     },
+     {
+      "name": "Battery sensor or start-stop system fault",
+      "clues": "A start-stop warning light or message came on.",
+      "against": ""
+     },
+     {
+      "name": "Wrong type of replacement battery",
+      "clues": "The battery was replaced recently with a regular battery instead of the AGM or EFB type the car came with.",
+      "against": ""
+     }
+    ],
+    "confirm": {
+     "you": [
+      "Read the label on the battery: start-stop cars usually use an AGM or EFB battery.",
+      "Note any warning light or message on the dash."
+     ],
+     "shop": [
+      "12-volt battery load test",
+      "Starter test",
+      "Code scan of the engine and start-stop system",
+      "Check that the battery type matches and is registered with the car, if it needs it"
+     ]
+    }
+   }
+  },
+  "r_stall": {
+   "result": {
+    "title": "The engine is stalling, not just auto-stopping",
+    "urgency": "stop",
+    "now": "Don't drive it until it's checked. If it won't start, keep your hazard lights on and have it towed or call roadside assistance (your insurer, a motor club, or the number in your owner's manual).",
+    "links": [
+     {
+      "t": "Engine dies when coming to a stop",
+      "u": "/symptoms/car-dies-when-coming-to-stop/"
+     },
+     {
+      "t": "Car won't start",
+      "u": "/symptoms/car-wont-start/"
+     }
+    ],
+    "if": [
+     "If you're stuck in a traffic lane, stay buckled in with your hazard lights on and call 911.",
+     "If you smell raw fuel or see smoke, get everyone out and well away from the car.",
+     "If the red battery light came on before it died, tell the shop. That points to the charging system."
+    ],
+    "why": "Start-stop always brings the engine back by itself. An engine that dies and won't come back, or dies again soon after, has a problem with its battery, charging, fuel, air or sensors. It can happen again at the next stop.",
+    "causes": [
+     {
+      "name": "Weak battery or charging system problem",
+      "clues": "The battery light, dim lights, or a slow crank.",
+      "against": ""
+     },
+     {
+      "name": "Idle, air or fuel problem",
+      "clues": "A rough or dipping idle before it dies, or the check engine light.",
+      "against": ""
+     },
+     {
+      "name": "Sensor or wiring fault",
+      "clues": "It cuts out instantly, as if switched off, with no warning.",
+      "against": ""
+     }
+    ],
+    "confirm": {
+     "you": [
+      "Note whether any warning lights were on before it died.",
+      "Check your VIN for open recalls."
+     ],
+     "shop": [
+      "Code scan",
+      "Battery and charging system test",
+      "Idle and fuel pressure checks"
+     ]
+    }
+   }
+  },
+  "r_stall_moving": {
+   "result": {
+    "title": "The engine shutting off while moving is a stall, not start-stop",
+    "urgency": "stop",
+    "now": "Don't drive it until it's checked. Have it towed or call roadside assistance (your insurer, a motor club, or the number in your owner's manual).",
+    "links": [
+     {
+      "t": "Engine stalls while driving",
+      "u": "/symptoms/engine-stalls-while-driving/"
+     }
+    ],
+    "if": [
+     "If it happens again while you're moving: turn on your hazard lights, shift to Neutral, hold the wheel firmly, press the brake hard and steer as far onto the shoulder as you can.",
+     "If you're stuck in a traffic lane, stay buckled in with your hazard lights on and call 911."
+    ],
+    "why": "Start-stop is meant to turn the engine off when the car is stopped. An engine that quits while you're driving leaves you with heavy steering and brakes and no power to get out of traffic. It needs a diagnosis before you rely on the car.",
+    "causes": [
+     {
+      "name": "Battery, alternator or charging fault",
+      "clues": "The battery light came on, or the lights dimmed first.",
+      "against": ""
+     },
+     {
+      "name": "Fuel delivery problem",
+      "clues": "Sputtering or loss of power before it died.",
+      "against": ""
+     },
+     {
+      "name": "Sensor, wiring or ignition switch fault",
+      "clues": "It cut out instantly, or the dash went dark for a moment.",
+      "against": ""
+     }
+    ],
+    "confirm": {
+     "you": [
+      "Note the speed, any warning lights, and whether it restarted.",
+      "Check your VIN for open recalls."
+     ],
+     "shop": [
+      "Code scan",
+      "Battery and charging system test",
+      "Fuel pressure test",
+      "Wiring and ignition switch check"
+     ]
+    }
+   }
+  },
+  "r_switched_off": {
+   "result": {
+    "title": "Start-stop is switched off with its button",
+    "urgency": "diy",
+    "now": "Press the start-stop button (the A-and-arrow symbol) so its OFF light goes out, then try it at the next long stop with your foot firmly on the brake.",
+    "if": [
+     "If it stays off even after you switch it on, or a warning message appears, see the battery and warning steps in this guide.",
+     "If you never want it, many cars turn it back on each time you start the car. Your owner's manual says how yours works."
+    ],
+    "why": "The button turns start-stop off for that trip. On many cars it switches back on the next time you start the car, so it can seem to come and go.",
+    "causes": [
+     {
+      "name": "Feature switched off with the button",
+      "clues": "An OFF light, or the symbol crossed out, shows on the button or dash.",
+      "against": ""
+     },
+     {
+      "name": "Conditions not met yet",
+      "clues": "The engine is still cold, or the A/C is working hard.",
+      "against": ""
+     }
+    ],
+    "confirm": {
+     "you": [
+      "Check the button and dash for an OFF light.",
+      "Read the start-stop section of your owner's manual."
+     ],
+     "shop": [
+      "Start-stop system check if it won't switch back on"
+     ]
+    }
+   }
+  },
+  "r_conditions": {
+   "result": {
+    "title": "Start-stop is waiting for the right conditions",
+    "urgency": "diy",
+    "now": "Nothing needs fixing yet. Try it on a mild day after a longer drive, with your seat belt on, the doors and hood closed, the A/C on a normal setting and your foot firmly on the brake.",
+    "if": [
+     "If it never stops the engine even in ideal conditions for a week or more, have the 12-volt battery tested.",
+     "If a start-stop warning light or message comes on, book a check.",
+     "If it starts having trouble restarting, turn start-stop off and get it checked soon."
+    ],
+    "why": "The car skips auto-stops when it needs the engine running. Common reasons are a cold engine, very hot or cold weather, the A/C or defroster working hard, a low battery charge, a steep hill, a big turn of the steering wheel, or an unbuckled driver's seat belt. Short trips keep the battery from fully charging, so start-stop works less.",
+    "causes": [
+     {
+      "name": "Engine or cabin not at the right temperature",
+      "clues": "It only works after the car has been running for a while, or not on very hot or cold days.",
+      "against": ""
+     },
+     {
+      "name": "Battery charge too low for an auto-stop",
+      "clues": "Mostly short trips, or the car sits for days at a time.",
+      "against": ""
+     },
+     {
+      "name": "Something the car checks is open or off",
+      "clues": "Seat belt unbuckled, a door or the hood not fully closed, or the car in Reverse or Sport mode.",
+      "against": ""
+     }
+    ],
+    "confirm": {
+     "you": [
+      "Note the weather, the trip length and the A/C setting when it does and doesn't work.",
+      "Make sure the hood is fully latched and the driver's seat belt is buckled."
+     ],
+     "shop": [
+      "12-volt battery test",
+      "Code scan for start-stop conditions"
+     ]
+    }
+   }
+  },
+  "r_battery_replaced": {
+   "result": {
+    "title": "Start-stop may be off after battery work (relearning, wrong battery type or registration)",
+    "urgency": "check",
+    "now": "Check the new battery's label. Start-stop cars usually need an AGM or EFB battery, the same type that came with the car. If it's the right type, give it a few days of normal driving. If start-stop still doesn't come back, ask a shop to check the battery and register it with the car if yours needs that.",
+    "if": [
+     "If the new battery is a regular (flooded) type and the car came with AGM or EFB, have it replaced with the right type. A regular battery can wear out fast in a start-stop car.",
+     "If the car has trouble starting or the battery light comes on, get it checked within a few days."
+    ],
+    "why": "The car watches the battery with a sensor and won't use start-stop until it trusts the reading. After the battery is disconnected, some cars need several hours parked with the ignition off before start-stop works again. Some cars also need a new battery registered with a scan tool so they charge it the right way.",
+    "causes": [
+     {
+      "name": "Battery sensor still relearning",
+      "clues": "The battery was disconnected or replaced in the last day or two.",
+      "against": ""
+     },
+     {
+      "name": "Wrong battery type",
+      "clues": "The label doesn't say AGM or EFB, but the old one did.",
+      "against": ""
+     },
+     {
+      "name": "New battery not registered with the car",
+      "clues": "Your owner's manual or the shop says your car needs battery registration.",
+      "against": ""
+     }
+    ],
+    "confirm": {
+     "you": [
+      "Read the battery label for AGM or EFB, and compare it to your owner's manual.",
+      "Note how long ago the battery work was done."
+     ],
+     "shop": [
+      "Battery type and size check",
+      "Battery registration or sensor reset with a scan tool",
+      "Charging system test"
+     ]
+    }
+   }
+  },
+  "r_weak_battery": {
+   "result": {
+    "title": "The 12-volt battery may be getting weak",
+    "urgency": "check",
+    "now": "Have the 12-volt battery tested in the next couple of weeks. Start-stop working less often is often the first sign of a tired battery, before the car has trouble starting.",
+    "if": [
+     "If the engine cranks slowly or the car needs a jump, get it tested within a few days.",
+     "If the engine ever doesn't restart by itself after an auto-stop, turn start-stop off until it's fixed.",
+     "If you replace the battery, use the same type the car came with (usually AGM or EFB)."
+    ],
+    "why": "Start-stop works the battery harder than a normal car, so the car only allows auto-stops when the battery is strong. As the battery ages, the car allows fewer stops. A battery test shows whether it's the battery or something else.",
+    "causes": [
+     {
+      "name": "Aging 12-volt battery",
+      "clues": "The battery is several years old, and start-stop has faded over weeks or months.",
+      "against": "A battery that just tested good points elsewhere."
+     },
+     {
+      "name": "Battery not getting fully charged",
+      "clues": "Mostly short trips, or long periods parked.",
+      "against": ""
+     },
+     {
+      "name": "Something draining the battery while parked",
+      "clues": "The car is sometimes slow to start after sitting.",
+      "against": ""
+     }
+    ],
+    "confirm": {
+     "you": [
+      "Look for a date sticker on the battery.",
+      "Notice whether the engine cranks slower than it used to."
+     ],
+     "shop": [
+      "12-volt battery load test",
+      "Charging system test",
+      "Parasitic drain test if it keeps going flat"
+     ]
+    }
+   }
+  },
+  "r_ss_fault": {
+   "result": {
+    "title": "The start-stop system has found a fault",
+    "urgency": "check",
+    "now": "Book a check. Until then, the engine just won't stop itself at lights. Ask the shop to scan for codes and test the 12-volt battery first.",
+    "if": [
+     "If the engine stops at a light and doesn't restart by itself, turn start-stop off and get it checked within a few days.",
+     "If the red battery light comes on or the lights dim, turn off everything you don't need and get off the road at the first safe spot.",
+     "If other warning lights come on too, see our guide on many dashboard lights at once."
+    ],
+    "why": "The car turns start-stop off and shows a warning when one of the parts it relies on reports a problem. A weak battery is the most common reason, but a faulty battery sensor, hood switch, brake sensor or starter can do it too.",
+    "causes": [
+     {
+      "name": "Weak 12-volt battery or faulty battery sensor",
+      "clues": "The battery is a few years old, or was replaced recently.",
+      "against": ""
+     },
+     {
+      "name": "Hood or door switch fault",
+      "clues": "A door or hood warning shows even when everything is closed.",
+      "against": ""
+     },
+     {
+      "name": "Starter or start-stop part fault",
+      "clues": "Restarts have been slow or rough.",
+      "against": ""
+     }
+    ],
+    "confirm": {
+     "you": [
+      "Write down the exact message on the dash.",
+      "Check your VIN for open recalls or service campaigns."
+     ],
+     "shop": [
+      "Code scan of the engine and start-stop system",
+      "12-volt battery test",
+      "Hood switch and battery sensor checks"
+     ]
+    }
+   }
+  },
+  "r_charging": {
+   "result": {
+    "title": "The charging system may be failing (alternator or battery)",
+    "urgency": "stop",
+    "now": "Turn off the A/C, radio and seat heaters, and pull off the road at the first safe spot. The car may be running on battery alone and can stall without warning. Once you're stopped, have it towed or have a mechanic come to you.",
+    "links": [
+     {
+      "t": "Battery light on: what it means",
+      "u": "/symptoms/battery-light-on/"
+     }
+    ],
+    "if": [
+     "If the temperature gauge climbs or the steering gets heavy, pull over and turn the engine off. The belt that drives the alternator may have broken.",
+     "If you smell burning or see smoke from under the hood, turn the engine off, get out and step away from the car."
+    ],
+    "why": "Start-stop shuts itself off when the battery isn't being charged. A red battery light or dimming lights mean the car is using up its battery. When the battery runs out, the engine can die, and steering and brakes get heavier.",
+    "causes": [
+     {
+      "name": "Failing alternator",
+      "clues": "The battery light, dimming lights, or a whine from the engine.",
+      "against": ""
+     },
+     {
+      "name": "Broken or slipping drive belt",
+      "clues": "A squeal, heavy steering, or the temperature rising.",
+      "against": ""
+     },
+     {
+      "name": "Loose or corroded battery cable",
+      "clues": "Lights flicker over bumps, or after recent battery work.",
+      "against": ""
+     }
+    ],
+    "confirm": {
+     "you": [
+      "Once parked with the engine off, look for a missing or shredded belt at the front of the engine.",
+      "Check that both battery clamps are tight."
+     ],
+     "shop": [
+      "Charging system test",
+      "Battery load test",
+      "Drive belt inspection"
+     ]
+    }
+   }
+  },
+  "r_cel": {
+   "result": {
+    "title": "An engine problem may be switching start-stop off",
+    "urgency": "soon",
+    "now": "Get it checked in the next few days and have the codes read. Start-stop usually stays off until the engine problem is fixed.",
+    "links": [
+     {
+      "t": "Check engine light on",
+      "u": "/symptoms/check-engine-light-on/"
+     }
+    ],
+    "if": [
+     "If the check engine light is flashing, or the engine shakes, pull over as soon as it's safe, turn the engine off and have it towed.",
+     "If the engine stalls or won't restart after a stop, turn start-stop off and have it towed."
+    ],
+    "why": "The car blocks auto-stops while the engine computer has a fault stored, so it can keep watching the engine. Fixing the engine problem usually brings start-stop back.",
+    "causes": [
+     {
+      "name": "Engine sensor or emissions fault",
+      "clues": "A steady check engine light, but the car drives normally.",
+      "against": ""
+     },
+     {
+      "name": "Charging or battery fault stored as a code",
+      "clues": "Slow cranking, or the battery light flickers.",
+      "against": ""
+     }
+    ],
+    "confirm": {
+     "you": [
+      "Note whether the check engine light is steady or flashing.",
+      "Have the codes read (many parts stores do this)."
+     ],
+     "shop": [
+      "Code scan and live data",
+      "Repair of the stored fault, then a start-stop check"
+     ]
+    }
+   }
+  },
+  "r_restart_rough": {
+   "result": {
+    "title": "Hard restarts point to a weak battery, starter or engine mounts",
+    "urgency": "soon",
+    "now": "Turn start-stop off with its button for now, and get the battery and starter tested in the next few days.",
+    "if": [
+     "If the engine ever doesn't restart by itself, keep start-stop off and get it checked sooner.",
+     "If you hear grinding when it restarts, have the starter checked before it fails.",
+     "If the whole car shakes hard at idle too, see our rough idle guide."
+    ],
+    "why": "A start-stop car restarts the engine many times on every trip. A tired battery makes the starter crank slowly, a worn starter can grind or clunk, and worn engine mounts let the engine jolt the car each time it restarts.",
+    "causes": [
+     {
+      "name": "Weak 12-volt battery",
+      "clues": "Slow, labored cranking on restarts.",
+      "against": ""
+     },
+     {
+      "name": "Worn starter",
+      "clues": "Grinding, clicking or a delay before it cranks.",
+      "against": ""
+     },
+     {
+      "name": "Worn engine mounts",
+      "clues": "A thump or jolt felt through the car when the engine stops and restarts.",
+      "against": ""
+     }
+    ],
+    "confirm": {
+     "you": [
+      "Note whether the restart is slow, grinding or just a jolt.",
+      "Look for a date sticker on the battery."
+     ],
+     "shop": [
+      "Battery load test",
+      "Starter test",
+      "Engine mount inspection"
+     ]
+    }
+   }
+  }
+ },
+ "related": [
+  "car-dies-when-coming-to-stop",
+  "engine-stalls-while-driving",
+  "battery-keeps-dying",
+  "battery-light-on",
+  "car-wont-start"
+ ],
+ "issueMatch": {
+  "cats": [
+   "Starting Problems",
+   "Driving"
+  ],
+  "words": [
+   "start-stop",
+   "start/stop",
+   "stop-start",
+   "auto stop",
+   "idle stop",
+   "isg",
+   "agm",
+   "battery sensor"
+  ]
+ },
+ "sources": [
+  {
+   "u": "https://volvocars.com/in/support/car/v40/article/739551812bbe05fac0a801e800a69ad5",
+   "t": "Start/Stop: the engine does not stop"
+  },
+  {
+   "u": "https://ownersmanual.kia.com/full_webhelp/NQ5/2025/en_US/topics/chapter5_10_5.html",
+   "t": "ISG (idle stop and go) malfunction and battery replacement"
+  },
+  {
+   "u": "https://www.varta-automotive.com/en/knowledge/articles/article-details/start-stop-battery-replacement",
+   "t": "Start-stop battery replacement"
+  }
+ ]
+}
