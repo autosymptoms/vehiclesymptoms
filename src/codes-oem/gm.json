@@ -1,0 +1,3286 @@
+[
+ {
+  "code": "P1101",
+  "title": "Intake Air Flow System Performance (GM)",
+  "plain": "On GM vehicles, the airflow the engine computer expects from the throttle opening doesn't match what the MAF and MAP sensors report. Most often air is getting in around a sensor, or the filter, sensor or throttle is dirty or blocked.",
+  "sys": "Fuel and air",
+  "sev": "soon",
+  "common": true,
+  "symptoms": [
+   "Check engine light on",
+   "May hesitate, idle rough or feel down on power",
+   "Often no change you can feel"
+  ],
+  "causes": [
+   {
+    "name": "Loose clamp, cracked intake duct or split vacuum hose letting in unmeasured air",
+    "how": "common"
+   },
+   {
+    "name": "Dirty or blocked air filter, or an airflow sensor not seated right",
+    "how": "common"
+   },
+   {
+    "name": "Dirty or carbon-coated throttle body",
+    "how": "common"
+   },
+   {
+    "name": "Faulty airflow (MAF) or manifold pressure (MAP) sensor",
+    "how": "possible"
+   },
+   {
+    "name": "Restricted or leaking exhaust",
+    "how": "possible"
+   }
+  ],
+  "checks": [
+   "Check the air filter and the whole intake duct for cracks, loose clamps or a collapsed hose",
+   "Look and listen for vacuum leaks at the intake manifold and throttle body",
+   "Watch MAF and MAP readings in live data while raising the engine speed and letting it drop"
+  ],
+  "fix": "Usually an intake leak repair, a new air filter or a throttle body cleaning or replacement; a sensor is replaced only if it tests bad.",
+  "guide": "check-engine-light-on",
+  "src": [
+   "https://saabwisonline.com/9-4x/2011/2-engine/engine-management-and-fuel-system-v6/fault-diagnosis-diagnostic-trouble-codes/dtc-p0068-or-p1101"
+  ],
+  "drive": "It usually drives normally, so get it checked in the next few days. If it hesitates badly, stalls or loses power, keep trips short and avoid highways until it's fixed.",
+  "test_first": "Look for intake air leaks and a dirty filter or throttle body first, then compare MAF and MAP readings on a scan tool, before replacing a sensor. Fix any MAF, MAP or throttle codes that are stored with it first.",
+  "makes": [
+   "Chevrolet",
+   "GMC",
+   "Buick",
+   "Cadillac",
+   "Pontiac",
+   "Oldsmobile",
+   "Saturn",
+   "Hummer"
+  ],
+  "group": "gm"
+ },
+ {
+  "code": "P1125",
+  "title": "Accelerator Pedal Position (APP) System (GM)",
+  "plain": "On GM vehicles, the computer found a problem with the gas pedal sensors, which tell it how far you press the pedal. To stay safe it usually limits engine power, and a \"Reduced Engine Power\" message may appear.",
+  "sys": "Speed and idle control",
+  "sev": "soon",
+  "common": true,
+  "symptoms": [
+   "Reduced engine power message or limp mode",
+   "Car accelerates slowly or not at all",
+   "Check engine light on"
+  ],
+  "causes": [
+   {
+    "name": "Loose or corroded connector at the gas pedal",
+    "how": "common"
+   },
+   {
+    "name": "Worn gas pedal position sensor (built into the pedal)",
+    "how": "common"
+   },
+   {
+    "name": "Wiring problem between the pedal and the computer",
+    "how": "possible"
+   },
+   {
+    "name": "Shared 5-volt sensor supply pulled down by another sensor",
+    "how": "possible"
+   }
+  ],
+  "checks": [
+   "Check the pedal connector for corrosion or loose pins",
+   "Watch both pedal sensor readings in live data while slowly pressing the pedal",
+   "Look for other 5-volt reference or throttle codes stored with it"
+  ],
+  "fix": "Often a connector or wiring repair, or a new gas pedal assembly.",
+  "guide": "reduced-engine-power-warning",
+  "src": [
+   "https://websites.umich.edu/~mattbai/CTS/DiagnosticTroubleCodeList-CTS.htm",
+   "https://www.aa1car.com/trouble-codes/gm_codes_p1000-p1299.htm"
+  ],
+  "drive": "Use care. If the car won't accelerate normally, don't drive it in traffic or on the highway; have it towed or checked where it is. If it runs normally, go to a shop soon.",
+  "urgent_if": "If the car suddenly won't speed up or drops to idle, turn on your hazards, move right and get off the road when it's safe. Don't drive in traffic or on the highway until it's checked.",
+  "urgent_group": "limited-power",
+  "makes": [
+   "Chevrolet",
+   "GMC",
+   "Buick",
+   "Cadillac",
+   "Pontiac",
+   "Oldsmobile",
+   "Saturn",
+   "Hummer"
+  ],
+  "group": "gm"
+ },
+ {
+  "code": "P1120",
+  "title": "Throttle Position Sensor 1 Circuit (GM)",
+  "plain": "On GM vehicles, the computer sees a problem in the circuit of throttle position sensor 1, which reports how far the throttle is open. It may limit engine power to protect you.",
+  "sys": "Speed and idle control",
+  "sev": "soon",
+  "common": false,
+  "symptoms": [
+   "Reduced engine power message or limp mode",
+   "Poor or no response to the gas pedal",
+   "Rough idle or stalling"
+  ],
+  "causes": [
+   {
+    "name": "Throttle body connector loose or corroded",
+    "how": "common"
+   },
+   {
+    "name": "Failing throttle position sensor (often part of the throttle body)",
+    "how": "common"
+   },
+   {
+    "name": "Damaged wiring between the throttle body and computer",
+    "how": "possible"
+   },
+   {
+    "name": "Shared 5-volt sensor supply problem",
+    "how": "possible"
+   }
+  ],
+  "checks": [
+   "Inspect the throttle body connector and wiring",
+   "Watch the throttle position readings in live data while moving the throttle",
+   "Wiggle the harness and watch for dropouts"
+  ],
+  "fix": "Usually a wiring or connector repair or a new throttle body.",
+  "guide": "reduced-engine-power-warning",
+  "src": [
+   "https://www.aa1car.com/trouble-codes/gm_codes_p1000-p1299.htm"
+  ],
+  "drive": "If the car won't speed up normally, don't drive it in traffic; have it towed or checked where it is. If it runs normally, get it checked soon.",
+  "urgent_if": "If the car suddenly won't speed up or drops to idle, turn on your hazards, move right and get off the road when it's safe. Don't drive in traffic or on the highway until it's checked.",
+  "urgent_group": "limited-power",
+  "makes": [
+   "Chevrolet",
+   "GMC",
+   "Buick",
+   "Cadillac",
+   "Pontiac",
+   "Oldsmobile",
+   "Saturn",
+   "Hummer"
+  ],
+  "group": "gm"
+ },
+ {
+  "code": "P1516",
+  "title": "Throttle Actuator Control Module Throttle Actuator Position Performance (GM)",
+  "plain": "On GM vehicles with electronic throttle, the throttle plate is not where the computer told it to be. When this happens the computer usually cuts engine power, and a \"Reduced Engine Power\" message often appears.",
+  "sys": "Speed and idle control",
+  "sev": "soon",
+  "common": true,
+  "symptoms": [
+   "Reduced engine power message",
+   "Car won't accelerate past a crawl or idles only",
+   "Check engine light on",
+   "Stalling or rough idle"
+  ],
+  "causes": [
+   {
+    "name": "Carbon buildup making the throttle plate stick",
+    "how": "common"
+   },
+   {
+    "name": "Failing electronic throttle body motor or sensor",
+    "how": "common"
+   },
+   {
+    "name": "Loose or corroded throttle body connector",
+    "how": "common"
+   },
+   {
+    "name": "Wiring problem or computer fault",
+    "how": "possible"
+   }
+  ],
+  "checks": [
+   "Look into the throttle body (engine off) for heavy carbon around the plate",
+   "Check the throttle body connector for corrosion or bent pins",
+   "Compare commanded and actual throttle position in live data"
+  ],
+  "fix": "Often a throttle body cleaning or a new throttle body; wiring is checked first.",
+  "guide": "reduced-engine-power-warning",
+  "src": [
+   "https://websites.umich.edu/~mattbai/CTS/DiagnosticTroubleCodeList-CTS.htm",
+   "https://www.aa1car.com/trouble-codes/gm_codes_p1500-p1699.htm"
+  ],
+  "drive": "Use care. If it's in reduced power or barely accelerates, don't drive in traffic or on the highway; have it towed. If it runs normally, go straight to a shop soon.",
+  "urgent_if": "If the car suddenly won't speed up or drops to idle, turn on your hazards, move right and get off the road when it's safe. Don't drive in traffic or on the highway until it's checked.",
+  "urgent_group": "limited-power",
+  "makes": [
+   "Chevrolet",
+   "GMC",
+   "Buick",
+   "Cadillac",
+   "Pontiac",
+   "Oldsmobile",
+   "Saturn",
+   "Hummer"
+  ],
+  "group": "gm"
+ },
+ {
+  "code": "P1514",
+  "title": "Airflow to Throttle Position Too High (GM)",
+  "plain": "On GM vehicles, more air is getting into the engine than the throttle opening should allow, or the airflow and throttle readings disagree. The computer may limit power.",
+  "sys": "Fuel and air",
+  "sev": "soon",
+  "common": false,
+  "symptoms": [
+   "Check engine light on",
+   "Reduced engine power message possible",
+   "High or unstable idle"
+  ],
+  "causes": [
+   {
+    "name": "Vacuum or intake air leak after the airflow sensor",
+    "how": "common"
+   },
+   {
+    "name": "Dirty throttle body or airflow (MAF) sensor",
+    "how": "common"
+   },
+   {
+    "name": "Faulty throttle body",
+    "how": "possible"
+   },
+   {
+    "name": "Faulty MAF or MAP sensor",
+    "how": "possible"
+   }
+  ],
+  "checks": [
+   "Check for intake and vacuum leaks",
+   "Inspect the throttle body for carbon",
+   "Compare airflow and throttle readings in live data"
+  ],
+  "fix": "Usually an intake leak repair or a throttle body cleaning or replacement.",
+  "guide": "reduced-engine-power-warning",
+  "src": [
+   "https://www.aa1car.com/trouble-codes/gm_codes_p1500-p1699.htm"
+  ],
+  "drive": "If the car won't speed up normally, don't drive it in traffic; have it checked where it is. If it runs normally, get it checked soon.",
+  "urgent_if": "If the car suddenly won't speed up or drops to idle, turn on your hazards, move right and get off the road when it's safe. Don't drive in traffic or on the highway until it's checked.",
+  "urgent_group": "limited-power",
+  "makes": [
+   "Chevrolet",
+   "GMC",
+   "Buick",
+   "Cadillac",
+   "Pontiac",
+   "Oldsmobile",
+   "Saturn",
+   "Hummer"
+  ],
+  "group": "gm"
+ },
+ {
+  "code": "P1518",
+  "title": "Throttle Actuator Control Module to PCM Communication (GM)",
+  "plain": "On some GM vehicles the electronic throttle has its own small control module. This code means the engine computer and that throttle module aren't talking to each other, so the computer usually limits power.",
+  "sys": "Speed and idle control",
+  "sev": "soon",
+  "common": false,
+  "symptoms": [
+   "Reduced engine power message or limp mode",
+   "Car may idle only",
+   "Check engine light on"
+  ],
+  "causes": [
+   {
+    "name": "Wiring or connector problem between the throttle module and engine computer",
+    "how": "common"
+   },
+   {
+    "name": "Low battery voltage or a poor ground",
+    "how": "common"
+   },
+   {
+    "name": "Failed throttle actuator control module",
+    "how": "possible"
+   }
+  ],
+  "checks": [
+   "Test the battery and charging voltage",
+   "Check the throttle module and engine computer connectors and grounds",
+   "Check the wiring between the two modules"
+  ],
+  "fix": "Usually a wiring, ground or connector repair; the module is replaced only if it tests bad.",
+  "guide": "reduced-engine-power-warning",
+  "src": [
+   "https://www.aa1car.com/trouble-codes/gm_codes_p1500-p1699.htm"
+  ],
+  "drive": "If it's in reduced power or won't accelerate, don't drive in traffic; have it towed or checked where it is.",
+  "urgent_if": "If the car suddenly won't speed up or drops to idle, turn on your hazards, move right and get off the road when it's safe. Don't drive in traffic or on the highway until it's checked.",
+  "urgent_group": "limited-power",
+  "makes": [
+   "Chevrolet",
+   "GMC",
+   "Buick",
+   "Cadillac",
+   "Pontiac",
+   "Oldsmobile",
+   "Saturn",
+   "Hummer"
+  ],
+  "group": "gm"
+ },
+ {
+  "code": "P1133",
+  "title": "HO2S Insufficient Switching, Bank 1 Sensor 1 (GM)",
+  "plain": "On most GM vehicles, the front oxygen sensor on bank 1 isn't switching between rich and lean as often as it should. A slow or contaminated sensor, an exhaust leak or a vacuum leak are the usual reasons. (A few GM models use P1133 for an A/C pressure sensor instead.)",
+  "sys": "Emissions",
+  "sev": "check",
+  "common": true,
+  "symptoms": [
+   "Check engine light on",
+   "Worse fuel economy",
+   "Usually no change in how it drives"
+  ],
+  "causes": [
+   {
+    "name": "Aging or contaminated front oxygen sensor",
+    "how": "common"
+   },
+   {
+    "name": "Exhaust leak near the sensor",
+    "how": "common"
+   },
+   {
+    "name": "Vacuum leak",
+    "how": "possible"
+   },
+   {
+    "name": "Wiring or heater circuit problem",
+    "how": "possible"
+   }
+  ],
+  "checks": [
+   "Look for exhaust leaks ahead of the sensor",
+   "Watch the sensor switch in live data at about 2,000 rpm",
+   "Check for vacuum leaks and other fuel trim codes"
+  ],
+  "fix": "Usually a new front oxygen sensor once leaks are ruled out.",
+  "guide": "check-engine-light-on",
+  "src": [
+   "https://websites.umich.edu/~mattbai/CTS/DiagnosticTroubleCodeList-CTS.htm",
+   "https://www.aa1car.com/trouble-codes/gm_codes_p1000-p1299.htm"
+  ],
+  "makes": [
+   "Chevrolet",
+   "GMC",
+   "Buick",
+   "Cadillac",
+   "Pontiac",
+   "Oldsmobile",
+   "Saturn",
+   "Hummer"
+  ],
+  "group": "gm"
+ },
+ {
+  "code": "P1134",
+  "title": "HO2S Transition Time Ratio, Bank 1 Sensor 1 (GM)",
+  "plain": "On GM vehicles, the front oxygen sensor on bank 1 changes between rich and lean too slowly, or switches one way faster than the other. That usually means a tired sensor or an exhaust or vacuum leak.",
+  "sys": "Emissions",
+  "sev": "check",
+  "common": false,
+  "symptoms": [
+   "Check engine light on",
+   "Worse fuel economy",
+   "Usually no change in how it drives"
+  ],
+  "causes": [
+   {
+    "name": "Aging or contaminated front oxygen sensor",
+    "how": "common"
+   },
+   {
+    "name": "Exhaust leak near the sensor",
+    "how": "common"
+   },
+   {
+    "name": "Vacuum leak",
+    "how": "possible"
+   },
+   {
+    "name": "Wiring problem",
+    "how": "possible"
+   }
+  ],
+  "checks": [
+   "Check for exhaust leaks ahead of the sensor",
+   "Watch the sensor's switching speed in live data",
+   "Check for vacuum leaks"
+  ],
+  "fix": "Usually a new front oxygen sensor once leaks are ruled out.",
+  "guide": "check-engine-light-on",
+  "src": [
+   "https://websites.umich.edu/~mattbai/CTS/DiagnosticTroubleCodeList-CTS.htm",
+   "https://www.aa1car.com/trouble-codes/gm_codes_p1000-p1299.htm"
+  ],
+  "makes": [
+   "Chevrolet",
+   "GMC",
+   "Buick",
+   "Cadillac",
+   "Pontiac",
+   "Oldsmobile",
+   "Saturn",
+   "Hummer"
+  ],
+  "group": "gm"
+ },
+ {
+  "code": "P1153",
+  "title": "HO2S Insufficient Switching, Bank 2 Sensor 1 (GM)",
+  "plain": "On GM V6 and V8 engines, the front oxygen sensor on bank 2 isn't switching between rich and lean as often as it should. A slow sensor, an exhaust leak or a vacuum leak are the usual reasons.",
+  "sys": "Emissions",
+  "sev": "check",
+  "common": false,
+  "symptoms": [
+   "Check engine light on",
+   "Worse fuel economy",
+   "Usually no change in how it drives"
+  ],
+  "causes": [
+   {
+    "name": "Aging or contaminated front oxygen sensor",
+    "how": "common"
+   },
+   {
+    "name": "Exhaust leak near the sensor",
+    "how": "common"
+   },
+   {
+    "name": "Vacuum leak",
+    "how": "possible"
+   },
+   {
+    "name": "Wiring problem",
+    "how": "possible"
+   }
+  ],
+  "checks": [
+   "Look for exhaust leaks ahead of the sensor",
+   "Watch the sensor switch in live data",
+   "Check for vacuum leaks"
+  ],
+  "fix": "Usually a new front oxygen sensor on bank 2 once leaks are ruled out.",
+  "guide": "check-engine-light-on",
+  "src": [
+   "https://websites.umich.edu/~mattbai/CTS/DiagnosticTroubleCodeList-CTS.htm"
+  ],
+  "makes": [
+   "Chevrolet",
+   "GMC",
+   "Buick",
+   "Cadillac",
+   "Pontiac",
+   "Oldsmobile",
+   "Saturn",
+   "Hummer"
+  ],
+  "group": "gm"
+ },
+ {
+  "code": "P1154",
+  "title": "HO2S Transition Time Ratio, Bank 2 Sensor 1 (GM)",
+  "plain": "On GM V6 and V8 engines, the front oxygen sensor on bank 2 is switching too slowly or unevenly. That usually means an aging sensor or an exhaust or vacuum leak.",
+  "sys": "Emissions",
+  "sev": "check",
+  "common": false,
+  "symptoms": [
+   "Check engine light on",
+   "Worse fuel economy",
+   "Usually no change in how it drives"
+  ],
+  "causes": [
+   {
+    "name": "Aging or contaminated front oxygen sensor",
+    "how": "common"
+   },
+   {
+    "name": "Exhaust leak near the sensor",
+    "how": "common"
+   },
+   {
+    "name": "Vacuum leak",
+    "how": "possible"
+   },
+   {
+    "name": "Wiring problem",
+    "how": "possible"
+   }
+  ],
+  "checks": [
+   "Check for exhaust leaks ahead of the sensor",
+   "Watch the sensor's switching speed in live data",
+   "Check for vacuum leaks"
+  ],
+  "fix": "Usually a new front oxygen sensor on bank 2 once leaks are ruled out.",
+  "guide": "check-engine-light-on",
+  "src": [
+   "https://websites.umich.edu/~mattbai/CTS/DiagnosticTroubleCodeList-CTS.htm",
+   "https://www.aa1car.com/trouble-codes/gm_codes_p1000-p1299.htm"
+  ],
+  "makes": [
+   "Chevrolet",
+   "GMC",
+   "Buick",
+   "Cadillac",
+   "Pontiac",
+   "Oldsmobile",
+   "Saturn",
+   "Hummer"
+  ],
+  "group": "gm"
+ },
+ {
+  "code": "P1171",
+  "title": "Fuel System Lean During Acceleration (GM)",
+  "plain": "On GM vehicles, the oxygen sensors show the engine running lean (too much air, not enough fuel) when you accelerate. A weak fuel pump, clogged filter or dirty injectors are common reasons.",
+  "sys": "Fuel and air",
+  "sev": "soon",
+  "common": false,
+  "symptoms": [
+   "Hesitation or stumble when accelerating",
+   "Loss of power going uphill or merging",
+   "Check engine light on"
+  ],
+  "causes": [
+   {
+    "name": "Weak fuel pump or clogged fuel filter",
+    "how": "common"
+   },
+   {
+    "name": "Dirty or clogged fuel injectors",
+    "how": "common"
+   },
+   {
+    "name": "Vacuum leak",
+    "how": "possible"
+   },
+   {
+    "name": "Dirty airflow (MAF) sensor",
+    "how": "possible"
+   }
+  ],
+  "checks": [
+   "Test fuel pressure and volume under load",
+   "Check for vacuum leaks",
+   "Check the MAF sensor reading and injectors"
+  ],
+  "fix": "Depends on the cause; often a fuel pump or filter, or an injector cleaning.",
+  "guide": "hesitation-when-accelerating",
+  "src": [
+   "https://www.aa1car.com/trouble-codes/gm_codes_p1000-p1299.htm"
+  ],
+  "drive": "Drive gently and get it checked in the next few days. Avoid passing or merging where you need full power. If it stumbles badly or stalls, stop driving it.",
+  "urgent_if": "If the check engine light is flashing or the engine is shaking hard, pull over when it's safe and turn the engine off. Don't keep driving; a heavy misfire can overheat and ruin the catalytic converter and leave you without power in traffic. Have it towed or checked right away.",
+  "urgent_group": "misfire-flashing-cel",
+  "makes": [
+   "Chevrolet",
+   "GMC",
+   "Buick",
+   "Cadillac",
+   "Pontiac",
+   "Oldsmobile",
+   "Saturn",
+   "Hummer"
+  ],
+  "group": "gm"
+ },
+ {
+  "code": "P1258",
+  "title": "Engine Coolant Overtemperature - Protection Mode Active (GM)",
+  "plain": "On GM vehicles, the engine got hot enough that the computer switched into a protection mode. It may cut fuel to some cylinders or limit power to bring the temperature down. The engine is overheating, so stop as soon as it's safe.",
+  "sys": "Cooling",
+  "sev": "stop",
+  "common": false,
+  "symptoms": [
+   "Temperature gauge high or an overheating warning",
+   "Engine runs rough or loses power in protection mode",
+   "Steam or a sweet coolant smell",
+   "Heater may blow cold"
+  ],
+  "causes": [
+   {
+    "name": "Low coolant from a leak",
+    "how": "common"
+   },
+   {
+    "name": "Cooling fan not working",
+    "how": "common"
+   },
+   {
+    "name": "Thermostat stuck closed",
+    "how": "common"
+   },
+   {
+    "name": "Failing water pump",
+    "how": "possible"
+   },
+   {
+    "name": "Blocked radiator",
+    "how": "possible"
+   },
+   {
+    "name": "Head gasket problem",
+    "how": "possible"
+   },
+   {
+    "name": "Faulty coolant temperature sensor (false reading)",
+    "how": "possible"
+   }
+  ],
+  "checks": [
+   "Let the engine cool fully, then check the coolant level (never open a hot cap)",
+   "Make sure the cooling fans run when the engine is hot or the A/C is on",
+   "Have the cooling system pressure tested for leaks"
+  ],
+  "fix": "Depends on the cause: most often a leak repair, a thermostat or a cooling fan repair. Don't drive it until it's fixed.",
+  "guide": "engine-overheating",
+  "src": [
+   "https://websites.umich.edu/~mattbai/CTS/DiagnosticTroubleCodeList-CTS.htm",
+   "https://www.aa1car.com/trouble-codes/gm_codes_p1000-p1299.htm"
+  ],
+  "drive": "No. Pull over safely and shut the engine off as soon as you can; driving while overheating can warp the cylinder head or blow the head gasket. Let it cool before checking anything and never open a hot radiator cap. Have it towed unless a shop confirms it's safe to move.",
+  "test_first": "Check coolant level and look for leaks, confirm the fans run, and compare the sensor reading to the engine's actual temperature before replacing parts.",
+  "urgent_if": "If the temperature gauge climbs toward H, a red temperature light comes on or you see steam, pull over when it's safe and turn the engine off. Never open the radiator or coolant cap while the engine is hot; it can spray scalding coolant. If it overheated, have it towed.",
+  "urgent_group": "overheat-hot-cap",
+  "makes": [
+   "Chevrolet",
+   "GMC",
+   "Buick",
+   "Cadillac",
+   "Pontiac",
+   "Oldsmobile",
+   "Saturn",
+   "Hummer"
+  ],
+  "group": "gm"
+ },
+ {
+  "code": "P1345",
+  "title": "Crankshaft/Camshaft Position Correlation (GM)",
+  "plain": "On GM vehicles, the signals from the crankshaft and camshaft sensors are out of step with each other. Common on older GM V6 and V8 trucks and vans. A sensor or connector problem, a distributor turned out of position, or a stretched or jumped timing chain can cause it.",
+  "sys": "Ignition",
+  "sev": "soon",
+  "common": true,
+  "symptoms": [
+   "Check engine light on",
+   "Rough idle or misfire",
+   "Hard starting",
+   "Stalling in some cases"
+  ],
+  "causes": [
+   {
+    "name": "Faulty camshaft or crankshaft position sensor",
+    "how": "common"
+   },
+   {
+    "name": "Loose or corroded sensor connector",
+    "how": "common"
+   },
+   {
+    "name": "Distributor installed slightly out of position (engines with a distributor)",
+    "how": "possible"
+   },
+   {
+    "name": "Stretched timing chain or one that has jumped a tooth",
+    "how": "possible"
+   }
+  ],
+  "checks": [
+   "Check the crank and cam sensor connectors and wiring",
+   "Compare crank and cam signals with a scan tool",
+   "Check that the distributor (if fitted) is set correctly and inspect the timing chain"
+  ],
+  "fix": "Often a sensor or connector repair, or setting the distributor position; a timing chain is replaced only if it has stretched or jumped.",
+  "guide": "rough-idle-shaking",
+  "src": [
+   "https://www.aa1car.com/trouble-codes/gm_codes_p1300-p1499.htm",
+   "https://www.kbb.com/obd-ii/p1345"
+  ],
+  "drive": "If it starts and runs normally, keep trips short, stay off highways and get it checked in the next few days. If it runs rough, stalls or won't start, don't drive it; have it towed.",
+  "test_first": "Check the sensor connectors and compare crank and cam timing on a scan tool before replacing parts. If timing is off, check the distributor position and the timing chain.",
+  "urgent_if": "If the engine stalls or cuts out while you're driving, steering and braking will feel much heavier. Hold the wheel firmly, brake steadily, turn on your hazards and get to the side of the road. Don't restart it and drive on; have it towed. If the check engine light is flashing or the engine is shaking hard, pull over when it's safe and turn the engine off.",
+  "urgent_group": "stall-crank-cam",
+  "makes": [
+   "Chevrolet",
+   "GMC",
+   "Buick",
+   "Cadillac",
+   "Pontiac",
+   "Oldsmobile",
+   "Saturn",
+   "Hummer"
+  ],
+  "group": "gm"
+ },
+ {
+  "code": "P1336",
+  "title": "Crankshaft Position System Variation Not Learned (GM)",
+  "plain": "On GM vehicles, the engine computer hasn't learned the small differences in the crankshaft sensor signal that it uses to spot misfires. This usually shows up after an engine computer, crank sensor or other engine part has been replaced, and it's fixed with a relearn using a scan tool.",
+  "sys": "Computer",
+  "sev": "check",
+  "common": false,
+  "symptoms": [
+   "Check engine light on",
+   "Usually no change in how it drives",
+   "Misfire detection may not work until the relearn is done"
+  ],
+  "causes": [
+   {
+    "name": "Crank position relearn not done after replacing the engine computer, crank sensor or other engine parts",
+    "how": "common"
+   },
+   {
+    "name": "Relearn attempted but not completed",
+    "how": "common"
+   },
+   {
+    "name": "Crank sensor or reluctor wheel problem stopping the relearn",
+    "how": "possible"
+   }
+  ],
+  "checks": [
+   "Ask whether the engine computer, crank sensor or engine parts were recently replaced",
+   "Run the crank position variation relearn with a capable scan tool",
+   "If the relearn fails, check the crank sensor signal"
+  ],
+  "fix": "Usually a crankshaft position variation relearn with a scan tool.",
+  "guide": "check-engine-light-on",
+  "src": [
+   "https://www.aa1car.com/trouble-codes/gm_codes_p1300-p1499.htm"
+  ],
+  "makes": [
+   "Chevrolet",
+   "GMC",
+   "Buick",
+   "Cadillac",
+   "Pontiac",
+   "Oldsmobile",
+   "Saturn",
+   "Hummer"
+  ],
+  "group": "gm"
+ },
+ {
+  "code": "P1380",
+  "title": "Misfire Detected - Rough Road Data Not Available (GM)",
+  "plain": "On GM vehicles, the engine computer uses wheel speed data from the ABS system to tell a real misfire from a bumpy road. This code means that data wasn't available, so misfire checking was paused. Look at any ABS codes first.",
+  "sys": "Network",
+  "sev": "check",
+  "common": false,
+  "symptoms": [
+   "Check engine light on",
+   "ABS light may also be on",
+   "Usually no change in how it drives"
+  ],
+  "causes": [
+   {
+    "name": "A fault in the ABS system (look for ABS codes)",
+    "how": "common"
+   },
+   {
+    "name": "Wheel speed sensor or ABS module problem",
+    "how": "possible"
+   },
+   {
+    "name": "Network wiring between the ABS and engine computers",
+    "how": "possible"
+   }
+  ],
+  "checks": [
+   "Read the ABS module codes and fix those first",
+   "Check that wheel speeds read correctly in live data",
+   "Check network wiring if the modules don't communicate"
+  ],
+  "fix": "Repair the ABS fault behind it; this code usually clears once the ABS system works again.",
+  "guide": "check-engine-light-on",
+  "src": [
+   "https://websites.umich.edu/~mattbai/CTS/DiagnosticTroubleCodeList-CTS.htm",
+   "https://www.aa1car.com/trouble-codes/gm_codes_p1300-p1499.htm"
+  ],
+  "makes": [
+   "Chevrolet",
+   "GMC",
+   "Buick",
+   "Cadillac",
+   "Pontiac",
+   "Oldsmobile",
+   "Saturn",
+   "Hummer"
+  ],
+  "group": "gm"
+ },
+ {
+  "code": "P1381",
+  "title": "Misfire Detected - No Communication With Brake Control Module (GM)",
+  "plain": "On GM vehicles, the engine computer couldn't get road-roughness data from the ABS brake module, so it can't fully check for misfires. The usual cause is a problem in the ABS module or in the wiring that links the two.",
+  "sys": "Network",
+  "sev": "check",
+  "common": false,
+  "symptoms": [
+   "Check engine light on",
+   "ABS or traction light may also be on",
+   "Usually no change in how it drives"
+  ],
+  "causes": [
+   {
+    "name": "ABS brake module not communicating (power, ground or module fault)",
+    "how": "common"
+   },
+   {
+    "name": "Network wiring or connector problem",
+    "how": "common"
+   },
+   {
+    "name": "Low battery voltage",
+    "how": "possible"
+   }
+  ],
+  "checks": [
+   "Read codes in the ABS module",
+   "Check ABS module fuses, power and ground",
+   "Check network wiring between the modules"
+  ],
+  "fix": "Repair the communication problem with the ABS module.",
+  "guide": "check-engine-light-on",
+  "src": [
+   "https://websites.umich.edu/~mattbai/CTS/DiagnosticTroubleCodeList-CTS.htm",
+   "https://www.aa1car.com/trouble-codes/gm_codes_p1300-p1499.htm"
+  ],
+  "makes": [
+   "Chevrolet",
+   "GMC",
+   "Buick",
+   "Cadillac",
+   "Pontiac",
+   "Oldsmobile",
+   "Saturn",
+   "Hummer"
+  ],
+  "group": "gm"
+ },
+ {
+  "code": "P1406",
+  "title": "EGR Valve Pintle Position Error (GM)",
+  "plain": "On GM vehicles with an electric EGR valve, the valve isn't where the computer told it to be. Carbon buildup that makes it stick is the most common reason.",
+  "sys": "Emissions",
+  "sev": "soon",
+  "common": false,
+  "symptoms": [
+   "Check engine light on",
+   "Rough idle or stalling if the valve sticks open",
+   "Pinging or hesitation if it sticks closed"
+  ],
+  "causes": [
+   {
+    "name": "Carbon buildup on the EGR valve",
+    "how": "common"
+   },
+   {
+    "name": "Failed electric EGR valve",
+    "how": "common"
+   },
+   {
+    "name": "Wiring or connector problem",
+    "how": "possible"
+   }
+  ],
+  "checks": [
+   "Command the EGR valve with a scan tool and watch actual position",
+   "Check the connector and wiring",
+   "Remove and inspect the valve for carbon"
+  ],
+  "fix": "Usually an EGR valve cleaning or replacement.",
+  "guide": "rough-idle-shaking",
+  "src": [
+   "https://www.aa1car.com/trouble-codes/gm_codes_p1300-p1499.htm"
+  ],
+  "drive": "If it idles rough or stalls, keep trips short and stay off highways until it's checked. Otherwise get it checked in the next few days.",
+  "urgent_if": "If the engine stalls or cuts out while you're driving, steering and braking will feel much heavier. Hold the wheel firmly, brake steadily, turn on your hazards and get to the side of the road. Don't restart it and drive on; have it towed. If the check engine light is flashing or the engine is shaking hard, pull over when it's safe and turn the engine off.",
+  "urgent_group": "stall-crank-cam",
+  "makes": [
+   "Chevrolet",
+   "GMC",
+   "Buick",
+   "Cadillac",
+   "Pontiac",
+   "Oldsmobile",
+   "Saturn",
+   "Hummer"
+  ],
+  "group": "gm"
+ },
+ {
+  "code": "P1415",
+  "title": "Secondary Air Injection (AIR) System, Bank 1 (GM)",
+  "plain": "On GM vehicles with an air pump, the system that blows extra air into the exhaust during cold starts isn't working right on bank 1. It only runs for a short time after a cold start, so it usually doesn't change how the car drives.",
+  "sys": "Emissions",
+  "sev": "check",
+  "common": false,
+  "symptoms": [
+   "Check engine light on",
+   "Loud whine or no noise from the air pump after a cold start",
+   "Usually no change in how it drives"
+  ],
+  "causes": [
+   {
+    "name": "Air pump failed, often from water getting into it",
+    "how": "common"
+   },
+   {
+    "name": "Stuck or leaking check valve or shutoff valve",
+    "how": "common"
+   },
+   {
+    "name": "Cracked hose or bad pump relay or fuse",
+    "how": "possible"
+   }
+  ],
+  "checks": [
+   "Listen for the air pump running for about a minute after a cold start",
+   "Check the pump fuse and relay",
+   "Inspect the hoses and check valves for leaks or blockage"
+  ],
+  "fix": "Usually a new air pump, valve or hose, after the relay and fuse are checked.",
+  "guide": "check-engine-light-on",
+  "src": [
+   "https://www.aa1car.com/trouble-codes/gm_codes_p1300-p1499.htm"
+  ],
+  "makes": [
+   "Chevrolet",
+   "GMC",
+   "Buick",
+   "Cadillac",
+   "Pontiac",
+   "Oldsmobile",
+   "Saturn",
+   "Hummer"
+  ],
+  "group": "gm"
+ },
+ {
+  "code": "P1416",
+  "title": "Secondary Air Injection (AIR) System, Bank 2 (GM)",
+  "plain": "On GM vehicles with an air pump, the system that blows extra air into the exhaust during cold starts isn't working right on bank 2. It usually doesn't change how the car drives.",
+  "sys": "Emissions",
+  "sev": "check",
+  "common": false,
+  "symptoms": [
+   "Check engine light on",
+   "Loud whine or no noise from the air pump after a cold start",
+   "Usually no change in how it drives"
+  ],
+  "causes": [
+   {
+    "name": "Air pump failed, often from water getting into it",
+    "how": "common"
+   },
+   {
+    "name": "Stuck or leaking check valve or shutoff valve",
+    "how": "common"
+   },
+   {
+    "name": "Cracked hose or bad pump relay or fuse",
+    "how": "possible"
+   }
+  ],
+  "checks": [
+   "Listen for the air pump after a cold start",
+   "Check the pump fuse and relay",
+   "Inspect the hoses and check valves for leaks or blockage"
+  ],
+  "fix": "Usually a new air pump, valve or hose, after the relay and fuse are checked.",
+  "guide": "check-engine-light-on",
+  "src": [
+   "https://www.aa1car.com/trouble-codes/gm_codes_p1300-p1499.htm"
+  ],
+  "makes": [
+   "Chevrolet",
+   "GMC",
+   "Buick",
+   "Cadillac",
+   "Pontiac",
+   "Oldsmobile",
+   "Saturn",
+   "Hummer"
+  ],
+  "group": "gm"
+ },
+ {
+  "code": "P1441",
+  "title": "EVAP System Flow During Non-Purge (GM)",
+  "plain": "On GM vehicles, fuel vapor is flowing from the charcoal canister into the engine when it shouldn't be. A purge valve that's stuck open is the usual reason.",
+  "sys": "Emissions",
+  "sev": "check",
+  "common": false,
+  "symptoms": [
+   "Check engine light on",
+   "Hard starting right after filling the tank",
+   "Rough idle in some cases"
+  ],
+  "causes": [
+   {
+    "name": "Purge valve (solenoid) stuck open",
+    "how": "common"
+   },
+   {
+    "name": "Purge valve wiring or control problem",
+    "how": "possible"
+   },
+   {
+    "name": "Vent valve problem",
+    "how": "possible"
+   }
+  ],
+  "checks": [
+   "Check whether the purge valve holds vacuum with the engine off",
+   "Command the purge valve on and off with a scan tool",
+   "Check the wiring to the purge valve"
+  ],
+  "fix": "Usually a new purge valve.",
+  "guide": "check-engine-light-on",
+  "src": [
+   "https://www.aa1car.com/trouble-codes/gm_codes_p1300-p1499.htm"
+  ],
+  "makes": [
+   "Chevrolet",
+   "GMC",
+   "Buick",
+   "Cadillac",
+   "Pontiac",
+   "Oldsmobile",
+   "Saturn",
+   "Hummer"
+  ],
+  "group": "gm"
+ },
+ {
+  "code": "P1599",
+  "title": "Engine Stall Detected (GM)",
+  "plain": "On GM vehicles, the engine computer recorded that the engine stalled. The code points to the event, not a part, so the shop looks for what made it die, such as idle air, fuel, vacuum or sensor problems.",
+  "sys": "Speed and idle control",
+  "sev": "soon",
+  "common": false,
+  "symptoms": [
+   "Engine stalls, often when coming to a stop",
+   "Check engine light on",
+   "Rough or unstable idle"
+  ],
+  "causes": [
+   {
+    "name": "Dirty throttle body or idle air control problem",
+    "how": "common"
+   },
+   {
+    "name": "Vacuum leak",
+    "how": "common"
+   },
+   {
+    "name": "Fuel delivery problem",
+    "how": "possible"
+   },
+   {
+    "name": "Sensor problem (crank, MAF or throttle)",
+    "how": "possible"
+   }
+  ],
+  "checks": [
+   "Look for other stored codes that point to the cause",
+   "Check idle quality and look for vacuum leaks",
+   "Check fuel pressure"
+  ],
+  "fix": "Depends on what caused the stall; other stored codes usually point the way.",
+  "guide": "engine-stalls-while-driving",
+  "src": [
+   "https://www.aa1car.com/trouble-codes/gm_codes_p1500-p1699.htm"
+  ],
+  "drive": "A car that stalls can leave you without power steering and power brakes. Keep trips short, stay off highways and get it checked soon. If it keeps stalling, don't drive it; have it towed.",
+  "urgent_if": "If the engine stalls or cuts out while you're driving, steering and braking will feel much heavier. Hold the wheel firmly, brake steadily, turn on your hazards and get to the side of the road. Don't restart it and drive on; have it towed. If the check engine light is flashing or the engine is shaking hard, pull over when it's safe and turn the engine off.",
+  "urgent_group": "stall-crank-cam",
+  "makes": [
+   "Chevrolet",
+   "GMC",
+   "Buick",
+   "Cadillac",
+   "Pontiac",
+   "Oldsmobile",
+   "Saturn",
+   "Hummer"
+  ],
+  "group": "gm"
+ },
+ {
+  "code": "P1626",
+  "title": "Theft Deterrent Start Enable Signal Lost (GM)",
+  "plain": "On GM vehicles, the engine computer lost the \"OK to start\" signal from the anti-theft system (Passlock or Passkey). The engine may not start, or may start and then die after a few seconds.",
+  "sys": "Computer",
+  "sev": "soon",
+  "common": false,
+  "symptoms": [
+   "Engine cranks but won't start, or starts and dies",
+   "Security or theft light on or flashing",
+   "Check engine light on"
+  ],
+  "causes": [
+   {
+    "name": "Problem in the ignition lock cylinder sensor or key (Passlock/Passkey)",
+    "how": "common"
+   },
+   {
+    "name": "Wiring or connector problem to the anti-theft module",
+    "how": "common"
+   },
+   {
+    "name": "Weak battery or low voltage",
+    "how": "possible"
+   },
+   {
+    "name": "Anti-theft or body module fault",
+    "how": "possible"
+   }
+  ],
+  "checks": [
+   "Test the battery",
+   "Try the other key",
+   "Read anti-theft and body module codes with a GM-capable scan tool"
+  ],
+  "fix": "Often a key, ignition lock cylinder or wiring repair, followed by a theft system relearn.",
+  "guide": "security-light-flashing-wont-start",
+  "src": [
+   "https://websites.umich.edu/~mattbai/CTS/DiagnosticTroubleCodeList-CTS.htm",
+   "https://www.aa1car.com/trouble-codes/gm_codes_p1500-p1699.htm"
+  ],
+  "makes": [
+   "Chevrolet",
+   "GMC",
+   "Buick",
+   "Cadillac",
+   "Pontiac",
+   "Oldsmobile",
+   "Saturn",
+   "Hummer"
+  ],
+  "group": "gm"
+ },
+ {
+  "code": "P1629",
+  "title": "Theft Deterrent Start Enable Signal Not Received (GM)",
+  "plain": "On GM vehicles, the engine computer didn't get the \"OK to start\" signal from the anti-theft system while cranking. The engine usually won't start, or it starts and quickly dies.",
+  "sys": "Computer",
+  "sev": "soon",
+  "common": false,
+  "symptoms": [
+   "Cranks but won't start, or starts and dies",
+   "Security light on or flashing",
+   "Check engine light on"
+  ],
+  "causes": [
+   {
+    "name": "Key or ignition lock cylinder sensor problem (Passlock/Passkey)",
+    "how": "common"
+   },
+   {
+    "name": "Wiring between the anti-theft system and engine computer",
+    "how": "common"
+   },
+   {
+    "name": "Low battery voltage",
+    "how": "possible"
+   },
+   {
+    "name": "Module fault or relearn needed",
+    "how": "possible"
+   }
+  ],
+  "checks": [
+   "Test the battery",
+   "Try another programmed key",
+   "Read anti-theft codes with a GM-capable scan tool"
+  ],
+  "fix": "Usually a key, lock cylinder or wiring repair, then a theft system relearn.",
+  "guide": "security-light-flashing-wont-start",
+  "src": [
+   "https://websites.umich.edu/~mattbai/CTS/DiagnosticTroubleCodeList-CTS.htm",
+   "https://www.aa1car.com/trouble-codes/gm_codes_p1500-p1699.htm"
+  ],
+  "makes": [
+   "Chevrolet",
+   "GMC",
+   "Buick",
+   "Cadillac",
+   "Pontiac",
+   "Oldsmobile",
+   "Saturn",
+   "Hummer"
+  ],
+  "group": "gm"
+ },
+ {
+  "code": "P1631",
+  "title": "Theft Deterrent Start Enable Signal Not Correct (GM)",
+  "plain": "On GM vehicles, the engine computer got a start signal from the anti-theft system but the password didn't match. The engine may not start or may die right after starting.",
+  "sys": "Computer",
+  "sev": "soon",
+  "common": false,
+  "symptoms": [
+   "Cranks but won't start, or starts and dies",
+   "Security light on or flashing",
+   "Check engine light on"
+  ],
+  "causes": [
+   {
+    "name": "Anti-theft system and engine computer out of sync (relearn needed)",
+    "how": "common"
+   },
+   {
+    "name": "Key or lock cylinder sensor problem",
+    "how": "common"
+   },
+   {
+    "name": "Engine computer recently replaced without a relearn",
+    "how": "possible"
+   },
+   {
+    "name": "Wiring problem",
+    "how": "possible"
+   }
+  ],
+  "checks": [
+   "Ask whether any module or key was recently replaced",
+   "Read anti-theft codes",
+   "Perform the theft system relearn with a GM-capable scan tool"
+  ],
+  "fix": "Usually a theft system relearn; sometimes a key or lock cylinder repair first.",
+  "guide": "security-light-flashing-wont-start",
+  "src": [
+   "https://websites.umich.edu/~mattbai/CTS/DiagnosticTroubleCodeList-CTS.htm",
+   "https://www.aa1car.com/trouble-codes/gm_codes_p1500-p1699.htm"
+  ],
+  "makes": [
+   "Chevrolet",
+   "GMC",
+   "Buick",
+   "Cadillac",
+   "Pontiac",
+   "Oldsmobile",
+   "Saturn",
+   "Hummer"
+  ],
+  "group": "gm"
+ },
+ {
+  "code": "P1635",
+  "title": "5-Volt Reference Circuit Low (GM)",
+  "plain": "On GM vehicles, the steady 5-volt supply that the engine computer sends to several sensors is too low. Because many sensors share it, you may see several codes at once and the engine may run poorly or go into reduced power.",
+  "sys": "Computer",
+  "sev": "soon",
+  "common": false,
+  "symptoms": [
+   "Check engine light on",
+   "Several sensor codes at once",
+   "Reduced engine power or stalling possible"
+  ],
+  "causes": [
+   {
+    "name": "A shorted sensor pulling the shared supply down",
+    "how": "common"
+   },
+   {
+    "name": "Chafed wiring shorting the 5-volt wire to ground",
+    "how": "common"
+   },
+   {
+    "name": "Engine computer fault",
+    "how": "possible"
+   }
+  ],
+  "checks": [
+   "Unplug sensors on the circuit one at a time and watch whether the voltage comes back",
+   "Inspect the harness for chafing",
+   "Check the other stored codes for clues"
+  ],
+  "fix": "Usually a shorted sensor or a wiring repair.",
+  "guide": "reduced-engine-power-warning",
+  "src": [
+   "https://www.aa1car.com/trouble-codes/gm_codes_p1500-p1699.htm"
+  ],
+  "drive": "If it goes into reduced power or stalls, don't drive in traffic; have it towed. If it runs normally, get it checked soon.",
+  "urgent_if": "If the car suddenly won't speed up or drops to idle, turn on your hazards, move right and get off the road when it's safe. Don't drive in traffic or on the highway until it's checked.",
+  "urgent_group": "limited-power",
+  "makes": [
+   "Chevrolet",
+   "GMC",
+   "Buick",
+   "Cadillac",
+   "Pontiac",
+   "Oldsmobile",
+   "Saturn",
+   "Hummer"
+  ],
+  "group": "gm"
+ },
+ {
+  "code": "P1639",
+  "title": "5-Volt Reference 2 Circuit Low (GM)",
+  "plain": "On GM vehicles, the second 5-volt supply that the engine computer sends to some sensors is too low. Several sensors share it, so you may see several codes and reduced engine power.",
+  "sys": "Computer",
+  "sev": "soon",
+  "common": false,
+  "symptoms": [
+   "Check engine light on",
+   "Several sensor codes at once",
+   "Reduced engine power possible"
+  ],
+  "causes": [
+   {
+    "name": "A shorted sensor pulling the shared supply down",
+    "how": "common"
+   },
+   {
+    "name": "Chafed wiring shorting the 5-volt wire to ground",
+    "how": "common"
+   },
+   {
+    "name": "Engine computer fault",
+    "how": "possible"
+   }
+  ],
+  "checks": [
+   "Unplug sensors on the circuit one at a time and watch the voltage",
+   "Inspect the harness for chafing",
+   "Check the other stored codes for clues"
+  ],
+  "fix": "Usually a shorted sensor or a wiring repair.",
+  "guide": "reduced-engine-power-warning",
+  "src": [
+   "https://www.aa1car.com/trouble-codes/gm_codes_p1500-p1699.htm"
+  ],
+  "drive": "If it goes into reduced power or stalls, don't drive in traffic; have it towed. If it runs normally, get it checked soon.",
+  "urgent_if": "If the car suddenly won't speed up or drops to idle, turn on your hazards, move right and get off the road when it's safe. Don't drive in traffic or on the highway until it's checked.",
+  "urgent_group": "limited-power",
+  "makes": [
+   "Chevrolet",
+   "GMC",
+   "Buick",
+   "Cadillac",
+   "Pontiac",
+   "Oldsmobile",
+   "Saturn",
+   "Hummer"
+  ],
+  "group": "gm"
+ },
+ {
+  "code": "P1637",
+  "title": "Generator L-Terminal Circuit (GM)",
+  "plain": "On GM vehicles, the engine computer sees a problem in the control wire to the alternator (generator). The battery may not charge, so the car can eventually die.",
+  "sys": "Electrical",
+  "sev": "soon",
+  "common": false,
+  "symptoms": [
+   "Battery or charging light on",
+   "Dim lights or a weak battery",
+   "Car may die if the battery runs down"
+  ],
+  "causes": [
+   {
+    "name": "Loose or corroded alternator connector",
+    "how": "common"
+   },
+   {
+    "name": "Failing alternator",
+    "how": "common"
+   },
+   {
+    "name": "Wiring problem between alternator and computer",
+    "how": "possible"
+   }
+  ],
+  "checks": [
+   "Check charging voltage with the engine running",
+   "Inspect the alternator connector",
+   "Test the alternator"
+  ],
+  "fix": "Usually an alternator connector or wiring repair, or a new alternator.",
+  "guide": "battery-light-on",
+  "src": [
+   "https://websites.umich.edu/~mattbai/CTS/DiagnosticTroubleCodeList-CTS.htm"
+  ],
+  "drive": "Drive only as far as you need to and get it checked soon; if the battery isn't charging, the car can die and may not restart. Turn off extra electrical loads.",
+  "makes": [
+   "Chevrolet",
+   "GMC",
+   "Buick",
+   "Cadillac",
+   "Pontiac",
+   "Oldsmobile",
+   "Saturn",
+   "Hummer"
+  ],
+  "group": "gm"
+ },
+ {
+  "code": "P1682",
+  "title": "Ignition 1 Switch Circuit 2 (GM)",
+  "plain": "On GM vehicles, the engine computer sees a problem with one of its two ignition power feeds, the wires that tell it the key is on. Weak connections in the power and fuse wiring are common causes. (Older GM code lists call P1682 a computer fault, so the exact meaning can vary by year.)",
+  "sys": "Electrical",
+  "sev": "soon",
+  "common": true,
+  "symptoms": [
+   "Check engine light on",
+   "Often stored with other voltage or sensor codes",
+   "May run normally; some vehicles stall or won't start"
+  ],
+  "causes": [
+   {
+    "name": "Loose, corroded or spread terminal in the ignition power wiring",
+    "how": "common"
+   },
+   {
+    "name": "Blown fuse or faulty relay in the ignition feed",
+    "how": "common"
+   },
+   {
+    "name": "Weak battery or poor ground",
+    "how": "common"
+   },
+   {
+    "name": "Engine computer fault",
+    "how": "possible"
+   }
+  ],
+  "checks": [
+   "Test the battery and ground connections",
+   "Check the fuses and relays that feed the engine computer",
+   "Check terminal tension at the engine computer connectors"
+  ],
+  "fix": "Usually a wiring, terminal, fuse or relay repair; the computer is replaced only after the power feeds test good.",
+  "guide": "check-engine-light-on",
+  "src": [
+   "https://static.nhtsa.gov/odi/tsbs/2021/MC-10191214-9999.pdf",
+   "https://www.aa1car.com/trouble-codes/gm_codes_p1500-p1699.htm"
+  ],
+  "drive": "If it runs normally, get it checked in the next few days. If it stalls, cuts out or won't start, don't drive it; have it towed.",
+  "test_first": "Test the battery, grounds and ignition power feeds to the engine computer, including terminal fit at each connector, before replacing any module or sensor. A GM bulletin found a poor connection in the wiring, not the part, behind some repeat codes on 2019-2021 Silverado and Sierra 1500 trucks.",
+  "urgent_if": "If the engine stalls or cuts out while you're driving, steering and braking will feel much heavier. Hold the wheel firmly, brake steadily, turn on your hazards and get to the side of the road. Don't restart it and drive on; have it towed. If the check engine light is flashing or the engine is shaking hard, pull over when it's safe and turn the engine off.",
+  "urgent_group": "stall-crank-cam",
+  "makes": [
+   "Chevrolet",
+   "GMC",
+   "Buick",
+   "Cadillac",
+   "Pontiac",
+   "Oldsmobile",
+   "Saturn",
+   "Hummer"
+  ],
+  "group": "gm"
+ },
+ {
+  "code": "P1575",
+  "title": "Extended Travel Brake Switch Circuit (GM)",
+  "plain": "On GM vehicles, the computer sees a problem with the extended travel brake switch, a second switch that senses a hard brake press. It's often tied to the brake light and cruise control circuits.",
+  "sys": "Brakes",
+  "sev": "soon",
+  "common": false,
+  "symptoms": [
+   "Cruise control may not work",
+   "Brake lights may stay on or not come on",
+   "Check engine light on"
+  ],
+  "causes": [
+   {
+    "name": "Brake switch out of adjustment or faulty",
+    "how": "common"
+   },
+   {
+    "name": "Wiring or connector problem at the pedal",
+    "how": "common"
+   },
+   {
+    "name": "Blown fuse",
+    "how": "possible"
+   }
+  ],
+  "checks": [
+   "Have a helper check that the brake lights come on and go off with the pedal",
+   "Check the switch adjustment and connector",
+   "Watch the switch signal in live data"
+  ],
+  "fix": "Usually a new or adjusted brake switch, or a wiring repair.",
+  "guide": "check-engine-light-on",
+  "src": [
+   "https://websites.umich.edu/~mattbai/CTS/DiagnosticTroubleCodeList-CTS.htm",
+   "https://www.aa1car.com/trouble-codes/gm_codes_p1500-p1699.htm"
+  ],
+  "drive": "Your brake lights may not work, so drivers behind can't see you slowing down, and cruise control or shifting out of Park may be affected. Check the brake lights with a helper and get it fixed right away.",
+  "makes": [
+   "Chevrolet",
+   "GMC",
+   "Buick",
+   "Cadillac",
+   "Pontiac",
+   "Oldsmobile",
+   "Saturn",
+   "Hummer"
+  ],
+  "group": "gm"
+ },
+ {
+  "code": "P1870",
+  "title": "Transmission Component Slipping (GM)",
+  "plain": "On GM vehicles, engine speed is too high for road speed with the torque converter locked, so part of the transmission is slipping. Most common on GM trucks, vans and SUVs with the 4L60-E and 4L80-E automatics. Wear inside the valve body is the usual cause.",
+  "sys": "Transmission",
+  "sev": "soon",
+  "common": true,
+  "symptoms": [
+   "Engine revs rise without the car speeding up, especially at highway speed",
+   "Harsh 1-2 shift",
+   "Fourth gear or torque converter lockup may be turned off",
+   "Check engine light may or may not be on"
+  ],
+  "causes": [
+   {
+    "name": "Worn bores in the valve body (torque converter clutch regulator and isolator valves)",
+    "how": "common"
+   },
+   {
+    "name": "Torque converter clutch worn or damaged",
+    "how": "common"
+   },
+   {
+    "name": "Low, dirty or wrong transmission fluid",
+    "how": "common"
+   },
+   {
+    "name": "Faulty converter clutch solenoid",
+    "how": "possible"
+   },
+   {
+    "name": "Slipping third-fourth clutch or band",
+    "how": "possible"
+   }
+  ],
+  "checks": [
+   "Check the transmission fluid level and condition",
+   "Watch torque converter slip speed in live data at a steady cruise",
+   "Read the transmission codes and history with a scan tool"
+  ],
+  "fix": "Often a valve body repair or upgrade kit; a torque converter or overhaul is needed if the clutch or other parts are worn.",
+  "guide": "transmission-slipping",
+  "src": [
+   "https://motor.com/wp-content/uploads/Deciphering-GM-Transmission-DTC-P1870-June-2006.pdf",
+   "https://www.aa1car.com/trouble-codes/gm_codes_p1700-p1899.htm",
+   "https://www.kbb.com/obd-ii/p1870/"
+  ],
+  "drive": "Check for leaks and low fluid. If it shifts normally, keep trips short and gentle, avoid towing and highways, and get it checked in the next few days. Continued slipping can quickly turn a smaller repair into a rebuild.",
+  "test_first": "Check the fluid level and condition, then watch torque converter slip on a scan tool. Valve body bore wear is the most common cause, so it is checked before condemning the torque converter or rebuilding the transmission.",
+  "urgent_if": "If the transmission slips, is slow to go into gear, runs hot or goes into limp mode, stop driving and have it towed. Low fluid pressure can burn up the clutches quickly.",
+  "urgent_group": "trans-pressure",
+  "makes": [
+   "Chevrolet",
+   "GMC",
+   "Buick",
+   "Cadillac",
+   "Pontiac",
+   "Oldsmobile",
+   "Saturn",
+   "Hummer"
+  ],
+  "group": "gm"
+ },
+ {
+  "code": "P1860",
+  "title": "Torque Converter Clutch PWM Solenoid Circuit (GM)",
+  "plain": "On GM automatics, the computer sees an electrical problem in the solenoid that locks the torque converter at cruising speed. The converter usually stays unlocked, so the engine runs at higher rpm on the highway and uses more fuel.",
+  "sys": "Transmission",
+  "sev": "soon",
+  "common": false,
+  "symptoms": [
+   "Higher engine rpm at highway speed",
+   "Worse fuel economy",
+   "Check engine light on"
+  ],
+  "causes": [
+   {
+    "name": "Faulty converter clutch solenoid",
+    "how": "common"
+   },
+   {
+    "name": "Wiring or connector problem at the transmission",
+    "how": "common"
+   },
+   {
+    "name": "Transmission internal harness problem",
+    "how": "possible"
+   }
+  ],
+  "checks": [
+   "Check the transmission connector for fluid or corrosion",
+   "Measure the solenoid resistance",
+   "Command the solenoid with a scan tool"
+  ],
+  "fix": "Usually a new solenoid or a wiring repair.",
+  "guide": "transmission-warning-light",
+  "src": [
+   "https://www.aa1car.com/trouble-codes/gm_codes_p1700-p1899.htm"
+  ],
+  "drive": "It usually drives normally apart from higher rpm, so get it checked in the next few days. If it stalls when you stop, or starts slipping or shifting harshly, stop driving and have it towed.",
+  "urgent_if": "If the engine stalls or nearly stalls when you come to a stop, don't keep driving: steering and braking get much heavier without the engine. Have it towed.",
+  "urgent_group": "converter-stall",
+  "makes": [
+   "Chevrolet",
+   "GMC",
+   "Buick",
+   "Cadillac",
+   "Pontiac",
+   "Oldsmobile",
+   "Saturn",
+   "Hummer"
+  ],
+  "group": "gm"
+ },
+ {
+  "code": "P1810",
+  "title": "Transmission Fluid Pressure (TFP) Valve Position Switch (GM)",
+  "plain": "On GM automatics, the pressure switch that tells the computer which gear range the transmission is in gives a reading that doesn't make sense. The transmission may shift harshly or hold one gear to protect itself.",
+  "sys": "Transmission",
+  "sev": "soon",
+  "common": false,
+  "symptoms": [
+   "Harsh or firm shifts",
+   "Stuck in one gear (limp mode)",
+   "Wrong gear shown or speedometer issues",
+   "Check engine light on"
+  ],
+  "causes": [
+   {
+    "name": "Faulty pressure switch assembly on the valve body",
+    "how": "common"
+   },
+   {
+    "name": "Low or dirty transmission fluid",
+    "how": "common"
+   },
+   {
+    "name": "Wiring or connector problem at the transmission",
+    "how": "possible"
+   },
+   {
+    "name": "Valve body problem",
+    "how": "possible"
+   }
+  ],
+  "checks": [
+   "Check the transmission fluid level and condition",
+   "Compare the switch reading in live data with the shifter position",
+   "Check the transmission connector"
+  ],
+  "fix": "Often a new pressure switch assembly, after checking fluid and wiring.",
+  "guide": "harsh-or-hard-shifting",
+  "src": [
+   "https://www.aa1car.com/trouble-codes/gm_codes_p1700-p1899.htm"
+  ],
+  "drive": "If it slips, shifts harshly, gets stuck in one gear or won't go into reverse, drive gently and only as far as you need to get off the road. If it won't move or slips badly, have it towed. If it drives normally, get it checked in the next few days.",
+  "urgent_if": "If the transmission slips, is slow to go into gear, runs hot or goes into limp mode, stop driving and have it towed. Low fluid pressure can burn up the clutches quickly.",
+  "urgent_group": "trans-pressure",
+  "makes": [
+   "Chevrolet",
+   "GMC",
+   "Buick",
+   "Cadillac",
+   "Pontiac",
+   "Oldsmobile",
+   "Saturn",
+   "Hummer"
+  ],
+  "group": "gm"
+ },
+ {
+  "code": "P1811",
+  "title": "Maximum Adapt and Long Shift (GM)",
+  "plain": "On GM automatics, a shift is taking too long and the computer has already adjusted pressure as far as it can to fix it. That usually means a clutch or band is slipping during the shift, or the fluid is low or worn.",
+  "sys": "Transmission",
+  "sev": "soon",
+  "common": false,
+  "symptoms": [
+   "Slow or flaring shifts (engine revs up between gears)",
+   "Harsh shifts",
+   "Check engine light on"
+  ],
+  "causes": [
+   {
+    "name": "Low or worn transmission fluid",
+    "how": "common"
+   },
+   {
+    "name": "Worn clutches or band inside the transmission",
+    "how": "common"
+   },
+   {
+    "name": "Pressure control solenoid problem",
+    "how": "possible"
+   },
+   {
+    "name": "Valve body wear",
+    "how": "possible"
+   }
+  ],
+  "checks": [
+   "Check the fluid level and condition",
+   "Read transmission codes and adapt values",
+   "Road test and watch shift times in live data"
+  ],
+  "fix": "Depends on the cause; sometimes fluid and a solenoid, often internal transmission repair.",
+  "guide": "transmission-slipping",
+  "src": [
+   "https://www.aa1car.com/trouble-codes/gm_codes_p1700-p1899.htm"
+  ],
+  "drive": "If it slips or flares between gears, keep trips short and gentle and avoid towing; get it checked soon. If it slips badly or won't move, have it towed.",
+  "urgent_if": "If the transmission slips, is slow to go into gear, runs hot or goes into limp mode, stop driving and have it towed. Low fluid pressure can burn up the clutches quickly.",
+  "urgent_group": "trans-pressure",
+  "makes": [
+   "Chevrolet",
+   "GMC",
+   "Buick",
+   "Cadillac",
+   "Pontiac",
+   "Oldsmobile",
+   "Saturn",
+   "Hummer"
+  ],
+  "group": "gm"
+ },
+ {
+  "code": "P1825",
+  "title": "Internal Mode Switch - Invalid Range (GM)",
+  "plain": "On GM automatics, the switch that reports Park, Reverse, Neutral and Drive sent a reading that doesn't match any gear position. The car may not start, the gear display may be wrong, or the transmission may shift oddly.",
+  "sys": "Transmission",
+  "sev": "soon",
+  "common": false,
+  "symptoms": [
+   "Car may not start, or may start in a gear other than Park or Neutral",
+   "Gear indicator wrong or blank",
+   "Harsh shifts or limp mode",
+   "Backup lights may not work"
+  ],
+  "causes": [
+   {
+    "name": "Faulty internal mode (range) switch",
+    "how": "common"
+   },
+   {
+    "name": "Shifter cable out of adjustment",
+    "how": "common"
+   },
+   {
+    "name": "Wiring or connector problem at the transmission",
+    "how": "possible"
+   }
+  ],
+  "checks": [
+   "Check that the shifter cable lines up the switch with the gear selected",
+   "Watch the switch reading in live data in each gear",
+   "Check the transmission connector"
+  ],
+  "fix": "Usually a new internal mode switch or a shifter cable adjustment.",
+  "guide": "car-wont-go-into-gear",
+  "src": [
+   "https://websites.umich.edu/~mattbai/CTS/DiagnosticTroubleCodeList-CTS.htm"
+  ],
+  "drive": "Always set the parking brake when you park until it's fixed, and make sure the car doesn't move when you start it. If it starts in gear, won't hold in Park or the display doesn't match the shifter, don't drive it; have it towed.",
+  "makes": [
+   "Chevrolet",
+   "GMC",
+   "Buick",
+   "Cadillac",
+   "Pontiac",
+   "Oldsmobile",
+   "Saturn",
+   "Hummer"
+  ],
+  "group": "gm"
+ },
+ {
+  "code": "P1780",
+  "title": "Park/Neutral Position Switch Circuit (GM)",
+  "plain": "On GM vehicles, the computer sees a problem with the switch that tells it the transmission is in Park or Neutral. The car may not start in Park, or may not shift or idle right.",
+  "sys": "Transmission",
+  "sev": "soon",
+  "common": false,
+  "symptoms": [
+   "Car may not start in Park (sometimes starts in Neutral)",
+   "Gear indicator or backup lights may act up",
+   "Check engine light on"
+  ],
+  "causes": [
+   {
+    "name": "Park/neutral or range switch out of adjustment",
+    "how": "common"
+   },
+   {
+    "name": "Faulty switch",
+    "how": "common"
+   },
+   {
+    "name": "Wiring or connector problem",
+    "how": "possible"
+   }
+  ],
+  "checks": [
+   "Try starting in Neutral",
+   "Check the switch adjustment and connector",
+   "Watch the switch reading in live data"
+  ],
+  "fix": "Usually a switch adjustment or a new switch.",
+  "guide": "car-wont-start",
+  "src": [
+   "https://www.aa1car.com/trouble-codes/gm_codes_p1700-p1899.htm"
+  ],
+  "drive": "Set the parking brake whenever you park until it's fixed. If the car starts in gear or won't stay in Park, don't drive it; have it towed.",
+  "makes": [
+   "Chevrolet",
+   "GMC",
+   "Buick",
+   "Cadillac",
+   "Pontiac",
+   "Oldsmobile",
+   "Saturn",
+   "Hummer"
+  ],
+  "group": "gm"
+ },
+ {
+  "code": "P1875",
+  "title": "4WD Low Switch Circuit (GM)",
+  "plain": "On GM 4WD trucks and SUVs, the computer sees a problem with the switch circuit that tells it the transfer case is in 4-Low. Four-wheel drive may not engage or the dash may show the wrong mode.",
+  "sys": "Drivetrain",
+  "sev": "check",
+  "common": false,
+  "symptoms": [
+   "4WD indicator wrong or flashing",
+   "4-Low may not engage",
+   "Check engine light on"
+  ],
+  "causes": [
+   {
+    "name": "Faulty transfer case switch or encoder",
+    "how": "common"
+   },
+   {
+    "name": "Wiring or connector problem at the transfer case",
+    "how": "common"
+   },
+   {
+    "name": "Transfer case shift motor problem",
+    "how": "possible"
+   }
+  ],
+  "checks": [
+   "Check the transfer case connector for corrosion",
+   "Watch the 4WD switch reading in live data",
+   "Check the transfer case shift motor and encoder"
+  ],
+  "fix": "Usually a switch, encoder or wiring repair.",
+  "guide": "four-wheel-drive-not-engaging",
+  "src": [
+   "https://www.aa1car.com/trouble-codes/gm_codes_p1700-p1899.htm"
+  ],
+  "drive": "It usually drives normally in 2WD. Don't count on 4WD or 4-Low in snow, mud or off road until it's fixed, and get it checked when you can.",
+  "makes": [
+   "Chevrolet",
+   "GMC",
+   "Cadillac",
+   "Hummer",
+   "Oldsmobile",
+   "Buick"
+  ],
+  "group": "gm"
+ },
+ {
+  "code": "C0035",
+  "title": "Left Front Wheel Speed Sensor Circuit (GM)",
+  "plain": "On GM vehicles, the ABS computer sees a problem with the left front wheel speed sensor or its wiring. While the code is active, the ABS, traction control and stability control usually switch off, but the normal brakes still work. (Under the general code standard, C0035 has a different meaning, so this applies to GM vehicles.)",
+  "sys": "Brakes",
+  "sev": "soon",
+  "common": true,
+  "symptoms": [
+   "ABS light on, often with the traction or stability light",
+   "ABS, traction control and stability control turn off until the next drive",
+   "Light may come on only in wet weather or over bumps"
+  ],
+  "causes": [
+   {
+    "name": "Damaged or chafed sensor wire near the wheel",
+    "how": "common"
+   },
+   {
+    "name": "Corroded or loose sensor connector, or water in it",
+    "how": "common"
+   },
+   {
+    "name": "Failed wheel speed sensor (on many trucks built into the wheel hub)",
+    "how": "common"
+   },
+   {
+    "name": "Damaged or dirty sensor ring on the hub or axle",
+    "how": "possible"
+   },
+   {
+    "name": "Worn wheel bearing changing the sensor gap",
+    "how": "possible"
+   },
+   {
+    "name": "ABS module fault (rare)",
+    "how": "possible"
+   }
+  ],
+  "checks": [
+   "Inspect the sensor wire and connector at that wheel for damage, rust or water",
+   "Compare all four wheel speeds in live data while driving slowly",
+   "Check the wheel bearing for play and the sensor ring for damage"
+  ],
+  "fix": "Usually a wiring or connector repair, a new wheel speed sensor, or a new hub on trucks where the sensor is built in.",
+  "guide": "abs-light-on",
+  "src": [
+   "https://saabwisonline.com/9-5-9650/2010/5-brakes/tcs-esp/fault-diagnosis-diagnostic-trouble-codes/dtc-c0035-c0040-c0045-or-c0050",
+   "https://ricksfreeautorepairadvice.com/abstcs-light/",
+   "https://websites.umich.edu/~mattbai/CTS/DiagnosticTroubleCodeList-CTS.htm"
+  ],
+  "drive": "Normal brakes usually still work, but ABS and stability control may not. Leave extra stopping distance, brake gently on wet or icy roads, and get it checked in the next few days.",
+  "test_first": "Compare all four wheel speeds on a scan tool and inspect the wiring and connector before replacing the sensor. On many GM trucks the sensor is part of the wheel hub, so the hub is replaced only after the wiring checks out.",
+  "urgent_if": "If the brake pedal goes hard or sinks, the car takes longer to stop, or the red brake light comes on, slow down, pull off the road when it's safe and have it towed. Don't keep driving.",
+  "urgent_group": "brake-warning",
+  "makes": [
+   "Chevrolet",
+   "GMC",
+   "Buick",
+   "Cadillac",
+   "Pontiac",
+   "Oldsmobile",
+   "Saturn",
+   "Hummer"
+  ],
+  "group": "gm"
+ },
+ {
+  "code": "C0040",
+  "title": "Right Front Wheel Speed Sensor Circuit (GM)",
+  "plain": "On GM vehicles, the ABS computer sees a problem with the right front wheel speed sensor or its wiring. While the code is active, the ABS, traction control and stability control usually switch off, but the normal brakes still work. (Under the general code standard, C0040 has a different meaning, so this applies to GM vehicles.)",
+  "sys": "Brakes",
+  "sev": "soon",
+  "common": true,
+  "symptoms": [
+   "ABS light on, often with the traction or stability light",
+   "ABS, traction control and stability control turn off until the next drive",
+   "Light may come on only in wet weather or over bumps"
+  ],
+  "causes": [
+   {
+    "name": "Damaged or chafed sensor wire near the wheel",
+    "how": "common"
+   },
+   {
+    "name": "Corroded or loose sensor connector, or water in it",
+    "how": "common"
+   },
+   {
+    "name": "Failed wheel speed sensor (on many trucks built into the wheel hub)",
+    "how": "common"
+   },
+   {
+    "name": "Damaged or dirty sensor ring on the hub or axle",
+    "how": "possible"
+   },
+   {
+    "name": "Worn wheel bearing changing the sensor gap",
+    "how": "possible"
+   },
+   {
+    "name": "ABS module fault (rare)",
+    "how": "possible"
+   }
+  ],
+  "checks": [
+   "Inspect the sensor wire and connector at that wheel for damage, rust or water",
+   "Compare all four wheel speeds in live data while driving slowly",
+   "Check the wheel bearing for play and the sensor ring for damage"
+  ],
+  "fix": "Usually a wiring or connector repair, a new wheel speed sensor, or a new hub on trucks where the sensor is built in.",
+  "guide": "abs-light-on",
+  "src": [
+   "https://saabwisonline.com/9-5-9650/2010/5-brakes/tcs-esp/fault-diagnosis-diagnostic-trouble-codes/dtc-c0035-c0040-c0045-or-c0050",
+   "https://ricksfreeautorepairadvice.com/abstcs-light/",
+   "https://websites.umich.edu/~mattbai/CTS/DiagnosticTroubleCodeList-CTS.htm"
+  ],
+  "drive": "Normal brakes usually still work, but ABS and stability control may not. Leave extra stopping distance, brake gently on wet or icy roads, and get it checked in the next few days.",
+  "test_first": "Compare all four wheel speeds on a scan tool and inspect the wiring and connector before replacing the sensor. On many GM trucks the sensor is part of the wheel hub, so the hub is replaced only after the wiring checks out.",
+  "urgent_if": "If the brake pedal goes hard or sinks, the car takes longer to stop, or the red brake light comes on, slow down, pull off the road when it's safe and have it towed. Don't keep driving.",
+  "urgent_group": "brake-warning",
+  "makes": [
+   "Chevrolet",
+   "GMC",
+   "Buick",
+   "Cadillac",
+   "Pontiac",
+   "Oldsmobile",
+   "Saturn",
+   "Hummer"
+  ],
+  "group": "gm"
+ },
+ {
+  "code": "C0045",
+  "title": "Left Rear Wheel Speed Sensor Circuit (GM)",
+  "plain": "On GM vehicles, the ABS computer sees a problem with the left rear wheel speed sensor or its wiring. While the code is active, the ABS, traction control and stability control usually switch off, but the normal brakes still work. (Under the general code standard, C0045 has a different meaning, so this applies to GM vehicles.)",
+  "sys": "Brakes",
+  "sev": "soon",
+  "common": true,
+  "symptoms": [
+   "ABS light on, often with the traction or stability light",
+   "ABS, traction control and stability control turn off until the next drive",
+   "Light may come on only in wet weather or over bumps"
+  ],
+  "causes": [
+   {
+    "name": "Damaged or chafed sensor wire near the wheel",
+    "how": "common"
+   },
+   {
+    "name": "Corroded or loose sensor connector, or water in it",
+    "how": "common"
+   },
+   {
+    "name": "Failed wheel speed sensor (on many trucks built into the wheel hub)",
+    "how": "common"
+   },
+   {
+    "name": "Damaged or dirty sensor ring on the hub or axle",
+    "how": "possible"
+   },
+   {
+    "name": "Worn wheel bearing changing the sensor gap",
+    "how": "possible"
+   },
+   {
+    "name": "ABS module fault (rare)",
+    "how": "possible"
+   }
+  ],
+  "checks": [
+   "Inspect the sensor wire and connector at that wheel for damage, rust or water",
+   "Compare all four wheel speeds in live data while driving slowly",
+   "Check the wheel bearing for play and the sensor ring for damage"
+  ],
+  "fix": "Usually a wiring or connector repair, a new wheel speed sensor, or a new hub on trucks where the sensor is built in.",
+  "guide": "abs-light-on",
+  "src": [
+   "https://saabwisonline.com/9-5-9650/2010/5-brakes/tcs-esp/fault-diagnosis-diagnostic-trouble-codes/dtc-c0035-c0040-c0045-or-c0050",
+   "https://ricksfreeautorepairadvice.com/abstcs-light/",
+   "https://websites.umich.edu/~mattbai/CTS/DiagnosticTroubleCodeList-CTS.htm"
+  ],
+  "drive": "Normal brakes usually still work, but ABS and stability control may not. Leave extra stopping distance, brake gently on wet or icy roads, and get it checked in the next few days.",
+  "test_first": "Compare all four wheel speeds on a scan tool and inspect the wiring and connector before replacing the sensor. On many GM trucks the sensor is part of the wheel hub, so the hub is replaced only after the wiring checks out.",
+  "urgent_if": "If the brake pedal goes hard or sinks, the car takes longer to stop, or the red brake light comes on, slow down, pull off the road when it's safe and have it towed. Don't keep driving.",
+  "urgent_group": "brake-warning",
+  "makes": [
+   "Chevrolet",
+   "GMC",
+   "Buick",
+   "Cadillac",
+   "Pontiac",
+   "Oldsmobile",
+   "Saturn",
+   "Hummer"
+  ],
+  "group": "gm"
+ },
+ {
+  "code": "C0050",
+  "title": "Right Rear Wheel Speed Sensor Circuit (GM)",
+  "plain": "On GM vehicles, the ABS computer sees a problem with the right rear wheel speed sensor or its wiring. While the code is active, the ABS, traction control and stability control usually switch off, but the normal brakes still work. (Under the general code standard, C0050 has a different meaning, so this applies to GM vehicles.)",
+  "sys": "Brakes",
+  "sev": "soon",
+  "common": true,
+  "symptoms": [
+   "ABS light on, often with the traction or stability light",
+   "ABS, traction control and stability control turn off until the next drive",
+   "Light may come on only in wet weather or over bumps"
+  ],
+  "causes": [
+   {
+    "name": "Damaged or chafed sensor wire near the wheel",
+    "how": "common"
+   },
+   {
+    "name": "Corroded or loose sensor connector, or water in it",
+    "how": "common"
+   },
+   {
+    "name": "Failed wheel speed sensor (on many trucks built into the wheel hub)",
+    "how": "common"
+   },
+   {
+    "name": "Damaged or dirty sensor ring on the hub or axle",
+    "how": "possible"
+   },
+   {
+    "name": "Worn wheel bearing changing the sensor gap",
+    "how": "possible"
+   },
+   {
+    "name": "ABS module fault (rare)",
+    "how": "possible"
+   }
+  ],
+  "checks": [
+   "Inspect the sensor wire and connector at that wheel for damage, rust or water",
+   "Compare all four wheel speeds in live data while driving slowly",
+   "Check the wheel bearing for play and the sensor ring for damage"
+  ],
+  "fix": "Usually a wiring or connector repair, a new wheel speed sensor, or a new hub on trucks where the sensor is built in.",
+  "guide": "abs-light-on",
+  "src": [
+   "https://saabwisonline.com/9-5-9650/2010/5-brakes/tcs-esp/fault-diagnosis-diagnostic-trouble-codes/dtc-c0035-c0040-c0045-or-c0050",
+   "https://ricksfreeautorepairadvice.com/abstcs-light/",
+   "https://websites.umich.edu/~mattbai/CTS/DiagnosticTroubleCodeList-CTS.htm"
+  ],
+  "drive": "Normal brakes usually still work, but ABS and stability control may not. Leave extra stopping distance, brake gently on wet or icy roads, and get it checked in the next few days.",
+  "test_first": "Compare all four wheel speeds on a scan tool and inspect the wiring and connector before replacing the sensor. On many GM trucks the sensor is part of the wheel hub, so the hub is replaced only after the wiring checks out.",
+  "urgent_if": "If the brake pedal goes hard or sinks, the car takes longer to stop, or the red brake light comes on, slow down, pull off the road when it's safe and have it towed. Don't keep driving.",
+  "urgent_group": "brake-warning",
+  "makes": [
+   "Chevrolet",
+   "GMC",
+   "Buick",
+   "Cadillac",
+   "Pontiac",
+   "Oldsmobile",
+   "Saturn",
+   "Hummer"
+  ],
+  "group": "gm"
+ },
+ {
+  "code": "C0036",
+  "title": "Left Front Wheel Speed Sensor Circuit Range/Performance (GM)",
+  "plain": "On many GM vehicles, the left front wheel speed signal drops out or jumps, so it doesn't make sense next to the other wheels. The ABS and traction control usually switch off, but the normal brakes still work. (Under the general code standard, C0036 has a different meaning, so this applies to GM vehicles.)",
+  "sys": "Brakes",
+  "sev": "soon",
+  "common": false,
+  "symptoms": [
+   "ABS light on, often with the traction or stability light",
+   "ABS, traction control and stability control turn off until the next drive",
+   "Light may come on only in wet weather or over bumps"
+  ],
+  "causes": [
+   {
+    "name": "Worn wheel bearing or loose hub changing the sensor gap",
+    "how": "common"
+   },
+   {
+    "name": "Damaged or dirty sensor ring",
+    "how": "common"
+   },
+   {
+    "name": "Wiring picking up electrical noise or a loose connection",
+    "how": "common"
+   },
+   {
+    "name": "Failed wheel speed sensor",
+    "how": "possible"
+   },
+   {
+    "name": "Mismatched tire sizes",
+    "how": "possible"
+   }
+  ],
+  "checks": [
+   "Inspect the sensor wire and connector at that wheel for damage, rust or water",
+   "Compare all four wheel speeds in live data while driving slowly",
+   "Check the wheel bearing for play and the sensor ring for damage"
+  ],
+  "fix": "Often a wheel bearing or hub, a sensor, or a wiring repair, depending on what's found.",
+  "guide": "abs-light-on",
+  "src": [
+   "https://ricksfreeautorepairadvice.com/abstcs-light/"
+  ],
+  "drive": "Normal brakes usually still work, but ABS and stability control may not. Leave extra stopping distance, brake gently on wet or icy roads, and get it checked in the next few days.",
+  "test_first": "Compare all four wheel speeds on a scan tool and inspect the wiring and connector before replacing the sensor. On many GM trucks the sensor is part of the wheel hub, so the hub is replaced only after the wiring checks out.",
+  "urgent_if": "If the brake pedal goes hard or sinks, the car takes longer to stop, or the red brake light comes on, slow down, pull off the road when it's safe and have it towed. Don't keep driving.",
+  "urgent_group": "brake-warning",
+  "makes": [
+   "Chevrolet",
+   "GMC",
+   "Buick",
+   "Cadillac",
+   "Pontiac",
+   "Oldsmobile",
+   "Saturn",
+   "Hummer"
+  ],
+  "group": "gm"
+ },
+ {
+  "code": "C0041",
+  "title": "Right Front Wheel Speed Sensor Circuit Range/Performance (GM)",
+  "plain": "On many GM vehicles, the right front wheel speed signal drops out or jumps, so it doesn't make sense next to the other wheels. The ABS and traction control usually switch off, but the normal brakes still work. (Under the general code standard, C0041 has a different meaning, so this applies to GM vehicles.)",
+  "sys": "Brakes",
+  "sev": "soon",
+  "common": false,
+  "symptoms": [
+   "ABS light on, often with the traction or stability light",
+   "ABS, traction control and stability control turn off until the next drive",
+   "Light may come on only in wet weather or over bumps"
+  ],
+  "causes": [
+   {
+    "name": "Worn wheel bearing or loose hub changing the sensor gap",
+    "how": "common"
+   },
+   {
+    "name": "Damaged or dirty sensor ring",
+    "how": "common"
+   },
+   {
+    "name": "Wiring picking up electrical noise or a loose connection",
+    "how": "common"
+   },
+   {
+    "name": "Failed wheel speed sensor",
+    "how": "possible"
+   },
+   {
+    "name": "Mismatched tire sizes",
+    "how": "possible"
+   }
+  ],
+  "checks": [
+   "Inspect the sensor wire and connector at that wheel for damage, rust or water",
+   "Compare all four wheel speeds in live data while driving slowly",
+   "Check the wheel bearing for play and the sensor ring for damage"
+  ],
+  "fix": "Often a wheel bearing or hub, a sensor, or a wiring repair, depending on what's found.",
+  "guide": "abs-light-on",
+  "src": [
+   "https://ricksfreeautorepairadvice.com/abstcs-light/"
+  ],
+  "drive": "Normal brakes usually still work, but ABS and stability control may not. Leave extra stopping distance, brake gently on wet or icy roads, and get it checked in the next few days.",
+  "test_first": "Compare all four wheel speeds on a scan tool and inspect the wiring and connector before replacing the sensor. On many GM trucks the sensor is part of the wheel hub, so the hub is replaced only after the wiring checks out.",
+  "urgent_if": "If the brake pedal goes hard or sinks, the car takes longer to stop, or the red brake light comes on, slow down, pull off the road when it's safe and have it towed. Don't keep driving.",
+  "urgent_group": "brake-warning",
+  "makes": [
+   "Chevrolet",
+   "GMC",
+   "Buick",
+   "Cadillac",
+   "Pontiac",
+   "Oldsmobile",
+   "Saturn",
+   "Hummer"
+  ],
+  "group": "gm"
+ },
+ {
+  "code": "C0046",
+  "title": "Left Rear Wheel Speed Sensor Circuit Range/Performance (GM)",
+  "plain": "On many GM vehicles, the left rear wheel speed signal drops out or jumps, so it doesn't make sense next to the other wheels. The ABS and traction control usually switch off, but the normal brakes still work. (Under the general code standard, C0046 has a different meaning, so this applies to GM vehicles.)",
+  "sys": "Brakes",
+  "sev": "soon",
+  "common": false,
+  "symptoms": [
+   "ABS light on, often with the traction or stability light",
+   "ABS, traction control and stability control turn off until the next drive",
+   "Light may come on only in wet weather or over bumps"
+  ],
+  "causes": [
+   {
+    "name": "Worn wheel bearing or loose hub changing the sensor gap",
+    "how": "common"
+   },
+   {
+    "name": "Damaged or dirty sensor ring",
+    "how": "common"
+   },
+   {
+    "name": "Wiring picking up electrical noise or a loose connection",
+    "how": "common"
+   },
+   {
+    "name": "Failed wheel speed sensor",
+    "how": "possible"
+   },
+   {
+    "name": "Mismatched tire sizes",
+    "how": "possible"
+   }
+  ],
+  "checks": [
+   "Inspect the sensor wire and connector at that wheel for damage, rust or water",
+   "Compare all four wheel speeds in live data while driving slowly",
+   "Check the wheel bearing for play and the sensor ring for damage"
+  ],
+  "fix": "Often a wheel bearing or hub, a sensor, or a wiring repair, depending on what's found.",
+  "guide": "abs-light-on",
+  "src": [
+   "https://ricksfreeautorepairadvice.com/abstcs-light/"
+  ],
+  "drive": "Normal brakes usually still work, but ABS and stability control may not. Leave extra stopping distance, brake gently on wet or icy roads, and get it checked in the next few days.",
+  "test_first": "Compare all four wheel speeds on a scan tool and inspect the wiring and connector before replacing the sensor. On many GM trucks the sensor is part of the wheel hub, so the hub is replaced only after the wiring checks out.",
+  "urgent_if": "If the brake pedal goes hard or sinks, the car takes longer to stop, or the red brake light comes on, slow down, pull off the road when it's safe and have it towed. Don't keep driving.",
+  "urgent_group": "brake-warning",
+  "makes": [
+   "Chevrolet",
+   "GMC",
+   "Buick",
+   "Cadillac",
+   "Pontiac",
+   "Oldsmobile",
+   "Saturn",
+   "Hummer"
+  ],
+  "group": "gm"
+ },
+ {
+  "code": "C0051",
+  "title": "Right Rear Wheel Speed Sensor Circuit Range/Performance (GM)",
+  "plain": "On many GM vehicles, the right rear wheel speed signal drops out or jumps, so it doesn't make sense next to the other wheels. The ABS and traction control usually switch off, but the normal brakes still work. (Under the general code standard, C0051 has a different meaning, so this applies to GM vehicles.)",
+  "sys": "Brakes",
+  "sev": "soon",
+  "common": false,
+  "symptoms": [
+   "ABS light on, often with the traction or stability light",
+   "ABS, traction control and stability control turn off until the next drive",
+   "Light may come on only in wet weather or over bumps"
+  ],
+  "causes": [
+   {
+    "name": "Worn wheel bearing or loose hub changing the sensor gap",
+    "how": "common"
+   },
+   {
+    "name": "Damaged or dirty sensor ring",
+    "how": "common"
+   },
+   {
+    "name": "Wiring picking up electrical noise or a loose connection",
+    "how": "common"
+   },
+   {
+    "name": "Failed wheel speed sensor",
+    "how": "possible"
+   },
+   {
+    "name": "Mismatched tire sizes",
+    "how": "possible"
+   }
+  ],
+  "checks": [
+   "Inspect the sensor wire and connector at that wheel for damage, rust or water",
+   "Compare all four wheel speeds in live data while driving slowly",
+   "Check the wheel bearing for play and the sensor ring for damage"
+  ],
+  "fix": "Often a wheel bearing or hub, a sensor, or a wiring repair, depending on what's found.",
+  "guide": "abs-light-on",
+  "src": [
+   "https://ricksfreeautorepairadvice.com/abstcs-light/"
+  ],
+  "drive": "Normal brakes usually still work, but ABS and stability control may not. Leave extra stopping distance, brake gently on wet or icy roads, and get it checked in the next few days.",
+  "test_first": "Compare all four wheel speeds on a scan tool and inspect the wiring and connector before replacing the sensor. On many GM trucks the sensor is part of the wheel hub, so the hub is replaced only after the wiring checks out.",
+  "urgent_if": "If the brake pedal goes hard or sinks, the car takes longer to stop, or the red brake light comes on, slow down, pull off the road when it's safe and have it towed. Don't keep driving.",
+  "urgent_group": "brake-warning",
+  "makes": [
+   "Chevrolet",
+   "GMC",
+   "Buick",
+   "Cadillac",
+   "Pontiac",
+   "Oldsmobile",
+   "Saturn",
+   "Hummer"
+  ],
+  "group": "gm"
+ },
+ {
+  "code": "C0110",
+  "title": "ABS Pump Motor Circuit (GM)",
+  "plain": "On GM vehicles, the ABS computer sees a problem with the electric pump motor in the ABS unit or its circuit. ABS and traction control usually switch off, but normal braking still works.",
+  "sys": "Brakes",
+  "sev": "soon",
+  "common": false,
+  "symptoms": [
+   "ABS light on",
+   "Traction or stability light on",
+   "ABS pump may run on and on, or not at all"
+  ],
+  "causes": [
+   {
+    "name": "Poor ground or power supply to the ABS module",
+    "how": "common"
+   },
+   {
+    "name": "Corroded or loose pump motor connector",
+    "how": "common"
+   },
+   {
+    "name": "Failed pump motor or ABS unit",
+    "how": "possible"
+   },
+   {
+    "name": "ABS module fault",
+    "how": "possible"
+   }
+  ],
+  "checks": [
+   "Test battery voltage and the ABS module grounds",
+   "Check the pump motor connector",
+   "Command the pump with a scan tool"
+  ],
+  "fix": "Often a ground or connector repair; sometimes a new ABS pump or module.",
+  "guide": "abs-light-on",
+  "src": [
+   "https://ricksfreeautorepairadvice.com/abstcs-light/"
+  ],
+  "drive": "Normal brakes usually still work, but ABS and stability control may not. Leave extra stopping distance, brake gently on wet or icy roads, and get it checked in the next few days.",
+  "urgent_if": "If the brake pedal goes hard or sinks, the car takes longer to stop, or the red brake light comes on, slow down, pull off the road when it's safe and have it towed. Don't keep driving.",
+  "urgent_group": "brake-warning",
+  "makes": [
+   "Chevrolet",
+   "GMC",
+   "Buick",
+   "Cadillac",
+   "Pontiac",
+   "Oldsmobile",
+   "Saturn",
+   "Hummer"
+  ],
+  "group": "gm"
+ },
+ {
+  "code": "C0161",
+  "title": "ABS/TCS Brake Switch Circuit (GM)",
+  "plain": "On GM vehicles, the ABS computer sees a problem with the brake light switch signal. The same switch runs the brake lights, so check that they work.",
+  "sys": "Brakes",
+  "sev": "soon",
+  "common": false,
+  "symptoms": [
+   "ABS or traction light on",
+   "Brake lights may stay on or not work",
+   "Cruise control may not work"
+  ],
+  "causes": [
+   {
+    "name": "Faulty or misadjusted brake light switch",
+    "how": "common"
+   },
+   {
+    "name": "Burned-out brake bulbs or a fault in the stop lamp circuit",
+    "how": "common"
+   },
+   {
+    "name": "Open wire to the ABS module",
+    "how": "possible"
+   }
+  ],
+  "checks": [
+   "Have a helper check the brake lights",
+   "Check the switch adjustment and connector",
+   "Watch the brake switch signal in live data"
+  ],
+  "fix": "Usually a new or adjusted brake switch or a brake light circuit repair.",
+  "guide": "abs-light-on",
+  "src": [
+   "https://ricksfreeautorepairadvice.com/abstcs-light/"
+  ],
+  "drive": "Your brake lights may not work, so drivers behind can't see you slowing down, and cruise control or shifting out of Park may be affected. Check the brake lights with a helper and get it fixed right away.",
+  "urgent_if": "If the brake pedal goes hard or sinks, the car takes longer to stop, or the red brake light comes on, slow down, pull off the road when it's safe and have it towed. Don't keep driving.",
+  "urgent_group": "brake-warning",
+  "makes": [
+   "Chevrolet",
+   "GMC",
+   "Buick",
+   "Cadillac",
+   "Pontiac",
+   "Oldsmobile",
+   "Saturn",
+   "Hummer"
+  ],
+  "group": "gm"
+ },
+ {
+  "code": "C0196",
+  "title": "Yaw Rate Sensor Circuit (GM)",
+  "plain": "On GM vehicles with stability control, the computer sees a problem with the yaw rate sensor, which measures how fast the car is turning. Stability control is usually switched off, but normal brakes still work.",
+  "sys": "Brakes",
+  "sev": "soon",
+  "common": false,
+  "symptoms": [
+   "Service StabiliTrak or stability light on",
+   "Traction or ABS light may be on",
+   "Stability control may not help in a skid"
+  ],
+  "causes": [
+   {
+    "name": "Loose or corroded yaw sensor connector",
+    "how": "common"
+   },
+   {
+    "name": "Wiring problem",
+    "how": "common"
+   },
+   {
+    "name": "Failed yaw rate sensor",
+    "how": "possible"
+   },
+   {
+    "name": "Brake control module fault",
+    "how": "possible"
+   }
+  ],
+  "checks": [
+   "Check the yaw sensor connector (often under a seat or the center console)",
+   "Watch the yaw reading in live data while parked and turning",
+   "Check the wiring"
+  ],
+  "fix": "Usually a connector or wiring repair or a new yaw rate sensor, followed by a calibration.",
+  "guide": "traction-control-light-on",
+  "src": [
+   "https://ricksfreeautorepairadvice.com/abstcs-light/",
+   "https://websites.umich.edu/~mattbai/CTS/DiagnosticTroubleCodeList-CTS.htm"
+  ],
+  "drive": "Normal brakes usually still work, but stability control may not catch a skid. Slow down in rain, snow and sharp curves, and get it checked in the next few days.",
+  "urgent_if": "If the brake pedal goes hard or sinks, the car takes longer to stop, or the red brake light comes on, slow down, pull off the road when it's safe and have it towed. Don't keep driving.",
+  "urgent_group": "brake-warning",
+  "makes": [
+   "Chevrolet",
+   "GMC",
+   "Buick",
+   "Cadillac",
+   "Pontiac",
+   "Oldsmobile",
+   "Saturn",
+   "Hummer"
+  ],
+  "group": "gm"
+ },
+ {
+  "code": "C0242",
+  "title": "PCM Indicated Traction Control Malfunction (GM)",
+  "plain": "On GM vehicles, the engine computer told the brake computer it can't help with traction control, usually because of an engine fault. Check for engine codes first; this code often clears once they're fixed.",
+  "sys": "Brakes",
+  "sev": "soon",
+  "common": false,
+  "symptoms": [
+   "Traction or stability light on",
+   "Check engine light often on too",
+   "Reduced engine power possible"
+  ],
+  "causes": [
+   {
+    "name": "An engine computer code (often throttle, sensor or misfire)",
+    "how": "common"
+   },
+   {
+    "name": "Network communication problem",
+    "how": "possible"
+   },
+   {
+    "name": "Engine computer fault",
+    "how": "possible"
+   }
+  ],
+  "checks": [
+   "Read and fix all engine codes first",
+   "Clear codes and recheck",
+   "Check network wiring if the modules don't communicate"
+  ],
+  "fix": "Repair the engine fault behind it.",
+  "guide": "traction-control-light-on",
+  "src": [
+   "https://websites.umich.edu/~mattbai/CTS/DiagnosticTroubleCodeList-CTS.htm"
+  ],
+  "drive": "Normal brakes usually still work, but traction and stability control may be off. Drive gently on slippery roads. If engine power drops or the car won't speed up, follow the engine warning and get off the road safely.",
+  "urgent_if": "If the brake pedal goes hard or sinks, the car takes longer to stop, or the red brake light comes on, slow down, pull off the road when it's safe and have it towed. Don't keep driving.",
+  "urgent_group": "brake-warning",
+  "makes": [
+   "Chevrolet",
+   "GMC",
+   "Buick",
+   "Cadillac",
+   "Pontiac",
+   "Oldsmobile",
+   "Saturn",
+   "Hummer"
+  ],
+  "group": "gm"
+ },
+ {
+  "code": "C0265",
+  "title": "EBCM Relay Circuit (GM)",
+  "plain": "On older GM trucks, vans and SUVs, the ABS computer (EBCM) sees a problem with the relay that powers the ABS pump and valves. ABS switches off. If a second ABS fault shows up, the red brake light can come on too, because rear brake balance is handled by the ABS on these vehicles.",
+  "sys": "Brakes",
+  "sev": "soon",
+  "common": false,
+  "symptoms": [
+   "ABS light on",
+   "Red brake light may also come on",
+   "Rear brakes may lock more easily on hard stops"
+  ],
+  "causes": [
+   {
+    "name": "Poor power or ground connection at the ABS module",
+    "how": "common"
+   },
+   {
+    "name": "Corroded ABS module connector",
+    "how": "common"
+   },
+   {
+    "name": "Failed ABS module (EBCM)",
+    "how": "possible"
+   }
+  ],
+  "checks": [
+   "Test battery voltage and the ABS module grounds",
+   "Check the ABS module connectors for corrosion",
+   "Read all ABS codes with a scan tool"
+  ],
+  "fix": "Often a ground or connector repair; sometimes a new or rebuilt ABS module.",
+  "guide": "abs-light-on",
+  "src": [
+   "https://www.iatn.net/techmail/summaries/2015/07/C0265-dtc.html",
+   "https://manuals.autorepairshq.com/Isuzu%20Truck/1999/Hombre%20XS%20Space%20Cab%202WD%20V6-4.3L/Repair%20and%20Diagnosis/A%20L%20L%20%20Diagnostic%20Trouble%20Codes%20%28%20DTC%20%29/Testing%20and%20Inspection/C%20Code%20Charts/C0267"
+  ],
+  "drive": "Normal brakes usually still work, but ABS is off and the rear brakes may lock up sooner in a hard stop. Leave extra room and brake gently. If the red brake light comes on, stop driving and have it towed.",
+  "urgent_if": "If the brake pedal goes hard or sinks, the car takes longer to stop, or the red brake light comes on, slow down, pull off the road when it's safe and have it towed. Don't keep driving.",
+  "urgent_group": "brake-warning",
+  "makes": [
+   "Chevrolet",
+   "GMC",
+   "Buick",
+   "Cadillac",
+   "Pontiac",
+   "Oldsmobile",
+   "Saturn",
+   "Hummer"
+  ],
+  "group": "gm"
+ },
+ {
+  "code": "C0267",
+  "title": "ABS Pump Motor Circuit Open (GM)",
+  "plain": "On many older GM trucks, vans and SUVs, the ABS pump motor isn't running when it should, from an open circuit or a seized motor. ABS switches off. On some newer GM cars, such as the Cadillac CTS, C0267 instead means low brake fluid, so check the brake fluid level first.",
+  "sys": "Brakes",
+  "sev": "soon",
+  "common": false,
+  "symptoms": [
+   "ABS light on",
+   "Red brake light may also come on",
+   "Brake fluid may be low on some models"
+  ],
+  "causes": [
+   {
+    "name": "Poor power or ground connection to the ABS unit",
+    "how": "common"
+   },
+   {
+    "name": "Corroded pump motor connector",
+    "how": "common"
+   },
+   {
+    "name": "Seized or failed pump motor (part of the ABS unit)",
+    "how": "possible"
+   },
+   {
+    "name": "Low brake fluid (on models that use C0267 for fluid level)",
+    "how": "possible"
+   }
+  ],
+  "checks": [
+   "Check the brake fluid level",
+   "Test ABS module power and grounds",
+   "Check the pump motor connector and command the pump with a scan tool"
+  ],
+  "fix": "Often a ground or connector repair; otherwise the ABS unit or module is replaced as an assembly.",
+  "guide": "abs-light-on",
+  "src": [
+   "https://manuals.autorepairshq.com/Isuzu%20Truck/1999/Hombre%20XS%20Space%20Cab%202WD%20V6-4.3L/Repair%20and%20Diagnosis/A%20L%20L%20%20Diagnostic%20Trouble%20Codes%20%28%20DTC%20%29/Testing%20and%20Inspection/C%20Code%20Charts/C0267",
+   "https://gmtnation.com/forums/threads/code-c0267.12378/",
+   "https://websites.umich.edu/~mattbai/CTS/DiagnosticTroubleCodeList-CTS.htm"
+  ],
+  "drive": "Normal brakes usually still work, but ABS is off. Check the brake fluid. Leave extra room and brake gently. If the red brake light comes on or the pedal feels different, stop driving and have it towed.",
+  "urgent_if": "If the brake pedal goes hard or sinks, the car takes longer to stop, or the red brake light comes on, slow down, pull off the road when it's safe and have it towed. Don't keep driving.",
+  "urgent_group": "brake-warning",
+  "makes": [
+   "Chevrolet",
+   "GMC",
+   "Buick",
+   "Cadillac",
+   "Pontiac",
+   "Oldsmobile",
+   "Saturn",
+   "Hummer"
+  ],
+  "group": "gm"
+ },
+ {
+  "code": "B0081",
+  "title": "Passenger Presence System (GM)",
+  "plain": "On GM vehicles, B0081 is a fault in the Passenger Presence System, which decides if the front passenger airbag should be on or off. When this code sets, the airbag computer may switch the passenger airbag off. (Under the general code standard, B0081 means a seat belt load limiter circuit; this meaning applies to GM.)",
+  "sys": "Airbags and seat belts",
+  "sev": "soon",
+  "common": true,
+  "symptoms": [
+   "Airbag (SRS) warning light on",
+   "Passenger airbag OFF light on even with an adult in the seat",
+   "The car drives normally"
+  ],
+  "causes": [
+   {
+    "name": "Loose or poorly seated connector for the passenger seat sensor",
+    "how": "common"
+   },
+   {
+    "name": "Faulty passenger presence sensor or seat sensor mat",
+    "how": "common"
+   },
+   {
+    "name": "Sensor not calibrated after seat work or a part replacement",
+    "how": "possible"
+   },
+   {
+    "name": "Wrong sensor part installed",
+    "how": "possible"
+   },
+   {
+    "name": "Wiring problem",
+    "how": "possible"
+   }
+  ],
+  "checks": [
+   "Check your VIN for open airbag recalls at NHTSA.gov",
+   "Take heavy items and aftermarket seat covers off the passenger seat",
+   "Have an airbag-capable scan tool read the codes and the sub-code (it shows whether it's a module, calibration or communication fault)"
+  ],
+  "fix": "A trained technician repairs the connector or wiring, recalibrates the sensor, or replaces the passenger presence sensor kit, then clears the code and checks the light goes out.",
+  "guide": "airbag-light-on",
+  "src": [
+   "https://repairpal.com/OBD-II-Code-B0081-first-row-center-seatbelt-load-limiter-deployment-control-subfault",
+   "https://static.nhtsa.gov/odi/tsbs/2019/MC-10160660-9999.pdf",
+   "https://www.carcomplaints.com/GMC/Yukon/2009/tsb/tsb-pit4874b.shtml"
+  ],
+  "drive": "The car drives normally, but the passenger airbag may not deploy in a crash, or may deploy when it shouldn't. Until it's fixed, have children 12 and under ride in the back seat. Have it checked right away by a shop with an airbag scanner, and check your VIN for open recalls.",
+  "test_first": "Don't unplug, probe or remove airbag parts or the yellow connectors yourself; an airbag can deploy and cause serious injury. A trained technician should power the system down the way the service manual says and read every airbag code with an airbag-capable scan tool before replacing anything.",
+  "makes": [
+   "Chevrolet",
+   "GMC",
+   "Buick",
+   "Cadillac",
+   "Pontiac",
+   "Oldsmobile",
+   "Saturn",
+   "Hummer"
+  ],
+  "group": "gm"
+ },
+ {
+  "code": "B0100",
+  "title": "Electronic Frontal Sensor 1 (GM)",
+  "plain": "On GM vehicles, the airbag computer found a problem with a front crash sensor, usually mounted behind the front bumper or near the radiator. The airbags may not work as designed in a crash.",
+  "sys": "Airbags and seat belts",
+  "sev": "soon",
+  "common": false,
+  "symptoms": [
+   "Airbag (SRS) warning light on",
+   "The car drives normally",
+   "Often appears after front-end damage or a repair"
+  ],
+  "causes": [
+   {
+    "name": "Damaged or loose front crash sensor connector, often after front-end work",
+    "how": "common"
+   },
+   {
+    "name": "Corroded wiring near the front of the car",
+    "how": "common"
+   },
+   {
+    "name": "Failed or wrong front crash sensor",
+    "how": "possible"
+   },
+   {
+    "name": "Airbag computer fault",
+    "how": "possible"
+   }
+  ],
+  "checks": [
+   "Check your VIN for open airbag recalls at NHTSA.gov",
+   "Have an airbag-capable scan tool read all airbag codes",
+   "Ask whether the front end was recently repaired"
+  ],
+  "fix": "A trained technician repairs the wiring or connector or replaces the front sensor, then clears the code and checks the light goes out.",
+  "guide": "airbag-light-on",
+  "src": [
+   "https://websites.umich.edu/~mattbai/CTS/DiagnosticTroubleCodeList-CTS.htm"
+  ],
+  "drive": "The car drives normally, but the airbags may not work right in a crash. Have it checked right away by a shop with an airbag scanner, and check your VIN for open airbag recalls.",
+  "test_first": "Don't unplug, probe or remove airbag parts or the yellow connectors yourself; an airbag can deploy and cause serious injury. A trained technician should power the system down the way the service manual says and read every airbag code with an airbag-capable scan tool before replacing anything.",
+  "makes": [
+   "Chevrolet",
+   "GMC",
+   "Buick",
+   "Cadillac",
+   "Pontiac",
+   "Oldsmobile",
+   "Saturn",
+   "Hummer"
+  ],
+  "group": "gm"
+ },
+ {
+  "code": "U1000",
+  "title": "Class 2 Communication Malfunction (GM)",
+  "plain": "On older GM vehicles that use the \"Class 2\" data network, a module isn't getting the messages it expects from the other modules. Several warning lights or gauges may act up at once.",
+  "sys": "Network",
+  "sev": "soon",
+  "common": true,
+  "symptoms": [
+   "Several warning lights on at once",
+   "Gauges may drop to zero or act up",
+   "Some features may stop working",
+   "Car may not start in some cases"
+  ],
+  "causes": [
+   {
+    "name": "Weak battery or low system voltage",
+    "how": "common"
+   },
+   {
+    "name": "Damaged, corroded or loose network wiring or connector",
+    "how": "common"
+   },
+   {
+    "name": "A failed module dragging down the network",
+    "how": "possible"
+   },
+   {
+    "name": "Water in a connector or a module",
+    "how": "possible"
+   }
+  ],
+  "checks": [
+   "Test the battery and charging voltage",
+   "See which modules answer a scan tool",
+   "Unplug modules one at a time to find one shorting the network"
+  ],
+  "fix": "Repair the wiring, power or ground fault, or replace the module that's dragging the network down.",
+  "guide": "dashboard-lights-all-on",
+  "src": [
+   "https://websites.umich.edu/~mattbai/CTS/DiagnosticTroubleCodeList-CTS.htm"
+  ],
+  "drive": "While the car's computers can't talk to each other, warning lights and gauges may show the wrong thing or nothing at all, so don't rely on them. If the brakes, steering or gauges act up, or several warning lights come on at once, pull over when it's safe and have it towed. If none of that happens, get it checked in the next few days.",
+  "test_first": "Test the battery and charging voltage first, then check fuses, power and ground at the module that isn't talking, and the network wiring between modules, before replacing any module.",
+  "makes": [
+   "Chevrolet",
+   "GMC",
+   "Buick",
+   "Cadillac",
+   "Pontiac",
+   "Oldsmobile",
+   "Saturn",
+   "Hummer"
+  ],
+  "group": "gm"
+ },
+ {
+  "code": "U1255",
+  "title": "Class 2 Communication Malfunction (GM)",
+  "plain": "On older GM vehicles with the \"Class 2\" data network, a module found a general problem with network communication. It often shows up together with other U codes.",
+  "sys": "Network",
+  "sev": "soon",
+  "common": false,
+  "symptoms": [
+   "Several warning lights on at once",
+   "Gauges may act up",
+   "Some features may stop working"
+  ],
+  "causes": [
+   {
+    "name": "Weak battery or low system voltage",
+    "how": "common"
+   },
+   {
+    "name": "Damaged, corroded or loose network wiring or connector",
+    "how": "common"
+   },
+   {
+    "name": "A failed module disrupting the network",
+    "how": "possible"
+   }
+  ],
+  "checks": [
+   "Test the battery and charging voltage",
+   "See which modules answer a scan tool",
+   "Check the network wiring and splice packs"
+  ],
+  "fix": "Repair the wiring, power or ground fault, or replace the failed module.",
+  "guide": "dashboard-lights-all-on",
+  "src": [
+   "https://websites.umich.edu/~mattbai/CTS/DiagnosticTroubleCodeList-CTS.htm"
+  ],
+  "drive": "While the car's computers can't talk to each other, warning lights and gauges may show the wrong thing or nothing at all, so don't rely on them. If the brakes, steering or gauges act up, or several warning lights come on at once, pull over when it's safe and have it towed. If none of that happens, get it checked in the next few days.",
+  "test_first": "Test the battery and charging voltage first, then check fuses, power and ground at the module that isn't talking, and the network wiring between modules, before replacing any module.",
+  "makes": [
+   "Chevrolet",
+   "GMC",
+   "Buick",
+   "Cadillac",
+   "Pontiac",
+   "Oldsmobile",
+   "Saturn",
+   "Hummer"
+  ],
+  "group": "gm"
+ },
+ {
+  "code": "U1016",
+  "title": "Lost Communication With ECM/PCM (GM Class 2)",
+  "plain": "On older GM vehicles with the \"Class 2\" network, another module stopped hearing from the engine computer. The engine computer runs the engine, so the car may not start or may stall, and gauges may stop working.",
+  "sys": "Network",
+  "sev": "soon",
+  "common": true,
+  "symptoms": [
+   "Check engine light and other warning lights on",
+   "Car may not start or may stall",
+   "Tachometer or other gauges may stop working"
+  ],
+  "causes": [
+   {
+    "name": "Engine computer lost power or ground (fuse, relay or corroded ground)",
+    "how": "common"
+   },
+   {
+    "name": "Weak battery or low system voltage",
+    "how": "common"
+   },
+   {
+    "name": "Damaged, corroded or loose network wiring or connector",
+    "how": "common"
+   },
+   {
+    "name": "Engine computer failure",
+    "how": "possible"
+   }
+  ],
+  "checks": [
+   "Check the engine computer fuses and relays",
+   "Check engine computer power and ground",
+   "Check the Class 2 wire from the engine computer"
+  ],
+  "fix": "Restore power, ground or wiring to the engine computer; replace it only after those test good.",
+  "guide": "car-wont-start",
+  "src": [
+   "https://manuals.autorepairshq.com/Chevy%20Truck/2007/Express%203500%20V8-6.6L%20DSL%20Turbo%20VIN%206/Repair%20and%20Diagnosis/A%20L%20L%20%20Diagnostic%20Trouble%20Codes%20%28%20DTC%20%29/Testing%20and%20Inspection/U%20Code%20Charts/U1016",
+   "https://websites.umich.edu/~mattbai/CTS/DiagnosticTroubleCodeList-CTS.htm"
+  ],
+  "drive": "While the car's computers can't talk to each other, warning lights and gauges may show the wrong thing or nothing at all, so don't rely on them. If the brakes, steering or gauges act up, or several warning lights come on at once, pull over when it's safe and have it towed. If none of that happens, get it checked in the next few days.",
+  "test_first": "Test the battery and charging voltage first, then check fuses, power and ground at the module that isn't talking, and the network wiring between modules, before replacing any module.",
+  "makes": [
+   "Chevrolet",
+   "GMC",
+   "Buick",
+   "Cadillac",
+   "Pontiac",
+   "Oldsmobile",
+   "Saturn",
+   "Hummer"
+  ],
+  "group": "gm"
+ },
+ {
+  "code": "U1040",
+  "title": "Lost Communication With Electronic Brake Control Module (GM)",
+  "plain": "On older GM vehicles with the \"Class 2\" network, another module stopped hearing from the ABS brake module. ABS, traction and stability control may switch off, but normal brakes usually still work.",
+  "sys": "Network",
+  "sev": "soon",
+  "common": false,
+  "symptoms": [
+   "ABS, traction or stability light on",
+   "ABS may be off",
+   "Normal braking usually still works"
+  ],
+  "causes": [
+   {
+    "name": "ABS module lost power or ground",
+    "how": "common"
+   },
+   {
+    "name": "Weak battery or low system voltage",
+    "how": "common"
+   },
+   {
+    "name": "Damaged, corroded or loose network wiring or connector",
+    "how": "common"
+   },
+   {
+    "name": "ABS module failure, sometimes from water in its connector",
+    "how": "possible"
+   }
+  ],
+  "checks": [
+   "Check ABS module fuses, power and ground",
+   "Check the ABS module connector for water or corrosion",
+   "Check the network wire to the module"
+  ],
+  "fix": "Restore power, ground or wiring to the ABS module; replace it only after those test good.",
+  "guide": "abs-light-on",
+  "src": [
+   "https://manuals.autorepairshq.com/Chevy%20Truck/2007/Express%203500%20V8-6.6L%20DSL%20Turbo%20VIN%206/Repair%20and%20Diagnosis/A%20L%20L%20%20Diagnostic%20Trouble%20Codes%20%28%20DTC%20%29/Testing%20and%20Inspection/U%20Code%20Charts/U1016",
+   "https://websites.umich.edu/~mattbai/CTS/DiagnosticTroubleCodeList-CTS.htm"
+  ],
+  "drive": "Normal braking usually still works, but ABS and stability control may be off, so you can skid more easily. Leave more space and brake gently, especially in rain or snow. If the brake pedal feels different or the red brake light comes on, stop driving and get it checked.",
+  "test_first": "Test the battery and charging voltage first, then check fuses, power and ground at the module that isn't talking, and the network wiring between modules, before replacing any module.",
+  "makes": [
+   "Chevrolet",
+   "GMC",
+   "Buick",
+   "Cadillac",
+   "Pontiac",
+   "Oldsmobile",
+   "Saturn",
+   "Hummer"
+  ],
+  "group": "gm"
+ },
+ {
+  "code": "U1064",
+  "title": "Lost Communication With Body Control Module (GM)",
+  "plain": "On older GM vehicles with the \"Class 2\" network, other modules stopped hearing from the body control module. It runs lights, locks, wipers and often the anti-theft system. Lights and accessories may act up and the car may not start.",
+  "sys": "Network",
+  "sev": "soon",
+  "common": false,
+  "symptoms": [
+   "Lights, locks or wipers act up",
+   "Security light on and car may not start",
+   "Several warning lights on"
+  ],
+  "causes": [
+   {
+    "name": "Body control module lost power or ground",
+    "how": "common"
+   },
+   {
+    "name": "Weak battery or low system voltage",
+    "how": "common"
+   },
+   {
+    "name": "Damaged, corroded or loose network wiring or connector",
+    "how": "common"
+   },
+   {
+    "name": "Body control module failure",
+    "how": "possible"
+   }
+  ],
+  "checks": [
+   "Check body control module fuses, power and ground",
+   "See whether the body module answers a scan tool",
+   "Check the network wiring to the body module"
+  ],
+  "fix": "Restore power, ground or wiring to the body module; replace it only after those test good.",
+  "guide": "electrical-accessories-not-working",
+  "src": [
+   "https://manuals.autorepairshq.com/Chevy%20Truck/2007/Express%203500%20V8-6.6L%20DSL%20Turbo%20VIN%206/Repair%20and%20Diagnosis/A%20L%20L%20%20Diagnostic%20Trouble%20Codes%20%28%20DTC%20%29/Testing%20and%20Inspection/U%20Code%20Charts/U1016",
+   "https://websites.umich.edu/~mattbai/CTS/DiagnosticTroubleCodeList-CTS.htm"
+  ],
+  "drive": "If your headlights, wipers or brake lights don't work, don't drive at night or in bad weather until it's fixed. If the car stalls or several warning lights come on at once, pull over when it's safe and have it towed. Otherwise get it checked in the next few days.",
+  "test_first": "Test the battery and charging voltage first, then check fuses, power and ground at the module that isn't talking, and the network wiring between modules, before replacing any module.",
+  "makes": [
+   "Chevrolet",
+   "GMC",
+   "Buick",
+   "Cadillac",
+   "Pontiac",
+   "Oldsmobile",
+   "Saturn",
+   "Hummer"
+  ],
+  "group": "gm"
+ },
+ {
+  "code": "U1088",
+  "title": "Lost Communication With Sensing and Diagnostic Module (GM)",
+  "plain": "On older GM vehicles with the \"Class 2\" network, another module stopped hearing from the airbag computer (the sensing and diagnostic module). The airbags may not work in a crash.",
+  "sys": "Network",
+  "sev": "soon",
+  "common": false,
+  "symptoms": [
+   "Airbag (SRS) light on",
+   "Other warning lights may be on",
+   "The car drives normally"
+  ],
+  "causes": [
+   {
+    "name": "Airbag module lost power or ground",
+    "how": "common"
+   },
+   {
+    "name": "Weak battery or low system voltage",
+    "how": "common"
+   },
+   {
+    "name": "Damaged, corroded or loose network wiring or connector",
+    "how": "common"
+   },
+   {
+    "name": "Airbag module failure",
+    "how": "possible"
+   }
+  ],
+  "checks": [
+   "Check your VIN for open airbag recalls at NHTSA.gov",
+   "Have an airbag-capable scan tool read all airbag codes",
+   "Check airbag module fuses and network wiring (no unplugging of yellow connectors)"
+  ],
+  "fix": "A trained technician restores power, ground or wiring to the airbag module or replaces it, then checks the light goes out.",
+  "guide": "airbag-light-on",
+  "src": [
+   "https://manuals.autorepairshq.com/Chevy%20Truck/2007/Express%203500%20V8-6.6L%20DSL%20Turbo%20VIN%206/Repair%20and%20Diagnosis/A%20L%20L%20%20Diagnostic%20Trouble%20Codes%20%28%20DTC%20%29/Testing%20and%20Inspection/U%20Code%20Charts/U1016",
+   "https://websites.umich.edu/~mattbai/CTS/DiagnosticTroubleCodeList-CTS.htm"
+  ],
+  "drive": "The car drives normally, but the airbags may not work in a crash. Have it checked right away by a shop with an airbag scanner, and check your VIN for open airbag recalls.",
+  "test_first": "Test the battery and charging voltage first, then check fuses, power and ground at the module that isn't talking, and the network wiring between modules, before replacing any module.",
+  "makes": [
+   "Chevrolet",
+   "GMC",
+   "Buick",
+   "Cadillac",
+   "Pontiac",
+   "Oldsmobile",
+   "Saturn",
+   "Hummer"
+  ],
+  "group": "gm"
+ },
+ {
+  "code": "U1096",
+  "title": "Loss of Instrument Panel Cluster Communication (GM)",
+  "plain": "On older GM vehicles with the \"Class 2\" network, another module stopped hearing from the gauge cluster. The gauges and warning lights may not work, so you can't trust what the dash shows.",
+  "sys": "Network",
+  "sev": "soon",
+  "common": false,
+  "symptoms": [
+   "Gauges drop to zero or freeze",
+   "Warning lights may not come on when they should",
+   "Chimes or messages may stop"
+  ],
+  "causes": [
+   {
+    "name": "Gauge cluster lost power or ground",
+    "how": "common"
+   },
+   {
+    "name": "Weak battery or low system voltage",
+    "how": "common"
+   },
+   {
+    "name": "Damaged, corroded or loose network wiring or connector",
+    "how": "common"
+   },
+   {
+    "name": "Gauge cluster failure",
+    "how": "possible"
+   }
+  ],
+  "checks": [
+   "Check the cluster fuses, power and ground",
+   "See whether the cluster answers a scan tool",
+   "Check the network wire at the cluster"
+  ],
+  "fix": "Restore power, ground or wiring to the cluster; repair or replace the cluster if it has failed.",
+  "guide": "dashboard-lights-all-on",
+  "src": [
+   "https://manuals.autorepairshq.com/Chevy%20Truck/2007/Express%203500%20V8-6.6L%20DSL%20Turbo%20VIN%206/Repair%20and%20Diagnosis/A%20L%20L%20%20Diagnostic%20Trouble%20Codes%20%28%20DTC%20%29/Testing%20and%20Inspection/U%20Code%20Charts/U1016",
+   "https://websites.umich.edu/~mattbai/CTS/DiagnosticTroubleCodeList-CTS.htm"
+  ],
+  "drive": "Without working gauges you can't see speed, temperature or warning lights. Keep an eye on your speed, and pull over if you notice overheating, smoke, a burning smell or the brakes or steering feel wrong. Get it fixed soon.",
+  "test_first": "Test the battery and charging voltage first, then check fuses, power and ground at the module that isn't talking, and the network wiring between modules, before replacing any module.",
+  "makes": [
+   "Chevrolet",
+   "GMC",
+   "Buick",
+   "Cadillac",
+   "Pontiac",
+   "Oldsmobile",
+   "Saturn",
+   "Hummer"
+  ],
+  "group": "gm"
+ },
+ {
+  "code": "U2100",
+  "title": "CAN Bus Communication (GM)",
+  "plain": "On GM vehicles with a CAN data network, a module found a problem with communication on that network. Several warning lights may come on and some systems may switch off.",
+  "sys": "Network",
+  "sev": "soon",
+  "common": false,
+  "symptoms": [
+   "Several warning lights on at once",
+   "Gauges or features may act up",
+   "Car may not start in some cases"
+  ],
+  "causes": [
+   {
+    "name": "Weak battery or low system voltage",
+    "how": "common"
+   },
+   {
+    "name": "Damaged, corroded or loose network wiring or connector",
+    "how": "common"
+   },
+   {
+    "name": "A failed module disrupting the network",
+    "how": "possible"
+   },
+   {
+    "name": "Water in a connector or module",
+    "how": "possible"
+   }
+  ],
+  "checks": [
+   "Test the battery and charging voltage",
+   "See which modules answer a scan tool",
+   "Check the network wiring and terminating resistors"
+  ],
+  "fix": "Repair the wiring, power or ground fault, or replace the failed module.",
+  "guide": "dashboard-lights-all-on",
+  "src": [
+   "https://websites.umich.edu/~mattbai/CTS/DiagnosticTroubleCodeList-CTS.htm"
+  ],
+  "drive": "While the car's computers can't talk to each other, warning lights and gauges may show the wrong thing or nothing at all, so don't rely on them. If the brakes, steering or gauges act up, or several warning lights come on at once, pull over when it's safe and have it towed. If none of that happens, get it checked in the next few days.",
+  "test_first": "Test the battery and charging voltage first, then check fuses, power and ground at the module that isn't talking, and the network wiring between modules, before replacing any module.",
+  "makes": [
+   "Chevrolet",
+   "GMC",
+   "Buick",
+   "Cadillac",
+   "Pontiac",
+   "Oldsmobile",
+   "Saturn",
+   "Hummer"
+  ],
+  "group": "gm"
+ }
+]
