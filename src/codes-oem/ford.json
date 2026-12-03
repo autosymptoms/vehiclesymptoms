@@ -1,0 +1,4363 @@
+[
+ {
+  "code": "P1000",
+  "title": "OBD-II Monitor Testing Not Complete",
+  "plain": "This is not a fault. On Ford, Lincoln and Mercury (and some Mazda) vehicles it means the engine computer hasn't finished all of its emissions self-checks yet. It shows up after the battery was disconnected, the codes were cleared or the engine computer was replaced, and it goes away on its own once the car has been driven enough. It doesn't turn on the check engine light by itself.",
+  "sys": "Emissions",
+  "sev": "check",
+  "common": true,
+  "symptoms": [
+   "No check engine light from this code alone",
+   "Shows up on a scan or at an emissions test",
+   "An emissions or inspection station may say the car is \"not ready\""
+  ],
+  "causes": [
+   {
+    "name": "Battery recently disconnected, replaced or run flat",
+    "how": "common"
+   },
+   {
+    "name": "Trouble codes recently cleared after a repair",
+    "how": "common"
+   },
+   {
+    "name": "Not enough mixed driving since then to finish the self-checks",
+    "how": "common"
+   },
+   {
+    "name": "Engine computer replaced or reprogrammed",
+    "how": "possible"
+   },
+   {
+    "name": "Another fault stopping one of the self-checks from running",
+    "how": "possible"
+   }
+  ],
+  "checks": [
+   "Look for any other stored codes; fix those first",
+   "Ask whether the battery was disconnected or codes were cleared recently",
+   "Have the readiness monitors checked on a scan tool to see which ones are still not done"
+  ],
+  "fix": "Usually no repair: drive normally for a few days, with some steady highway driving and some stop-and-go, until the self-checks finish. If other codes show up, those need fixing.",
+  "guide": "check-engine-light-on",
+  "src": [
+   "https://www.kbb.com/obd-ii/p1000/",
+   "https://vehicleservicepros.com/21077195"
+  ],
+  "drive": "Yes, this code by itself doesn't affect how the car drives. Drive normally for a few days, including some steady highway miles, then have it rechecked before an emissions test. If the check engine light comes on or the car runs differently, get it checked.",
+  "test_first": "Check for other codes first. If there are none, look at which readiness monitors are incomplete and drive the car through a normal mix of city and highway driving before replacing anything.",
+  "makes": [
+   "Ford",
+   "Lincoln",
+   "Mercury",
+   "Mazda"
+  ],
+  "group": "ford"
+ },
+ {
+  "code": "P1100",
+  "title": "Mass Air Flow (MAF) Sensor Intermittent",
+  "plain": "On Ford, Lincoln and Mercury vehicles, the engine computer saw the air flow sensor signal drop out or jump for a moment. The sensor measures the air going into the engine, so a bad signal can make it run poorly.",
+  "sys": "Fuel and air",
+  "sev": "soon",
+  "common": false,
+  "symptoms": [
+   "Check engine light on",
+   "Hesitation or stumble now and then",
+   "Rough idle or stalling at times"
+  ],
+  "causes": [
+   {
+    "name": "Loose or corroded MAF sensor connector",
+    "how": "common"
+   },
+   {
+    "name": "Damaged wiring near the air box",
+    "how": "common"
+   },
+   {
+    "name": "Failing mass air flow sensor",
+    "how": "common"
+   },
+   {
+    "name": "Poor ground or power to the sensor",
+    "how": "possible"
+   }
+  ],
+  "checks": [
+   "Wiggle-test the MAF connector and harness with the engine running",
+   "Inspect the pins for corrosion",
+   "Watch the MAF reading on a scan tool for dropouts"
+  ],
+  "fix": "Usually a connector or wiring repair; a new MAF sensor if the wiring tests good.",
+  "guide": "hesitation-when-accelerating",
+  "src": [
+   "https://www.aa1car.com/trouble-codes/ford_codes_p1000-p1299.htm"
+  ],
+  "drive": "You can usually drive gently to a shop in the next few days. If the engine stalls or hesitates badly when pulling out or merging, keep trips short and avoid highways; a stall makes steering and braking much harder.",
+  "test_first": "Wiggle-test the MAF connector and wiring while watching live data before replacing the sensor.",
+  "related": [
+   "P0100",
+   "P0101",
+   "P0102",
+   "P0103"
+  ],
+  "makes": [
+   "Ford",
+   "Lincoln",
+   "Mercury"
+  ],
+  "group": "ford"
+ },
+ {
+  "code": "P1101",
+  "title": "Mass Air Flow (MAF) Sensor Out of Self-Test Range",
+  "plain": "On Ford, Lincoln and Mercury vehicles, the air flow sensor reading was outside the expected range during the engine computer's self-test. Ford engine computers run a quick self-test when a technician starts one with a scan tool, with the key on and the engine off or running. A dirty sensor or an air leak after the sensor are common reasons.",
+  "sys": "Fuel and air",
+  "sev": "soon",
+  "common": true,
+  "symptoms": [
+   "Check engine light on",
+   "Rough idle, especially right after starting",
+   "Weak acceleration or poor fuel economy",
+   "Possible stalling when coming to a stop"
+  ],
+  "causes": [
+   {
+    "name": "Dirty or oil-coated MAF sensor",
+    "how": "common"
+   },
+   {
+    "name": "Air leak between the sensor and the engine (loose duct or clamp, cracked intake boot)",
+    "how": "common"
+   },
+   {
+    "name": "Loose or corroded MAF connector",
+    "how": "common"
+   },
+   {
+    "name": "Clogged air filter or blocked intake",
+    "how": "possible"
+   },
+   {
+    "name": "Failed MAF sensor",
+    "how": "possible"
+   },
+   {
+    "name": "Engine computer fault (rare)",
+    "how": "possible"
+   }
+  ],
+  "checks": [
+   "Check the air filter and the intake duct and clamps after the sensor",
+   "Inspect the MAF connector",
+   "Clean the sensor with MAF cleaner and compare readings on a scan tool at idle and higher speeds"
+  ],
+  "fix": "Often a sensor cleaning or fixing an intake leak; a new MAF sensor if readings stay wrong.",
+  "guide": "rough-idle-shaking",
+  "src": [
+   "https://www.aa1car.com/trouble-codes/ford_codes_p1000-p1299.htm",
+   "https://www.kbb.com/obd-ii/p1101/",
+   "https://www.fordservicecontent.com/Ford_Content/catalog/motorcraft/OBD-Operations-Summary-Gasoline-2020-2023.pdf"
+  ],
+  "drive": "Usually drivable gently to a shop in the next few days. If it stalls, hesitates badly or blows black smoke, keep trips short and avoid highways.",
+  "test_first": "Look for intake leaks after the sensor and check the air filter, then clean and test the MAF before replacing it.",
+  "related": [
+   "P0101",
+   "P0171",
+   "P0174"
+  ],
+  "makes": [
+   "Ford",
+   "Lincoln",
+   "Mercury"
+  ],
+  "group": "ford"
+ },
+ {
+  "code": "P1116",
+  "title": "Engine Coolant Temperature (ECT) Sensor Out of Self-Test Range",
+  "plain": "On Ford, Lincoln and Mercury vehicles, the engine temperature reading was outside the expected range during the engine computer's self-test. Ford engine computers run a quick self-test when a technician starts one with a scan tool, with the key on and the engine off or running. Often the engine simply wasn't fully warmed up, but it can also point to a thermostat or sensor problem.",
+  "sys": "Cooling",
+  "sev": "soon",
+  "common": false,
+  "symptoms": [
+   "Check engine light on",
+   "Temperature gauge reads lower or higher than usual",
+   "Heater slow to warm up",
+   "Possible hard starting or poor fuel economy"
+  ],
+  "causes": [
+   {
+    "name": "Engine not fully warmed up when the self-test ran",
+    "how": "common"
+   },
+   {
+    "name": "Thermostat stuck open",
+    "how": "common"
+   },
+   {
+    "name": "Faulty coolant temperature sensor or connector",
+    "how": "common"
+   },
+   {
+    "name": "Low coolant level",
+    "how": "possible"
+   }
+  ],
+  "checks": [
+   "Check the coolant level when the engine is cold",
+   "Warm the engine fully and rerun the self-test",
+   "Compare the sensor reading with actual engine temperature"
+  ],
+  "fix": "Often a rerun of the self-test with a warm engine; otherwise a thermostat or sensor.",
+  "guide": "temperature-gauge-fluctuating",
+  "src": [
+   "https://www.aa1car.com/trouble-codes/ford_codes_p1000-p1299.htm"
+  ],
+  "test_first": "Check the coolant level and rerun the self-test with a fully warm engine before replacing the thermostat or sensor.",
+  "urgent_if": "If the temperature gauge climbs toward H, a red temperature light comes on or you see steam, pull over when it's safe and turn the engine off. Never open the radiator or coolant cap while the engine is hot; it can spray scalding coolant. If it overheated, have it towed.",
+  "urgent_group": "overheat-hot-cap",
+  "related": [
+   "P0116",
+   "P0117",
+   "P0118",
+   "P0128"
+  ],
+  "makes": [
+   "Ford",
+   "Lincoln",
+   "Mercury"
+  ],
+  "group": "ford"
+ },
+ {
+  "code": "P1120",
+  "title": "Throttle Position (TP) Sensor Out of Range Low",
+  "plain": "On Ford, Lincoln and Mercury vehicles, the throttle position sensor's signal is lower than normal. The engine computer uses it to know how far the gas pedal is pressed.",
+  "sys": "Fuel and air",
+  "sev": "soon",
+  "common": false,
+  "symptoms": [
+   "Check engine light on",
+   "Hesitation or stumble when accelerating",
+   "Rough or unsteady idle",
+   "Harsh or odd shifting on automatics"
+  ],
+  "causes": [
+   {
+    "name": "Worn or faulty throttle position sensor",
+    "how": "common"
+   },
+   {
+    "name": "Loose or corroded TP sensor connector",
+    "how": "common"
+   },
+   {
+    "name": "Damaged wiring to the sensor",
+    "how": "possible"
+   },
+   {
+    "name": "Throttle stop or sensor out of adjustment",
+    "how": "possible"
+   }
+  ],
+  "checks": [
+   "Check the TP sensor connector",
+   "Watch the TP reading on a scan tool while slowly opening the throttle; it should rise smoothly"
+  ],
+  "fix": "Usually a new throttle position sensor or a wiring or connector repair.",
+  "guide": "hesitation-when-accelerating",
+  "src": [
+   "https://www.aa1car.com/trouble-codes/ford_codes_p1000-p1299.htm"
+  ],
+  "drive": "Usually drivable gently to a shop in the next few days. If the engine stalls, surges or won't respond to the gas pedal, pull over when it's safe and have it towed.",
+  "related": [
+   "P0121",
+   "P0122",
+   "P0123"
+  ],
+  "makes": [
+   "Ford",
+   "Lincoln",
+   "Mercury"
+  ],
+  "group": "ford"
+ },
+ {
+  "code": "P1121",
+  "title": "Throttle Position (TP) Sensor Inconsistent With MAF Sensor",
+  "plain": "On Ford, Lincoln and Mercury vehicles, the throttle position reading and the air flow reading don't agree. For example, the throttle shows wide open but very little air is coming in, or the other way around.",
+  "sys": "Fuel and air",
+  "sev": "soon",
+  "common": true,
+  "symptoms": [
+   "Check engine light on",
+   "Hesitation or flat spot when accelerating",
+   "Rough idle or stalling",
+   "Shifting may feel off"
+  ],
+  "causes": [
+   {
+    "name": "Worn throttle position sensor",
+    "how": "common"
+   },
+   {
+    "name": "Dirty or failing mass air flow sensor",
+    "how": "common"
+   },
+   {
+    "name": "Air leak after the MAF sensor (loose duct or vacuum leak)",
+    "how": "common"
+   },
+   {
+    "name": "Loose or corroded sensor connectors",
+    "how": "possible"
+   }
+  ],
+  "checks": [
+   "Inspect the intake duct and clamps between the MAF and throttle body",
+   "Compare TP and MAF readings on a scan tool as the engine revs",
+   "Check both sensor connectors"
+  ],
+  "fix": "Often a new throttle position sensor, or cleaning or replacing the MAF; fix any air leak first.",
+  "guide": "hesitation-when-accelerating",
+  "src": [
+   "https://www.aa1car.com/trouble-codes/ford_codes_p1000-p1299.htm"
+  ],
+  "drive": "Usually drivable gently to a shop in the next few days. If it stalls or hesitates badly when pulling out, keep trips short and avoid highways.",
+  "test_first": "Check for intake air leaks and compare TP and MAF readings together on a scan tool before replacing either sensor.",
+  "related": [
+   "P0121",
+   "P0101"
+  ],
+  "makes": [
+   "Ford",
+   "Lincoln",
+   "Mercury"
+  ],
+  "group": "ford"
+ },
+ {
+  "code": "P1124",
+  "title": "Throttle Position (TP) Sensor Out of Self-Test Range",
+  "plain": "On Ford, Lincoln and Mercury vehicles, the throttle position reading wasn't where it should be during the engine computer's self-test. Ford engine computers run a quick self-test when a technician starts one with a scan tool, with the key on and the engine off or running. Pressing the gas pedal during the test can set it, as can a worn sensor or a throttle that doesn't close fully.",
+  "sys": "Fuel and air",
+  "sev": "check",
+  "common": false,
+  "symptoms": [
+   "Check engine light may be on",
+   "Idle may be high or unsteady",
+   "Often no change in how the car drives"
+  ],
+  "causes": [
+   {
+    "name": "Gas pedal touched during the self-test",
+    "how": "common"
+   },
+   {
+    "name": "Throttle plate not fully closing (carbon buildup or sticking linkage)",
+    "how": "common"
+   },
+   {
+    "name": "Worn or faulty throttle position sensor",
+    "how": "common"
+   },
+   {
+    "name": "Loose or corroded sensor connector",
+    "how": "possible"
+   }
+  ],
+  "checks": [
+   "Rerun the self-test without touching the pedal",
+   "Check that the throttle closes fully and moves freely",
+   "Watch the closed-throttle TP reading on a scan tool"
+  ],
+  "fix": "Often nothing more than rerunning the self-test; otherwise a throttle body cleaning or a new TP sensor.",
+  "guide": "check-engine-light-on",
+  "src": [
+   "https://www.aa1car.com/trouble-codes/ford_codes_p1000-p1299.htm",
+   "https://www.fordservicecontent.com/Ford_Content/catalog/motorcraft/OBD-Operations-Summary-Gasoline-2020-2023.pdf"
+  ],
+  "related": [
+   "P0121",
+   "P1120",
+   "P1121"
+  ],
+  "makes": [
+   "Ford",
+   "Lincoln",
+   "Mercury"
+  ],
+  "group": "ford"
+ },
+ {
+  "code": "P1130",
+  "title": "Lack of Upstream O2 Sensor Switch, Bank 1 - Adaptive Fuel at Limit",
+  "plain": "On Ford, Lincoln and Mercury vehicles, the front oxygen sensor on bank 1 has stopped switching between rich and lean, and the engine computer has reached the limit of how much it can correct the fuel mixture. Bank 1 is the side of the engine with cylinder 1.",
+  "sys": "Fuel and air",
+  "sev": "soon",
+  "common": false,
+  "symptoms": [
+   "Check engine light on",
+   "Rough idle or hesitation",
+   "Worse fuel economy",
+   "Possible misfires"
+  ],
+  "causes": [
+   {
+    "name": "Vacuum leak or air leak after the MAF sensor",
+    "how": "common"
+   },
+   {
+    "name": "Faulty or slow front oxygen sensor",
+    "how": "common"
+   },
+   {
+    "name": "Fuel pressure too low or too high",
+    "how": "possible"
+   },
+   {
+    "name": "Dirty mass air flow sensor",
+    "how": "possible"
+   },
+   {
+    "name": "Exhaust leak ahead of the oxygen sensor",
+    "how": "possible"
+   }
+  ],
+  "checks": [
+   "Look for other codes (lean, rich, misfire, MAF) that point to the cause",
+   "Smoke test the intake for vacuum leaks",
+   "Check fuel pressure and watch the front oxygen sensor switch on a scan tool"
+  ],
+  "fix": "Most often a vacuum leak repair or MAF cleaning; a new oxygen sensor only after the fuel mixture is confirmed correct.",
+  "guide": "rough-idle-shaking",
+  "src": [
+   "https://www.aa1car.com/trouble-codes/ford_codes_p1000-p1299.htm"
+  ],
+  "drive": "If it runs smoothly you can usually drive gently for a short time, but get it checked soon; a bad fuel mixture can cause misfires and harm the catalytic converter. If the check engine light is flashing, pull over when it's safe and turn the engine off.",
+  "test_first": "Check fuel trims, look for vacuum and exhaust leaks, and test fuel pressure and the MAF before replacing the oxygen sensor.",
+  "urgent_if": "If the check engine light is flashing or the engine is shaking hard, pull over when it's safe and turn the engine off. Don't keep driving; a heavy misfire can overheat and ruin the catalytic converter and leave you without power in traffic. Have it towed or checked right away.",
+  "urgent_group": "misfire-flashing-cel",
+  "related": [
+   "P0171",
+   "P0172",
+   "P0133",
+   "P1131",
+   "P1132"
+  ],
+  "makes": [
+   "Ford",
+   "Lincoln",
+   "Mercury"
+  ],
+  "group": "ford"
+ },
+ {
+  "code": "P1131",
+  "title": "Lack of Upstream O2 Sensor Switch, Bank 1 - Sensor Indicates Lean",
+  "plain": "On Ford, Lincoln and Mercury vehicles, the front oxygen sensor on bank 1 is stuck reading lean (too much air, not enough fuel) and isn't switching like it should. Bank 1 is the side of the engine with cylinder 1. Other carmakers use P1131 for different things.",
+  "sys": "Fuel and air",
+  "sev": "soon",
+  "common": true,
+  "symptoms": [
+   "Check engine light on",
+   "Rough idle or hesitation",
+   "Worse fuel economy",
+   "Possible misfires"
+  ],
+  "causes": [
+   {
+    "name": "Vacuum leak from a cracked hose or intake gasket",
+    "how": "common"
+   },
+   {
+    "name": "Dirty or faulty mass air flow sensor",
+    "how": "common"
+   },
+   {
+    "name": "Low fuel pressure from a weak pump or clogged filter",
+    "how": "possible"
+   },
+   {
+    "name": "Exhaust leak ahead of the front oxygen sensor",
+    "how": "possible"
+   },
+   {
+    "name": "Slow or failed front oxygen sensor",
+    "how": "possible"
+   }
+  ],
+  "checks": [
+   "Look for other codes (lean, rich, misfire, MAF) that point to the cause",
+   "Smoke test the intake for vacuum leaks",
+   "Check fuel pressure and watch the front oxygen sensor switch on a scan tool"
+  ],
+  "fix": "Most often a vacuum leak repair or MAF cleaning; a new oxygen sensor only after the fuel mixture is confirmed correct.",
+  "guide": "rough-idle-shaking",
+  "src": [
+   "https://www.aa1car.com/trouble-codes/ford_codes_p1000-p1299.htm"
+  ],
+  "drive": "If it runs smoothly you can usually drive gently for a short time, but get it checked soon; a bad fuel mixture can cause misfires and harm the catalytic converter. If the check engine light is flashing, pull over when it's safe and turn the engine off.",
+  "test_first": "Check fuel trims, look for vacuum and exhaust leaks, and test fuel pressure and the MAF before replacing the oxygen sensor.",
+  "urgent_if": "If the check engine light is flashing or the engine is shaking hard, pull over when it's safe and turn the engine off. Don't keep driving; a heavy misfire can overheat and ruin the catalytic converter and leave you without power in traffic. Have it towed or checked right away.",
+  "urgent_group": "misfire-flashing-cel",
+  "related": [
+   "P0171",
+   "P0174",
+   "P1151",
+   "P0101"
+  ],
+  "makes": [
+   "Ford",
+   "Lincoln",
+   "Mercury"
+  ],
+  "group": "ford"
+ },
+ {
+  "code": "P1132",
+  "title": "Lack of Upstream O2 Sensor Switch, Bank 1 - Sensor Indicates Rich",
+  "plain": "On Ford, Lincoln and Mercury vehicles, the front oxygen sensor on bank 1 is stuck reading rich (too much fuel) and isn't switching like it should. Bank 1 is the side of the engine with cylinder 1.",
+  "sys": "Fuel and air",
+  "sev": "soon",
+  "common": false,
+  "symptoms": [
+   "Check engine light on",
+   "Rough idle or hesitation",
+   "Worse fuel economy",
+   "Possible misfires"
+  ],
+  "causes": [
+   {
+    "name": "Leaking fuel injector or high fuel pressure",
+    "how": "common"
+   },
+   {
+    "name": "Dirty or faulty mass air flow sensor",
+    "how": "common"
+   },
+   {
+    "name": "Faulty front oxygen sensor",
+    "how": "possible"
+   },
+   {
+    "name": "Fuel-soaked EVAP canister or purge valve stuck open",
+    "how": "possible"
+   },
+   {
+    "name": "Engine coolant temperature sensor reading too cold",
+    "how": "possible"
+   }
+  ],
+  "checks": [
+   "Look for other codes (lean, rich, misfire, MAF) that point to the cause",
+   "Smoke test the intake for vacuum leaks",
+   "Check fuel pressure and watch the front oxygen sensor switch on a scan tool"
+  ],
+  "fix": "Most often a vacuum leak repair or MAF cleaning; a new oxygen sensor only after the fuel mixture is confirmed correct.",
+  "guide": "rough-idle-shaking",
+  "src": [
+   "https://www.aa1car.com/trouble-codes/ford_codes_p1000-p1299.htm"
+  ],
+  "drive": "If it runs smoothly you can usually drive gently for a short time, but get it checked soon; a bad fuel mixture can cause misfires and harm the catalytic converter. If the check engine light is flashing, pull over when it's safe and turn the engine off.",
+  "test_first": "Check fuel trims, look for vacuum and exhaust leaks, and test fuel pressure and the MAF before replacing the oxygen sensor.",
+  "urgent_if": "If the check engine light is flashing or the engine is shaking hard, pull over when it's safe and turn the engine off. Don't keep driving; a heavy misfire can overheat and ruin the catalytic converter and leave you without power in traffic. Have it towed or checked right away.",
+  "urgent_group": "misfire-flashing-cel",
+  "related": [
+   "P0172",
+   "P0175",
+   "P1152"
+  ],
+  "makes": [
+   "Ford",
+   "Lincoln",
+   "Mercury"
+  ],
+  "group": "ford"
+ },
+ {
+  "code": "P1150",
+  "title": "Lack of Upstream O2 Sensor Switch, Bank 2 - Adaptive Fuel at Limit",
+  "plain": "On Ford, Lincoln and Mercury V6 and V8 engines, the front oxygen sensor on bank 2 has stopped switching between rich and lean, and the engine computer has reached the limit of how much it can correct the fuel mixture. Bank 2 is the side of the engine without cylinder 1.",
+  "sys": "Fuel and air",
+  "sev": "soon",
+  "common": false,
+  "symptoms": [
+   "Check engine light on",
+   "Rough idle or hesitation",
+   "Worse fuel economy",
+   "Possible misfires"
+  ],
+  "causes": [
+   {
+    "name": "Vacuum leak or air leak after the MAF sensor",
+    "how": "common"
+   },
+   {
+    "name": "Faulty or slow front oxygen sensor",
+    "how": "common"
+   },
+   {
+    "name": "Fuel pressure too low or too high",
+    "how": "possible"
+   },
+   {
+    "name": "Dirty mass air flow sensor",
+    "how": "possible"
+   },
+   {
+    "name": "Exhaust leak ahead of the oxygen sensor",
+    "how": "possible"
+   }
+  ],
+  "checks": [
+   "Look for other codes (lean, rich, misfire, MAF) that point to the cause",
+   "Smoke test the intake for vacuum leaks",
+   "Check fuel pressure and watch the front oxygen sensor switch on a scan tool"
+  ],
+  "fix": "Most often a vacuum leak repair or MAF cleaning; a new oxygen sensor only after the fuel mixture is confirmed correct.",
+  "guide": "rough-idle-shaking",
+  "src": [
+   "https://www.aa1car.com/trouble-codes/ford_codes_p1000-p1299.htm"
+  ],
+  "drive": "If it runs smoothly you can usually drive gently for a short time, but get it checked soon; a bad fuel mixture can cause misfires and harm the catalytic converter. If the check engine light is flashing, pull over when it's safe and turn the engine off.",
+  "test_first": "Check fuel trims, look for vacuum and exhaust leaks, and test fuel pressure and the MAF before replacing the oxygen sensor.",
+  "urgent_if": "If the check engine light is flashing or the engine is shaking hard, pull over when it's safe and turn the engine off. Don't keep driving; a heavy misfire can overheat and ruin the catalytic converter and leave you without power in traffic. Have it towed or checked right away.",
+  "urgent_group": "misfire-flashing-cel",
+  "related": [
+   "P0174",
+   "P0175",
+   "P0153",
+   "P1151",
+   "P1152"
+  ],
+  "makes": [
+   "Ford",
+   "Lincoln",
+   "Mercury"
+  ],
+  "group": "ford"
+ },
+ {
+  "code": "P1151",
+  "title": "Lack of Upstream O2 Sensor Switch, Bank 2 - Sensor Indicates Lean",
+  "plain": "On Ford, Lincoln and Mercury V6 and V8 engines, the front oxygen sensor on bank 2 is stuck reading lean (too much air, not enough fuel) and isn't switching like it should. Bank 2 is the side of the engine without cylinder 1. If P1131 is also set, look for something both sides share, like a vacuum leak or the MAF sensor.",
+  "sys": "Fuel and air",
+  "sev": "soon",
+  "common": true,
+  "symptoms": [
+   "Check engine light on",
+   "Rough idle or hesitation",
+   "Worse fuel economy",
+   "Possible misfires"
+  ],
+  "causes": [
+   {
+    "name": "Vacuum leak from a cracked hose or intake gasket",
+    "how": "common"
+   },
+   {
+    "name": "Dirty or faulty mass air flow sensor",
+    "how": "common"
+   },
+   {
+    "name": "Low fuel pressure from a weak pump or clogged filter",
+    "how": "possible"
+   },
+   {
+    "name": "Exhaust leak ahead of the front oxygen sensor",
+    "how": "possible"
+   },
+   {
+    "name": "Slow or failed front oxygen sensor",
+    "how": "possible"
+   }
+  ],
+  "checks": [
+   "Look for other codes (lean, rich, misfire, MAF) that point to the cause",
+   "Smoke test the intake for vacuum leaks",
+   "Check fuel pressure and watch the front oxygen sensor switch on a scan tool"
+  ],
+  "fix": "Most often a vacuum leak repair or MAF cleaning; a new oxygen sensor only after the fuel mixture is confirmed correct.",
+  "guide": "rough-idle-shaking",
+  "src": [
+   "https://www.aa1car.com/trouble-codes/ford_codes_p1000-p1299.htm"
+  ],
+  "drive": "If it runs smoothly you can usually drive gently for a short time, but get it checked soon; a bad fuel mixture can cause misfires and harm the catalytic converter. If the check engine light is flashing, pull over when it's safe and turn the engine off.",
+  "test_first": "Check fuel trims, look for vacuum and exhaust leaks, and test fuel pressure and the MAF before replacing the oxygen sensor.",
+  "urgent_if": "If the check engine light is flashing or the engine is shaking hard, pull over when it's safe and turn the engine off. Don't keep driving; a heavy misfire can overheat and ruin the catalytic converter and leave you without power in traffic. Have it towed or checked right away.",
+  "urgent_group": "misfire-flashing-cel",
+  "related": [
+   "P0174",
+   "P0171",
+   "P1131",
+   "P0101"
+  ],
+  "makes": [
+   "Ford",
+   "Lincoln",
+   "Mercury"
+  ],
+  "group": "ford"
+ },
+ {
+  "code": "P1152",
+  "title": "Lack of Upstream O2 Sensor Switch, Bank 2 - Sensor Indicates Rich",
+  "plain": "On Ford, Lincoln and Mercury V6 and V8 engines, the front oxygen sensor on bank 2 is stuck reading rich (too much fuel) and isn't switching like it should. Bank 2 is the side of the engine without cylinder 1.",
+  "sys": "Fuel and air",
+  "sev": "soon",
+  "common": false,
+  "symptoms": [
+   "Check engine light on",
+   "Rough idle or hesitation",
+   "Worse fuel economy",
+   "Possible misfires"
+  ],
+  "causes": [
+   {
+    "name": "Leaking fuel injector or high fuel pressure",
+    "how": "common"
+   },
+   {
+    "name": "Dirty or faulty mass air flow sensor",
+    "how": "common"
+   },
+   {
+    "name": "Faulty front oxygen sensor",
+    "how": "possible"
+   },
+   {
+    "name": "Fuel-soaked EVAP canister or purge valve stuck open",
+    "how": "possible"
+   },
+   {
+    "name": "Engine coolant temperature sensor reading too cold",
+    "how": "possible"
+   }
+  ],
+  "checks": [
+   "Look for other codes (lean, rich, misfire, MAF) that point to the cause",
+   "Smoke test the intake for vacuum leaks",
+   "Check fuel pressure and watch the front oxygen sensor switch on a scan tool"
+  ],
+  "fix": "Most often a vacuum leak repair or MAF cleaning; a new oxygen sensor only after the fuel mixture is confirmed correct.",
+  "guide": "rough-idle-shaking",
+  "src": [
+   "https://www.aa1car.com/trouble-codes/ford_codes_p1000-p1299.htm"
+  ],
+  "drive": "If it runs smoothly you can usually drive gently for a short time, but get it checked soon; a bad fuel mixture can cause misfires and harm the catalytic converter. If the check engine light is flashing, pull over when it's safe and turn the engine off.",
+  "test_first": "Check fuel trims, look for vacuum and exhaust leaks, and test fuel pressure and the MAF before replacing the oxygen sensor.",
+  "urgent_if": "If the check engine light is flashing or the engine is shaking hard, pull over when it's safe and turn the engine off. Don't keep driving; a heavy misfire can overheat and ruin the catalytic converter and leave you without power in traffic. Have it towed or checked right away.",
+  "urgent_group": "misfire-flashing-cel",
+  "related": [
+   "P0175",
+   "P0172",
+   "P1132"
+  ],
+  "makes": [
+   "Ford",
+   "Lincoln",
+   "Mercury"
+  ],
+  "group": "ford"
+ },
+ {
+  "code": "P1233",
+  "title": "Fuel Pump Driver Module Offline",
+  "plain": "On Ford, Lincoln and Mercury vehicles that use a fuel pump driver module, the engine computer can't detect that module. The module powers the fuel pump, so the engine may not start or may stall.",
+  "sys": "Fuel and air",
+  "sev": "soon",
+  "common": true,
+  "symptoms": [
+   "Engine cranks but won't start",
+   "Stalling or cutting out while driving",
+   "Hesitation or loss of power under load",
+   "Check engine light on"
+  ],
+  "causes": [
+   {
+    "name": "Corroded or loose connector at the fuel pump driver module",
+    "how": "common"
+   },
+   {
+    "name": "Failed fuel pump driver module",
+    "how": "common"
+   },
+   {
+    "name": "Blown fuse, bad power feed or poor ground to the module",
+    "how": "common"
+   },
+   {
+    "name": "Damaged wiring between the module and the engine computer",
+    "how": "possible"
+   },
+   {
+    "name": "Failing fuel pump drawing too much current",
+    "how": "possible"
+   }
+  ],
+  "checks": [
+   "Check the fuses and relay for the fuel pump driver module",
+   "Inspect the module and its connector for corrosion (it's often mounted where road spray reaches it)",
+   "Check fuel pressure and the module's power, ground and control signal"
+  ],
+  "fix": "Often a new fuel pump driver module or a connector and wiring repair; test the pump itself before replacing it.",
+  "guide": "engine-stalls-while-driving",
+  "src": [
+   "https://www.aa1car.com/trouble-codes/ford_codes_p1000-p1299.htm",
+   "https://www.fordservicecontent.com/Ford_Content/catalog/motorcraft/OBD-Operations-Summary-Gasoline-2020-2023.pdf"
+  ],
+  "drive": "If it starts and runs normally, drive only as needed and get it checked soon. If it stalls, cuts out or won't start, don't keep trying to drive it; have it towed.",
+  "test_first": "Check fuses, power, ground and the module connector for corrosion, and measure fuel pressure, before replacing the module or the fuel pump.",
+  "urgent_if": "If the engine stalls or cuts out while you're driving, steering and braking will feel much heavier. Hold the wheel firmly, brake steadily, turn on your hazards and get to the side of the road. Don't restart it and drive on; have it towed. If the check engine light is flashing or the engine is shaking hard, pull over when it's safe and turn the engine off.",
+  "urgent_group": "stall-crank-cam",
+  "related": [
+   "P0230",
+   "P0231",
+   "P0087"
+  ],
+  "makes": [
+   "Ford",
+   "Lincoln",
+   "Mercury"
+  ],
+  "group": "ford"
+ },
+ {
+  "code": "P1235",
+  "title": "Fuel Pump Control Out of Range",
+  "plain": "On Ford, Lincoln and Mercury vehicles that use a fuel pump driver module, the signal between the engine computer and that module is out of range. The module powers the fuel pump, so fuel delivery can be affected.",
+  "sys": "Fuel and air",
+  "sev": "soon",
+  "common": false,
+  "symptoms": [
+   "Engine cranks but won't start",
+   "Stalling or cutting out while driving",
+   "Hesitation or loss of power under load",
+   "Check engine light on"
+  ],
+  "causes": [
+   {
+    "name": "Corroded or loose connector at the fuel pump driver module",
+    "how": "common"
+   },
+   {
+    "name": "Failed fuel pump driver module",
+    "how": "common"
+   },
+   {
+    "name": "Blown fuse, bad power feed or poor ground to the module",
+    "how": "common"
+   },
+   {
+    "name": "Damaged wiring between the module and the engine computer",
+    "how": "possible"
+   },
+   {
+    "name": "Failing fuel pump drawing too much current",
+    "how": "possible"
+   }
+  ],
+  "checks": [
+   "Check the fuses and relay for the fuel pump driver module",
+   "Inspect the module and its connector for corrosion (it's often mounted where road spray reaches it)",
+   "Check fuel pressure and the module's power, ground and control signal"
+  ],
+  "fix": "Often a new fuel pump driver module or a connector and wiring repair; test the pump itself before replacing it.",
+  "guide": "engine-stalls-while-driving",
+  "src": [
+   "https://www.aa1car.com/trouble-codes/ford_codes_p1000-p1299.htm",
+   "https://www.fordservicecontent.com/Ford_Content/catalog/motorcraft/OBD-Operations-Summary-Gasoline-2020-2023.pdf"
+  ],
+  "drive": "If it starts and runs normally, drive only as needed and get it checked soon. If it stalls, cuts out or won't start, don't keep trying to drive it; have it towed.",
+  "test_first": "Check fuses, power, ground and the module connector for corrosion, and measure fuel pressure, before replacing the module or the fuel pump.",
+  "urgent_if": "If the engine stalls or cuts out while you're driving, steering and braking will feel much heavier. Hold the wheel firmly, brake steadily, turn on your hazards and get to the side of the road. Don't restart it and drive on; have it towed. If the check engine light is flashing or the engine is shaking hard, pull over when it's safe and turn the engine off.",
+  "urgent_group": "stall-crank-cam",
+  "related": [
+   "P0230",
+   "P0231",
+   "P0087"
+  ],
+  "makes": [
+   "Ford",
+   "Lincoln",
+   "Mercury"
+  ],
+  "group": "ford"
+ },
+ {
+  "code": "P1260",
+  "title": "Theft Detected - Vehicle Immobilized",
+  "plain": "On Ford, Lincoln and Mercury vehicles, the anti-theft system (PATS) didn't recognize the key, so the engine computer is blocking the engine from starting or running. It is often a key or key-reader problem, not a real theft attempt.",
+  "sys": "Computer",
+  "sev": "soon",
+  "common": true,
+  "symptoms": [
+   "Engine won't start, or starts and dies within a couple of seconds",
+   "Theft or security light flashing quickly or staying on",
+   "Car starts fine with a different key, in some cases"
+  ],
+  "causes": [
+   {
+    "name": "Key not programmed to the car, or a damaged key chip",
+    "how": "common"
+   },
+   {
+    "name": "Another key or a remote-start fob on the key ring interfering",
+    "how": "common"
+   },
+   {
+    "name": "Faulty key reader ring around the ignition lock",
+    "how": "possible"
+   },
+   {
+    "name": "Loose connector or wiring at the key reader",
+    "how": "possible"
+   },
+   {
+    "name": "Engine computer or anti-theft module replaced without programming",
+    "how": "possible"
+   }
+  ],
+  "checks": [
+   "Try the spare key, and take other keys and fobs off the ring",
+   "Note what the theft light does when you turn the key",
+   "Have the anti-theft codes (B1600-series) read with a scan tool"
+  ],
+  "fix": "Often programming keys or replacing a key; otherwise the key reader ring or its wiring.",
+  "guide": "security-light-flashing-wont-start",
+  "src": [
+   "https://www.aa1car.com/trouble-codes/ford_codes_p1000-p1299.htm"
+  ],
+  "drive": "This code doesn't make the car unsafe to drive if it starts and keeps running, but it may not restart next time. If it won't stay running, it needs to be towed or have a locksmith or dealer come to it.",
+  "test_first": "Try the spare key and remove other keys from the ring, then read the anti-theft (PATS) codes before replacing the key reader or a computer.",
+  "related": [
+   "P0633",
+   "B1600",
+   "B1601",
+   "B1681"
+  ],
+  "makes": [
+   "Ford",
+   "Lincoln",
+   "Mercury"
+  ],
+  "group": "ford"
+ },
+ {
+  "code": "P1270",
+  "title": "Engine RPM or Vehicle Speed Limiter Reached",
+  "plain": "On Ford, Lincoln and Mercury vehicles, the engine computer cut fuel because the engine hit its top RPM or the car hit its top speed limit. It is usually a record that this happened, not a broken part.",
+  "sys": "Computer",
+  "sev": "check",
+  "common": false,
+  "symptoms": [
+   "Check engine light may be on",
+   "Engine briefly cut out or surged at high RPM or speed",
+   "No other symptoms in most cases"
+  ],
+  "causes": [
+   {
+    "name": "Engine revved hard in Neutral or Park",
+    "how": "common"
+   },
+   {
+    "name": "Wheels spun on ice, mud or sand",
+    "how": "common"
+   },
+   {
+    "name": "Car reached its programmed top speed",
+    "how": "common"
+   },
+   {
+    "name": "Wrong tire size or axle ratio programmed in the computer",
+    "how": "possible"
+   },
+   {
+    "name": "Slipping transmission letting the engine over-rev",
+    "how": "possible"
+   }
+  ],
+  "checks": [
+   "Ask whether the engine was revved hard or the wheels spun",
+   "Check for transmission codes or slipping",
+   "Check that tire size and axle ratio settings match the vehicle"
+  ],
+  "fix": "Often no repair: clear the code. If it comes back without a clear reason, check for transmission slipping or a wrong tire size setting.",
+  "guide": "check-engine-light-on",
+  "src": [
+   "https://www.aa1car.com/trouble-codes/ford_codes_p1000-p1299.htm"
+  ],
+  "related": [
+   "P0219",
+   "P1635"
+  ],
+  "makes": [
+   "Ford",
+   "Lincoln",
+   "Mercury"
+  ],
+  "group": "ford"
+ },
+ {
+  "code": "P1285",
+  "title": "Cylinder Head Over-Temperature Sensed",
+  "plain": "On Ford, Lincoln and Mercury vehicles, the cylinder head temperature sensor says the engine is hotter than is safe. Many of these engines measure heat at the cylinder head instead of in the coolant, so this is an overheating warning. Driving on can warp or crack major engine parts.",
+  "sys": "Cooling",
+  "sev": "stop",
+  "common": true,
+  "symptoms": [
+   "Temperature gauge high or an engine overheating message",
+   "Engine loses power, runs rough or won't hold highway speed",
+   "Air conditioning stops working",
+   "Steam or a sweet coolant smell from under the hood"
+  ],
+  "causes": [
+   {
+    "name": "Low coolant from a leak",
+    "how": "common"
+   },
+   {
+    "name": "Cooling fan not working",
+    "how": "common"
+   },
+   {
+    "name": "Thermostat stuck closed",
+    "how": "common"
+   },
+   {
+    "name": "Failing water pump",
+    "how": "possible"
+   },
+   {
+    "name": "Clogged radiator or blocked airflow",
+    "how": "possible"
+   },
+   {
+    "name": "Towing or hauling beyond the vehicle's limits in hot weather",
+    "how": "possible"
+   },
+   {
+    "name": "Faulty cylinder head temperature sensor or wiring",
+    "how": "possible"
+   }
+  ],
+  "checks": [
+   "Let the engine cool, then check the coolant level (never open a hot cap)",
+   "Make sure the cooling fans run when the engine is hot or the A/C is on",
+   "Have the cooling system pressure tested for leaks",
+   "Check the cylinder head temperature sensor reading against actual engine temperature"
+  ],
+  "fix": "Depends on the cause: most often a coolant leak repair, a thermostat, a cooling fan or a water pump. Stop driving until it's fixed.",
+  "guide": "engine-overheating",
+  "src": [
+   "https://www.aa1car.com/trouble-codes/ford_codes_p1000-p1299.htm",
+   "https://www.manualslib.com/manual/53071/Ford-2008-F-250.html?page=329"
+  ],
+  "drive": "No. Pull over safely and turn the engine off as soon as you can; driving while it overheats can warp the cylinder head or blow the head gasket. Let it cool before checking anything, and never open a hot coolant cap. Have it towed unless a shop confirms it's safe to move.",
+  "test_first": "Check the coolant level and look for leaks once cool, confirm the fans run, and compare the head temperature reading to actual temperature before replacing the sensor.",
+  "urgent_if": "If the temperature gauge climbs toward H, a red temperature light comes on or you see steam, pull over when it's safe and turn the engine off. Never open the radiator or coolant cap while the engine is hot; it can spray scalding coolant. If it overheated, have it towed.",
+  "urgent_group": "overheat-hot-cap",
+  "related": [
+   "P1299",
+   "P0217",
+   "P1288",
+   "P1289",
+   "P1290"
+  ],
+  "makes": [
+   "Ford",
+   "Lincoln",
+   "Mercury"
+  ],
+  "group": "ford"
+ },
+ {
+  "code": "P1299",
+  "title": "Cylinder Head Over-Temperature Protection Active",
+  "plain": "On Ford, Lincoln and Mercury vehicles (and some Mazda models with Ford engines), the engine got so hot that the computer went into a protection mode Ford calls fail-safe cooling. It cuts fuel to some cylinders so they pump air and cool the engine. Power drops, the engine runs rough and the A/C turns off. If you keep driving, the engine can shut off completely, which makes steering and braking much harder.",
+  "sys": "Cooling",
+  "sev": "stop",
+  "common": true,
+  "symptoms": [
+   "Temperature gauge high or an engine overheating message",
+   "Engine loses power, runs rough or won't hold highway speed",
+   "Air conditioning stops working",
+   "Steam or a sweet coolant smell from under the hood",
+   "Engine may shut off on its own if driving continues"
+  ],
+  "causes": [
+   {
+    "name": "Low coolant from a leak",
+    "how": "common"
+   },
+   {
+    "name": "Cooling fan not working",
+    "how": "common"
+   },
+   {
+    "name": "Thermostat stuck closed",
+    "how": "common"
+   },
+   {
+    "name": "Failing water pump",
+    "how": "possible"
+   },
+   {
+    "name": "Clogged radiator or blocked airflow",
+    "how": "possible"
+   },
+   {
+    "name": "Towing or hauling beyond the vehicle's limits in hot weather",
+    "how": "possible"
+   },
+   {
+    "name": "Faulty cylinder head temperature sensor or wiring",
+    "how": "possible"
+   }
+  ],
+  "checks": [
+   "Let the engine cool, then check the coolant level (never open a hot cap)",
+   "Make sure the cooling fans run when the engine is hot or the A/C is on",
+   "Have the cooling system pressure tested for leaks",
+   "Check the cylinder head temperature sensor reading against actual engine temperature"
+  ],
+  "fix": "Find and fix why it overheated: most often a coolant leak, a thermostat, a cooling fan or a water pump. Have the engine checked for heat damage before driving it normally again.",
+  "guide": "engine-overheating",
+  "src": [
+   "https://www.manualslib.com/manual/53071/Ford-2008-F-250.html?page=329",
+   "https://www.fordservicecontent.com/Ford_Content/catalog/motorcraft/OBD-Operations-Summary-Gasoline-2020-2023.pdf",
+   "https://www.aa1car.com/trouble-codes/ford_codes_p1000-p1299.htm",
+   "https://www.kbb.com/obd-ii/p1299/"
+  ],
+  "drive": "No. Pull off the road as soon as it's safe and turn the engine off; Ford's owner guides say to do this and to arrange service. If the engine keeps running hot it can shut off on its own, making steering and braking much harder. Let it cool, never open a hot coolant cap, and have it towed unless a shop confirms it's safe to move.",
+  "test_first": "Check the coolant level and look for leaks once cool, confirm the fans run, and pressure test the cooling system. Check for head gasket damage if it ran hot for long.",
+  "urgent_if": "If the temperature gauge climbs toward H, a red temperature light comes on or you see steam, pull over when it's safe and turn the engine off. Never open the radiator or coolant cap while the engine is hot; it can spray scalding coolant. If it overheated, have it towed.",
+  "urgent_group": "overheat-hot-cap",
+  "related": [
+   "P1285",
+   "P0217",
+   "P1288",
+   "P1289",
+   "P1290"
+  ],
+  "makes": [
+   "Ford",
+   "Lincoln",
+   "Mercury",
+   "Mazda"
+  ],
+  "group": "ford"
+ },
+ {
+  "code": "P1288",
+  "title": "Cylinder Head Temperature (CHT) Sensor Out of Self-Test Range",
+  "plain": "On Ford, Lincoln and Mercury vehicles, the cylinder head temperature reading was outside the expected range during the engine computer's self-test. Ford engine computers run a quick self-test when a technician starts one with a scan tool, with the key on and the engine off or running. Many of these engines use this sensor instead of a coolant sensor to run the temperature gauge, so the gauge may not be accurate.",
+  "sys": "Cooling",
+  "sev": "soon",
+  "common": false,
+  "symptoms": [
+   "Check engine light on",
+   "Temperature gauge reads wrong, stays at cold or jumps",
+   "Cooling fans may run all the time",
+   "Possible hard starting or rough running"
+  ],
+  "causes": [
+   {
+    "name": "Engine not fully warmed up, or running hot, when the self-test ran",
+    "how": "common"
+   },
+   {
+    "name": "Faulty cylinder head temperature sensor",
+    "how": "common"
+   },
+   {
+    "name": "Corroded connector at the sensor",
+    "how": "common"
+   },
+   {
+    "name": "Real overheating from low coolant or a cooling system fault",
+    "how": "possible"
+   }
+  ],
+  "checks": [
+   "Check the coolant level when cold and watch for real overheating signs",
+   "Inspect the sensor connector and wiring",
+   "Compare the sensor reading to actual engine temperature with a scan tool"
+  ],
+  "fix": "Usually a new cylinder head temperature sensor or a wiring repair, after confirming the engine isn't really overheating.",
+  "guide": "temperature-gauge-fluctuating",
+  "src": [
+   "https://www.aa1car.com/trouble-codes/ford_codes_p1000-p1299.htm",
+   "https://www.fordservicecontent.com/Ford_Content/catalog/motorcraft/OBD-Operations-Summary-Gasoline-2020-2023.pdf"
+  ],
+  "drive": "Until it's fixed, the temperature gauge may not warn you if the engine overheats. Keep trips short, watch for steam, a sweet coolant smell or loss of power, and get it checked in the next few days.",
+  "test_first": "Confirm the coolant level and that the engine isn't really overheating, then test the sensor and its wiring before replacing parts.",
+  "urgent_if": "If the temperature gauge climbs toward H, a red temperature light comes on or you see steam, pull over when it's safe and turn the engine off. Never open the radiator or coolant cap while the engine is hot; it can spray scalding coolant. If it overheated, have it towed.",
+  "urgent_group": "overheat-hot-cap",
+  "related": [
+   "P1285",
+   "P1299",
+   "P0117",
+   "P0118"
+  ],
+  "makes": [
+   "Ford",
+   "Lincoln",
+   "Mercury"
+  ],
+  "group": "ford"
+ },
+ {
+  "code": "P1289",
+  "title": "Cylinder Head Temperature (CHT) Sensor Circuit High Input",
+  "plain": "On Ford, Lincoln and Mercury vehicles, the cylinder head temperature sensor's signal voltage is too high, which usually means a broken wire or unplugged sensor. Many of these engines use this sensor to run the temperature gauge, so the gauge may not show overheating.",
+  "sys": "Cooling",
+  "sev": "soon",
+  "common": true,
+  "symptoms": [
+   "Check engine light on",
+   "Temperature gauge reads wrong, stays at cold or jumps",
+   "Cooling fans may run all the time",
+   "Possible hard starting or rough running"
+  ],
+  "causes": [
+   {
+    "name": "Unplugged connector or broken wire to the sensor",
+    "how": "common"
+   },
+   {
+    "name": "Faulty cylinder head temperature sensor",
+    "how": "common"
+   },
+   {
+    "name": "Corroded connector at the sensor",
+    "how": "common"
+   },
+   {
+    "name": "Real overheating from low coolant or a cooling system fault",
+    "how": "possible"
+   }
+  ],
+  "checks": [
+   "Check the coolant level when cold and watch for real overheating signs",
+   "Inspect the sensor connector and wiring",
+   "Compare the sensor reading to actual engine temperature with a scan tool"
+  ],
+  "fix": "Usually a new cylinder head temperature sensor or a wiring repair, after confirming the engine isn't really overheating.",
+  "guide": "temperature-gauge-fluctuating",
+  "src": [
+   "https://www.aa1car.com/trouble-codes/ford_codes_p1000-p1299.htm",
+   "https://www.fordservicecontent.com/Ford_Content/catalog/motorcraft/OBD-Operations-Summary-Gasoline-2020-2023.pdf"
+  ],
+  "drive": "Until it's fixed, the temperature gauge may not warn you if the engine overheats. Keep trips short, watch for steam, a sweet coolant smell or loss of power, and get it checked in the next few days.",
+  "test_first": "Confirm the coolant level and that the engine isn't really overheating, then test the sensor and its wiring before replacing parts.",
+  "urgent_if": "If the temperature gauge climbs toward H, a red temperature light comes on or you see steam, pull over when it's safe and turn the engine off. Never open the radiator or coolant cap while the engine is hot; it can spray scalding coolant. If it overheated, have it towed.",
+  "urgent_group": "overheat-hot-cap",
+  "related": [
+   "P1285",
+   "P1299",
+   "P0117",
+   "P0118"
+  ],
+  "makes": [
+   "Ford",
+   "Lincoln",
+   "Mercury"
+  ],
+  "group": "ford"
+ },
+ {
+  "code": "P1290",
+  "title": "Cylinder Head Temperature (CHT) Sensor Circuit Low Input",
+  "plain": "On Ford, Lincoln and Mercury vehicles, the cylinder head temperature sensor's signal voltage is too low. That can mean a shorted wire or sensor, or a truly overheating engine. Many of these engines use this sensor to run the temperature gauge.",
+  "sys": "Cooling",
+  "sev": "soon",
+  "common": false,
+  "symptoms": [
+   "Check engine light on",
+   "Temperature gauge reads wrong, stays at cold or jumps",
+   "Cooling fans may run all the time",
+   "Possible hard starting or rough running"
+  ],
+  "causes": [
+   {
+    "name": "Shorted sensor or wiring",
+    "how": "common"
+   },
+   {
+    "name": "Faulty cylinder head temperature sensor",
+    "how": "common"
+   },
+   {
+    "name": "Corroded connector at the sensor",
+    "how": "common"
+   },
+   {
+    "name": "Real overheating from low coolant or a cooling system fault",
+    "how": "possible"
+   }
+  ],
+  "checks": [
+   "Check the coolant level when cold and watch for real overheating signs",
+   "Inspect the sensor connector and wiring",
+   "Compare the sensor reading to actual engine temperature with a scan tool"
+  ],
+  "fix": "Usually a new cylinder head temperature sensor or a wiring repair, after confirming the engine isn't really overheating.",
+  "guide": "temperature-gauge-fluctuating",
+  "src": [
+   "https://www.aa1car.com/trouble-codes/ford_codes_p1000-p1299.htm",
+   "https://www.fordservicecontent.com/Ford_Content/catalog/motorcraft/OBD-Operations-Summary-Gasoline-2020-2023.pdf"
+  ],
+  "drive": "Until it's fixed, the temperature gauge may not warn you if the engine overheats. Keep trips short, watch for steam, a sweet coolant smell or loss of power, and get it checked in the next few days.",
+  "test_first": "Confirm the coolant level and that the engine isn't really overheating, then test the sensor and its wiring before replacing parts.",
+  "urgent_if": "If the temperature gauge climbs toward H, a red temperature light comes on or you see steam, pull over when it's safe and turn the engine off. Never open the radiator or coolant cap while the engine is hot; it can spray scalding coolant. If it overheated, have it towed.",
+  "urgent_group": "overheat-hot-cap",
+  "related": [
+   "P1285",
+   "P1299",
+   "P0117",
+   "P0118"
+  ],
+  "makes": [
+   "Ford",
+   "Lincoln",
+   "Mercury"
+  ],
+  "group": "ford"
+ },
+ {
+  "code": "P1336",
+  "title": "Crankshaft / Camshaft Sensor Range or Performance",
+  "plain": "On Ford, Lincoln and Mercury vehicles, the engine computer sees a noisy or mismatched signal between the crankshaft and camshaft sensors, so it can't keep the engine timing in step.",
+  "sys": "Engine",
+  "sev": "soon",
+  "common": false,
+  "symptoms": [
+   "Check engine light on",
+   "Hard starting or no start",
+   "Stalling or cutting out",
+   "Misfires or rough running"
+  ],
+  "causes": [
+   {
+    "name": "Damaged or loose wiring or connector at the crank or cam sensor",
+    "how": "common"
+   },
+   {
+    "name": "Faulty crankshaft or camshaft sensor",
+    "how": "common"
+   },
+   {
+    "name": "Damaged sensor tone ring or trigger wheel",
+    "how": "possible"
+   },
+   {
+    "name": "Stretched timing chain or jumped timing",
+    "how": "possible"
+   },
+   {
+    "name": "Electrical noise from a bad ground or aftermarket wiring",
+    "how": "possible"
+   }
+  ],
+  "checks": [
+   "Inspect crank and cam sensor wiring and connectors",
+   "Check for other crank, cam or misfire codes",
+   "Look at both sensor signals on a scope if the wiring is good"
+  ],
+  "fix": "Often a sensor or wiring repair; a timing chain or tone ring problem needs more work.",
+  "guide": "engine-stalls-while-driving",
+  "src": [
+   "https://www.aa1car.com/trouble-codes/ford_codes_p1300-p1499.htm",
+   "https://www.fordservicecontent.com/Ford_Content/catalog/motorcraft/OBD-Operations-Summary-Gasoline-2020-2023.pdf"
+  ],
+  "drive": "If it runs normally, drive gently and get it checked soon. If it stalls, cuts out or won't restart, don't keep driving it; have it towed.",
+  "test_first": "Check sensor wiring, connectors and grounds and look at the sensor signals before replacing a sensor; confirm timing if the signals look right.",
+  "urgent_if": "If the engine stalls or cuts out while you're driving, steering and braking will feel much heavier. Hold the wheel firmly, brake steadily, turn on your hazards and get to the side of the road. Don't restart it and drive on; have it towed. If the check engine light is flashing or the engine is shaking hard, pull over when it's safe and turn the engine off.",
+  "urgent_group": "stall-crank-cam",
+  "related": [
+   "P0335",
+   "P0340",
+   "P0016"
+  ],
+  "makes": [
+   "Ford",
+   "Lincoln",
+   "Mercury"
+  ],
+  "group": "ford"
+ },
+ {
+  "code": "P1380",
+  "title": "Variable Cam Timing Solenoid A Malfunction",
+  "plain": "On Ford, Lincoln and Mercury engines with variable cam timing, the engine computer found a fault in the solenoid that uses oil pressure to change cam timing. The engine may run rough or stall.",
+  "sys": "Engine",
+  "sev": "soon",
+  "common": false,
+  "symptoms": [
+   "Check engine light on",
+   "Rough idle or stalling",
+   "Less power",
+   "Possible rattle from the front of the engine"
+  ],
+  "causes": [
+   {
+    "name": "Low engine oil level or old, dirty oil",
+    "how": "common"
+   },
+   {
+    "name": "Sticking or failed variable cam timing (VCT) solenoid",
+    "how": "common"
+   },
+   {
+    "name": "Clogged screen or passage feeding oil to the cam timing system",
+    "how": "possible"
+   },
+   {
+    "name": "Worn cam timing unit (phaser) or stretched timing chain",
+    "how": "possible"
+   },
+   {
+    "name": "Wiring or connector problem at the solenoid",
+    "how": "possible"
+   }
+  ],
+  "checks": [
+   "Check the oil level and condition first",
+   "Check the VCT solenoid resistance and wiring",
+   "Watch commanded versus actual cam timing on a scan tool"
+  ],
+  "fix": "Often an oil change with the correct oil, or a new VCT solenoid; a worn phaser or timing chain is a bigger repair.",
+  "guide": "rough-idle-shaking",
+  "src": [
+   "https://www.aa1car.com/trouble-codes/ford_codes_p1300-p1499.htm"
+  ],
+  "drive": "Check the oil level now. If it runs smoothly, drive gently and get it checked soon. If the oil pressure light comes on, or the engine knocks, stalls or rattles loudly, pull over when it's safe and turn it off.",
+  "test_first": "Check oil level and condition, then test the solenoid and watch cam timing before replacing the solenoid or timing parts.",
+  "urgent_if": "If the red oil pressure light comes on or the gauge drops to zero, pull over as soon as it's safe and turn the engine off. Check the oil level, and don't drive it until real oil pressure has been tested.",
+  "related": [
+   "P0010",
+   "P0011",
+   "P0012",
+   "P0016"
+  ],
+  "makes": [
+   "Ford",
+   "Lincoln",
+   "Mercury"
+  ],
+  "group": "ford"
+ },
+ {
+  "code": "P1381",
+  "title": "Variable Cam Timing Over-Advanced, Bank 1",
+  "plain": "On Ford, Lincoln and Mercury engines with variable cam timing, the camshaft on bank 1 is more advanced than the engine computer asked for. The system runs on engine oil, so oil level and condition matter a lot.",
+  "sys": "Engine",
+  "sev": "soon",
+  "common": false,
+  "symptoms": [
+   "Check engine light on",
+   "Rough idle or stalling",
+   "Less power",
+   "Possible rattle from the front of the engine"
+  ],
+  "causes": [
+   {
+    "name": "Low engine oil level or old, dirty oil",
+    "how": "common"
+   },
+   {
+    "name": "Sticking or failed variable cam timing (VCT) solenoid",
+    "how": "common"
+   },
+   {
+    "name": "Clogged screen or passage feeding oil to the cam timing system",
+    "how": "possible"
+   },
+   {
+    "name": "Worn cam timing unit (phaser) or stretched timing chain",
+    "how": "possible"
+   },
+   {
+    "name": "Wiring or connector problem at the solenoid",
+    "how": "possible"
+   }
+  ],
+  "checks": [
+   "Check the oil level and condition first",
+   "Check the VCT solenoid resistance and wiring",
+   "Watch commanded versus actual cam timing on a scan tool"
+  ],
+  "fix": "Often an oil change with the correct oil, or a new VCT solenoid; a worn phaser or timing chain is a bigger repair.",
+  "guide": "rough-idle-shaking",
+  "src": [
+   "https://www.aa1car.com/trouble-codes/ford_codes_p1300-p1499.htm"
+  ],
+  "drive": "Check the oil level now. If it runs smoothly, drive gently and get it checked soon. If the oil pressure light comes on, or the engine knocks, stalls or rattles loudly, pull over when it's safe and turn it off.",
+  "test_first": "Check oil level and condition, then test the solenoid and watch cam timing before replacing the solenoid or timing parts.",
+  "urgent_if": "If the red oil pressure light comes on or the gauge drops to zero, pull over as soon as it's safe and turn the engine off. Check the oil level, and don't drive it until real oil pressure has been tested.",
+  "related": [
+   "P0010",
+   "P0011",
+   "P0012",
+   "P0016"
+  ],
+  "makes": [
+   "Ford",
+   "Lincoln",
+   "Mercury"
+  ],
+  "group": "ford"
+ },
+ {
+  "code": "P1383",
+  "title": "Variable Cam Timing Over-Retarded, Bank 1",
+  "plain": "On Ford, Lincoln and Mercury engines with variable cam timing, the camshaft on bank 1 is more retarded than the engine computer asked for. The system runs on engine oil, so oil level and condition matter a lot.",
+  "sys": "Engine",
+  "sev": "soon",
+  "common": false,
+  "symptoms": [
+   "Check engine light on",
+   "Rough idle or stalling",
+   "Less power",
+   "Possible rattle from the front of the engine"
+  ],
+  "causes": [
+   {
+    "name": "Low engine oil level or old, dirty oil",
+    "how": "common"
+   },
+   {
+    "name": "Sticking or failed variable cam timing (VCT) solenoid",
+    "how": "common"
+   },
+   {
+    "name": "Clogged screen or passage feeding oil to the cam timing system",
+    "how": "possible"
+   },
+   {
+    "name": "Worn cam timing unit (phaser) or stretched timing chain",
+    "how": "possible"
+   },
+   {
+    "name": "Wiring or connector problem at the solenoid",
+    "how": "possible"
+   }
+  ],
+  "checks": [
+   "Check the oil level and condition first",
+   "Check the VCT solenoid resistance and wiring",
+   "Watch commanded versus actual cam timing on a scan tool"
+  ],
+  "fix": "Often an oil change with the correct oil, or a new VCT solenoid; a worn phaser or timing chain is a bigger repair.",
+  "guide": "rough-idle-shaking",
+  "src": [
+   "https://www.aa1car.com/trouble-codes/ford_codes_p1300-p1499.htm"
+  ],
+  "drive": "Check the oil level now. If it runs smoothly, drive gently and get it checked soon. If the oil pressure light comes on, or the engine knocks, stalls or rattles loudly, pull over when it's safe and turn it off.",
+  "test_first": "Check oil level and condition, then test the solenoid and watch cam timing before replacing the solenoid or timing parts.",
+  "urgent_if": "If the red oil pressure light comes on or the gauge drops to zero, pull over as soon as it's safe and turn the engine off. Check the oil level, and don't drive it until real oil pressure has been tested.",
+  "related": [
+   "P0010",
+   "P0011",
+   "P0012",
+   "P0016"
+  ],
+  "makes": [
+   "Ford",
+   "Lincoln",
+   "Mercury"
+  ],
+  "group": "ford"
+ },
+ {
+  "code": "P1397",
+  "title": "System Voltage Out of Self-Test Range",
+  "plain": "On Ford, Lincoln and Mercury vehicles, the battery voltage the engine computer saw during its self-test was too high or too low. Ford engine computers run a quick self-test when a technician starts one with a scan tool, with the key on and the engine off or running. It often points to a weak battery or a charging problem.",
+  "sys": "Electrical",
+  "sev": "soon",
+  "common": false,
+  "symptoms": [
+   "Check engine light may be on",
+   "Slow cranking or hard starting",
+   "Dim or flickering lights",
+   "Battery light may come on"
+  ],
+  "causes": [
+   {
+    "name": "Weak or discharged battery",
+    "how": "common"
+   },
+   {
+    "name": "Loose or corroded battery cables",
+    "how": "common"
+   },
+   {
+    "name": "Alternator not charging correctly",
+    "how": "common"
+   },
+   {
+    "name": "Battery charger connected during the test",
+    "how": "possible"
+   }
+  ],
+  "checks": [
+   "Test the battery and clean the terminals",
+   "Check charging voltage with the engine running",
+   "Rerun the self-test with a healthy battery and no charger connected"
+  ],
+  "fix": "Usually a battery, cable or alternator repair.",
+  "guide": "battery-light-on",
+  "src": [
+   "https://www.aa1car.com/trouble-codes/ford_codes_p1300-p1499.htm"
+  ],
+  "drive": "It usually drives normally, but a charging problem can leave you stranded. If the battery light comes on or the lights dim while driving, head straight to a safe place or a shop.",
+  "related": [
+   "P0562",
+   "P0563",
+   "P1633"
+  ],
+  "makes": [
+   "Ford",
+   "Lincoln",
+   "Mercury"
+  ],
+  "group": "ford"
+ },
+ {
+  "code": "P1633",
+  "title": "Keep Alive Memory (KAM) Voltage Too Low",
+  "plain": "On Ford, Lincoln and Mercury vehicles, the constant power feed that keeps the engine computer's learned settings alive dropped too low. This happens when the battery goes flat or is disconnected, or when that power feed has a problem.",
+  "sys": "Computer",
+  "sev": "check",
+  "common": false,
+  "symptoms": [
+   "Check engine light may be on",
+   "Rough idle or odd shifting right after the battery was disconnected",
+   "Readiness monitors reset (car may not pass an emissions test right away)"
+  ],
+  "causes": [
+   {
+    "name": "Battery recently disconnected, replaced or run flat",
+    "how": "common"
+   },
+   {
+    "name": "Loose or corroded battery terminals",
+    "how": "common"
+   },
+   {
+    "name": "Blown fuse or bad wire in the engine computer's constant power feed",
+    "how": "possible"
+   },
+   {
+    "name": "Engine computer fault (rare)",
+    "how": "possible"
+   }
+  ],
+  "checks": [
+   "Ask whether the battery was disconnected or went flat",
+   "Test the battery and clean the terminals",
+   "Check the fuse and wiring for the engine computer's constant power feed"
+  ],
+  "fix": "Often no repair beyond fixing the battery; otherwise the fuse or wiring that feeds the engine computer.",
+  "guide": "check-engine-light-on",
+  "src": [
+   "https://www.aa1car.com/trouble-codes/ford_codes_p1500-p1699.htm"
+  ],
+  "related": [
+   "P1000",
+   "P1605",
+   "P0560"
+  ],
+  "makes": [
+   "Ford",
+   "Lincoln",
+   "Mercury"
+  ],
+  "group": "ford"
+ },
+ {
+  "code": "P1794",
+  "title": "Battery Voltage Circuit Malfunction",
+  "plain": "On Ford, Lincoln and Mercury vehicles, the engine computer sees a problem with the battery voltage signal it receives. It may come from a weak battery, a loose connection or the computer's power feed.",
+  "sys": "Electrical",
+  "sev": "soon",
+  "common": false,
+  "symptoms": [
+   "Check engine light on",
+   "Usually no change in how the car drives",
+   "Possible hard starting"
+  ],
+  "causes": [
+   {
+    "name": "Weak battery or corroded terminals",
+    "how": "common"
+   },
+   {
+    "name": "Loose or corroded power feed or ground to the engine computer",
+    "how": "common"
+   },
+   {
+    "name": "Charging system problem",
+    "how": "possible"
+   },
+   {
+    "name": "Engine computer software issue covered by a bulletin on some models",
+    "how": "possible"
+   }
+  ],
+  "checks": [
+   "Test the battery and charging system",
+   "Check the engine computer's power and ground connections",
+   "Ask a dealer about bulletins for your model"
+  ],
+  "fix": "Often a battery, terminal or wiring repair; some models need a computer update.",
+  "guide": "check-engine-light-on",
+  "src": [
+   "https://www.aa1car.com/trouble-codes/ford_codes_p1700-p1999.htm"
+  ],
+  "related": [
+   "P0560",
+   "P0562",
+   "P1397"
+  ],
+  "makes": [
+   "Ford",
+   "Lincoln",
+   "Mercury"
+  ],
+  "group": "ford"
+ },
+ {
+  "code": "P1400",
+  "title": "DPFE Sensor Circuit Low Input",
+  "plain": "On Ford, Lincoln and Mercury vehicles, the DPFE sensor's signal voltage is lower than normal. Many Ford engines use a DPFE (differential pressure feedback EGR) sensor, with two small hoses, to measure how much exhaust flows back into the engine through the EGR system. ",
+  "sys": "Emissions",
+  "sev": "check",
+  "common": false,
+  "symptoms": [
+   "Check engine light on",
+   "Pinging or knocking when accelerating, in some cases",
+   "Rough idle or stalling if the EGR valve sticks open",
+   "May fail an emissions test"
+  ],
+  "causes": [
+   {
+    "name": "Failed DPFE sensor",
+    "how": "common"
+   },
+   {
+    "name": "Unplugged or corroded DPFE connector",
+    "how": "common"
+   },
+   {
+    "name": "Shorted or broken wiring to the sensor",
+    "how": "possible"
+   }
+  ],
+  "checks": [
+   "Inspect the DPFE connector and wiring",
+   "Check the sensor's reference voltage and signal with the engine off and running"
+  ],
+  "fix": "Usually a new DPFE sensor or a connector repair.",
+  "guide": "check-engine-light-on",
+  "src": [
+   "https://www.aa1car.com/trouble-codes/ford_codes_p1300-p1499.htm"
+  ],
+  "drive": "It usually doesn't change how the car drives, so book a repair. If you hear pinging or knocking when accelerating or climbing hills, go easy on the gas and get it checked sooner. If the engine stalls or idles very rough, keep trips short.",
+  "test_first": "Inspect the DPFE sensor hoses and connector first, then test the sensor and EGR valve before replacing parts.",
+  "related": [
+   "P0400",
+   "P0401",
+   "P0402",
+   "P1401",
+   "P1405",
+   "P1406"
+  ],
+  "makes": [
+   "Ford",
+   "Lincoln",
+   "Mercury"
+  ],
+  "group": "ford"
+ },
+ {
+  "code": "P1401",
+  "title": "DPFE Sensor Circuit High Input",
+  "plain": "On Ford, Lincoln and Mercury vehicles, the DPFE sensor's signal voltage is higher than normal. Many Ford engines use a DPFE (differential pressure feedback EGR) sensor, with two small hoses, to measure how much exhaust flows back into the engine through the EGR system. ",
+  "sys": "Emissions",
+  "sev": "check",
+  "common": true,
+  "symptoms": [
+   "Check engine light on",
+   "Pinging or knocking when accelerating, in some cases",
+   "Rough idle or stalling if the EGR valve sticks open",
+   "May fail an emissions test"
+  ],
+  "causes": [
+   {
+    "name": "Failed DPFE sensor",
+    "how": "common"
+   },
+   {
+    "name": "DPFE hoses swapped, cracked or off",
+    "how": "common"
+   },
+   {
+    "name": "Wiring or connector problem",
+    "how": "possible"
+   },
+   {
+    "name": "EGR valve stuck open",
+    "how": "possible"
+   }
+  ],
+  "checks": [
+   "Check that both DPFE hoses are on the right ports and not cracked",
+   "Inspect the connector and wiring",
+   "Check the sensor's voltage at idle with the EGR valve closed"
+  ],
+  "fix": "Often a new DPFE sensor and hoses; sometimes an EGR valve.",
+  "guide": "check-engine-light-on",
+  "src": [
+   "https://www.aa1car.com/trouble-codes/ford_codes_p1300-p1499.htm"
+  ],
+  "drive": "It usually doesn't change how the car drives, so book a repair. If you hear pinging or knocking when accelerating or climbing hills, go easy on the gas and get it checked sooner. If the engine stalls or idles very rough, keep trips short.",
+  "test_first": "Inspect the DPFE sensor hoses and connector first, then test the sensor and EGR valve before replacing parts.",
+  "related": [
+   "P0400",
+   "P0401",
+   "P0402",
+   "P1400",
+   "P1405",
+   "P1406"
+  ],
+  "makes": [
+   "Ford",
+   "Lincoln",
+   "Mercury"
+  ],
+  "group": "ford"
+ },
+ {
+  "code": "P1405",
+  "title": "DPFE Sensor Upstream Hose Off or Plugged",
+  "plain": "On Ford, Lincoln and Mercury vehicles, the engine computer thinks the DPFE sensor's upstream (exhaust-side) hose is off, cracked or blocked. Many Ford engines use a DPFE (differential pressure feedback EGR) sensor, with two small hoses, to measure how much exhaust flows back into the engine through the EGR system. ",
+  "sys": "Emissions",
+  "sev": "check",
+  "common": false,
+  "symptoms": [
+   "Check engine light on",
+   "Pinging or knocking when accelerating, in some cases",
+   "Rough idle or stalling if the EGR valve sticks open",
+   "May fail an emissions test"
+  ],
+  "causes": [
+   {
+    "name": "Cracked, melted or disconnected upstream DPFE hose",
+    "how": "common"
+   },
+   {
+    "name": "Hose or tube port plugged with carbon",
+    "how": "common"
+   },
+   {
+    "name": "Hoses installed on the wrong ports",
+    "how": "common"
+   },
+   {
+    "name": "Failed DPFE sensor",
+    "how": "possible"
+   }
+  ],
+  "checks": [
+   "Inspect the upstream hose for cracks and a tight fit",
+   "Check the metal tube port for carbon blockage",
+   "Confirm the hoses go to the correct sensor ports"
+  ],
+  "fix": "Usually new DPFE hoses or clearing a plugged port; sometimes a new DPFE sensor.",
+  "guide": "check-engine-light-on",
+  "src": [
+   "https://www.aa1car.com/trouble-codes/ford_codes_p1300-p1499.htm"
+  ],
+  "drive": "It usually doesn't change how the car drives, so book a repair. If you hear pinging or knocking when accelerating or climbing hills, go easy on the gas and get it checked sooner. If the engine stalls or idles very rough, keep trips short.",
+  "test_first": "Inspect the DPFE sensor hoses and connector first, then test the sensor and EGR valve before replacing parts.",
+  "related": [
+   "P0400",
+   "P0401",
+   "P0402",
+   "P1400",
+   "P1401",
+   "P1406"
+  ],
+  "makes": [
+   "Ford",
+   "Lincoln",
+   "Mercury"
+  ],
+  "group": "ford"
+ },
+ {
+  "code": "P1406",
+  "title": "DPFE Sensor Downstream Hose Off or Plugged",
+  "plain": "On Ford, Lincoln and Mercury vehicles, the engine computer thinks the DPFE sensor's downstream hose is off, cracked or blocked. Many Ford engines use a DPFE (differential pressure feedback EGR) sensor, with two small hoses, to measure how much exhaust flows back into the engine through the EGR system. ",
+  "sys": "Emissions",
+  "sev": "check",
+  "common": true,
+  "symptoms": [
+   "Check engine light on",
+   "Pinging or knocking when accelerating, in some cases",
+   "Rough idle or stalling if the EGR valve sticks open",
+   "May fail an emissions test"
+  ],
+  "causes": [
+   {
+    "name": "Cracked, melted or disconnected downstream DPFE hose",
+    "how": "common"
+   },
+   {
+    "name": "Hose or tube port plugged with carbon",
+    "how": "common"
+   },
+   {
+    "name": "Hoses installed on the wrong ports",
+    "how": "common"
+   },
+   {
+    "name": "Failed DPFE sensor",
+    "how": "possible"
+   },
+   {
+    "name": "EGR valve stuck or leaking",
+    "how": "possible"
+   }
+  ],
+  "checks": [
+   "Inspect the downstream hose for cracks and a tight fit",
+   "Check the metal tube port for carbon blockage",
+   "Confirm the hoses go to the correct sensor ports"
+  ],
+  "fix": "Usually new DPFE hoses or clearing a plugged port; sometimes a new DPFE sensor.",
+  "guide": "check-engine-light-on",
+  "src": [
+   "https://www.aa1car.com/trouble-codes/ford_codes_p1300-p1499.htm",
+   "https://www.kbb.com/obd-ii/p1406/"
+  ],
+  "drive": "It usually doesn't change how the car drives, so book a repair. If you hear pinging or knocking when accelerating or climbing hills, go easy on the gas and get it checked sooner. If the engine stalls or idles very rough, keep trips short.",
+  "test_first": "Inspect the DPFE sensor hoses and connector first, then test the sensor and EGR valve before replacing parts.",
+  "related": [
+   "P0400",
+   "P0401",
+   "P0402",
+   "P1400",
+   "P1401",
+   "P1405"
+  ],
+  "makes": [
+   "Ford",
+   "Lincoln",
+   "Mercury"
+  ],
+  "group": "ford"
+ },
+ {
+  "code": "P1408",
+  "title": "EGR Flow Out of Self-Test Range",
+  "plain": "On Ford, Lincoln and Mercury vehicles, EGR flow was not what the engine computer expected during its self-test. Ford engine computers run a quick self-test when a technician starts one with a scan tool, with the key on and the engine off or running. Many Ford engines use a DPFE (differential pressure feedback EGR) sensor, with two small hoses, to measure how much exhaust flows back into the engine through the EGR system. ",
+  "sys": "Emissions",
+  "sev": "check",
+  "common": false,
+  "symptoms": [
+   "Check engine light on",
+   "Pinging or knocking when accelerating, in some cases",
+   "Rough idle or stalling if the EGR valve sticks open",
+   "May fail an emissions test"
+  ],
+  "causes": [
+   {
+    "name": "EGR passages or tube clogged with carbon",
+    "how": "common"
+   },
+   {
+    "name": "Sticking or failed EGR valve",
+    "how": "common"
+   },
+   {
+    "name": "Leaking vacuum hose to the EGR valve, or faulty EGR vacuum regulator (EVR)",
+    "how": "common"
+   },
+   {
+    "name": "Failed DPFE sensor or cracked DPFE hoses",
+    "how": "possible"
+   }
+  ],
+  "checks": [
+   "Check vacuum hoses to the EGR valve and EVR solenoid",
+   "Check that the EGR valve opens and closes",
+   "Inspect the EGR tube and passages for carbon"
+  ],
+  "fix": "Often cleaning carbon from the EGR passages, or a new EGR valve, EVR solenoid or DPFE sensor.",
+  "guide": "check-engine-light-on",
+  "src": [
+   "https://www.aa1car.com/trouble-codes/ford_codes_p1300-p1499.htm"
+  ],
+  "drive": "It usually doesn't change how the car drives, so book a repair. If you hear pinging or knocking when accelerating or climbing hills, go easy on the gas and get it checked sooner. If the engine stalls or idles very rough, keep trips short.",
+  "test_first": "Inspect the DPFE sensor hoses and connector first, then test the sensor and EGR valve before replacing parts.",
+  "related": [
+   "P0400",
+   "P0401",
+   "P0402",
+   "P1400",
+   "P1401",
+   "P1405",
+   "P1406"
+  ],
+  "makes": [
+   "Ford",
+   "Lincoln",
+   "Mercury"
+  ],
+  "group": "ford"
+ },
+ {
+  "code": "P1409",
+  "title": "EGR Vacuum Regulator (EVR) Control Circuit Malfunction",
+  "plain": "On Ford, Lincoln and Mercury vehicles, the engine computer found an electrical fault in the EVR solenoid circuit. The EVR controls the vacuum that opens the EGR valve.",
+  "sys": "Emissions",
+  "sev": "check",
+  "common": false,
+  "symptoms": [
+   "Check engine light on",
+   "Pinging or knocking when accelerating, in some cases",
+   "Rough idle or stalling if the EGR valve sticks open",
+   "May fail an emissions test"
+  ],
+  "causes": [
+   {
+    "name": "Failed EVR solenoid",
+    "how": "common"
+   },
+   {
+    "name": "Corroded or loose EVR connector",
+    "how": "common"
+   },
+   {
+    "name": "Broken or shorted wiring",
+    "how": "possible"
+   }
+  ],
+  "checks": [
+   "Inspect the EVR connector and wiring",
+   "Measure the solenoid's resistance and check for power"
+  ],
+  "fix": "Usually a new EVR solenoid or a wiring repair.",
+  "guide": "check-engine-light-on",
+  "src": [
+   "https://www.aa1car.com/trouble-codes/ford_codes_p1300-p1499.htm"
+  ],
+  "drive": "It usually doesn't change how the car drives, so book a repair. If you hear pinging or knocking when accelerating or climbing hills, go easy on the gas and get it checked sooner. If the engine stalls or idles very rough, keep trips short.",
+  "test_first": "Inspect the DPFE sensor hoses and connector first, then test the sensor and EGR valve before replacing parts.",
+  "related": [
+   "P0400",
+   "P0401",
+   "P0402",
+   "P1400",
+   "P1401",
+   "P1405",
+   "P1406"
+  ],
+  "makes": [
+   "Ford",
+   "Lincoln",
+   "Mercury"
+  ],
+  "group": "ford"
+ },
+ {
+  "code": "P1443",
+  "title": "EVAP Control System Purge Control Valve Malfunction",
+  "plain": "On Ford, Lincoln and Mercury vehicles, the engine computer isn't seeing the vapor flow it expects through the EVAP purge system. That system stores fuel vapors from the tank and burns them in the engine.",
+  "sys": "Emissions",
+  "sev": "check",
+  "common": false,
+  "symptoms": [
+   "Check engine light on",
+   "Rough idle if the purge valve sticks open",
+   "Hard starting right after refueling, in some cases",
+   "May fail an emissions test"
+  ],
+  "causes": [
+   {
+    "name": "Faulty purge valve or purge solenoid",
+    "how": "common"
+   },
+   {
+    "name": "Cracked, disconnected or collapsed vacuum hose",
+    "how": "common"
+   },
+   {
+    "name": "Faulty purge flow sensor on models that have one",
+    "how": "possible"
+   },
+   {
+    "name": "Damaged wiring or connector",
+    "how": "possible"
+   },
+   {
+    "name": "Clogged charcoal canister",
+    "how": "possible"
+   }
+  ],
+  "checks": [
+   "Inspect the EVAP hoses at the engine and near the canister",
+   "Test the purge valve for opening and sealing",
+   "Check the wiring and connector at the valve"
+  ],
+  "fix": "Usually a new purge valve or a cracked hose.",
+  "guide": "check-engine-light-on",
+  "src": [
+   "https://www.aa1car.com/trouble-codes/ford_codes_p1300-p1499.htm",
+   "https://www.kbb.com/obd-ii/p1443/"
+  ],
+  "drive": "It usually doesn't change how the car drives. Check that the gas cap is on and clicks tight, then book a check. It may need fixing to pass an emissions test.",
+  "test_first": "Inspect the EVAP hoses, then test the purge valve and its wiring before replacing the canister.",
+  "urgent_if": "If you smell strong raw fuel or see fuel dripping, don't drive it: turn the engine off, keep sparks away and move away from the car. Have it towed.",
+  "urgent_group": "evap-fuel-smell",
+  "related": [
+   "P0443",
+   "P0441",
+   "P0455",
+   "P1450"
+  ],
+  "makes": [
+   "Ford",
+   "Lincoln",
+   "Mercury"
+  ],
+  "group": "ford"
+ },
+ {
+  "code": "P1450",
+  "title": "Unable to Bleed Up Fuel Tank Vacuum",
+  "plain": "On Ford, Lincoln and Mercury vehicles, the EVAP system pulled too much vacuum on the fuel tank during its self-check, and it didn't release. That usually means the vent side of the system is blocked. On newer Fords this fault is reported as P0496 instead.",
+  "sys": "Emissions",
+  "sev": "check",
+  "common": true,
+  "symptoms": [
+   "Check engine light on",
+   "Hard to fill the tank or the pump keeps clicking off, in some cases",
+   "A whoosh of air when you open the gas cap",
+   "Usually no change in how the car drives"
+  ],
+  "causes": [
+   {
+    "name": "Blocked or stuck-closed canister vent valve",
+    "how": "common"
+   },
+   {
+    "name": "Clogged vent filter or vent hose (dirt, spider webs, mud)",
+    "how": "common"
+   },
+   {
+    "name": "Kinked or collapsed hose between the tank and the canister",
+    "how": "common"
+   },
+   {
+    "name": "Charcoal canister damaged or fuel-soaked from overfilling",
+    "how": "possible"
+   },
+   {
+    "name": "Faulty fuel tank pressure sensor",
+    "how": "possible"
+   },
+   {
+    "name": "Purge valve stuck open",
+    "how": "possible"
+   }
+  ],
+  "checks": [
+   "Check the canister vent valve and its filter and hose for blockage",
+   "Inspect hoses between the tank and canister for kinks",
+   "Watch fuel tank pressure on a scan tool while commanding the vent and purge valves"
+  ],
+  "fix": "Often a new canister vent valve or clearing a blocked vent hose or filter; sometimes the canister.",
+  "guide": "check-engine-light-on",
+  "src": [
+   "https://www.fordservicecontent.com/Ford_Content/catalog/motorcraft/OBD-Operations-Summary-Gasoline-2020-2023.pdf",
+   "https://www.aa1car.com/trouble-codes/ford_codes_p1300-p1499.htm",
+   "https://www.kbb.com/obd-ii/p1450/"
+  ],
+  "drive": "It usually doesn't change how the car drives. Check that the gas cap is on and clicks tight, then book a check. It may need fixing to pass an emissions test.",
+  "test_first": "Check the canister vent valve, vent filter and hoses for blockage before replacing the canister or tank pressure sensor.",
+  "urgent_if": "If you smell strong raw fuel or see fuel dripping, don't drive it: turn the engine off, keep sparks away and move away from the car. Have it towed.",
+  "urgent_group": "evap-fuel-smell",
+  "related": [
+   "P0496",
+   "P0446",
+   "P0455",
+   "P1443"
+  ],
+  "makes": [
+   "Ford",
+   "Lincoln",
+   "Mercury"
+  ],
+  "group": "ford"
+ },
+ {
+  "code": "P1451",
+  "title": "EVAP Canister Vent Valve Circuit Malfunction",
+  "plain": "On Ford, Lincoln and Mercury vehicles, the engine computer found an electrical problem in the circuit for the canister vent valve. That valve opens and closes the EVAP system to the outside air.",
+  "sys": "Emissions",
+  "sev": "check",
+  "common": false,
+  "symptoms": [
+   "Check engine light on",
+   "Hard to fill the tank, in some cases",
+   "Usually no change in how the car drives"
+  ],
+  "causes": [
+   {
+    "name": "Failed canister vent valve",
+    "how": "common"
+   },
+   {
+    "name": "Corroded connector at the valve (often near the fuel tank)",
+    "how": "common"
+   },
+   {
+    "name": "Broken or shorted wiring",
+    "how": "possible"
+   },
+   {
+    "name": "Blown fuse",
+    "how": "possible"
+   }
+  ],
+  "checks": [
+   "Inspect the vent valve connector and wiring under the car",
+   "Check the valve's power and resistance"
+  ],
+  "fix": "Usually a new canister vent valve or a wiring repair.",
+  "guide": "check-engine-light-on",
+  "src": [
+   "https://www.aa1car.com/trouble-codes/ford_codes_p1300-p1499.htm"
+  ],
+  "drive": "It usually doesn't change how the car drives. Check that the gas cap is on and clicks tight, then book a check. It may need fixing to pass an emissions test.",
+  "urgent_if": "If you smell strong raw fuel or see fuel dripping, don't drive it: turn the engine off, keep sparks away and move away from the car. Have it towed.",
+  "urgent_group": "evap-fuel-smell",
+  "related": [
+   "P0446",
+   "P0447",
+   "P0448",
+   "P1450"
+  ],
+  "makes": [
+   "Ford",
+   "Lincoln",
+   "Mercury"
+  ],
+  "group": "ford"
+ },
+ {
+  "code": "P1455",
+  "title": "EVAP System Leak Detected (Gross Leak or No Flow)",
+  "plain": "On Ford, Lincoln and Mercury vehicles, the EVAP system found a large leak, or no vapor flow at all. A loose or missing gas cap is the most common reason.",
+  "sys": "Emissions",
+  "sev": "check",
+  "common": true,
+  "symptoms": [
+   "Check engine light on",
+   "Fuel smell around the car in some cases",
+   "No change in how the car drives",
+   "May fail an emissions test"
+  ],
+  "causes": [
+   {
+    "name": "Gas cap missing, loose or not sealing",
+    "how": "common"
+   },
+   {
+    "name": "Disconnected or cracked EVAP hose",
+    "how": "common"
+   },
+   {
+    "name": "Purge valve stuck closed or vent valve stuck open",
+    "how": "common"
+   },
+   {
+    "name": "Cracked charcoal canister",
+    "how": "possible"
+   },
+   {
+    "name": "Leaking filler neck",
+    "how": "possible"
+   }
+  ],
+  "checks": [
+   "Check the gas cap first and make sure it clicks tight",
+   "Have a smoke test done to find the leak",
+   "Test the purge and vent valves"
+  ],
+  "fix": "Often a gas cap or a disconnected hose; otherwise a purge valve, vent valve or canister.",
+  "guide": "gas-smell",
+  "src": [
+   "https://www.aa1car.com/trouble-codes/ford_codes_p1300-p1499.htm"
+  ],
+  "drive": "Check the gas cap first: tighten it until it clicks, or put it back if it's missing. The light can take several days of driving to go off. It usually doesn't change how the car drives; book a check if the light stays on.",
+  "test_first": "Check the gas cap, then smoke test the EVAP system to find the leak, and confirm the purge and vent valves seal before replacing the canister.",
+  "urgent_if": "If you smell strong raw fuel or see fuel dripping, don't drive it: turn the engine off, keep sparks away and move away from the car. Have it towed.",
+  "urgent_group": "evap-fuel-smell",
+  "related": [
+   "P0455",
+   "P0442",
+   "P0456",
+   "P1450"
+  ],
+  "makes": [
+   "Ford",
+   "Lincoln",
+   "Mercury"
+  ],
+  "group": "ford"
+ },
+ {
+  "code": "P1474",
+  "title": "Low Speed Fan Control Primary Circuit Malfunction",
+  "plain": "On Ford, Lincoln and Mercury vehicles with electric cooling fans, the engine computer found a problem in the circuit that turns on the fan's low speed. If the fan doesn't run, the engine can overheat in traffic or with the A/C on.",
+  "sys": "Cooling",
+  "sev": "soon",
+  "common": false,
+  "symptoms": [
+   "Check engine light on",
+   "Temperature gauge climbs in traffic or at idle",
+   "A/C blows warmer at stops",
+   "Fan may run all the time or not at all"
+  ],
+  "causes": [
+   {
+    "name": "Failed cooling fan relay",
+    "how": "common"
+   },
+   {
+    "name": "Blown fuse",
+    "how": "common"
+   },
+   {
+    "name": "Corroded or loose connector or wiring to the relay or fan",
+    "how": "common"
+   },
+   {
+    "name": "Failed fan motor or fan control module",
+    "how": "possible"
+   }
+  ],
+  "checks": [
+   "Check that the fan runs when the engine is hot or the A/C is on",
+   "Check the fan fuses and relays",
+   "Inspect the wiring and connectors to the relay and fan"
+  ],
+  "fix": "Usually a fan relay, fuse or wiring repair; sometimes a fan motor or module.",
+  "guide": "overheats-only-in-traffic",
+  "src": [
+   "https://www.aa1car.com/trouble-codes/ford_codes_p1300-p1499.htm"
+  ],
+  "drive": "Watch the temperature gauge closely. Highway driving may be fine because moving air cools the radiator, but in traffic, at idle or with the A/C on it can overheat. Get it checked in the next few days.",
+  "test_first": "Confirm whether the fan runs, then check fuses, relays and wiring before replacing the fan motor.",
+  "urgent_if": "If the temperature gauge climbs toward H, a red temperature light comes on or you see steam, pull over when it's safe and turn the engine off. Never open the radiator or coolant cap while the engine is hot; it can spray scalding coolant. If it overheated, have it towed.",
+  "urgent_group": "overheat-hot-cap",
+  "related": [
+   "P0480",
+   "P0481",
+   "P0217"
+  ],
+  "makes": [
+   "Ford",
+   "Lincoln",
+   "Mercury"
+  ],
+  "group": "ford"
+ },
+ {
+  "code": "P1479",
+  "title": "High Speed Fan Control Primary Circuit Malfunction",
+  "plain": "On Ford, Lincoln and Mercury vehicles with electric cooling fans, the engine computer found a problem in the circuit that turns on the fan's high speed. If the fan doesn't run on high, the engine can overheat in traffic, when towing or with the A/C on.",
+  "sys": "Cooling",
+  "sev": "soon",
+  "common": false,
+  "symptoms": [
+   "Check engine light on",
+   "Temperature gauge climbs in traffic or at idle",
+   "A/C blows warmer at stops",
+   "Fan may run all the time or not at all"
+  ],
+  "causes": [
+   {
+    "name": "Failed cooling fan relay",
+    "how": "common"
+   },
+   {
+    "name": "Blown fuse",
+    "how": "common"
+   },
+   {
+    "name": "Corroded or loose connector or wiring to the relay or fan",
+    "how": "common"
+   },
+   {
+    "name": "Failed fan motor or fan control module",
+    "how": "possible"
+   }
+  ],
+  "checks": [
+   "Check that the fan runs when the engine is hot or the A/C is on",
+   "Check the fan fuses and relays",
+   "Inspect the wiring and connectors to the relay and fan"
+  ],
+  "fix": "Usually a fan relay, fuse or wiring repair; sometimes a fan motor or module.",
+  "guide": "overheats-only-in-traffic",
+  "src": [
+   "https://www.aa1car.com/trouble-codes/ford_codes_p1300-p1499.htm"
+  ],
+  "drive": "Watch the temperature gauge closely. Highway driving may be fine because moving air cools the radiator, but in traffic, at idle or with the A/C on it can overheat. Get it checked in the next few days.",
+  "test_first": "Confirm whether the fan runs, then check fuses, relays and wiring before replacing the fan motor.",
+  "urgent_if": "If the temperature gauge climbs toward H, a red temperature light comes on or you see steam, pull over when it's safe and turn the engine off. Never open the radiator or coolant cap while the engine is hot; it can spray scalding coolant. If it overheated, have it towed.",
+  "urgent_group": "overheat-hot-cap",
+  "related": [
+   "P0480",
+   "P0481",
+   "P0217"
+  ],
+  "makes": [
+   "Ford",
+   "Lincoln",
+   "Mercury"
+  ],
+  "group": "ford"
+ },
+ {
+  "code": "P1500",
+  "title": "Vehicle Speed Sensor Intermittent",
+  "plain": "On Ford, Lincoln and Mercury vehicles, the speed signal the engine computer uses drops out now and then. It can make the speedometer and the automatic transmission act up.",
+  "sys": "Transmission",
+  "sev": "soon",
+  "common": false,
+  "symptoms": [
+   "Speedometer jumps around or drops to zero at times",
+   "Harsh or erratic shifting",
+   "Cruise control may stop working",
+   "Check engine light on"
+  ],
+  "causes": [
+   {
+    "name": "Loose or corroded speed sensor connector",
+    "how": "common"
+   },
+   {
+    "name": "Damaged wiring at the sensor",
+    "how": "common"
+   },
+   {
+    "name": "Failing vehicle speed sensor",
+    "how": "common"
+   },
+   {
+    "name": "Problem with the ABS wheel speed signal on models that use it",
+    "how": "possible"
+   }
+  ],
+  "checks": [
+   "Inspect the speed sensor connector and wiring",
+   "Check for ABS wheel speed sensor codes",
+   "Watch the speed reading on a scan tool while driving"
+  ],
+  "fix": "Usually a wiring or connector repair, or a new speed sensor.",
+  "guide": "harsh-or-hard-shifting",
+  "src": [
+   "https://www.aa1car.com/trouble-codes/ford_codes_p1500-p1699.htm"
+  ],
+  "drive": "Drive with care and get it checked soon. The speedometer may be wrong and shifting can be harsh, so judge your speed by traffic, stay in the right lane and leave extra following distance.",
+  "related": [
+   "P0500",
+   "P0501",
+   "P0502",
+   "P0503"
+  ],
+  "makes": [
+   "Ford",
+   "Lincoln",
+   "Mercury"
+  ],
+  "group": "ford"
+ },
+ {
+  "code": "P1504",
+  "title": "Idle Air Control (IAC) Circuit Malfunction",
+  "plain": "On Ford, Lincoln and Mercury vehicles, the engine computer found an electrical problem in the idle air control valve circuit. That valve sets the idle speed.",
+  "sys": "Speed and idle control",
+  "sev": "soon",
+  "common": false,
+  "symptoms": [
+   "Idle too high or too low",
+   "Stalling when coming to a stop",
+   "Check engine light on"
+  ],
+  "causes": [
+   {
+    "name": "Loose or corroded IAC connector",
+    "how": "common"
+   },
+   {
+    "name": "Broken or shorted IAC wiring",
+    "how": "common"
+   },
+   {
+    "name": "Failed idle air control valve",
+    "how": "common"
+   },
+   {
+    "name": "Engine computer fault (rare)",
+    "how": "possible"
+   }
+  ],
+  "checks": [
+   "Clean the throttle body and IAC valve",
+   "Look for vacuum leaks",
+   "Check the IAC connector, wiring and valve resistance"
+  ],
+  "fix": "Often a throttle body and IAC cleaning or a vacuum leak repair; a new IAC valve if that doesn't help.",
+  "guide": "car-dies-when-coming-to-stop",
+  "src": [
+   "https://www.aa1car.com/trouble-codes/ford_codes_p1500-p1699.htm"
+  ],
+  "drive": "If it stalls at stops, limit driving and get it checked soon, since a stall in traffic makes steering and braking much harder. If the idle is just a little high or low, you can usually drive gently to a shop.",
+  "test_first": "Clean the throttle body and IAC valve and check for vacuum leaks before replacing the IAC valve.",
+  "urgent_if": "If the engine stalls or nearly stalls when you come to a stop, don't keep driving: steering and braking get much heavier without the engine. Have it towed.",
+  "urgent_group": "converter-stall",
+  "related": [
+   "P0505",
+   "P0506",
+   "P0507"
+  ],
+  "makes": [
+   "Ford",
+   "Lincoln",
+   "Mercury"
+  ],
+  "group": "ford"
+ },
+ {
+  "code": "P1505",
+  "title": "Idle Air Control System at Adaptive Limit",
+  "plain": "On Ford, Lincoln and Mercury vehicles, the engine computer has adjusted the idle as far as it can and still can't hold the right idle speed.",
+  "sys": "Speed and idle control",
+  "sev": "soon",
+  "common": false,
+  "symptoms": [
+   "Unsteady, high or low idle",
+   "Stalling at stops",
+   "Check engine light on"
+  ],
+  "causes": [
+   {
+    "name": "Dirty throttle body or idle air control (IAC) valve",
+    "how": "common"
+   },
+   {
+    "name": "Vacuum leak",
+    "how": "common"
+   },
+   {
+    "name": "Faulty idle air control valve",
+    "how": "common"
+   },
+   {
+    "name": "Loose or corroded IAC connector",
+    "how": "possible"
+   }
+  ],
+  "checks": [
+   "Clean the throttle body and IAC valve",
+   "Look for vacuum leaks",
+   "Check the IAC connector, wiring and valve resistance"
+  ],
+  "fix": "Often a throttle body and IAC cleaning or a vacuum leak repair; a new IAC valve if that doesn't help.",
+  "guide": "car-dies-when-coming-to-stop",
+  "src": [
+   "https://www.aa1car.com/trouble-codes/ford_codes_p1500-p1699.htm"
+  ],
+  "drive": "If it stalls at stops, limit driving and get it checked soon, since a stall in traffic makes steering and braking much harder. If the idle is just a little high or low, you can usually drive gently to a shop.",
+  "test_first": "Clean the throttle body and IAC valve and check for vacuum leaks before replacing the IAC valve.",
+  "urgent_if": "If the engine stalls or nearly stalls when you come to a stop, don't keep driving: steering and braking get much heavier without the engine. Have it towed.",
+  "urgent_group": "converter-stall",
+  "related": [
+   "P0505",
+   "P0506",
+   "P0507"
+  ],
+  "makes": [
+   "Ford",
+   "Lincoln",
+   "Mercury"
+  ],
+  "group": "ford"
+ },
+ {
+  "code": "P1506",
+  "title": "Idle Air Control Overspeed Error",
+  "plain": "On Ford, Lincoln and Mercury vehicles, the engine is idling faster than the computer asked for.",
+  "sys": "Speed and idle control",
+  "sev": "soon",
+  "common": false,
+  "symptoms": [
+   "High idle",
+   "Car pushes forward more than usual at stops",
+   "Check engine light on"
+  ],
+  "causes": [
+   {
+    "name": "Vacuum leak (cracked hose or intake gasket)",
+    "how": "common"
+   },
+   {
+    "name": "Sticking throttle or IAC valve",
+    "how": "common"
+   },
+   {
+    "name": "Dirty throttle body",
+    "how": "common"
+   },
+   {
+    "name": "Loose or corroded IAC connector",
+    "how": "possible"
+   }
+  ],
+  "checks": [
+   "Clean the throttle body and IAC valve",
+   "Look for vacuum leaks",
+   "Check the IAC connector, wiring and valve resistance"
+  ],
+  "fix": "Often a throttle body and IAC cleaning or a vacuum leak repair; a new IAC valve if that doesn't help.",
+  "guide": "car-dies-when-coming-to-stop",
+  "src": [
+   "https://www.aa1car.com/trouble-codes/ford_codes_p1500-p1699.htm"
+  ],
+  "drive": "If it stalls at stops, limit driving and get it checked soon, since a stall in traffic makes steering and braking much harder. If the idle is just a little high or low, you can usually drive gently to a shop.",
+  "test_first": "Clean the throttle body and IAC valve and check for vacuum leaks before replacing the IAC valve.",
+  "related": [
+   "P0505",
+   "P0506",
+   "P0507"
+  ],
+  "makes": [
+   "Ford",
+   "Lincoln",
+   "Mercury"
+  ],
+  "group": "ford"
+ },
+ {
+  "code": "P1507",
+  "title": "Idle Air Control Underspeed Error",
+  "plain": "On Ford, Lincoln and Mercury vehicles, the engine is idling slower than the computer asked for.",
+  "sys": "Speed and idle control",
+  "sev": "soon",
+  "common": true,
+  "symptoms": [
+   "Low or rough idle",
+   "Stalling at stops, often worse with the A/C on",
+   "Check engine light on"
+  ],
+  "causes": [
+   {
+    "name": "Dirty throttle body or idle air control (IAC) valve",
+    "how": "common"
+   },
+   {
+    "name": "Vacuum leak",
+    "how": "common"
+   },
+   {
+    "name": "Faulty idle air control valve",
+    "how": "common"
+   },
+   {
+    "name": "Loose or corroded IAC connector",
+    "how": "possible"
+   }
+  ],
+  "checks": [
+   "Clean the throttle body and IAC valve",
+   "Look for vacuum leaks",
+   "Check the IAC connector, wiring and valve resistance"
+  ],
+  "fix": "Often a throttle body and IAC cleaning or a vacuum leak repair; a new IAC valve if that doesn't help.",
+  "guide": "car-dies-when-coming-to-stop",
+  "src": [
+   "https://www.aa1car.com/trouble-codes/ford_codes_p1500-p1699.htm"
+  ],
+  "drive": "If it stalls at stops, limit driving and get it checked soon, since a stall in traffic makes steering and braking much harder. If the idle is just a little high or low, you can usually drive gently to a shop.",
+  "test_first": "Clean the throttle body and IAC valve and check for vacuum leaks before replacing the IAC valve.",
+  "urgent_if": "If the engine stalls or nearly stalls when you come to a stop, don't keep driving: steering and braking get much heavier without the engine. Have it towed.",
+  "urgent_group": "converter-stall",
+  "related": [
+   "P0505",
+   "P0506",
+   "P0507"
+  ],
+  "makes": [
+   "Ford",
+   "Lincoln",
+   "Mercury"
+  ],
+  "group": "ford"
+ },
+ {
+  "code": "P1516",
+  "title": "Intake Manifold Runner Control (IMRC) Input Error, Bank 1",
+  "plain": "On Ford, Lincoln and Mercury engines with intake runner control, the engine computer's signal from the intake runner position on bank 1 doesn't match what it commanded. These flaps change the intake air path for better low-speed power.",
+  "sys": "Fuel and air",
+  "sev": "check",
+  "common": false,
+  "symptoms": [
+   "Check engine light on",
+   "Less power at low engine speeds",
+   "Rough idle in some cases",
+   "Often little change in how the car drives"
+  ],
+  "causes": [
+   {
+    "name": "Sticking or carbon-fouled runner flaps or linkage",
+    "how": "common"
+   },
+   {
+    "name": "Failed IMRC actuator or solenoid",
+    "how": "common"
+   },
+   {
+    "name": "Broken linkage, cable or vacuum hose to the actuator",
+    "how": "possible"
+   },
+   {
+    "name": "Wiring or connector problem",
+    "how": "possible"
+   }
+  ],
+  "checks": [
+   "Check that the runner linkage moves freely",
+   "Inspect the actuator, its vacuum hose or cable, and the connector",
+   "Compare commanded and actual runner position on a scan tool"
+  ],
+  "fix": "Often freeing up or replacing the IMRC actuator or linkage; on some engines the intake manifold assembly.",
+  "guide": "loss-of-power-when-accelerating",
+  "src": [
+   "https://www.aa1car.com/trouble-codes/ford_codes_p1500-p1699.htm"
+  ],
+  "related": [
+   "P2004",
+   "P2008",
+   "P2014"
+  ],
+  "makes": [
+   "Ford",
+   "Lincoln",
+   "Mercury"
+  ],
+  "group": "ford"
+ },
+ {
+  "code": "P1518",
+  "title": "Intake Manifold Runner Control (IMRC) Stuck Open",
+  "plain": "On Ford, Lincoln and Mercury engines with intake runner control, the intake runner flaps seem to be stuck open. These flaps change the intake air path for better low-speed power.",
+  "sys": "Fuel and air",
+  "sev": "check",
+  "common": true,
+  "symptoms": [
+   "Check engine light on",
+   "Less power at low engine speeds",
+   "Rough idle in some cases",
+   "Often little change in how the car drives"
+  ],
+  "causes": [
+   {
+    "name": "Sticking or carbon-fouled runner flaps or linkage",
+    "how": "common"
+   },
+   {
+    "name": "Failed IMRC actuator or solenoid",
+    "how": "common"
+   },
+   {
+    "name": "Broken linkage, cable or vacuum hose to the actuator",
+    "how": "possible"
+   },
+   {
+    "name": "Wiring or connector problem",
+    "how": "possible"
+   }
+  ],
+  "checks": [
+   "Check that the runner linkage moves freely",
+   "Inspect the actuator, its vacuum hose or cable, and the connector",
+   "Compare commanded and actual runner position on a scan tool"
+  ],
+  "fix": "Often freeing up or replacing the IMRC actuator or linkage; on some engines the intake manifold assembly.",
+  "guide": "loss-of-power-when-accelerating",
+  "src": [
+   "https://www.aa1car.com/trouble-codes/ford_codes_p1500-p1699.htm"
+  ],
+  "related": [
+   "P2004",
+   "P2008",
+   "P2014"
+  ],
+  "makes": [
+   "Ford",
+   "Lincoln",
+   "Mercury"
+  ],
+  "group": "ford"
+ },
+ {
+  "code": "P1635",
+  "title": "Tire / Axle Ratio Out of Acceptable Range",
+  "plain": "On Ford, Lincoln and Mercury vehicles, the tire size or axle ratio the engine computer uses doesn't match how fast the wheels are really turning. It often shows up after a change to bigger or smaller tires.",
+  "sys": "Computer",
+  "sev": "check",
+  "common": false,
+  "symptoms": [
+   "Speedometer reads too fast or too slow",
+   "Shift points feel off",
+   "Check engine light may be on"
+  ],
+  "causes": [
+   {
+    "name": "Tire size changed without updating the computer",
+    "how": "common"
+   },
+   {
+    "name": "Axle gears changed without updating the computer",
+    "how": "common"
+   },
+   {
+    "name": "Wrong tire size or axle ratio programmed after a computer replacement",
+    "how": "possible"
+   },
+   {
+    "name": "Mismatched tires on the vehicle",
+    "how": "possible"
+   }
+  ],
+  "checks": [
+   "Compare the tire size on the car with the original size on the door sticker",
+   "Have the tire size and axle ratio settings checked with a scan tool"
+  ],
+  "fix": "Usually reprogramming the tire size and axle ratio in the computer, or putting the correct tire size back on.",
+  "guide": "check-engine-light-on",
+  "src": [
+   "https://www.aa1car.com/trouble-codes/ford_codes_p1500-p1699.htm"
+  ],
+  "related": [
+   "P1639",
+   "P0500"
+  ],
+  "makes": [
+   "Ford",
+   "Lincoln",
+   "Mercury"
+  ],
+  "group": "ford"
+ },
+ {
+  "code": "P1639",
+  "title": "Vehicle ID Block Corrupted or Not Programmed",
+  "plain": "On Ford, Lincoln and Mercury vehicles, the engine computer is missing its vehicle settings, such as tire size, axle ratio and options. It usually happens after the computer is replaced or reprogrammed.",
+  "sys": "Computer",
+  "sev": "soon",
+  "common": false,
+  "symptoms": [
+   "Check engine light on",
+   "Speedometer may be wrong",
+   "Odd shifting or idle",
+   "Some features may not work"
+  ],
+  "causes": [
+   {
+    "name": "Engine computer replaced or reprogrammed without setting it up for this vehicle",
+    "how": "common"
+   },
+   {
+    "name": "Programming interrupted (for example, a low battery during an update)",
+    "how": "common"
+   },
+   {
+    "name": "Engine computer fault",
+    "how": "possible"
+   }
+  ],
+  "checks": [
+   "Ask whether the engine computer was recently replaced or updated",
+   "Have the vehicle settings programmed with a dealer-level scan tool"
+  ],
+  "fix": "Programming the vehicle settings into the engine computer.",
+  "guide": "check-engine-light-on",
+  "src": [
+   "https://www.aa1car.com/trouble-codes/ford_codes_p1500-p1699.htm"
+  ],
+  "drive": "It may drive close to normal, but the speedometer and shifting can be off. Drive gently and have it programmed soon.",
+  "related": [
+   "P1635",
+   "P0602"
+  ],
+  "makes": [
+   "Ford",
+   "Lincoln",
+   "Mercury"
+  ],
+  "group": "ford"
+ },
+ {
+  "code": "P1700",
+  "title": "Transmission Failure (Failed to Neutral)",
+  "plain": "On Ford, Lincoln and Mercury vehicles, the transmission computer found a fault it couldn't sort out and put the transmission into neutral. The car may lose drive suddenly.",
+  "sys": "Transmission",
+  "sev": "stop",
+  "common": false,
+  "symptoms": [
+   "Car suddenly loses drive or won't move in gear",
+   "Engine revs but the car doesn't go",
+   "Check engine light or transmission warning on"
+  ],
+  "causes": [
+   {
+    "name": "Internal transmission failure",
+    "how": "common"
+   },
+   {
+    "name": "Low or burnt transmission fluid",
+    "how": "common"
+   },
+   {
+    "name": "Faulty shift or pressure control solenoid",
+    "how": "possible"
+   },
+   {
+    "name": "Wiring or connector problem at the transmission",
+    "how": "possible"
+   }
+  ],
+  "checks": [
+   "Check the transmission fluid level and condition",
+   "Read all transmission codes",
+   "Have the transmission checked by a shop that does transmission diagnosis"
+  ],
+  "fix": "Depends on the cause: from a solenoid or wiring repair to a transmission rebuild.",
+  "guide": "car-wont-go-into-gear",
+  "src": [
+   "https://www.aa1car.com/trouble-codes/ford_codes_p1700-p1999.htm"
+  ],
+  "drive": "No. If the car loses drive, turn on your hazards and coast to a safe spot off the road. Put it in Park, set the parking brake and have it towed.",
+  "test_first": "Check fluid level and condition and read all transmission codes before deciding on internal repairs.",
+  "urgent_if": "If the transmission suddenly loses drive or the engine revs but the car won't go, turn on your hazards, coast to a safe spot off the road and have it towed. Don't keep trying to drive it.",
+  "related": [
+   "P0700",
+   "P0730"
+  ],
+  "makes": [
+   "Ford",
+   "Lincoln",
+   "Mercury"
+  ],
+  "group": "ford"
+ },
+ {
+  "code": "P1702",
+  "title": "Transmission Range Sensor (TRS) Circuit Intermittent",
+  "plain": "On Ford, Lincoln and Mercury vehicles, the signal from the sensor that tells the computer which gear the shifter is in drops out now and then.",
+  "sys": "Transmission",
+  "sev": "soon",
+  "common": false,
+  "symptoms": [
+   "Engine won't start in Park, or starts in other positions",
+   "Gear shown on the dash doesn't match the shifter",
+   "Harsh or wrong shifts",
+   "Reverse lights may not work"
+  ],
+  "causes": [
+   {
+    "name": "Transmission range sensor out of adjustment",
+    "how": "common"
+   },
+   {
+    "name": "Failed transmission range sensor",
+    "how": "common"
+   },
+   {
+    "name": "Loose or corroded connector or damaged wiring",
+    "how": "common"
+   },
+   {
+    "name": "Worn or loose shift cable",
+    "how": "possible"
+   }
+  ],
+  "checks": [
+   "Check that the gear on the dash matches the shifter in every position",
+   "Inspect the range sensor connector and wiring",
+   "Check the range sensor adjustment and shift cable"
+  ],
+  "fix": "Usually adjusting or replacing the transmission range sensor, or a wiring repair.",
+  "guide": "car-wont-start",
+  "src": [
+   "https://www.aa1car.com/trouble-codes/ford_codes_p1700-p1999.htm"
+  ],
+  "drive": "Use care. If the engine starts in any position other than Park or Neutral, or the gear shown doesn't match the shifter, don't drive it; set the parking brake and have it checked. Otherwise get it checked soon.",
+  "related": [
+   "P0705",
+   "P0706",
+   "P0707",
+   "P0708"
+  ],
+  "makes": [
+   "Ford",
+   "Lincoln",
+   "Mercury"
+  ],
+  "group": "ford"
+ },
+ {
+  "code": "P1705",
+  "title": "Not in Park or Neutral During Self-Test",
+  "plain": "On Ford, Lincoln and Mercury vehicles, the shifter wasn't in Park or Neutral when the engine computer's self-test ran. Ford engine computers run a quick self-test when a technician starts one with a scan tool, with the key on and the engine off or running. It may simply mean the test was run in gear, or that the range sensor is misreading.",
+  "sys": "Transmission",
+  "sev": "check",
+  "common": false,
+  "symptoms": [
+   "Check engine light may be on",
+   "Often no change in how the car drives",
+   "Possible no start in Park if the range sensor is faulty"
+  ],
+  "causes": [
+   {
+    "name": "Self-test run with the shifter in gear",
+    "how": "common"
+   },
+   {
+    "name": "Transmission range sensor out of adjustment or faulty",
+    "how": "common"
+   },
+   {
+    "name": "Wiring or connector problem at the range sensor",
+    "how": "possible"
+   }
+  ],
+  "checks": [
+   "Rerun the self-test in Park",
+   "Check that the gear on the dash matches the shifter",
+   "Inspect the range sensor and wiring"
+  ],
+  "fix": "Often nothing more than rerunning the self-test in Park; otherwise adjusting or replacing the range sensor.",
+  "guide": "check-engine-light-on",
+  "src": [
+   "https://www.aa1car.com/trouble-codes/ford_codes_p1700-p1999.htm"
+  ],
+  "related": [
+   "P0705",
+   "P0706",
+   "P1702"
+  ],
+  "makes": [
+   "Ford",
+   "Lincoln",
+   "Mercury"
+  ],
+  "group": "ford"
+ },
+ {
+  "code": "P1711",
+  "title": "Transmission Fluid Temperature (TFT) Sensor Out of Self-Test Range",
+  "plain": "On Ford, Lincoln and Mercury vehicles, the transmission fluid temperature reading was outside the expected range during the self-test. Ford engine computers run a quick self-test when a technician starts one with a scan tool, with the key on and the engine off or running. Often the transmission simply wasn't warmed up, but a faulty sensor or wiring can also cause it.",
+  "sys": "Transmission",
+  "sev": "check",
+  "common": true,
+  "symptoms": [
+   "Check engine light may be on",
+   "Firm or late shifts when cold",
+   "Torque converter may not lock up",
+   "Often no change in how the car drives"
+  ],
+  "causes": [
+   {
+    "name": "Transmission not at normal temperature when the self-test ran",
+    "how": "common"
+   },
+   {
+    "name": "Faulty transmission fluid temperature sensor",
+    "how": "common"
+   },
+   {
+    "name": "Damaged wiring or connector (often the internal harness)",
+    "how": "possible"
+   },
+   {
+    "name": "Transmission running too hot",
+    "how": "possible"
+   }
+  ],
+  "checks": [
+   "Drive until fully warm and rerun the self-test",
+   "Check fluid level and condition",
+   "Compare the fluid temperature reading with engine temperature on a scan tool"
+  ],
+  "fix": "Often nothing beyond rerunning the self-test warm; otherwise a sensor or internal harness repair.",
+  "guide": "harsh-or-hard-shifting",
+  "src": [
+   "https://www.aa1car.com/trouble-codes/ford_codes_p1700-p1999.htm"
+  ],
+  "related": [
+   "P0711",
+   "P0712",
+   "P0713",
+   "P1783"
+  ],
+  "makes": [
+   "Ford",
+   "Lincoln",
+   "Mercury"
+  ],
+  "group": "ford"
+ },
+ {
+  "code": "P1728",
+  "title": "Transmission Slip Error",
+  "plain": "On Ford, Lincoln and Mercury vehicles, the transmission computer saw the engine and output speeds not match, which means something inside the transmission is slipping.",
+  "sys": "Transmission",
+  "sev": "soon",
+  "common": true,
+  "symptoms": [
+   "Engine revs flare during or after shifts",
+   "Delayed or missing gears",
+   "Transmission warning or check engine light",
+   "Possible limp mode"
+  ],
+  "causes": [
+   {
+    "name": "Low, burnt or wrong transmission fluid",
+    "how": "common"
+   },
+   {
+    "name": "Worn clutches or bands",
+    "how": "common"
+   },
+   {
+    "name": "Faulty shift or pressure control solenoid",
+    "how": "possible"
+   },
+   {
+    "name": "Worn valve body or seals",
+    "how": "possible"
+   },
+   {
+    "name": "Faulty speed sensor",
+    "how": "possible"
+   }
+  ],
+  "checks": [
+   "Check fluid level, color and smell",
+   "Read all transmission codes and fix solenoid or sensor codes first",
+   "Compare input and output speeds on a scan tool in each gear"
+  ],
+  "fix": "Check and correct the fluid first. If solenoids and sensors test good, the transmission usually needs internal repair.",
+  "guide": "transmission-slipping",
+  "src": [
+   "https://www.aa1car.com/trouble-codes/ford_codes_p1700-p1999.htm"
+  ],
+  "drive": "Drive as little as possible. Slipping wears the transmission quickly and can get worse suddenly. If RPM flares, it won't go into gear, it's in limp mode or you smell burnt fluid, have it towed.",
+  "test_first": "Check fluid level and condition and fix any solenoid or speed sensor codes before deciding on a rebuild.",
+  "urgent_if": "If the transmission slips, is slow to go into gear, runs hot or goes into limp mode, stop driving and have it towed. Low fluid pressure can burn up the clutches quickly.",
+  "urgent_group": "trans-pressure",
+  "related": [
+   "P0730",
+   "P0700",
+   "P1744"
+  ],
+  "makes": [
+   "Ford",
+   "Lincoln",
+   "Mercury"
+  ],
+  "group": "ford"
+ },
+ {
+  "code": "P1729",
+  "title": "4x4 Low Switch Error",
+  "plain": "On Ford, Lincoln and Mercury 4x4 vehicles, the computer got an unexpected signal from the 4x4 Low switch. Shifting and the 4x4 Low light may be affected.",
+  "sys": "Drivetrain",
+  "sev": "check",
+  "common": false,
+  "symptoms": [
+   "4x4 Low light on or flashing when not in 4x4 Low",
+   "Odd shifting",
+   "Check engine light may be on"
+  ],
+  "causes": [
+   {
+    "name": "Faulty 4x4 Low switch or transfer case position sensor",
+    "how": "common"
+   },
+   {
+    "name": "Loose or corroded connector at the transfer case",
+    "how": "common"
+   },
+   {
+    "name": "Damaged wiring",
+    "how": "possible"
+   }
+  ],
+  "checks": [
+   "Check which 4x4 mode the dash shows versus the selector",
+   "Inspect the transfer case connector and wiring"
+  ],
+  "fix": "Usually a switch, sensor or wiring repair at the transfer case.",
+  "guide": "four-wheel-drive-not-engaging",
+  "src": [
+   "https://www.aa1car.com/trouble-codes/ford_codes_p1700-p1999.htm"
+  ],
+  "drive": "It usually drives normally in two-wheel drive. Avoid relying on 4x4 Low until it's checked, and get it looked at if the transmission shifts strangely.",
+  "related": [
+   "P1781"
+  ],
+  "makes": [
+   "Ford",
+   "Lincoln",
+   "Mercury"
+  ],
+  "group": "ford"
+ },
+ {
+  "code": "P1744",
+  "title": "Torque Converter Clutch System Performance",
+  "plain": "On Ford, Lincoln and Mercury vehicles (and some Mazda trucks and SUVs with Ford transmissions), the torque converter clutch isn't locking and releasing the way it should. It can slip when it should be locked, or stay locked when it should release.",
+  "sys": "Transmission",
+  "sev": "soon",
+  "common": true,
+  "symptoms": [
+   "Shudder, often at 30 to 50 mph",
+   "Higher RPM than normal at highway speed",
+   "Worse fuel economy",
+   "Engine may stall when coming to a stop"
+  ],
+  "causes": [
+   {
+    "name": "Low, burnt or contaminated transmission fluid",
+    "how": "common"
+   },
+   {
+    "name": "Faulty or sticking torque converter clutch solenoid",
+    "how": "common"
+   },
+   {
+    "name": "Worn torque converter clutch",
+    "how": "common"
+   },
+   {
+    "name": "Worn valve body bores or seals causing low apply pressure",
+    "how": "possible"
+   },
+   {
+    "name": "Wiring or connector problem",
+    "how": "possible"
+   }
+  ],
+  "checks": [
+   "Check fluid level and condition",
+   "Check the solenoid and wiring through the transmission connector",
+   "Watch converter slip on a scan tool at steady highway speed"
+  ],
+  "fix": "Often a fluid service, a new converter clutch solenoid or a valve body repair; a worn converter needs the transmission removed.",
+  "guide": "harsh-or-hard-shifting",
+  "src": [
+   "https://www.aa1car.com/trouble-codes/ford_codes_p1700-p1999.htm",
+   "https://www.kbb.com/obd-ii/p1744/"
+  ],
+  "drive": "Usually drivable gently for now, but a slipping converter makes heat that can hurt the transmission. Avoid towing and long highway runs. If you see a transmission temperature warning, smell burnt fluid, or it slips badly, have it towed.",
+  "test_first": "Check fluid level and condition, watch converter slip at steady highway speed, and test the solenoid and apply pressure before condemning the torque converter.",
+  "urgent_if": "If the engine stalls or nearly stalls when you come to a stop, don't keep driving: steering and braking get much heavier without the engine. Have it towed.",
+  "urgent_group": "converter-stall",
+  "related": [
+   "P0741",
+   "P0742",
+   "P0743",
+   "P1728"
+  ],
+  "makes": [
+   "Ford",
+   "Lincoln",
+   "Mercury",
+   "Mazda"
+  ],
+  "group": "ford"
+ },
+ {
+  "code": "P1780",
+  "title": "Transmission Control Switch (O/D Cancel) Out of Self-Test Range",
+  "plain": "On Ford, Lincoln and Mercury vehicles, the overdrive cancel button on the shifter wasn't seen changing during the engine computer's self-test. Ford engine computers run a quick self-test when a technician starts one with a scan tool, with the key on and the engine off or running. The test expects the button to be pressed, so this code often sets just because nobody pressed it.",
+  "sys": "Transmission",
+  "sev": "check",
+  "common": true,
+  "symptoms": [
+   "Check engine light usually stays off",
+   "O/D Off light may not work right",
+   "Overdrive may not turn on or off with the button",
+   "Often no symptoms at all"
+  ],
+  "causes": [
+   {
+    "name": "Overdrive button not pressed during the self-test",
+    "how": "common"
+   },
+   {
+    "name": "Faulty overdrive cancel switch",
+    "how": "common"
+   },
+   {
+    "name": "Broken or loose wire in the shifter or steering column",
+    "how": "possible"
+   },
+   {
+    "name": "Engine computer fault (rare)",
+    "how": "possible"
+   }
+  ],
+  "checks": [
+   "Rerun the self-test and press the O/D button when the test calls for it",
+   "Check that the O/D Off light changes when you press the button",
+   "Inspect the switch wiring at the shifter"
+  ],
+  "fix": "Often no repair beyond rerunning the self-test correctly; otherwise the O/D switch or its wiring.",
+  "guide": "check-engine-light-on",
+  "src": [
+   "https://www.aa1car.com/trouble-codes/ford_codes_p1700-p1999.htm",
+   "https://www.kbb.com/obd-ii/p1780/"
+  ],
+  "drive": "It usually doesn't change how the car drives. If overdrive won't turn off when you need engine braking or for towing, drive gently and get the switch checked.",
+  "related": [
+   "P1703",
+   "P1705",
+   "P1711"
+  ],
+  "makes": [
+   "Ford",
+   "Lincoln",
+   "Mercury"
+  ],
+  "group": "ford"
+ },
+ {
+  "code": "P1703",
+  "title": "Brake Switch Out of Self-Test Range",
+  "plain": "On Ford, Lincoln and Mercury vehicles, the brake pedal switch wasn't seen changing during the engine computer's self-test. Ford engine computers run a quick self-test when a technician starts one with a scan tool, with the key on and the engine off or running. The test expects the brake to be pressed, so it can set just because the pedal wasn't pressed, but it can also mean a faulty brake switch.",
+  "sys": "Transmission",
+  "sev": "check",
+  "common": false,
+  "symptoms": [
+   "Brake lights may not work",
+   "Cruise control may not work",
+   "Shifter may be hard to move out of Park",
+   "Torque converter may not release when braking"
+  ],
+  "causes": [
+   {
+    "name": "Brake pedal not pressed during the self-test",
+    "how": "common"
+   },
+   {
+    "name": "Faulty or out-of-adjustment brake pedal switch",
+    "how": "common"
+   },
+   {
+    "name": "Blown brake light fuse or bad wiring",
+    "how": "possible"
+   }
+  ],
+  "checks": [
+   "Have a helper check that the brake lights work",
+   "Rerun the self-test and press the brake when the test calls for it",
+   "Check the brake switch and its fuse"
+  ],
+  "fix": "Often nothing more than rerunning the self-test; otherwise a brake pedal switch or fuse.",
+  "guide": "check-engine-light-on",
+  "src": [
+   "https://www.aa1car.com/trouble-codes/ford_codes_p1700-p1999.htm",
+   "https://www.fordservicecontent.com/Ford_Content/catalog/motorcraft/OBD-Operations-Summary-Gasoline-2020-2023.pdf"
+  ],
+  "drive": "Your brake lights may not work, so drivers behind can't see you slowing down, and cruise control or shifting out of Park may be affected. Check the brake lights with a helper and get it fixed right away.",
+  "related": [
+   "P0571",
+   "P1780"
+  ],
+  "makes": [
+   "Ford",
+   "Lincoln",
+   "Mercury"
+  ],
+  "group": "ford"
+ },
+ {
+  "code": "P1783",
+  "title": "Transmission Over-Temperature Condition",
+  "plain": "On Ford, Lincoln and Mercury vehicles, the transmission fluid has gotten hotter than is safe. Overheated fluid stops protecting the clutches and can quickly damage the transmission.",
+  "sys": "Transmission",
+  "sev": "stop",
+  "common": true,
+  "symptoms": [
+   "Transmission temperature warning on",
+   "Shifting feels different or slips",
+   "Burnt fluid smell",
+   "Often happens when towing, hauling or in stop-and-go heat"
+  ],
+  "causes": [
+   {
+    "name": "Towing or hauling heavy loads, especially in hot weather or on hills",
+    "how": "common"
+   },
+   {
+    "name": "Low or burnt transmission fluid",
+    "how": "common"
+   },
+   {
+    "name": "Blocked or damaged transmission cooler or lines",
+    "how": "common"
+   },
+   {
+    "name": "Torque converter slipping or not locking up",
+    "how": "possible"
+   },
+   {
+    "name": "Faulty fluid temperature sensor",
+    "how": "possible"
+   }
+  ],
+  "checks": [
+   "Check fluid level and condition once cool",
+   "Inspect the transmission cooler and lines for damage or blockage",
+   "Check for torque converter clutch codes",
+   "Compare fluid temperature readings with real temperature"
+  ],
+  "fix": "Depends on the cause: a fluid service, a cooler repair or an added cooler for towing, or internal repair if it was damaged.",
+  "guide": "transmission-warning-light",
+  "src": [
+   "https://www.aa1car.com/trouble-codes/ford_codes_p1700-p1999.htm"
+  ],
+  "drive": "Not safely for long. Pull over and let the transmission cool, and stop towing or hauling. If it slips, shifts harshly or smells burnt, don't drive on: have it towed.",
+  "test_first": "Check fluid level and condition, inspect the cooler and lines, and confirm the temperature reading before replacing parts.",
+  "urgent_if": "If a transmission temperature warning comes on, it slips or you smell burnt fluid, pull over when it's safe, let the transmission cool and stop towing or hauling. If it slips or the warning comes back, have it towed.",
+  "related": [
+   "P0218",
+   "P0711",
+   "P1711",
+   "P1744"
+  ],
+  "makes": [
+   "Ford",
+   "Lincoln",
+   "Mercury"
+  ],
+  "group": "ford"
+ },
+ {
+  "code": "P1900",
+  "title": "Output Shaft Speed (OSS) Sensor Circuit Intermittent",
+  "plain": "On Ford, Lincoln and Mercury vehicles, the signal from the transmission's output shaft speed sensor drops out now and then. The computer uses it for shifting and often for the speedometer.",
+  "sys": "Transmission",
+  "sev": "soon",
+  "common": false,
+  "symptoms": [
+   "Harsh or erratic shifts",
+   "Speedometer jumps or drops out",
+   "Transmission may go into limp mode",
+   "Check engine light on"
+  ],
+  "causes": [
+   {
+    "name": "Loose or corroded sensor connector",
+    "how": "common"
+   },
+   {
+    "name": "Damaged wiring at the sensor",
+    "how": "common"
+   },
+   {
+    "name": "Failing output shaft speed sensor",
+    "how": "common"
+   },
+   {
+    "name": "Metal debris on the sensor tip",
+    "how": "possible"
+   }
+  ],
+  "checks": [
+   "Inspect the sensor connector and wiring",
+   "Watch the output speed reading on a scan tool while driving",
+   "Pull the sensor and check for debris"
+  ],
+  "fix": "Usually a wiring repair or a new output shaft speed sensor.",
+  "guide": "harsh-or-hard-shifting",
+  "src": [
+   "https://www.aa1car.com/trouble-codes/ford_codes_p1700-p1999.htm"
+  ],
+  "drive": "Drive with care and get it checked soon. Shifting can be harsh or stuck in one gear, and the speedometer may be wrong. If it won't move or slips badly, have it towed.",
+  "related": [
+   "P0720",
+   "P0721",
+   "P0722",
+   "P1500"
+  ],
+  "makes": [
+   "Ford",
+   "Lincoln",
+   "Mercury"
+  ],
+  "group": "ford"
+ },
+ {
+  "code": "P130D",
+  "title": "Engine Knock / Combustion Performance - Forced Limited Power",
+  "plain": "On newer Ford and Lincoln vehicles, the engine computer has seen knocking or abnormal combustion and is cutting power to protect the engine. Ford lists this code as forced limited power.",
+  "sys": "Engine",
+  "sev": "soon",
+  "common": false,
+  "symptoms": [
+   "Sudden loss of power, sometimes with a wrench or reduced-power light",
+   "Knocking or pinging under load",
+   "Check engine light on"
+  ],
+  "causes": [
+   {
+    "name": "Low-octane or poor-quality fuel",
+    "how": "common"
+   },
+   {
+    "name": "Spark plugs worn or wrong heat range",
+    "how": "common"
+   },
+   {
+    "name": "Carbon buildup in the engine",
+    "how": "possible"
+   },
+   {
+    "name": "Engine running too hot or lean",
+    "how": "possible"
+   },
+   {
+    "name": "Faulty knock sensor or wiring",
+    "how": "possible"
+   },
+   {
+    "name": "Internal engine wear",
+    "how": "possible"
+   }
+  ],
+  "checks": [
+   "Check for other codes (knock sensor, misfire, lean, overheating)",
+   "Check spark plug condition",
+   "Fill with the fuel grade the owner's manual calls for"
+  ],
+  "fix": "Depends on the cause: often fuel, plugs or another engine fault that was making it knock.",
+  "guide": "reduced-engine-power-warning",
+  "src": [
+   "https://www.fordservicecontent.com/Ford_Content/catalog/motorcraft/OBD-Operations-Summary-Gasoline-2020-2023.pdf"
+  ],
+  "drive": "Drive gently and avoid heavy loads or towing until it's checked. If it keeps cutting power, knocks loudly or the check engine light flashes, pull over when it's safe and have it checked before driving further.",
+  "test_first": "Look for other engine codes first and check plugs and fuel before replacing knock sensors.",
+  "urgent_if": "If the car suddenly won't speed up or drops to idle, turn on your hazards, move right and get off the road when it's safe. Don't drive in traffic or on the highway until it's checked.",
+  "urgent_group": "limited-power",
+  "related": [
+   "P0325",
+   "P0300"
+  ],
+  "makes": [
+   "Ford",
+   "Lincoln"
+  ],
+  "group": "ford"
+ },
+ {
+  "code": "U1900",
+  "title": "CAN Communication Bus Fault - Receive Error",
+  "plain": "On Ford, Lincoln and Mercury vehicles, a computer module isn't receiving messages it expects on the CAN data network. Gauges, warning lights and other features that depend on that data may act up.",
+  "sys": "Network",
+  "sev": "soon",
+  "common": true,
+  "symptoms": [
+   "Several warning lights on at once",
+   "Gauges drop out or read wrong",
+   "Features like cruise control or the radio act up",
+   "Possible no start in some cases"
+  ],
+  "causes": [
+   {
+    "name": "Weak battery or low system voltage",
+    "how": "common"
+   },
+   {
+    "name": "Corroded or loose network connector",
+    "how": "common"
+   },
+   {
+    "name": "Another module offline or shorting the network",
+    "how": "common"
+   },
+   {
+    "name": "Damaged network wiring",
+    "how": "possible"
+   },
+   {
+    "name": "Failed module",
+    "how": "possible"
+   }
+  ],
+  "checks": [
+   "Test the battery and charging voltage first",
+   "Scan all modules to see which ones are not talking",
+   "Inspect network wiring and connectors near the modules that dropped out"
+  ],
+  "fix": "Often a battery, connector or wiring repair; replace a module only after its power, ground and network wiring test good.",
+  "guide": "dashboard-lights-all-on",
+  "src": [
+   "https://themustangsource.com/forums/attachments/repair-service-help-739/2009-gt500-smart-junction-box-issues-550845/2009-mustang419-10dtcchart-217274d1703021074"
+  ],
+  "test_first": "Check battery voltage, then scan every module and check the power, grounds and network wiring of the ones not responding before replacing a module.",
+  "related": [
+   "U0100",
+   "U0121",
+   "U0155",
+   "U1262"
+  ],
+  "makes": [
+   "Ford",
+   "Lincoln",
+   "Mercury"
+  ],
+  "group": "ford"
+ },
+ {
+  "code": "U1262",
+  "title": "SCP Communication Bus Fault",
+  "plain": "On older Ford, Lincoln and Mercury vehicles that use the SCP data network, a module found a fault on that network. Gauges, warning lights and other features that share data may act up.",
+  "sys": "Network",
+  "sev": "soon",
+  "common": false,
+  "symptoms": [
+   "Gauges drop out or read wrong",
+   "Several warning lights on",
+   "Features that share data, like the cluster or radio, act up"
+  ],
+  "causes": [
+   {
+    "name": "Corroded or loose network connector",
+    "how": "common"
+   },
+   {
+    "name": "Damaged network wiring",
+    "how": "common"
+   },
+   {
+    "name": "A module shorting the network",
+    "how": "common"
+   },
+   {
+    "name": "Weak battery or low system voltage",
+    "how": "possible"
+   }
+  ],
+  "checks": [
+   "Test the battery first",
+   "Scan all modules to see which ones are not talking",
+   "Unplug modules one at a time to find one pulling the network down"
+  ],
+  "fix": "Usually a connector, wiring or single module repair.",
+  "guide": "dashboard-lights-all-on",
+  "src": [
+   "https://m.carcomplaints.com/Ford/F-250/2004/tsbs/tsb-17594.shtml"
+  ],
+  "related": [
+   "U1900",
+   "U0100",
+   "U0155"
+  ],
+  "makes": [
+   "Ford",
+   "Lincoln",
+   "Mercury"
+  ],
+  "group": "ford"
+ },
+ {
+  "code": "B1318",
+  "title": "Battery Voltage Low",
+  "plain": "On Ford, Lincoln and Mercury vehicles, a body or chassis module saw battery voltage drop below normal. It often sets after a weak battery, a jump start or long cranking.",
+  "sys": "Electrical",
+  "sev": "soon",
+  "common": true,
+  "symptoms": [
+   "Slow cranking or no start",
+   "Flickering lights or gauges",
+   "Several warning lights may come on",
+   "Battery light may be on"
+  ],
+  "causes": [
+   {
+    "name": "Weak or old battery",
+    "how": "common"
+   },
+   {
+    "name": "Loose or corroded battery cables or grounds",
+    "how": "common"
+   },
+   {
+    "name": "Alternator not charging",
+    "how": "common"
+   },
+   {
+    "name": "Something draining the battery while parked",
+    "how": "possible"
+   }
+  ],
+  "checks": [
+   "Test the battery and clean the terminals",
+   "Check charging voltage with the engine running",
+   "Check for a parasitic drain if the battery keeps going flat"
+  ],
+  "fix": "Usually a battery, cable or alternator repair.",
+  "guide": "battery-keeps-dying",
+  "src": [
+   "https://themustangsource.com/forums/attachments/repair-service-help-739/2009-gt500-smart-junction-box-issues-550845/2009-mustang419-10dtcchart-217274d1703021074"
+  ],
+  "drive": "It usually drives normally, but a weak charging system can leave you stranded. If the battery light comes on or lights dim while driving, head to a safe place or a shop.",
+  "related": [
+   "P0562",
+   "P1397"
+  ],
+  "makes": [
+   "Ford",
+   "Lincoln",
+   "Mercury"
+  ],
+  "group": "ford"
+ },
+ {
+  "code": "B1342",
+  "title": "ECU Is Faulted",
+  "plain": "On Ford, Lincoln and Mercury vehicles, a computer module has reported an internal fault in itself. Which module set it matters: it could be the instrument cluster, the ABS module, the airbag module or another one.",
+  "sys": "Computer",
+  "sev": "soon",
+  "common": true,
+  "symptoms": [
+   "Warning light for that system on (for example ABS or airbag)",
+   "That module's features don't work",
+   "Sometimes no symptoms"
+  ],
+  "causes": [
+   {
+    "name": "Failed module",
+    "how": "common"
+   },
+   {
+    "name": "Low voltage or a poor ground that confused the module",
+    "how": "possible"
+   },
+   {
+    "name": "Module needs a software update or reprogramming",
+    "how": "possible"
+   }
+  ],
+  "checks": [
+   "Find out which module stored the code",
+   "Check the battery and that module's power and grounds",
+   "Clear the code and see if it returns before replacing the module"
+  ],
+  "fix": "Often the module that stored the code must be replaced or reprogrammed, after power and grounds check good.",
+  "guide": "dashboard-lights-all-on",
+  "src": [
+   "https://themustangsource.com/forums/attachments/repair-service-help-739/2009-gt500-smart-junction-box-issues-550845/2009-mustang419-10dtcchart-217274d1703021074"
+  ],
+  "drive": "It depends on which module set it. If the airbag light is on, the car drives normally but the airbags may not work in a crash, so have it checked right away. If the ABS or brake light is on, normal brakes usually still work but ABS may not; leave extra stopping distance.",
+  "test_first": "Find which module stored the code and check its power, grounds and software before replacing it.",
+  "related": [
+   "B2477",
+   "U1900"
+  ],
+  "makes": [
+   "Ford",
+   "Lincoln",
+   "Mercury"
+  ],
+  "group": "ford"
+ },
+ {
+  "code": "B2477",
+  "title": "Module Configuration Failure",
+  "plain": "On Ford, Lincoln and Mercury vehicles, a computer module has not been set up correctly for this vehicle. It often appears after a module is replaced or reprogrammed.",
+  "sys": "Computer",
+  "sev": "check",
+  "common": false,
+  "symptoms": [
+   "Some features missing or not working",
+   "Warning light for that system may be on",
+   "Often appears after a module replacement"
+  ],
+  "causes": [
+   {
+    "name": "Module replaced without being configured for this vehicle",
+    "how": "common"
+   },
+   {
+    "name": "Configuration lost during a low battery or interrupted update",
+    "how": "common"
+   },
+   {
+    "name": "Module fault",
+    "how": "possible"
+   }
+  ],
+  "checks": [
+   "Find out which module stored the code",
+   "Ask whether a module was replaced or updated",
+   "Have the module configured with a dealer-level scan tool"
+  ],
+  "fix": "Configuring (programming) the module for this vehicle.",
+  "guide": "electrical-accessories-not-working",
+  "src": [
+   "https://themustangsource.com/forums/attachments/repair-service-help-739/2009-gt500-smart-junction-box-issues-550845/2009-mustang419-10dtcchart-217274d1703021074"
+  ],
+  "related": [
+   "B1342"
+  ],
+  "makes": [
+   "Ford",
+   "Lincoln",
+   "Mercury"
+  ],
+  "group": "ford"
+ },
+ {
+  "code": "B1600",
+  "title": "PATS Ignition Key Transponder Signal Not Received",
+  "plain": "On Ford, Lincoln and Mercury vehicles, the anti-theft system (PATS) couldn't read the chip in the key, so it may block the engine from starting.",
+  "sys": "Body",
+  "sev": "soon",
+  "common": true,
+  "symptoms": [
+   "Engine won't start, or starts and dies within a couple of seconds",
+   "Theft or security light flashing quickly or staying on"
+  ],
+  "causes": [
+   {
+    "name": "Key not programmed to the car, or a damaged key chip",
+    "how": "common"
+   },
+   {
+    "name": "Another key or fob on the ring interfering",
+    "how": "common"
+   },
+   {
+    "name": "Faulty key reader ring (transceiver) around the ignition",
+    "how": "possible"
+   },
+   {
+    "name": "Loose connector or wiring at the key reader",
+    "how": "possible"
+   }
+  ],
+  "checks": [
+   "Try the spare key, and take other keys and fobs off the ring",
+   "Check the key reader connector at the ignition",
+   "Have the anti-theft system checked with a scan tool"
+  ],
+  "fix": "Often programming or replacing a key; otherwise the key reader ring or its wiring.",
+  "guide": "security-light-flashing-wont-start",
+  "src": [
+   "https://themustangsource.com/forums/attachments/repair-service-help-739/2009-gt500-smart-junction-box-issues-550845/2009-mustang419-10dtcchart-217274d1703021074"
+  ],
+  "drive": "This code doesn't make the car unsafe to drive if it starts and keeps running, but it may not restart next time. If it won't stay running, it needs to be towed or have a locksmith or dealer come to it.",
+  "test_first": "Try the spare key and remove other keys from the ring, then check the key reader and its wiring before replacing any computer.",
+  "related": [
+   "P1260",
+   "B1601",
+   "B1681",
+   "P0633"
+  ],
+  "makes": [
+   "Ford",
+   "Lincoln",
+   "Mercury"
+  ],
+  "group": "ford"
+ },
+ {
+  "code": "B1601",
+  "title": "PATS Received Incorrect Key Code From Key",
+  "plain": "On Ford, Lincoln and Mercury vehicles, the anti-theft system (PATS) read the key's chip, but the code doesn't match a key programmed to this car, so it may block the engine from starting.",
+  "sys": "Body",
+  "sev": "soon",
+  "common": true,
+  "symptoms": [
+   "Engine won't start, or starts and dies within a couple of seconds",
+   "Theft or security light flashing quickly or staying on"
+  ],
+  "causes": [
+   {
+    "name": "Key not programmed to this car (for example, a new copy)",
+    "how": "common"
+   },
+   {
+    "name": "Damaged key chip",
+    "how": "common"
+   },
+   {
+    "name": "Faulty key reader ring",
+    "how": "possible"
+   }
+  ],
+  "checks": [
+   "Try the spare key, and take other keys and fobs off the ring",
+   "Check the key reader connector at the ignition",
+   "Have the anti-theft system checked with a scan tool"
+  ],
+  "fix": "Often programming or replacing a key; otherwise the key reader ring or its wiring.",
+  "guide": "security-light-flashing-wont-start",
+  "src": [
+   "https://themustangsource.com/forums/attachments/repair-service-help-739/2009-gt500-smart-junction-box-issues-550845/2009-mustang419-10dtcchart-217274d1703021074"
+  ],
+  "drive": "This code doesn't make the car unsafe to drive if it starts and keeps running, but it may not restart next time. If it won't stay running, it needs to be towed or have a locksmith or dealer come to it.",
+  "test_first": "Try the spare key and remove other keys from the ring, then check the key reader and its wiring before replacing any computer.",
+  "related": [
+   "P1260",
+   "B1681",
+   "P0633"
+  ],
+  "makes": [
+   "Ford",
+   "Lincoln",
+   "Mercury"
+  ],
+  "group": "ford"
+ },
+ {
+  "code": "B1681",
+  "title": "PATS Transceiver Module Signal Not Received",
+  "plain": "On Ford, Lincoln and Mercury vehicles, the anti-theft system isn't getting a signal from the key reader ring around the ignition, so it may block the engine from starting.",
+  "sys": "Body",
+  "sev": "soon",
+  "common": true,
+  "symptoms": [
+   "Engine won't start, or starts and dies within a couple of seconds",
+   "Theft or security light flashing quickly or staying on"
+  ],
+  "causes": [
+   {
+    "name": "Loose or corroded connector at the key reader ring",
+    "how": "common"
+   },
+   {
+    "name": "Failed key reader ring (transceiver)",
+    "how": "common"
+   },
+   {
+    "name": "Damaged wiring between the reader and the computer",
+    "how": "possible"
+   }
+  ],
+  "checks": [
+   "Try the spare key, and take other keys and fobs off the ring",
+   "Check the key reader connector at the ignition",
+   "Have the anti-theft system checked with a scan tool"
+  ],
+  "fix": "Often programming or replacing a key; otherwise the key reader ring or its wiring.",
+  "guide": "security-light-flashing-wont-start",
+  "src": [
+   "https://themustangsource.com/forums/attachments/repair-service-help-739/2009-gt500-smart-junction-box-issues-550845/2009-mustang419-10dtcchart-217274d1703021074"
+  ],
+  "drive": "This code doesn't make the car unsafe to drive if it starts and keeps running, but it may not restart next time. If it won't stay running, it needs to be towed or have a locksmith or dealer come to it.",
+  "test_first": "Try the spare key and remove other keys from the ring, then check the key reader and its wiring before replacing any computer.",
+  "related": [
+   "P1260",
+   "B1601",
+   "P0633"
+  ],
+  "makes": [
+   "Ford",
+   "Lincoln",
+   "Mercury"
+  ],
+  "group": "ford"
+ },
+ {
+  "code": "C1145",
+  "title": "Wheel Speed Sensor Right Front Input Circuit Failure",
+  "plain": "On Ford, Lincoln and Mercury vehicles, the ABS module found a problem in the right front wheel speed sensor circuit. ABS, traction control and stability control usually switch off until it's fixed.",
+  "sys": "Brakes",
+  "sev": "soon",
+  "common": true,
+  "symptoms": [
+   "ABS, traction control or stability light on",
+   "ABS may not work on slippery roads",
+   "Speedometer may act up on some models"
+  ],
+  "causes": [
+   {
+    "name": "Damaged or chafed sensor wire near the wheel",
+    "how": "common"
+   },
+   {
+    "name": "Corroded connector at the sensor",
+    "how": "common"
+   },
+   {
+    "name": "Failed wheel speed sensor",
+    "how": "common"
+   },
+   {
+    "name": "Rust or debris on the sensor or tone ring",
+    "how": "possible"
+   },
+   {
+    "name": "Worn wheel bearing with a loose tone ring",
+    "how": "possible"
+   },
+   {
+    "name": "ABS module fault (rare)",
+    "how": "possible"
+   }
+  ],
+  "checks": [
+   "Inspect the sensor wire and connector at that wheel",
+   "Check the sensor's resistance and signal",
+   "Compare all four wheel speeds on a scan tool while driving slowly"
+  ],
+  "fix": "Usually a wiring repair or a new wheel speed sensor.",
+  "guide": "abs-light-on",
+  "src": [
+   "https://themustangsource.com/forums/attachments/repair-service-help-739/2009-gt500-smart-junction-box-issues-550845/2009-mustang419-10dtcchart-217274d1703021074"
+  ],
+  "drive": "Normal brakes usually still work, but ABS, traction control and stability control may not. Leave extra stopping distance, brake gently on wet or icy roads, and get it checked in the next few days.",
+  "test_first": "Inspect the wiring and connector at that wheel and compare wheel speeds on a scan tool before replacing the sensor or ABS module.",
+  "urgent_if": "If the brake pedal goes hard or sinks, the car takes longer to stop, or the red brake light comes on, slow down, pull off the road when it's safe and have it towed. Don't keep driving.",
+  "related": [
+   "C1155",
+   "C1165",
+   "C1175",
+   "C1222"
+  ],
+  "makes": [
+   "Ford",
+   "Lincoln",
+   "Mercury"
+  ],
+  "group": "ford"
+ },
+ {
+  "code": "C1155",
+  "title": "Wheel Speed Sensor Left Front Input Circuit Failure",
+  "plain": "On Ford, Lincoln and Mercury vehicles, the ABS module found a problem in the left front wheel speed sensor circuit. ABS, traction control and stability control usually switch off until it's fixed.",
+  "sys": "Brakes",
+  "sev": "soon",
+  "common": true,
+  "symptoms": [
+   "ABS, traction control or stability light on",
+   "ABS may not work on slippery roads",
+   "Speedometer may act up on some models"
+  ],
+  "causes": [
+   {
+    "name": "Damaged or chafed sensor wire near the wheel",
+    "how": "common"
+   },
+   {
+    "name": "Corroded connector at the sensor",
+    "how": "common"
+   },
+   {
+    "name": "Failed wheel speed sensor",
+    "how": "common"
+   },
+   {
+    "name": "Rust or debris on the sensor or tone ring",
+    "how": "possible"
+   },
+   {
+    "name": "Worn wheel bearing with a loose tone ring",
+    "how": "possible"
+   },
+   {
+    "name": "ABS module fault (rare)",
+    "how": "possible"
+   }
+  ],
+  "checks": [
+   "Inspect the sensor wire and connector at that wheel",
+   "Check the sensor's resistance and signal",
+   "Compare all four wheel speeds on a scan tool while driving slowly"
+  ],
+  "fix": "Usually a wiring repair or a new wheel speed sensor.",
+  "guide": "abs-light-on",
+  "src": [
+   "https://themustangsource.com/forums/attachments/repair-service-help-739/2009-gt500-smart-junction-box-issues-550845/2009-mustang419-10dtcchart-217274d1703021074"
+  ],
+  "drive": "Normal brakes usually still work, but ABS, traction control and stability control may not. Leave extra stopping distance, brake gently on wet or icy roads, and get it checked in the next few days.",
+  "test_first": "Inspect the wiring and connector at that wheel and compare wheel speeds on a scan tool before replacing the sensor or ABS module.",
+  "urgent_if": "If the brake pedal goes hard or sinks, the car takes longer to stop, or the red brake light comes on, slow down, pull off the road when it's safe and have it towed. Don't keep driving.",
+  "related": [
+   "C1145",
+   "C1165",
+   "C1175",
+   "C1222"
+  ],
+  "makes": [
+   "Ford",
+   "Lincoln",
+   "Mercury"
+  ],
+  "group": "ford"
+ },
+ {
+  "code": "C1165",
+  "title": "Wheel Speed Sensor Right Rear Input Circuit Failure",
+  "plain": "On Ford, Lincoln and Mercury vehicles, the ABS module found a problem in the right rear wheel speed sensor circuit. ABS, traction control and stability control usually switch off until it's fixed.",
+  "sys": "Brakes",
+  "sev": "soon",
+  "common": false,
+  "symptoms": [
+   "ABS, traction control or stability light on",
+   "ABS may not work on slippery roads",
+   "Speedometer may act up on some models"
+  ],
+  "causes": [
+   {
+    "name": "Damaged or chafed sensor wire near the wheel",
+    "how": "common"
+   },
+   {
+    "name": "Corroded connector at the sensor",
+    "how": "common"
+   },
+   {
+    "name": "Failed wheel speed sensor",
+    "how": "common"
+   },
+   {
+    "name": "Rust or debris on the sensor or tone ring",
+    "how": "possible"
+   },
+   {
+    "name": "Worn wheel bearing with a loose tone ring",
+    "how": "possible"
+   },
+   {
+    "name": "ABS module fault (rare)",
+    "how": "possible"
+   }
+  ],
+  "checks": [
+   "Inspect the sensor wire and connector at that wheel",
+   "Check the sensor's resistance and signal",
+   "Compare all four wheel speeds on a scan tool while driving slowly"
+  ],
+  "fix": "Usually a wiring repair or a new wheel speed sensor.",
+  "guide": "abs-light-on",
+  "src": [
+   "https://themustangsource.com/forums/attachments/repair-service-help-739/2009-gt500-smart-junction-box-issues-550845/2009-mustang419-10dtcchart-217274d1703021074"
+  ],
+  "drive": "Normal brakes usually still work, but ABS, traction control and stability control may not. Leave extra stopping distance, brake gently on wet or icy roads, and get it checked in the next few days.",
+  "test_first": "Inspect the wiring and connector at that wheel and compare wheel speeds on a scan tool before replacing the sensor or ABS module.",
+  "urgent_if": "If the brake pedal goes hard or sinks, the car takes longer to stop, or the red brake light comes on, slow down, pull off the road when it's safe and have it towed. Don't keep driving.",
+  "related": [
+   "C1145",
+   "C1155",
+   "C1175",
+   "C1222"
+  ],
+  "makes": [
+   "Ford",
+   "Lincoln",
+   "Mercury"
+  ],
+  "group": "ford"
+ },
+ {
+  "code": "C1175",
+  "title": "Wheel Speed Sensor Left Rear Input Circuit Failure",
+  "plain": "On Ford, Lincoln and Mercury vehicles, the ABS module found a problem in the left rear wheel speed sensor circuit. ABS, traction control and stability control usually switch off until it's fixed.",
+  "sys": "Brakes",
+  "sev": "soon",
+  "common": false,
+  "symptoms": [
+   "ABS, traction control or stability light on",
+   "ABS may not work on slippery roads",
+   "Speedometer may act up on some models"
+  ],
+  "causes": [
+   {
+    "name": "Damaged or chafed sensor wire near the wheel",
+    "how": "common"
+   },
+   {
+    "name": "Corroded connector at the sensor",
+    "how": "common"
+   },
+   {
+    "name": "Failed wheel speed sensor",
+    "how": "common"
+   },
+   {
+    "name": "Rust or debris on the sensor or tone ring",
+    "how": "possible"
+   },
+   {
+    "name": "Worn wheel bearing with a loose tone ring",
+    "how": "possible"
+   },
+   {
+    "name": "ABS module fault (rare)",
+    "how": "possible"
+   }
+  ],
+  "checks": [
+   "Inspect the sensor wire and connector at that wheel",
+   "Check the sensor's resistance and signal",
+   "Compare all four wheel speeds on a scan tool while driving slowly"
+  ],
+  "fix": "Usually a wiring repair or a new wheel speed sensor.",
+  "guide": "abs-light-on",
+  "src": [
+   "https://themustangsource.com/forums/attachments/repair-service-help-739/2009-gt500-smart-junction-box-issues-550845/2009-mustang419-10dtcchart-217274d1703021074"
+  ],
+  "drive": "Normal brakes usually still work, but ABS, traction control and stability control may not. Leave extra stopping distance, brake gently on wet or icy roads, and get it checked in the next few days.",
+  "test_first": "Inspect the wiring and connector at that wheel and compare wheel speeds on a scan tool before replacing the sensor or ABS module.",
+  "urgent_if": "If the brake pedal goes hard or sinks, the car takes longer to stop, or the red brake light comes on, slow down, pull off the road when it's safe and have it towed. Don't keep driving.",
+  "related": [
+   "C1145",
+   "C1155",
+   "C1165",
+   "C1222"
+  ],
+  "makes": [
+   "Ford",
+   "Lincoln",
+   "Mercury"
+  ],
+  "group": "ford"
+ },
+ {
+  "code": "C1222",
+  "title": "Wheel Speed Mismatch",
+  "plain": "On Ford, Lincoln and Mercury vehicles, the ABS module sees one wheel turning at a different speed from the others when they should match. ABS, traction control and stability control usually switch off.",
+  "sys": "Brakes",
+  "sev": "soon",
+  "common": true,
+  "symptoms": [
+   "ABS, traction control or stability light on",
+   "ABS may not work on slippery roads"
+  ],
+  "causes": [
+   {
+    "name": "Mismatched tire sizes or a low tire",
+    "how": "common"
+   },
+   {
+    "name": "Weak or dirty wheel speed sensor signal",
+    "how": "common"
+   },
+   {
+    "name": "Damaged tone ring or worn wheel bearing",
+    "how": "possible"
+   },
+   {
+    "name": "Wrong-size spare tire in use",
+    "how": "possible"
+   }
+  ],
+  "checks": [
+   "Check that all tires are the same size and properly inflated",
+   "Compare all four wheel speeds on a scan tool while driving",
+   "Inspect the sensors and tone rings"
+  ],
+  "fix": "Often matching the tires or fixing a low tire; otherwise a wheel speed sensor, tone ring or bearing.",
+  "guide": "abs-light-on",
+  "src": [
+   "https://themustangsource.com/forums/attachments/repair-service-help-739/2009-gt500-smart-junction-box-issues-550845/2009-mustang419-10dtcchart-217274d1703021074"
+  ],
+  "drive": "Normal brakes usually still work, but ABS, traction control and stability control may not. Leave extra stopping distance, brake gently on wet or icy roads, and get it checked in the next few days.",
+  "test_first": "Check tire sizes and pressures first, then compare wheel speeds and inspect sensors and tone rings before replacing parts.",
+  "urgent_if": "If the brake pedal goes hard or sinks, the car takes longer to stop, or the red brake light comes on, slow down, pull off the road when it's safe and have it towed. Don't keep driving.",
+  "related": [
+   "C1145",
+   "C1155",
+   "C1165",
+   "C1175"
+  ],
+  "makes": [
+   "Ford",
+   "Lincoln",
+   "Mercury"
+  ],
+  "group": "ford"
+ },
+ {
+  "code": "C1095",
+  "title": "ABS Hydraulic Pump Motor Circuit Failure",
+  "plain": "On Ford, Lincoln and Mercury vehicles, the ABS module found a problem with the electric pump motor in the ABS unit. ABS, and often traction and stability control, switch off until it's fixed.",
+  "sys": "Brakes",
+  "sev": "soon",
+  "common": false,
+  "symptoms": [
+   "ABS, traction control or stability light on",
+   "ABS may not work on slippery roads"
+  ],
+  "causes": [
+   {
+    "name": "Blown ABS pump fuse or bad relay",
+    "how": "common"
+   },
+   {
+    "name": "Corroded connector or poor ground at the ABS unit",
+    "how": "common"
+   },
+   {
+    "name": "Failed ABS pump motor",
+    "how": "possible"
+   },
+   {
+    "name": "ABS module fault",
+    "how": "possible"
+   }
+  ],
+  "checks": [
+   "Check the ABS pump fuse and power and ground at the ABS unit",
+   "Run the pump with a scan tool to see if it works"
+  ],
+  "fix": "Often a fuse, connector or ground repair; otherwise the ABS pump and module assembly.",
+  "guide": "abs-light-on",
+  "src": [
+   "https://themustangsource.com/forums/attachments/repair-service-help-739/2009-gt500-smart-junction-box-issues-550845/2009-mustang419-10dtcchart-217274d1703021074"
+  ],
+  "drive": "Normal brakes usually still work, but ABS, traction control and stability control may not. Leave extra stopping distance, brake gently on wet or icy roads, and get it checked in the next few days.",
+  "test_first": "Check the fuse, power and ground at the ABS unit and command the pump with a scan tool before replacing the ABS assembly.",
+  "urgent_if": "If the brake pedal goes hard or sinks, the car takes longer to stop, or the red brake light comes on, slow down, pull off the road when it's safe and have it towed. Don't keep driving.",
+  "related": [
+   "C1185",
+   "C1145",
+   "C1155"
+  ],
+  "makes": [
+   "Ford",
+   "Lincoln",
+   "Mercury"
+  ],
+  "group": "ford"
+ }
+]
