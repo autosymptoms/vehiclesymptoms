@@ -1,0 +1,2044 @@
+[
+ {
+  "code": "P1326",
+  "title": "Knock Sensor Detection System (Engine Protection Mode)",
+  "plain": "On many Hyundai and Kia gas engines (the Theta II 2.0 turbo and 2.4, and some Nu 2.0 and Gamma 1.6 engines), software listens through the knock sensor for the vibration of a connecting rod bearing starting to wear. When it hears it, it stores P1326 (P132600 on dealer tools), flashes the check engine light, may sound a chime and puts the engine in a protection mode: slow acceleration, a lower top speed and engine speed held to about 1,800 to 2,000 rpm. A worn rod bearing can lead to a seized engine. Hyundai and Kia added this software through service campaigns, and Hyundai extended the engine warranty on many cars that have it, so start with a dealer.",
+  "sys": "Engine",
+  "sev": "stop",
+  "common": true,
+  "symptoms": [
+   "Check engine light flashing nonstop, sometimes with a chime",
+   "Slow acceleration and low top speed; the engine won't rev much past about 2,000 rpm",
+   "Knocking or ticking from the engine that gets faster as the engine speeds up",
+   "Oil pressure light, stalling, or an engine that cranks but won't start in worse cases"
+  ],
+  "causes": [
+   {
+    "name": "Wear of a connecting rod bearing, which is what the system is built to catch",
+    "how": "common"
+   },
+   {
+    "name": "Low oil level or oil starvation",
+    "how": "possible"
+   },
+   {
+    "name": "Knock sensor or software fault giving a false alarm (the dealer's bearing test tells them apart)",
+    "how": "possible"
+   }
+  ],
+  "checks": [
+   "Once parked with the engine off, check the oil level on the dipstick",
+   "Check your VIN for open recalls and service campaigns with NHTSA or the carmaker",
+   "Have a Hyundai or Kia dealer read the code and run the bearing clearance test from the maker's bulletin",
+   "Ask whether an engine warranty extension covers your car"
+  ],
+  "fix": "A dealer checks the engine, usually with a bearing clearance test. If a bearing is worn, the usual repair is a new short block or engine, which a warranty extension may cover.",
+  "guide": "check-engine-light-flashing",
+  "src": [
+   "https://static.nhtsa.gov/odi/tsbs/2020/MC-10173257-0001.pdf",
+   "https://static.nhtsa.gov/odi/tsbs/2021/MC-10204252-0001.pdf",
+   "https://static.nhtsa.gov/odi/tsbs/2024/MC-11006829-0001.pdf"
+  ],
+  "drive": "No, not until it's checked. The engine is in protection mode because the computer thinks a rod bearing is wearing out, and driving on it can end in a seized engine and a sudden loss of power. Get off the road when it's safe and have it towed to a dealer.",
+  "test_first": "Don't rev the engine or keep driving to test it. A dealer reads all stored codes, checks the oil level and condition, and runs the bearing clearance test from the maker's bulletin before deciding on engine repair.",
+  "urgent_if": "If the check engine light is flashing, you hear knocking, the oil pressure light comes on or the car won't speed up, pull over when it's safe and turn the engine off. Have it towed; a failing rod bearing can make the engine seize suddenly.",
+  "urgent_group": "engine-protection-knock",
+  "examples": [
+   "Most often on 2011-2019 Sonata, Optima, Santa Fe Sport, Sorento, Sportage and Tucson with Theta II engines; later campaigns added some Tucson, Elantra and Veloster engines"
+  ],
+  "related": [
+   "P1327",
+   "P0325"
+  ],
+  "makes": [
+   "Hyundai",
+   "Kia"
+  ],
+  "group": "hyundai-kia"
+ },
+ {
+  "code": "P1327",
+  "title": "Piston Ring Noise Sensing System (Engine Damage Detected)",
+  "plain": "On 2021-2023 Kia Soul and Seltos with the 2.0L engine, a recall adds software that listens for noise from defective piston oil rings. P1327 means that software has picked up signs of engine damage. Kia's bulletin tells dealers to replace the engine when this code is present after the software update. The ring defect can cause high oil use, knocking and an oil pressure light, and Kia warns that in rare cases the engine can seize or leaking oil can start a fire.",
+  "sys": "Engine",
+  "sev": "stop",
+  "common": false,
+  "years": [
+   2021,
+   2023
+  ],
+  "symptoms": [
+   "Check engine light on",
+   "Knocking or rattling from the engine",
+   "Oil level dropping between oil changes",
+   "Oil pressure warning light"
+  ],
+  "causes": [
+   {
+    "name": "Defective piston oil ring wearing the cylinder wall (the recall defect)",
+    "how": "common"
+   },
+   {
+    "name": "Low oil level from oil burning",
+    "how": "possible"
+   }
+  ],
+  "checks": [
+   "Check your VIN for open recalls with NHTSA or Kia (recall 25V-099 covers 2021-2023 Soul and Seltos)",
+   "With the engine off and cool, check the oil level",
+   "Have a Kia dealer read the code; the recall inspection and repair are free"
+  ],
+  "fix": "Under the recall, a Kia dealer replaces the engine when this code is confirmed after the software update.",
+  "guide": "engine-knocking",
+  "src": [
+   "https://www.carcomplaints.com/Kia/Seltos/2021/tsbs/tsb-sc209y-tsb-r1.shtml",
+   "https://static.nhtsa.gov/odi/rcl/2025/RCMN-25V099-1919.pdf"
+  ],
+  "drive": "No. The software has found signs of engine damage, and Kia warns the engine can seize. Stop driving and have it towed to a Kia dealer for the free recall repair.",
+  "test_first": "Don't keep driving to see if it clears. A Kia dealer confirms the code and recall status with the factory scan tool and follows the recall bulletin.",
+  "urgent_if": "If you hear knocking, the oil pressure light comes on, or you see smoke or smell burning oil, pull over when it's safe and turn the engine off. Have it towed. If you see smoke or flames, get everyone out and call 911.",
+  "urgent_group": "engine-protection-knock",
+  "related": [
+   "P1326"
+  ],
+  "makes": [
+   "Kia"
+  ],
+  "group": "hyundai-kia"
+ },
+ {
+  "code": "P1505",
+  "title": "Idle Speed Control Valve Coil 1 Signal Low",
+  "plain": "Older Hyundai and Kia engines without an electronic throttle use an idle speed control valve on the throttle body. It lets a little air past the closed throttle to keep the idle steady, and the engine computer moves it with two coils: one opens it and one closes it. Which coil is numbered 1 or 2 depends on the engine. P1505 means the signal on coil 1 is too low, which usually points to an open circuit or a short to ground in that coil or its wiring.",
+  "sys": "Speed and idle control",
+  "sev": "soon",
+  "common": true,
+  "symptoms": [
+   "Idle too low, too high or surging",
+   "Engine stalls when coming to a stop",
+   "Hard starting",
+   "Check engine light on"
+  ],
+  "causes": [
+   {
+    "name": "Broken wire, wire shorted to ground, or loose, corroded connector at the idle valve",
+    "how": "common"
+   },
+   {
+    "name": "Failed idle speed control valve",
+    "how": "common"
+   },
+   {
+    "name": "Carbon buildup making the valve stick",
+    "how": "possible"
+   },
+   {
+    "name": "Engine computer fault (rare)",
+    "how": "possible"
+   }
+  ],
+  "checks": [
+   "Look at the idle valve connector on the throttle body for damage or corrosion",
+   "Measure the valve coil resistance and check its wiring",
+   "Clean the throttle body and idle air passages"
+  ],
+  "fix": "Usually a wiring or connector repair, or a new idle speed control valve.",
+  "guide": "rough-idle-shaking",
+  "src": [
+   "https://manuals.autorepairshq.com/Hyundai/2004/Tiburon%20L4-2.0L/Repair%20and%20Diagnosis/A%20L%20L%20%20Diagnostic%20Trouble%20Codes%20%28%20DTC%20%29/Testing%20and%20Inspection/P%20Code%20Charts/P1505",
+   "https://blog.upfix.com/hyundai-factory-dtc-code-definitions"
+  ],
+  "drive": "If the engine stalls when you stop, limit driving and get it checked soon; a stall can leave you with heavy steering and brakes in traffic. If the idle is just a little off, you can usually drive to a shop.",
+  "test_first": "Clean the throttle body and the idle valve's air passages, check the valve's wiring and connector, and measure the coil resistance before replacing the valve or the engine computer. Hyundai notes some values in older manuals were corrected by a bulletin, so use current service information.",
+  "urgent_if": "If the engine stalls or nearly stalls when you come to a stop, don't keep driving: steering and braking get much heavier without the engine. Have it towed.",
+  "urgent_group": "idle-stall",
+  "related": [
+   "P1506",
+   "P1507",
+   "P1508",
+   "P0505"
+  ],
+  "makes": [
+   "Hyundai"
+  ],
+  "group": "hyundai-kia"
+ },
+ {
+  "code": "P1506",
+  "title": "Idle Speed Control Valve Coil 1 Signal High",
+  "plain": "Older Hyundai and Kia engines without an electronic throttle use an idle speed control valve on the throttle body. It lets a little air past the closed throttle to keep the idle steady, and the engine computer moves it with two coils: one opens it and one closes it. Which coil is numbered 1 or 2 depends on the engine. P1506 means the signal on coil 1 is too high, which usually points to a short to power in that coil or its wiring.",
+  "sys": "Speed and idle control",
+  "sev": "soon",
+  "common": true,
+  "symptoms": [
+   "Idle too low, too high or surging",
+   "Engine stalls when coming to a stop",
+   "Hard starting",
+   "Check engine light on"
+  ],
+  "causes": [
+   {
+    "name": "Wire shorted to power, or water in the idle valve connector",
+    "how": "common"
+   },
+   {
+    "name": "Failed idle speed control valve",
+    "how": "common"
+   },
+   {
+    "name": "Carbon buildup making the valve stick",
+    "how": "possible"
+   },
+   {
+    "name": "Engine computer fault (rare)",
+    "how": "possible"
+   }
+  ],
+  "checks": [
+   "Look at the idle valve connector on the throttle body for damage or corrosion",
+   "Measure the valve coil resistance and check its wiring",
+   "Clean the throttle body and idle air passages"
+  ],
+  "fix": "Usually a wiring or connector repair, or a new idle speed control valve.",
+  "guide": "rough-idle-shaking",
+  "src": [
+   "https://manuals.autorepairshq.com/Hyundai/2004/Tiburon%20L4-2.0L/Repair%20and%20Diagnosis/A%20L%20L%20%20Diagnostic%20Trouble%20Codes%20%28%20DTC%20%29/Testing%20and%20Inspection/P%20Code%20Charts/P1506",
+   "https://blog.upfix.com/hyundai-factory-dtc-code-definitions"
+  ],
+  "drive": "If the engine stalls when you stop, limit driving and get it checked soon; a stall can leave you with heavy steering and brakes in traffic. If the idle is just a little off, you can usually drive to a shop.",
+  "test_first": "Clean the throttle body and the idle valve's air passages, check the valve's wiring and connector, and measure the coil resistance before replacing the valve or the engine computer. Hyundai notes some values in older manuals were corrected by a bulletin, so use current service information.",
+  "urgent_if": "If the engine stalls or nearly stalls when you come to a stop, don't keep driving: steering and braking get much heavier without the engine. Have it towed.",
+  "urgent_group": "idle-stall",
+  "related": [
+   "P1505",
+   "P1507",
+   "P1508",
+   "P0505"
+  ],
+  "makes": [
+   "Hyundai"
+  ],
+  "group": "hyundai-kia"
+ },
+ {
+  "code": "P1507",
+  "title": "Idle Speed Control Valve Coil 2 Signal Low",
+  "plain": "Older Hyundai and Kia engines without an electronic throttle use an idle speed control valve on the throttle body. It lets a little air past the closed throttle to keep the idle steady, and the engine computer moves it with two coils: one opens it and one closes it. Which coil is numbered 1 or 2 depends on the engine. P1507 means the signal on coil 2 is too low, which usually points to an open circuit or a short to ground in that coil or its wiring.",
+  "sys": "Speed and idle control",
+  "sev": "soon",
+  "common": false,
+  "symptoms": [
+   "Idle too low, too high or surging",
+   "Engine stalls when coming to a stop",
+   "Hard starting",
+   "Check engine light on"
+  ],
+  "causes": [
+   {
+    "name": "Broken wire, wire shorted to ground, or loose, corroded connector at the idle valve",
+    "how": "common"
+   },
+   {
+    "name": "Failed idle speed control valve",
+    "how": "common"
+   },
+   {
+    "name": "Carbon buildup making the valve stick",
+    "how": "possible"
+   },
+   {
+    "name": "Engine computer fault (rare)",
+    "how": "possible"
+   }
+  ],
+  "checks": [
+   "Look at the idle valve connector on the throttle body for damage or corrosion",
+   "Measure the valve coil resistance and check its wiring",
+   "Clean the throttle body and idle air passages"
+  ],
+  "fix": "Usually a wiring or connector repair, or a new idle speed control valve.",
+  "guide": "rough-idle-shaking",
+  "src": [
+   "https://manuals.autorepairshq.com/Kia/2004/Spectra%20L4-2.0L/Repair%20and%20Diagnosis/A%20L%20L%20%20Diagnostic%20Trouble%20Codes%20%28%20DTC%20%29/Testing%20and%20Inspection/P%20Code%20Charts/P1507",
+   "https://blog.upfix.com/hyundai-factory-dtc-code-definitions"
+  ],
+  "drive": "If the engine stalls when you stop, limit driving and get it checked soon; a stall can leave you with heavy steering and brakes in traffic. If the idle is just a little off, you can usually drive to a shop.",
+  "test_first": "Clean the throttle body and the idle valve's air passages, check the valve's wiring and connector, and measure the coil resistance before replacing the valve or the engine computer. Hyundai notes some values in older manuals were corrected by a bulletin, so use current service information.",
+  "urgent_if": "If the engine stalls or nearly stalls when you come to a stop, don't keep driving: steering and braking get much heavier without the engine. Have it towed.",
+  "urgent_group": "idle-stall",
+  "related": [
+   "P1505",
+   "P1506",
+   "P1508",
+   "P0505"
+  ],
+  "makes": [
+   "Hyundai",
+   "Kia"
+  ],
+  "group": "hyundai-kia"
+ },
+ {
+  "code": "P1508",
+  "title": "Idle Speed Control Valve Coil 2 Signal High",
+  "plain": "Older Hyundai and Kia engines without an electronic throttle use an idle speed control valve on the throttle body. It lets a little air past the closed throttle to keep the idle steady, and the engine computer moves it with two coils: one opens it and one closes it. Which coil is numbered 1 or 2 depends on the engine. P1508 means the signal on coil 2 is too high, which usually points to a short to power in that coil or its wiring.",
+  "sys": "Speed and idle control",
+  "sev": "soon",
+  "common": false,
+  "symptoms": [
+   "Idle too low, too high or surging",
+   "Engine stalls when coming to a stop",
+   "Hard starting",
+   "Check engine light on"
+  ],
+  "causes": [
+   {
+    "name": "Wire shorted to power, or water in the idle valve connector",
+    "how": "common"
+   },
+   {
+    "name": "Failed idle speed control valve",
+    "how": "common"
+   },
+   {
+    "name": "Carbon buildup making the valve stick",
+    "how": "possible"
+   },
+   {
+    "name": "Engine computer fault (rare)",
+    "how": "possible"
+   }
+  ],
+  "checks": [
+   "Look at the idle valve connector on the throttle body for damage or corrosion",
+   "Measure the valve coil resistance and check its wiring",
+   "Clean the throttle body and idle air passages"
+  ],
+  "fix": "Usually a wiring or connector repair, or a new idle speed control valve.",
+  "guide": "rough-idle-shaking",
+  "src": [
+   "https://blog.upfix.com/hyundai-factory-dtc-code-definitions",
+   "https://manuals.autorepairshq.com/Hyundai/2004/Tiburon%20L4-2.0L/Repair%20and%20Diagnosis/A%20L%20L%20%20Diagnostic%20Trouble%20Codes%20%28%20DTC%20%29/Testing%20and%20Inspection/P%20Code%20Charts/P1506"
+  ],
+  "drive": "If the engine stalls when you stop, limit driving and get it checked soon; a stall can leave you with heavy steering and brakes in traffic. If the idle is just a little off, you can usually drive to a shop.",
+  "test_first": "Clean the throttle body and the idle valve's air passages, check the valve's wiring and connector, and measure the coil resistance before replacing the valve or the engine computer. Hyundai notes some values in older manuals were corrected by a bulletin, so use current service information.",
+  "urgent_if": "If the engine stalls or nearly stalls when you come to a stop, don't keep driving: steering and braking get much heavier without the engine. Have it towed.",
+  "urgent_group": "idle-stall",
+  "related": [
+   "P1505",
+   "P1506",
+   "P1507",
+   "P0505"
+  ],
+  "makes": [
+   "Hyundai"
+  ],
+  "group": "hyundai-kia"
+ },
+ {
+  "code": "P1529",
+  "title": "Transmission Computer Request for Check Engine Light",
+  "plain": "The transmission computer found a serious transmission fault and asked the engine computer to turn on the check engine light. P1529 is only the messenger: the real fault code is stored in the transmission computer, and the engine computer keeps the freeze-frame data under P1529. Hyundai has listed it next to P0700 in a bulletin on transmission speed sensor faults. On a few late-1990s Hyundai models this number means something else, so check the description your scan tool shows.",
+  "sys": "Transmission",
+  "sev": "soon",
+  "common": true,
+  "symptoms": [
+   "Check engine light on",
+   "Harsh engagement into Drive or Reverse",
+   "Transmission stuck in one gear (often 3rd) as a fail-safe",
+   "Other transmission codes stored in the transmission computer"
+  ],
+  "causes": [
+   {
+    "name": "Input or output speed sensor fault (Hyundai's bulletin names these first)",
+    "how": "common"
+   },
+   {
+    "name": "Wiring pinched or damaged between the transmission and its computer",
+    "how": "common"
+   },
+   {
+    "name": "Low or burnt transmission fluid",
+    "how": "possible"
+   },
+   {
+    "name": "Transmission computer fault",
+    "how": "possible"
+   }
+  ],
+  "checks": [
+   "Read codes from the transmission computer, not just the engine computer",
+   "Save the freeze-frame data before clearing anything",
+   "Check the transmission fluid level and condition",
+   "Inspect the transmission wiring and connectors, including where the harness passes the computer's mounting bolts"
+  ],
+  "fix": "Repair the fault stored in the transmission computer; P1529 clears once that is fixed.",
+  "guide": "transmission-warning-light",
+  "src": [
+   "https://manuals.autorepairshq.com/Hyundai/2004/Tiburon%20L4-2.0L/Repair%20and%20Diagnosis/A%20L%20L%20%20Diagnostic%20Trouble%20Codes%20%28%20DTC%20%29/Testing%20and%20Inspection/P%20Code%20Charts/P1529",
+   "https://manuals.autorepairshq.com/Kia/2004/Spectra%20L4-2.0L/Repair%20and%20Diagnosis/A%20L%20L%20%20Diagnostic%20Trouble%20Codes%20%28%20DTC%20%29/Testing%20and%20Inspection/P%20Code%20Charts/P1529",
+   "https://www.vehicleservicepros.com/tsbs/article/53091845/hyundai-transaxle-dtcs-2014-03-31"
+  ],
+  "drive": "It depends on the transmission fault behind it. If it shifts normally, drive gently to a shop soon. If it's stuck in one gear, slips or jerks, keep trips short and slow, stay off highways, or have it towed to avoid more damage.",
+  "test_first": "Read the codes stored in the transmission computer and check fluid level and condition first. P1529 itself points to no part; the transmission code decides what to test next.",
+  "urgent_if": "If the transmission slips, won't go into gear, or is stuck in one gear, drive gently and only as far as you need to get off the road. Avoid highways. If it won't move or slips badly, don't keep driving: have it towed.",
+  "urgent_group": "trans-limp",
+  "related": [
+   "P0700",
+   "P0715",
+   "P0720"
+  ],
+  "makes": [
+   "Hyundai",
+   "Kia"
+  ],
+  "group": "hyundai-kia"
+ },
+ {
+  "code": "P1166",
+  "title": "Oxygen Sensor Fuel Control at Its Limit (Bank 1)",
+  "plain": "The engine computer uses the front oxygen sensor to keep the air-fuel mix right. P1166 means it has pushed its fuel correction on bank 1 as far as it can go and still can't get the mix right. It works like a Hyundai version of a lean or rich code.",
+  "sys": "Fuel and air",
+  "sev": "soon",
+  "common": true,
+  "symptoms": [
+   "Check engine light on",
+   "Rough idle or hesitation",
+   "Worse fuel economy",
+   "Sometimes misfire codes stored with it"
+  ],
+  "causes": [
+   {
+    "name": "Vacuum or intake air leak after the air flow sensor",
+    "how": "common"
+   },
+   {
+    "name": "Exhaust leak ahead of the front oxygen sensor",
+    "how": "common"
+   },
+   {
+    "name": "Worn or contaminated front oxygen sensor",
+    "how": "possible"
+   },
+   {
+    "name": "Fuel pressure or injector problem",
+    "how": "possible"
+   },
+   {
+    "name": "Faulty air flow or manifold pressure sensor",
+    "how": "possible"
+   }
+  ],
+  "checks": [
+   "Listen and look for vacuum leaks at hoses and the intake",
+   "Check for exhaust leaks near the front oxygen sensor",
+   "Look at fuel trim and oxygen sensor readings on a scan tool",
+   "Check fuel pressure"
+  ],
+  "fix": "Usually fixing a vacuum or exhaust leak; sometimes a new front oxygen sensor or a fuel system repair.",
+  "guide": "check-engine-light-on",
+  "src": [
+   "https://manuals.autorepairshq.com/Hyundai/2004/Tiburon%20L4-2.0L/Repair%20and%20Diagnosis/A%20L%20L%20%20Diagnostic%20Trouble%20Codes%20%28%20DTC%20%29/Testing%20and%20Inspection/P%20Code%20Charts/P1166",
+   "https://blog.upfix.com/hyundai-factory-dtc-code-definitions"
+  ],
+  "drive": "Usually drivable for a short time, but get it checked soon; a wrong fuel mix can hurt the catalytic converter. If the check engine light starts flashing or the engine shakes, stop driving.",
+  "test_first": "Check for vacuum and exhaust leaks and look at fuel trims and oxygen sensor data before replacing the oxygen sensor.",
+  "urgent_if": "If the check engine light is flashing or the engine is shaking hard, pull over when it's safe and turn the engine off. Don't keep driving; a heavy misfire can overheat and ruin the catalytic converter and leave you without power in traffic. Have it towed or checked right away.",
+  "urgent_group": "misfire-flashing-cel",
+  "related": [
+   "P1167",
+   "P0171",
+   "P0172"
+  ],
+  "makes": [
+   "Hyundai"
+  ],
+  "group": "hyundai-kia"
+ },
+ {
+  "code": "P1167",
+  "title": "Oxygen Sensor Fuel Control at Its Limit (Bank 2)",
+  "plain": "The engine computer uses the front oxygen sensor to keep the air-fuel mix right. P1167 means it has pushed its fuel correction on bank 2 as far as it can go and still can't get the mix right. It works like a Hyundai version of a lean or rich code. Bank 2 is only on V6 engines.",
+  "sys": "Fuel and air",
+  "sev": "soon",
+  "common": true,
+  "symptoms": [
+   "Check engine light on",
+   "Rough idle or hesitation",
+   "Worse fuel economy",
+   "Sometimes misfire codes stored with it"
+  ],
+  "causes": [
+   {
+    "name": "Vacuum or intake air leak after the air flow sensor",
+    "how": "common"
+   },
+   {
+    "name": "Exhaust leak ahead of the front oxygen sensor",
+    "how": "common"
+   },
+   {
+    "name": "Worn or contaminated front oxygen sensor",
+    "how": "possible"
+   },
+   {
+    "name": "Fuel pressure or injector problem",
+    "how": "possible"
+   },
+   {
+    "name": "Faulty air flow or manifold pressure sensor",
+    "how": "possible"
+   }
+  ],
+  "checks": [
+   "Listen and look for vacuum leaks at hoses and the intake",
+   "Check for exhaust leaks near the front oxygen sensor",
+   "Look at fuel trim and oxygen sensor readings on a scan tool",
+   "Check fuel pressure"
+  ],
+  "fix": "Usually fixing a vacuum or exhaust leak; sometimes a new front oxygen sensor or a fuel system repair.",
+  "guide": "check-engine-light-on",
+  "src": [
+   "https://blog.upfix.com/hyundai-factory-dtc-code-definitions",
+   "https://manuals.autorepairshq.com/Hyundai/2004/Tiburon%20L4-2.0L/Repair%20and%20Diagnosis/A%20L%20L%20%20Diagnostic%20Trouble%20Codes%20%28%20DTC%20%29/Testing%20and%20Inspection/P%20Code%20Charts/P1166"
+  ],
+  "drive": "Usually drivable for a short time, but get it checked soon; a wrong fuel mix can hurt the catalytic converter. If the check engine light starts flashing or the engine shakes, stop driving.",
+  "test_first": "Check for vacuum and exhaust leaks and look at fuel trims and oxygen sensor data before replacing the oxygen sensor.",
+  "urgent_if": "If the check engine light is flashing or the engine is shaking hard, pull over when it's safe and turn the engine off. Don't keep driving; a heavy misfire can overheat and ruin the catalytic converter and leave you without power in traffic. Have it towed or checked right away.",
+  "urgent_group": "misfire-flashing-cel",
+  "related": [
+   "P1166",
+   "P0174",
+   "P0175"
+  ],
+  "makes": [
+   "Hyundai"
+  ],
+  "group": "hyundai-kia"
+ },
+ {
+  "code": "P1372",
+  "title": "Segment Time Acquisition Incorrect (Crankshaft Tone Wheel Learning)",
+  "plain": "The engine computer finds misfires by timing how long the crankshaft takes for each cylinder's turn (a segment). Because the toothed wheel the crank sensor reads is never machined perfectly, the computer learns a small correction for each segment while you coast with the fuel cut off. P1372 means one of those learned corrections reached its limit. Some older Hyundai computers use P1372 for a vehicle speed sensor problem instead, so check the description your scan tool shows.",
+  "sys": "Ignition",
+  "sev": "soon",
+  "common": true,
+  "symptoms": [
+   "Check engine light on",
+   "Usually no change in how it drives",
+   "Misfire codes may be stored with it, or misfire checks may not run"
+  ],
+  "causes": [
+   {
+    "name": "Crankshaft position sensor, its gap or its wiring",
+    "how": "common"
+   },
+   {
+    "name": "Damaged, dirty or loose toothed wheel on the crankshaft",
+    "how": "possible"
+   },
+   {
+    "name": "Crank sensor, wheel or engine computer recently replaced, so old learned values no longer fit",
+    "how": "possible"
+   },
+   {
+    "name": "A real misfire upsetting the readings",
+    "how": "possible"
+   }
+  ],
+  "checks": [
+   "Read freeze-frame data and any misfire codes",
+   "Inspect the crank sensor, its connector and wiring",
+   "Check the sensor tip and the toothed wheel for damage or metal debris",
+   "Ask a shop about the learning procedure after any crank sensor or computer replacement"
+  ],
+  "fix": "Repair the crank sensor wiring or replace the sensor or damaged wheel, then let the computer relearn.",
+  "guide": "check-engine-light-on",
+  "src": [
+   "https://manuals.autorepairshq.com/Hyundai/2004/Tiburon%20L4-2.0L/Repair%20and%20Diagnosis/A%20L%20L%20%20Diagnostic%20Trouble%20Codes%20%28%20DTC%20%29/Testing%20and%20Inspection/P%20Code%20Charts/P1372",
+   "https://manuals.autorepairshq.com/Kia/2006/Optima%20V6-2.7L%20VIN%208/Repair%20and%20Diagnosis/A%20L%20L%20%20Diagnostic%20Trouble%20Codes%20%28%20DTC%20%29/Testing%20and%20Inspection/P%20Code%20Charts/P1372"
+  ],
+  "drive": "It usually drives normally, but book a check. If the check engine light starts flashing or the engine shakes or cuts out, stop driving.",
+  "test_first": "Read misfire data and check the crank sensor, its wiring and the toothed wheel before replacing the engine computer.",
+  "urgent_if": "If the check engine light is flashing or the engine is shaking hard, pull over when it's safe and turn the engine off. Don't keep driving; a heavy misfire can overheat and ruin the catalytic converter and leave you without power in traffic. Have it towed or checked right away.",
+  "urgent_group": "misfire-flashing-cel",
+  "related": [
+   "P0335",
+   "P0300"
+  ],
+  "makes": [
+   "Hyundai",
+   "Kia"
+  ],
+  "group": "hyundai-kia"
+ },
+ {
+  "code": "P1690",
+  "title": "Immobilizer: SMARTRA No Response",
+  "plain": "Hyundai and Kia immobilizers check a chip in the key before letting the engine run. The engine computer talks to a small antenna unit Hyundai and Kia call SMARTRA. P1690 means the engine computer sent a wake-up signal to the SMARTRA unit but got no answer back, so it can't confirm the key.",
+  "sys": "Electrical",
+  "sev": "soon",
+  "common": true,
+  "symptoms": [
+   "Engine won't start, or starts and dies after a second or two",
+   "Security or key light on or flashing",
+   "Check engine light on"
+  ],
+  "causes": [
+   {
+    "name": "No power or ground to the SMARTRA unit (fuse or connector)",
+    "how": "common"
+   },
+   {
+    "name": "Damaged wiring between SMARTRA and the engine computer",
+    "how": "common"
+   },
+   {
+    "name": "Failed SMARTRA unit",
+    "how": "possible"
+   },
+   {
+    "name": "Low battery voltage",
+    "how": "possible"
+   }
+  ],
+  "checks": [
+   "Try the spare key",
+   "Check the battery and the key fob battery",
+   "Have a dealer or locksmith with Hyundai and Kia immobilizer tools read the immobilizer data"
+  ],
+  "fix": "Usually a wiring, key or immobilizer part repair; sometimes keys or the engine computer must be reprogrammed by a dealer or locksmith.",
+  "guide": "security-light-flashing-wont-start",
+  "src": [
+   "https://manuals.autorepairshq.com/Kia/2012/Rio%20L4-1.6L/Repair%20and%20Diagnosis/A%20L%20L%20%20Diagnostic%20Trouble%20Codes%20%28%20DTC%20%29/Testing%20and%20Inspection/P%20Code%20Charts/P1690/General%20Information",
+   "https://manuals.autorepairshq.com/Kia/2007/Spectra%20L4-2.0L/Repair%20and%20Diagnosis/A%20L%20L%20%20Diagnostic%20Trouble%20Codes%20%28%20DTC%20%29/Testing%20and%20Inspection/P%20Code%20Charts/P1690",
+   "https://blog.upfix.com/hyundai-factory-dtc-code-definitions"
+  ],
+  "drive": "If it starts and runs normally, you can usually drive it to a shop, but it may not restart next time, so don't stop somewhere you can't leave it. If it won't start, don't keep cranking; have a dealer or locksmith check the immobilizer.",
+  "test_first": "Try the spare key and check the battery first. Then a dealer or a locksmith with Hyundai and Kia immobilizer software should read the immobilizer data and test the antenna and wiring before replacing the engine computer or the immobilizer unit.",
+  "related": [
+   "P1691",
+   "P1693",
+   "P1696",
+   "P0513"
+  ],
+  "makes": [
+   "Hyundai",
+   "Kia"
+  ],
+  "group": "hyundai-kia"
+ },
+ {
+  "code": "P1691",
+  "title": "Immobilizer Antenna Coil Fault",
+  "plain": "Hyundai and Kia immobilizers check a chip in the key before letting the engine run. The engine computer talks to a small antenna unit Hyundai and Kia call SMARTRA. P1691 means the antenna coil around the ignition switch, which reads the key's chip, has an open or short circuit.",
+  "sys": "Electrical",
+  "sev": "soon",
+  "common": false,
+  "symptoms": [
+   "Engine won't start, or starts and dies after a second or two",
+   "Security or key light on or flashing",
+   "Check engine light on"
+  ],
+  "causes": [
+   {
+    "name": "Antenna coil around the ignition switch open or shorted",
+    "how": "common"
+   },
+   {
+    "name": "Loose connector at the antenna coil",
+    "how": "common"
+   },
+   {
+    "name": "SMARTRA unit fault",
+    "how": "possible"
+   }
+  ],
+  "checks": [
+   "Try the spare key",
+   "Check the battery and the key fob battery",
+   "Have a dealer or locksmith with Hyundai and Kia immobilizer tools read the immobilizer data"
+  ],
+  "fix": "Usually a wiring, key or immobilizer part repair; sometimes keys or the engine computer must be reprogrammed by a dealer or locksmith.",
+  "guide": "security-light-flashing-wont-start",
+  "src": [
+   "https://manuals.autorepairshq.com/Kia/2007/Spectra%20L4-2.0L/Repair%20and%20Diagnosis/A%20L%20L%20%20Diagnostic%20Trouble%20Codes%20%28%20DTC%20%29/Testing%20and%20Inspection/P%20Code%20Charts/P1691",
+   "https://manuals.autorepairshq.com/Hyundai/2004/Tiburon%20L4-2.0L/Repair%20and%20Diagnosis/A%20L%20L%20%20Diagnostic%20Trouble%20Codes%20%28%20DTC%20%29/Testing%20and%20Inspection/P%20Code%20Charts/P1691"
+  ],
+  "drive": "If it starts and runs normally, you can usually drive it to a shop, but it may not restart next time, so don't stop somewhere you can't leave it. If it won't start, don't keep cranking; have a dealer or locksmith check the immobilizer.",
+  "test_first": "Try the spare key and check the battery first. Then a dealer or a locksmith with Hyundai and Kia immobilizer software should read the immobilizer data and test the antenna and wiring before replacing the engine computer or the immobilizer unit.",
+  "related": [
+   "P1690",
+   "P1693",
+   "P1696",
+   "P0513"
+  ],
+  "makes": [
+   "Hyundai",
+   "Kia"
+  ],
+  "group": "hyundai-kia"
+ },
+ {
+  "code": "P1693",
+  "title": "Immobilizer Transponder (Key Chip) Error",
+  "plain": "Hyundai and Kia immobilizers check a chip in the key before letting the engine run. The engine computer talks to a small antenna unit Hyundai and Kia call SMARTRA. P1693 means the chip in the key gave an abnormal answer. On some Hyundai engine computers P1693 is used for a transmission check-engine-light request instead, so check the description your scan tool shows.",
+  "sys": "Electrical",
+  "sev": "soon",
+  "common": false,
+  "symptoms": [
+   "Engine won't start, or starts and dies after a second or two",
+   "Security or key light on or flashing",
+   "Check engine light on"
+  ],
+  "causes": [
+   {
+    "name": "Damaged or failing chip in the key",
+    "how": "common"
+   },
+   {
+    "name": "Key not programmed to the car, or a copied key",
+    "how": "common"
+   },
+   {
+    "name": "Another key or metal key ring interfering",
+    "how": "possible"
+   },
+   {
+    "name": "Antenna coil fault",
+    "how": "possible"
+   }
+  ],
+  "checks": [
+   "Try the spare key",
+   "Check the battery and the key fob battery",
+   "Have a dealer or locksmith with Hyundai and Kia immobilizer tools read the immobilizer data"
+  ],
+  "fix": "Usually a wiring, key or immobilizer part repair; sometimes keys or the engine computer must be reprogrammed by a dealer or locksmith.",
+  "guide": "security-light-flashing-wont-start",
+  "src": [
+   "https://manuals.autorepairshq.com/Kia/2007/Spectra%20L4-2.0L/Repair%20and%20Diagnosis/A%20L%20L%20%20Diagnostic%20Trouble%20Codes%20%28%20DTC%20%29/Testing%20and%20Inspection/P%20Code%20Charts/P1693",
+   "https://manuals.autorepairshq.com/Hyundai/2004/Tiburon%20L4-2.0L/Repair%20and%20Diagnosis/A%20L%20L%20%20Diagnostic%20Trouble%20Codes%20%28%20DTC%20%29/Testing%20and%20Inspection/P%20Code%20Charts/P1693"
+  ],
+  "drive": "If it starts and runs normally, you can usually drive it to a shop, but it may not restart next time, so don't stop somewhere you can't leave it. If it won't start, don't keep cranking; have a dealer or locksmith check the immobilizer.",
+  "test_first": "Try the spare key and check the battery first. Then a dealer or a locksmith with Hyundai and Kia immobilizer software should read the immobilizer data and test the antenna and wiring before replacing the engine computer or the immobilizer unit.",
+  "related": [
+   "P1690",
+   "P1691",
+   "P1696",
+   "P0513"
+  ],
+  "makes": [
+   "Hyundai",
+   "Kia"
+  ],
+  "group": "hyundai-kia"
+ },
+ {
+  "code": "P1694",
+  "title": "Immobilizer: Invalid Request From Engine Computer",
+  "plain": "Hyundai and Kia immobilizers check a chip in the key before letting the engine run. The engine computer talks to a small antenna unit Hyundai and Kia call SMARTRA. P1694 means the immobilizer received a request from the engine computer that wasn't valid, which can happen after an engine computer is replaced or with a wiring fault between them.",
+  "sys": "Electrical",
+  "sev": "soon",
+  "common": false,
+  "symptoms": [
+   "Engine won't start, or starts and dies after a second or two",
+   "Security or key light on or flashing",
+   "Check engine light on"
+  ],
+  "causes": [
+   {
+    "name": "Engine computer replaced but not matched to the immobilizer",
+    "how": "common"
+   },
+   {
+    "name": "Wiring or connector fault between SMARTRA and the engine computer",
+    "how": "common"
+   },
+   {
+    "name": "SMARTRA or engine computer fault",
+    "how": "possible"
+   }
+  ],
+  "checks": [
+   "Try the spare key",
+   "Check the battery and the key fob battery",
+   "Have a dealer or locksmith with Hyundai and Kia immobilizer tools read the immobilizer data"
+  ],
+  "fix": "Usually a wiring, key or immobilizer part repair; sometimes keys or the engine computer must be reprogrammed by a dealer or locksmith.",
+  "guide": "security-light-flashing-wont-start",
+  "src": [
+   "https://manuals.autorepairshq.com/Kia/2007/Spectra%20L4-2.0L/Repair%20and%20Diagnosis/A%20L%20L%20%20Diagnostic%20Trouble%20Codes%20%28%20DTC%20%29/Testing%20and%20Inspection/P%20Code%20Charts/P1694",
+   "https://blog.upfix.com/hyundai-factory-dtc-code-definitions"
+  ],
+  "drive": "If it starts and runs normally, you can usually drive it to a shop, but it may not restart next time, so don't stop somewhere you can't leave it. If it won't start, don't keep cranking; have a dealer or locksmith check the immobilizer.",
+  "test_first": "Try the spare key and check the battery first. Then a dealer or a locksmith with Hyundai and Kia immobilizer software should read the immobilizer data and test the antenna and wiring before replacing the engine computer or the immobilizer unit.",
+  "related": [
+   "P1690",
+   "P1691",
+   "P1693",
+   "P1696",
+   "P0513"
+  ],
+  "makes": [
+   "Hyundai",
+   "Kia"
+  ],
+  "group": "hyundai-kia"
+ },
+ {
+  "code": "P1695",
+  "title": "Immobilizer: Engine Computer Memory (EEPROM) Fault",
+  "plain": "Hyundai and Kia immobilizers check a chip in the key before letting the engine run. The engine computer talks to a small antenna unit Hyundai and Kia call SMARTRA. P1695 means the engine computer found a fault in its own permanent memory, where it keeps the immobilizer and key data.",
+  "sys": "Electrical",
+  "sev": "soon",
+  "common": false,
+  "symptoms": [
+   "Engine won't start, or starts and dies after a second or two",
+   "Security or key light on or flashing",
+   "Check engine light on"
+  ],
+  "causes": [
+   {
+    "name": "Internal engine computer memory fault",
+    "how": "common"
+   },
+   {
+    "name": "Low voltage or a power spike while the computer was writing data",
+    "how": "possible"
+   }
+  ],
+  "checks": [
+   "Try the spare key",
+   "Check the battery and the key fob battery",
+   "Have a dealer or locksmith with Hyundai and Kia immobilizer tools read the immobilizer data"
+  ],
+  "fix": "Usually the engine computer must be reprogrammed or replaced and the keys matched again by a dealer.",
+  "guide": "security-light-flashing-wont-start",
+  "src": [
+   "https://manuals.autorepairshq.com/Kia/2007/Spectra%20L4-2.0L/Repair%20and%20Diagnosis/A%20L%20L%20%20Diagnostic%20Trouble%20Codes%20%28%20DTC%20%29/Testing%20and%20Inspection/P%20Code%20Charts/P1695",
+   "https://blog.upfix.com/hyundai-factory-dtc-code-definitions"
+  ],
+  "drive": "If it starts and runs normally, you can usually drive it to a shop, but it may not restart next time, so don't stop somewhere you can't leave it. If it won't start, don't keep cranking; have a dealer or locksmith check the immobilizer.",
+  "test_first": "Try the spare key and check the battery first. Then a dealer or a locksmith with Hyundai and Kia immobilizer software should read the immobilizer data and test the antenna and wiring before replacing the engine computer or the immobilizer unit.",
+  "related": [
+   "P1690",
+   "P1691",
+   "P1693",
+   "P1696",
+   "P0513"
+  ],
+  "makes": [
+   "Hyundai",
+   "Kia"
+  ],
+  "group": "hyundai-kia"
+ },
+ {
+  "code": "P1696",
+  "title": "Immobilizer: Invalid Key (Authentication Failed)",
+  "plain": "Hyundai and Kia immobilizers check a chip in the key before letting the engine run. The engine computer talks to a small antenna unit Hyundai and Kia call SMARTRA. P1696 means a key the car doesn't recognize was used to start it.",
+  "sys": "Electrical",
+  "sev": "soon",
+  "common": false,
+  "symptoms": [
+   "Engine won't start, or starts and dies after a second or two",
+   "Security or key light on or flashing",
+   "Check engine light on"
+  ],
+  "causes": [
+   {
+    "name": "Key not programmed to this car, or a cut key without a chip",
+    "how": "common"
+   },
+   {
+    "name": "Damaged key chip",
+    "how": "possible"
+   },
+   {
+    "name": "Keys were reset and need to be programmed again",
+    "how": "possible"
+   }
+  ],
+  "checks": [
+   "Try the spare key",
+   "Check the battery and the key fob battery",
+   "Have a dealer or locksmith with Hyundai and Kia immobilizer tools read the immobilizer data"
+  ],
+  "fix": "Usually programming the key, or a new programmed key, from a dealer or locksmith.",
+  "guide": "security-light-flashing-wont-start",
+  "src": [
+   "https://manuals.autorepairshq.com/Kia/2007/Spectra%20L4-2.0L/Repair%20and%20Diagnosis/A%20L%20L%20%20Diagnostic%20Trouble%20Codes%20%28%20DTC%20%29/Testing%20and%20Inspection/P%20Code%20Charts/P1696"
+  ],
+  "drive": "If it starts and runs normally, you can usually drive it to a shop, but it may not restart next time, so don't stop somewhere you can't leave it. If it won't start, don't keep cranking; have a dealer or locksmith check the immobilizer.",
+  "test_first": "Try the spare key and check the battery first. Then a dealer or a locksmith with Hyundai and Kia immobilizer software should read the immobilizer data and test the antenna and wiring before replacing the engine computer or the immobilizer unit.",
+  "related": [
+   "P1690",
+   "P1691",
+   "P1693",
+   "P0513"
+  ],
+  "makes": [
+   "Kia"
+  ],
+  "group": "hyundai-kia"
+ },
+ {
+  "code": "P1610",
+  "title": "Immobilizer: Non-Immobilizer Engine Computer Installed",
+  "plain": "Hyundai and Kia immobilizers check a chip in the key before letting the engine run. The engine computer talks to a small antenna unit Hyundai and Kia call SMARTRA. P1610 means the car has an immobilizer, but the engine computer installed is a type made for cars without one. It usually follows a used or wrong replacement engine computer.",
+  "sys": "Electrical",
+  "sev": "soon",
+  "common": false,
+  "symptoms": [
+   "Engine won't start, or starts and dies after a second or two",
+   "Security or key light on or flashing",
+   "Check engine light on"
+  ],
+  "causes": [
+   {
+    "name": "Wrong or used engine computer installed",
+    "how": "common"
+   },
+   {
+    "name": "Engine computer not set up for the immobilizer",
+    "how": "possible"
+   }
+  ],
+  "checks": [
+   "Try the spare key",
+   "Check the battery and the key fob battery",
+   "Have a dealer or locksmith with Hyundai and Kia immobilizer tools read the immobilizer data"
+  ],
+  "fix": "Install the correct engine computer for the car and have a dealer match it and the keys.",
+  "guide": "security-light-flashing-wont-start",
+  "src": [
+   "https://manuals.autorepairshq.com/Kia/2007/Spectra%20L4-2.0L/Repair%20and%20Diagnosis/A%20L%20L%20%20Diagnostic%20Trouble%20Codes%20%28%20DTC%20%29/Testing%20and%20Inspection/P%20Code%20Charts/P1610"
+  ],
+  "drive": "If it starts and runs normally, you can usually drive it to a shop, but it may not restart next time, so don't stop somewhere you can't leave it. If it won't start, don't keep cranking; have a dealer or locksmith check the immobilizer.",
+  "test_first": "Try the spare key and check the battery first. Then a dealer or a locksmith with Hyundai and Kia immobilizer software should read the immobilizer data and test the antenna and wiring before replacing the engine computer or the immobilizer unit.",
+  "related": [
+   "P1690",
+   "P1691",
+   "P1693",
+   "P1696",
+   "P0513"
+  ],
+  "makes": [
+   "Kia"
+  ],
+  "group": "hyundai-kia"
+ },
+ {
+  "code": "P1603",
+  "title": "IVT P-Range Pressure Learning Failed",
+  "plain": "On 2020-2022 Hyundai Venue with the IVT (Hyundai's continuously variable automatic), the transmission computer couldn't finish a pressure learning step that it runs with the shifter in Park. Hyundai's bulletin says to update the transmission software and redo the learning, and to replace the IVT if this code stays.",
+  "sys": "Transmission",
+  "sev": "soon",
+  "common": false,
+  "years": [
+   2020,
+   2022
+  ],
+  "symptoms": [
+   "Check engine light on",
+   "Transmission may feel off, shudder or slip",
+   "Other IVT codes such as gear ratio or pressure codes stored with it"
+  ],
+  "causes": [
+   {
+    "name": "IVT internal fault",
+    "how": "common"
+   },
+   {
+    "name": "Transmission computer software that needs the update in Hyundai's bulletin",
+    "how": "common"
+   },
+   {
+    "name": "Pressure learning not done after a repair or update",
+    "how": "possible"
+   }
+  ],
+  "checks": [
+   "Have a Hyundai dealer read the transmission codes",
+   "Ask about bulletin 23-01-019H for the Venue IVT",
+   "Check whether the transmission is still under Hyundai's powertrain warranty"
+  ],
+  "fix": "A Hyundai dealer updates the transmission software and runs the pressure learning; if P1603 stays, the bulletin calls for a new IVT.",
+  "guide": "transmission-warning-light",
+  "src": [
+   "https://static.nhtsa.gov/odi/tsbs/2023/MC-10233540-0001.pdf",
+   "https://www.carcomplaints.com/Hyundai/Venue/2020/tsbs/tsb-23-01-019h.shtml"
+  ],
+  "drive": "If it drives normally, keep trips gentle and get it to a Hyundai dealer soon. If it slips, shudders badly or won't move, stop driving and have it towed.",
+  "test_first": "A dealer reads all transmission codes and follows bulletin 23-01-019H in order: software update and pressure learning before any transmission replacement.",
+  "urgent_if": "If the transmission slips, won't go into gear, or is stuck in one gear, drive gently and only as far as you need to get off the road. Avoid highways. If it won't move or slips badly, don't keep driving: have it towed.",
+  "urgent_group": "trans-limp",
+  "related": [
+   "P0730",
+   "P0741"
+  ],
+  "makes": [
+   "Hyundai"
+  ],
+  "group": "hyundai-kia"
+ },
+ {
+  "code": "P1A90",
+  "title": "DC/DC Converter Input Voltage Sensor Fault (ICCU)",
+  "plain": "Electric cars on the E-GMP platform (Hyundai Ioniq 5 and Ioniq 6, Kia EV6, Genesis GV60) use an ICCU, a box that works as the built-in charger and also keeps the small 12-volt battery charged from the big drive battery. P1A90 (P1A9096 on dealer tools) means the ICCU's 12-volt converter has failed, often with a blown ICCU fuse, so the 12-volt battery stops charging. The car may warn you to stop and drop into reduced power, and it can lose all drive power once the 12-volt battery runs down. Hyundai, Kia and Genesis cover it with safety recalls and warranty extensions.",
+  "sys": "Hybrid and EV",
+  "sev": "stop",
+  "common": true,
+  "years": [
+   2022,
+   2025
+  ],
+  "symptoms": [
+   "Warnings, a chime and a large message telling you to stop the car",
+   "Reduced power that gets worse as you drive",
+   "12-volt battery goes flat; the car won't wake up or turn on"
+  ],
+  "causes": [
+   {
+    "name": "Failed ICCU (a part inside can fail under heavy electrical load) and blown ICCU fuse",
+    "how": "common"
+   },
+   {
+    "name": "ICCU software that needs the recall update",
+    "how": "possible"
+   }
+  ],
+  "checks": [
+   "Check your VIN for open recalls with NHTSA, Hyundai, Kia or Genesis",
+   "Call the carmaker's roadside assistance rather than trying to keep driving",
+   "A jump pack on the 12-volt battery may wake the car, but it won't fix the fault"
+  ],
+  "fix": "Under the recall, the dealer replaces the ICCU and its fuse when this code is stored, and updates the ICCU software.",
+  "guide": "check-hybrid-system-warning",
+  "src": [
+   "https://static.nhtsa.gov/odi/rcl/2024/RCMN-24V868-8412.pdf",
+   "https://static.nhtsa.gov/odi/tsbs/2025/MC-11015232-0001.pdf",
+   "https://vehicleflaws.com/vehicle/genesis/gv60/2024"
+  ],
+  "drive": "Treat it as a stop warning. The car may keep driving at first, but it loses power as the 12-volt battery drains and can lose all drive power. Pull over somewhere safe, call roadside assistance and have it towed to a dealer. The recall repair is free.",
+  "test_first": "Electric cars use dangerous high voltage. Only a trained EV technician should test or remove the ICCU, the drive battery or the orange cables. A dealer reads all codes with the factory scan tool and checks open recalls first, because the fix is set by the maker's recall and bulletins.",
+  "urgent_if": "If the car suddenly loses power, won't speed up, or a red hybrid or EV system warning tells you to stop, turn on your hazards, move right and get off the road when it's safe. Put it in Park and turn it off. Don't keep driving in traffic; have it towed.",
+  "urgent_group": "hybrid-power-loss",
+  "examples": [
+   "Covered by Hyundai recall 272 (2022-2024 Ioniq 5, 2023-2025 Ioniq 6) and Kia campaign SC302 (2022-2024 EV6); Genesis bulletin 23-01-069G covers the GV60"
+  ],
+  "related": [
+   "P1E01",
+   "P1E14",
+   "P0A2F"
+  ],
+  "makes": [
+   "Hyundai",
+   "Kia",
+   "Genesis"
+  ],
+  "group": "hyundai-kia"
+ },
+ {
+  "code": "P1E01",
+  "title": "Charger PFC Voltage Sensor Reliability or Offset Fault",
+  "plain": "Electric cars on the E-GMP platform (Hyundai Ioniq 5 and Ioniq 6, Kia EV6, Genesis GV60) use an ICCU, a box that works as the built-in charger and also keeps the small 12-volt battery charged from the big drive battery. P1E01 (P1E011C on dealer tools) means a voltage sensor in the charger's power factor correction (PFC) stage, the part that conditions power from the wall, failed its accuracy check. Hyundai's and Kia's bulletins list this code as one that calls for a new ICCU. You'll most likely notice that Level 1 and Level 2 (home and public AC) charging and Vehicle-to-Load stop working, with a 'Check electric vehicle system' message.",
+  "sys": "Hybrid and EV",
+  "sev": "soon",
+  "common": false,
+  "years": [
+   2022,
+   2024
+  ],
+  "symptoms": [
+   "Home or public AC charging won't start or stops",
+   "Vehicle-to-Load (V2L) doesn't work",
+   "'Check electric vehicle system' warning"
+  ],
+  "causes": [
+   {
+    "name": "Failed ICCU (the charger section)",
+    "how": "common"
+   },
+   {
+    "name": "ICCU software that needs an update",
+    "how": "possible"
+   }
+  ],
+  "checks": [
+   "Try a different charger and cable to rule out the charger",
+   "Check your VIN for open recalls and warranty extensions",
+   "Have an EV-certified dealer read all codes"
+  ],
+  "fix": "Hyundai's and Kia's bulletins call for a new ICCU when this code is stored; Hyundai and Kia warranty programs cover it on many 2022-2024 Ioniq 5, Ioniq 6 and EV6.",
+  "guide": "ev-wont-charge",
+  "src": [
+   "https://static.nhtsa.gov/odi/tsbs/2026/MC-11033693-0001.pdf",
+   "https://static.nhtsa.gov/odi/tsbs/2026/MC-11031919-0001.pdf"
+  ],
+  "drive": "It usually still drives, so get it to an EV-certified dealer soon. Because the same ICCU keeps the 12-volt battery charged, watch for new warnings: if the car tells you to stop or loses power, get off the road safely.",
+  "test_first": "Electric cars use dangerous high voltage. Only a trained EV technician should test or remove the ICCU, the drive battery or the orange cables. A dealer reads all codes with the factory scan tool and checks open recalls first, because the fix is set by the maker's recall and bulletins.",
+  "urgent_if": "If the car suddenly loses power, won't speed up, or a red hybrid or EV system warning tells you to stop, turn on your hazards, move right and get off the road when it's safe. Put it in Park and turn it off. Don't keep driving in traffic; have it towed.",
+  "urgent_group": "hybrid-power-loss",
+  "related": [
+   "P1A90",
+   "P1E02",
+   "P1E14",
+   "P1E0C"
+  ],
+  "makes": [
+   "Hyundai",
+   "Kia"
+  ],
+  "group": "hyundai-kia"
+ },
+ {
+  "code": "P1E02",
+  "title": "Charger PFC Voltage Sensor Circuit Low",
+  "plain": "Electric cars on the E-GMP platform (Hyundai Ioniq 5 and Ioniq 6, Kia EV6, Genesis GV60) use an ICCU, a box that works as the built-in charger and also keeps the small 12-volt battery charged from the big drive battery. P1E02 (P1E0211 on dealer tools) means the charger's power factor correction (PFC) voltage sensor is reading too low, as if its circuit were shorted. Hyundai's and Kia's bulletins list this code as one that calls for a new ICCU. You'll most likely notice that Level 1 and Level 2 (home and public AC) charging and Vehicle-to-Load stop working, with a 'Check electric vehicle system' message.",
+  "sys": "Hybrid and EV",
+  "sev": "soon",
+  "common": false,
+  "years": [
+   2022,
+   2024
+  ],
+  "symptoms": [
+   "Home or public AC charging won't start or stops",
+   "Vehicle-to-Load (V2L) doesn't work",
+   "'Check electric vehicle system' warning"
+  ],
+  "causes": [
+   {
+    "name": "Failed ICCU (the charger section)",
+    "how": "common"
+   },
+   {
+    "name": "ICCU software that needs an update",
+    "how": "possible"
+   }
+  ],
+  "checks": [
+   "Try a different charger and cable to rule out the charger",
+   "Check your VIN for open recalls and warranty extensions",
+   "Have an EV-certified dealer read all codes"
+  ],
+  "fix": "Hyundai's and Kia's bulletins call for a new ICCU when this code is stored; Hyundai and Kia warranty programs cover it on many 2022-2024 Ioniq 5, Ioniq 6 and EV6.",
+  "guide": "ev-wont-charge",
+  "src": [
+   "https://static.nhtsa.gov/odi/tsbs/2026/MC-11033693-0001.pdf",
+   "https://static.nhtsa.gov/odi/tsbs/2026/MC-11031919-0001.pdf"
+  ],
+  "drive": "It usually still drives, so get it to an EV-certified dealer soon. Because the same ICCU keeps the 12-volt battery charged, watch for new warnings: if the car tells you to stop or loses power, get off the road safely.",
+  "test_first": "Electric cars use dangerous high voltage. Only a trained EV technician should test or remove the ICCU, the drive battery or the orange cables. A dealer reads all codes with the factory scan tool and checks open recalls first, because the fix is set by the maker's recall and bulletins.",
+  "urgent_if": "If the car suddenly loses power, won't speed up, or a red hybrid or EV system warning tells you to stop, turn on your hazards, move right and get off the road when it's safe. Put it in Park and turn it off. Don't keep driving in traffic; have it towed.",
+  "urgent_group": "hybrid-power-loss",
+  "related": [
+   "P1A90",
+   "P1E01",
+   "P1E14",
+   "P1E0C"
+  ],
+  "makes": [
+   "Hyundai",
+   "Kia"
+  ],
+  "group": "hyundai-kia"
+ },
+ {
+  "code": "P1E13",
+  "title": "Charger Relay or Power Module Voltage Fault",
+  "plain": "Electric cars on the E-GMP platform (Hyundai Ioniq 5 and Ioniq 6, Kia EV6, Genesis GV60) use an ICCU, a box that works as the built-in charger and also keeps the small 12-volt battery charged from the big drive battery. P1E13 (P1E1300 on dealer tools) is described by Hyundai as an inverter charging relay fault and by Kia as a charger power module voltage fault: either way, the charger section inside the ICCU isn't switching or holding voltage correctly. Hyundai's and Kia's bulletins list this code as one that calls for a new ICCU. You'll most likely notice that Level 1 and Level 2 (home and public AC) charging and Vehicle-to-Load stop working, with a 'Check electric vehicle system' message.",
+  "sys": "Hybrid and EV",
+  "sev": "soon",
+  "common": false,
+  "years": [
+   2022,
+   2024
+  ],
+  "symptoms": [
+   "Home or public AC charging won't start or stops",
+   "Vehicle-to-Load (V2L) doesn't work",
+   "'Check electric vehicle system' warning"
+  ],
+  "causes": [
+   {
+    "name": "Failed ICCU (the charger section)",
+    "how": "common"
+   },
+   {
+    "name": "ICCU software that needs an update",
+    "how": "possible"
+   }
+  ],
+  "checks": [
+   "Try a different charger and cable to rule out the charger",
+   "Check your VIN for open recalls and warranty extensions",
+   "Have an EV-certified dealer read all codes"
+  ],
+  "fix": "Hyundai's and Kia's bulletins call for a new ICCU when this code is stored; Hyundai and Kia warranty programs cover it on many 2022-2024 Ioniq 5, Ioniq 6 and EV6.",
+  "guide": "ev-wont-charge",
+  "src": [
+   "https://static.nhtsa.gov/odi/tsbs/2026/MC-11033693-0001.pdf",
+   "https://static.nhtsa.gov/odi/tsbs/2026/MC-11031919-0001.pdf"
+  ],
+  "drive": "It usually still drives, so get it to an EV-certified dealer soon. Because the same ICCU keeps the 12-volt battery charged, watch for new warnings: if the car tells you to stop or loses power, get off the road safely.",
+  "test_first": "Electric cars use dangerous high voltage. Only a trained EV technician should test or remove the ICCU, the drive battery or the orange cables. A dealer reads all codes with the factory scan tool and checks open recalls first, because the fix is set by the maker's recall and bulletins.",
+  "urgent_if": "If the car suddenly loses power, won't speed up, or a red hybrid or EV system warning tells you to stop, turn on your hazards, move right and get off the road when it's safe. Put it in Park and turn it off. Don't keep driving in traffic; have it towed.",
+  "urgent_group": "hybrid-power-loss",
+  "related": [
+   "P1A90",
+   "P1E01",
+   "P1E02",
+   "P1E14"
+  ],
+  "makes": [
+   "Hyundai",
+   "Kia"
+  ],
+  "group": "hyundai-kia"
+ },
+ {
+  "code": "P1E14",
+  "title": "Charger PFC Output Voltage Too High",
+  "plain": "Electric cars on the E-GMP platform (Hyundai Ioniq 5 and Ioniq 6, Kia EV6, Genesis GV60) use an ICCU, a box that works as the built-in charger and also keeps the small 12-volt battery charged from the big drive battery. P1E14 (P1E1417 on dealer tools) means the voltage coming out of the charger's power factor correction (PFC) stage went higher than it should. Hyundai's and Kia's bulletins list this code as one that calls for a new ICCU. You'll most likely notice that Level 1 and Level 2 (home and public AC) charging and Vehicle-to-Load stop working, with a 'Check electric vehicle system' message.",
+  "sys": "Hybrid and EV",
+  "sev": "soon",
+  "common": false,
+  "years": [
+   2022,
+   2024
+  ],
+  "symptoms": [
+   "Home or public AC charging won't start or stops",
+   "Vehicle-to-Load (V2L) doesn't work",
+   "'Check electric vehicle system' warning"
+  ],
+  "causes": [
+   {
+    "name": "Failed ICCU (the charger section)",
+    "how": "common"
+   },
+   {
+    "name": "ICCU software that needs an update",
+    "how": "possible"
+   }
+  ],
+  "checks": [
+   "Try a different charger and cable to rule out the charger",
+   "Check your VIN for open recalls and warranty extensions",
+   "Have an EV-certified dealer read all codes"
+  ],
+  "fix": "Hyundai's and Kia's bulletins call for a new ICCU when this code is stored; Hyundai and Kia warranty programs cover it on many 2022-2024 Ioniq 5, Ioniq 6 and EV6.",
+  "guide": "ev-wont-charge",
+  "src": [
+   "https://static.nhtsa.gov/odi/tsbs/2026/MC-11033693-0001.pdf",
+   "https://static.nhtsa.gov/odi/tsbs/2026/MC-11031919-0001.pdf"
+  ],
+  "drive": "It usually still drives, so get it to an EV-certified dealer soon. Because the same ICCU keeps the 12-volt battery charged, watch for new warnings: if the car tells you to stop or loses power, get off the road safely.",
+  "test_first": "Electric cars use dangerous high voltage. Only a trained EV technician should test or remove the ICCU, the drive battery or the orange cables. A dealer reads all codes with the factory scan tool and checks open recalls first, because the fix is set by the maker's recall and bulletins.",
+  "urgent_if": "If the car suddenly loses power, won't speed up, or a red hybrid or EV system warning tells you to stop, turn on your hazards, move right and get off the road when it's safe. Put it in Park and turn it off. Don't keep driving in traffic; have it towed.",
+  "urgent_group": "hybrid-power-loss",
+  "related": [
+   "P1A90",
+   "P1E01",
+   "P1E02",
+   "P1E0C"
+  ],
+  "makes": [
+   "Hyundai",
+   "Kia"
+  ],
+  "group": "hyundai-kia"
+ },
+ {
+  "code": "P1E0C",
+  "title": "Charger Input Relay Stuck Closed",
+  "plain": "Electric cars on the E-GMP platform (Hyundai Ioniq 5 and Ioniq 6, Kia EV6, Genesis GV60) use an ICCU, a box that works as the built-in charger and also keeps the small 12-volt battery charged from the big drive battery. P1E0C (P1E0C73 on dealer tools) means the relay that connects the charger to the incoming AC power appears stuck closed. Hyundai's and Kia's bulletins list this code as one that calls for a new ICCU. You'll most likely notice that Level 1 and Level 2 (home and public AC) charging and Vehicle-to-Load stop working, with a 'Check electric vehicle system' message.",
+  "sys": "Hybrid and EV",
+  "sev": "soon",
+  "common": false,
+  "years": [
+   2022,
+   2024
+  ],
+  "symptoms": [
+   "Home or public AC charging won't start or stops",
+   "Vehicle-to-Load (V2L) doesn't work",
+   "'Check electric vehicle system' warning"
+  ],
+  "causes": [
+   {
+    "name": "Failed ICCU (the charger section)",
+    "how": "common"
+   },
+   {
+    "name": "ICCU software that needs an update",
+    "how": "possible"
+   }
+  ],
+  "checks": [
+   "Try a different charger and cable to rule out the charger",
+   "Check your VIN for open recalls and warranty extensions",
+   "Have an EV-certified dealer read all codes"
+  ],
+  "fix": "Hyundai's and Kia's bulletins call for a new ICCU when this code is stored; Hyundai and Kia warranty programs cover it on many 2022-2024 Ioniq 5, Ioniq 6 and EV6.",
+  "guide": "ev-wont-charge",
+  "src": [
+   "https://static.nhtsa.gov/odi/tsbs/2026/MC-11033693-0001.pdf",
+   "https://static.nhtsa.gov/odi/tsbs/2026/MC-11031919-0001.pdf"
+  ],
+  "drive": "It usually still drives, so get it to an EV-certified dealer soon. Because the same ICCU keeps the 12-volt battery charged, watch for new warnings: if the car tells you to stop or loses power, get off the road safely.",
+  "test_first": "Electric cars use dangerous high voltage. Only a trained EV technician should test or remove the ICCU, the drive battery or the orange cables. A dealer reads all codes with the factory scan tool and checks open recalls first, because the fix is set by the maker's recall and bulletins.",
+  "urgent_if": "If the car suddenly loses power, won't speed up, or a red hybrid or EV system warning tells you to stop, turn on your hazards, move right and get off the road when it's safe. Put it in Park and turn it off. Don't keep driving in traffic; have it towed.",
+  "urgent_group": "hybrid-power-loss",
+  "related": [
+   "P1A90",
+   "P1E01",
+   "P1E02",
+   "P1E14"
+  ],
+  "makes": [
+   "Hyundai",
+   "Kia"
+  ],
+  "group": "hyundai-kia"
+ },
+ {
+  "code": "P1AA9",
+  "title": "High-Voltage Battery Cell Voltage Fault (Genesis)",
+  "plain": "This code concerns the battery management system's reading of a high-voltage battery cell's voltage. On the 2023 Genesis GV60, Genesis found the battery software can misread one cell after charging, store P1AA900, turn on the check engine light and limit charging to 80%. Genesis says nothing else is affected and a software update fixes it (bulletin 24-01-070G). On other cars a real battery problem can set it, so have it checked.",
+  "sys": "Hybrid and EV",
+  "sev": "soon",
+  "common": false,
+  "symptoms": [
+   "Check engine light on after charging",
+   "Battery won't charge past 80%"
+  ],
+  "causes": [
+   {
+    "name": "Battery management software misreading a cell (2023 GV60 bulletin)",
+    "how": "common"
+   },
+   {
+    "name": "Real high-voltage battery cell or sensing fault",
+    "how": "possible"
+   }
+  ],
+  "checks": [
+   "Ask a Genesis retailer about bulletin 24-01-070G",
+   "Have the battery data read with the factory scan tool"
+  ],
+  "fix": "On the 2023 GV60, a battery management software update. Otherwise the dealer tests the battery pack.",
+  "guide": "check-hybrid-system-warning",
+  "src": [
+   "https://vehicleflaws.com/tsb/24-01-070g-fuelpropulsion-system"
+  ],
+  "drive": "On the 2023 GV60, Genesis says the car is otherwise unaffected, so book the software update. If a red EV warning tells you to stop or the car loses power, get off the road safely.",
+  "test_first": "Electric cars use dangerous high voltage. Only a trained EV technician should test or remove the drive battery or the orange cables. A dealer reads all codes with the factory scan tool and checks open recalls first, because the fix is set by the maker's recall and bulletins.",
+  "urgent_if": "If the car suddenly loses power, won't speed up, or a red hybrid or EV system warning tells you to stop, turn on your hazards, move right and get off the road when it's safe. Put it in Park and turn it off. Don't keep driving in traffic; have it towed.",
+  "urgent_group": "hybrid-power-loss",
+  "related": [
+   "P0A80",
+   "P1A90"
+  ],
+  "makes": [
+   "Genesis"
+  ],
+  "group": "hyundai-kia"
+ },
+ {
+  "code": "C1626",
+  "title": "Stability Control Implausible Control (Yaw Rate Check)",
+  "plain": "The stability control (ESC) computer decided its own calculation of how the car is turning doesn't add up. On 2021-2023 Kia Seltos, Kia found a slightly off wheel alignment or tires of different sizes can set it, turning on several dash warning lights at once, and released a software update that makes the check less sensitive (bulletin CHA117).",
+  "sys": "Brakes",
+  "sev": "soon",
+  "common": false,
+  "symptoms": [
+   "ABS, stability control and other warning lights on together",
+   "Stability control and some driver-assist features may switch off"
+  ],
+  "causes": [
+   {
+    "name": "Wheel alignment out of spec",
+    "how": "common"
+   },
+   {
+    "name": "Tires of different sizes or very uneven wear",
+    "how": "common"
+   },
+   {
+    "name": "ESC software that needs Kia's update",
+    "how": "common"
+   },
+   {
+    "name": "Yaw rate or steering angle sensor fault",
+    "how": "possible"
+   }
+  ],
+  "checks": [
+   "Make sure all four tires match in size and have similar wear",
+   "Check the wheel alignment",
+   "Ask a Kia dealer about bulletin CHA117"
+  ],
+  "fix": "Correct the tires or alignment; on 2021-2023 Seltos, Kia's ABS/ESC software update.",
+  "guide": "abs-light-on",
+  "src": [
+   "https://static.nhtsa.gov/odi/tsbs/2022/MC-10227830-0001.pdf",
+   "https://www.carcomplaints.com/Kia/Seltos/2021/tsbs/tsb-tsb-cha117.shtml"
+  ],
+  "drive": "Normal brakes usually still work, but ABS and stability control may be off. Leave extra stopping distance, take curves and slick roads gently, and get it checked in the next few days.",
+  "test_first": "Check tire sizes, tire pressures and alignment first, then read all ABS/ESC codes and look for software updates before replacing sensors or the ABS unit.",
+  "urgent_if": "If the brake pedal goes hard or sinks, the car takes longer to stop, or the red brake light comes on, slow down, pull off the road when it's safe and have it towed. Don't keep driving.",
+  "urgent_group": "brake-warning",
+  "related": [
+   "C1283"
+  ],
+  "makes": [
+   "Kia"
+  ],
+  "group": "hyundai-kia"
+ },
+ {
+  "code": "C1283",
+  "title": "Lateral G, Longitudinal G or Yaw Rate Sensor Signal Error",
+  "plain": "The motion sensors that tell the stability control how the car is turning and speeding up or slowing down sent a bad signal. On 2025 Kia K5 built from February to October 2024, Kia found that restarting within 1.5 seconds of turning the car off can set this code (often with C1642) and keep the ESC and forward collision warnings on for up to three minutes; a software update fixes it (service action SA609).",
+  "sys": "Brakes",
+  "sev": "soon",
+  "common": false,
+  "symptoms": [
+   "ESC (stability control) and forward collision warning lights on",
+   "Stability control, forward collision avoidance and lane keeping assist don't work while the lights are on"
+  ],
+  "causes": [
+   {
+    "name": "Airbag control unit software on 2025 K5 (Kia's update fixes it)",
+    "how": "common"
+   },
+   {
+    "name": "Sensor or wiring fault",
+    "how": "possible"
+   },
+   {
+    "name": "Low battery voltage at start-up",
+    "how": "possible"
+   }
+  ],
+  "checks": [
+   "Note whether the lights go out on their own after a few minutes",
+   "Ask a Kia dealer about service action SA609 on 2025 K5",
+   "Have all ABS/ESC and airbag codes read"
+  ],
+  "fix": "On 2025 K5, an airbag control unit software update (also offered over the air). Otherwise, repair the sensor or wiring the codes point to.",
+  "guide": "traction-control-light-on",
+  "src": [
+   "https://static.nhtsa.gov/odi/tsbs/2025/MC-11017242-0001.pdf"
+  ],
+  "drive": "On the 2025 K5, Kia says normal braking and airbags aren't affected, but stability control and collision avoidance may be off while the lights are on. Drive with extra following distance and get it checked soon.",
+  "test_first": "Read every ABS/ESC and airbag code and check for software updates before replacing a sensor or the airbag control unit. Don't unplug airbag parts yourself.",
+  "urgent_if": "If the brake pedal goes hard or sinks, the car takes longer to stop, or the red brake light comes on, slow down, pull off the road when it's safe and have it towed. Don't keep driving.",
+  "urgent_group": "brake-warning",
+  "related": [
+   "C1642",
+   "C1626"
+  ],
+  "makes": [
+   "Kia"
+  ],
+  "group": "hyundai-kia"
+ },
+ {
+  "code": "C1642",
+  "title": "CAN Message Failure: Brake",
+  "plain": "A control unit didn't get the brake system's message on the car's network in time. On 2025 Kia K5 built from February to October 2024, the airbag control unit can set it with C1283 when the car is restarted within 1.5 seconds of turning it off, leaving the ESC and forward collision warnings on for up to three minutes. Kia's software update (service action SA609) fixes it.",
+  "sys": "Network",
+  "sev": "soon",
+  "common": false,
+  "symptoms": [
+   "ESC and forward collision warning lights on",
+   "Driver-assist features off while the lights are on"
+  ],
+  "causes": [
+   {
+    "name": "Airbag control unit software on 2025 K5",
+    "how": "common"
+   },
+   {
+    "name": "Network wiring or connector fault",
+    "how": "possible"
+   },
+   {
+    "name": "Low battery voltage",
+    "how": "possible"
+   }
+  ],
+  "checks": [
+   "Ask a Kia dealer about service action SA609",
+   "Have all network, brake and airbag codes read",
+   "Check the battery and charging voltage"
+  ],
+  "fix": "On 2025 K5, an airbag control unit software update. Otherwise, repair the wiring or module the network codes point to.",
+  "guide": "driver-assist-warning",
+  "src": [
+   "https://static.nhtsa.gov/odi/tsbs/2025/MC-11017242-0001.pdf"
+  ],
+  "drive": "Kia says braking and airbags aren't affected on the K5, but driver-assist features may be off. If the brakes or steering act up, or many warning lights come on at once, pull over when it's safe and have it towed.",
+  "test_first": "Check battery voltage, read every stored code and look for software updates before replacing modules.",
+  "urgent_if": "If the brake pedal goes hard or sinks, the car takes longer to stop, or the red brake light comes on, slow down, pull off the road when it's safe and have it towed. Don't keep driving.",
+  "urgent_group": "brake-warning",
+  "related": [
+   "C1283",
+   "U151A"
+  ],
+  "makes": [
+   "Kia"
+  ],
+  "group": "hyundai-kia"
+ },
+ {
+  "code": "C1382",
+  "title": "Shift Lever Position Sensor (Hall Sensor) Fault",
+  "plain": "The electronic shifter's sensor that reads where you put the shift lever reported a fault, so the car may refuse to leave Park. On Hyundai Ioniq 9 built from March to May 2025, Hyundai found a software issue can set it falsely and released a free update (bulletin 25-01-035H, campaign TDN).",
+  "sys": "Transmission",
+  "sev": "soon",
+  "common": false,
+  "symptoms": [
+   "Won't shift out of Park",
+   "Shifter warning message on the dash"
+  ],
+  "causes": [
+   {
+    "name": "Shift-by-wire software (Ioniq 9 campaign TDN)",
+    "how": "common"
+   },
+   {
+    "name": "Shift lever sensor or wiring fault",
+    "how": "possible"
+   }
+  ],
+  "checks": [
+   "Ask a Hyundai dealer whether campaign TDN is open on your VIN",
+   "If stuck in Park, call roadside assistance instead of forcing anything"
+  ],
+  "fix": "On affected Ioniq 9, a free shift-by-wire software update; otherwise a shifter sensor or wiring repair.",
+  "guide": "stuck-in-park",
+  "src": [
+   "https://static.nhtsa.gov/odi/tsbs/2025/MC-11018894-0001.pdf"
+  ],
+  "drive": "If it shifts normally, you can usually drive it to the dealer, but it may refuse to leave Park next time. If the car ever moves in a gear you didn't choose, stop, set the parking brake, turn it off and have it towed.",
+  "test_first": "A dealer checks for the software campaign and reads all shifter codes before replacing the shift lever.",
+  "related": [],
+  "makes": [
+   "Hyundai"
+  ],
+  "group": "hyundai-kia"
+ },
+ {
+  "code": "U151A",
+  "title": "Timeout: Missing Integrated Electronic Brake (IEB) Message",
+  "plain": "The vehicle control unit didn't hear from the integrated electronic brake (IEB) computer in time when the car started. On 2026 Kia EV9 built in 2025, Kia found this is a timing issue: a warning light comes on and charging may not restart after it finishes. Kia says it is not linked to any braking or driving problem, and a software update fixes it (service action SA634).",
+  "sys": "Network",
+  "sev": "soon",
+  "common": false,
+  "symptoms": [
+   "Warning light on after start-up",
+   "Charging doesn't restart when the charger stays plugged in after a full charge"
+  ],
+  "causes": [
+   {
+    "name": "Vehicle control unit software on 2026 EV9",
+    "how": "common"
+   },
+   {
+    "name": "Network wiring or brake module fault",
+    "how": "possible"
+   }
+  ],
+  "checks": [
+   "Ask a Kia dealer about service action SA634",
+   "Have all brake and network codes read"
+  ],
+  "fix": "On 2026 EV9, a vehicle control unit software update; otherwise a network or brake module repair.",
+  "guide": "dashboard-lights-all-on",
+  "src": [
+   "https://static.nhtsa.gov/odi/tsbs/2025/MC-11026752-0001.pdf"
+  ],
+  "drive": "Kia says this isn't linked to braking problems on the EV9, so you can usually drive to the dealer. If the brake pedal feels wrong, the red brake light comes on or several warnings appear at once, pull over when it's safe and have it towed.",
+  "test_first": "Read every stored code and check for software updates before replacing a brake or control module.",
+  "urgent_if": "If the brake pedal goes hard or sinks, the car takes longer to stop, or the red brake light comes on, slow down, pull off the road when it's safe and have it towed. Don't keep driving.",
+  "urgent_group": "brake-warning",
+  "related": [
+   "C1642"
+  ],
+  "makes": [
+   "Kia"
+  ],
+  "group": "hyundai-kia"
+ },
+ {
+  "code": "B1447",
+  "title": "Occupant Classification (Passenger) Control Unit Defect",
+  "plain": "The front passenger seat has a sensor system that tells the airbag computer whether an adult, a child or no one is sitting there, so it can turn the passenger airbag on or off. B1447 means the control unit for that sensor reported a fault. Kia's bulletin for 2009-2010 Optima, 2010 and later Rio and 2011 and later Sorento says electronics on or near the seat, or a wet cushion, can set it temporarily.",
+  "sys": "Airbags and seat belts",
+  "sev": "soon",
+  "common": false,
+  "symptoms": [
+   "Airbag warning light on, sometimes coming and going",
+   "The car drives normally",
+   "Passenger airbag on/off light may not match who is in the seat"
+  ],
+  "causes": [
+   {
+    "name": "Faulty occupant sensor control unit",
+    "how": "common"
+   },
+   {
+    "name": "Phone, laptop or other electronics on or near the passenger seat, or a wet seat cushion (temporary)",
+    "how": "common"
+   },
+   {
+    "name": "Loose connector or damaged wiring under the passenger seat",
+    "how": "possible"
+   },
+   {
+    "name": "Occupant sensor needs resetting after seat work",
+    "how": "possible"
+   }
+  ],
+  "checks": [
+   "Take electronics off and away from the passenger seat and seatback pocket, and make sure the cushion is dry",
+   "Check your VIN for open recalls and warranty extensions",
+   "Have an airbag-capable scan tool read the codes"
+  ],
+  "fix": "If the code returns with the seat dry and clear, a trained technician replaces the faulty sensor part and resets the occupant sensor.",
+  "guide": "airbag-light-on",
+  "src": [
+   "https://www.vehicleservicepros.com/tsbs/article/53092983/temporary-airbag-warning-on-kia-models-2011-11-01"
+  ],
+  "drive": "The car drives normally, but the passenger airbag may not deploy in a crash, or may deploy when it shouldn't. Until it's fixed, have children 12 and under ride in the back seat. Have it checked right away by a shop with an airbag scanner, and check your VIN for open recalls.",
+  "test_first": "Don't unplug, probe or remove airbag parts or the yellow connectors yourself; an airbag can deploy and cause serious injury. A trained technician should power the system down the way the service manual says and read every airbag code with an airbag-capable scan tool before replacing anything.",
+  "related": [
+   "B1448",
+   "B1763",
+   "B1764",
+   "B1767"
+  ],
+  "makes": [
+   "Kia"
+  ],
+  "group": "hyundai-kia"
+ },
+ {
+  "code": "B1448",
+  "title": "Occupant Classification Passenger Sensor Mat Defect",
+  "plain": "The front passenger seat has a sensor system that tells the airbag computer whether an adult, a child or no one is sitting there, so it can turn the passenger airbag on or off. B1448 means the sensor mat inside the passenger seat cushion reported a fault. Kia's bulletin says electronics on or near the seat, or a wet cushion, can set it temporarily. If it keeps coming back with the seat dry and clear, the mat itself may need replacing.",
+  "sys": "Airbags and seat belts",
+  "sev": "soon",
+  "common": true,
+  "symptoms": [
+   "Airbag warning light on, sometimes coming and going",
+   "The car drives normally",
+   "Passenger airbag on/off light may not match who is in the seat"
+  ],
+  "causes": [
+   {
+    "name": "Faulty sensor mat in the passenger seat cushion",
+    "how": "common"
+   },
+   {
+    "name": "Phone, laptop or other electronics on or near the passenger seat, or a wet seat cushion (temporary)",
+    "how": "common"
+   },
+   {
+    "name": "Loose connector or damaged wiring under the passenger seat",
+    "how": "possible"
+   },
+   {
+    "name": "Occupant sensor needs resetting after seat work",
+    "how": "possible"
+   }
+  ],
+  "checks": [
+   "Take electronics off and away from the passenger seat and seatback pocket, and make sure the cushion is dry",
+   "Check your VIN for open recalls and warranty extensions",
+   "Have an airbag-capable scan tool read the codes"
+  ],
+  "fix": "If the code returns with the seat dry and clear, a trained technician replaces the faulty sensor part and resets the occupant sensor.",
+  "guide": "airbag-light-on",
+  "src": [
+   "https://www.vehicleservicepros.com/tsbs/article/53092983/temporary-airbag-warning-on-kia-models-2011-11-01"
+  ],
+  "drive": "The car drives normally, but the passenger airbag may not deploy in a crash, or may deploy when it shouldn't. Until it's fixed, have children 12 and under ride in the back seat. Have it checked right away by a shop with an airbag scanner, and check your VIN for open recalls.",
+  "test_first": "Don't unplug, probe or remove airbag parts or the yellow connectors yourself; an airbag can deploy and cause serious injury. A trained technician should power the system down the way the service manual says and read every airbag code with an airbag-capable scan tool before replacing anything.",
+  "related": [
+   "B1447",
+   "B1763",
+   "B1764",
+   "B1767"
+  ],
+  "makes": [
+   "Kia"
+  ],
+  "group": "hyundai-kia"
+ },
+ {
+  "code": "B1763",
+  "title": "Occupant Classification (OCS) Control Unit Defect",
+  "plain": "The front passenger seat has a sensor system that tells the airbag computer whether an adult, a child or no one is sitting there, so it can turn the passenger airbag on or off. B1763 means the occupant sensor's control unit reported a fault. Hyundai extended the sensor warranty to 18 years with unlimited miles on 2012-2017 Accent, Azera and Veloster, 2013-2018 Santa Fe Sport and 2013-2019 Santa Fe (warranty extension Z01).",
+  "sys": "Airbags and seat belts",
+  "sev": "soon",
+  "common": false,
+  "symptoms": [
+   "Airbag warning light on, sometimes coming and going",
+   "The car drives normally",
+   "Passenger airbag on/off light may not match who is in the seat"
+  ],
+  "causes": [
+   {
+    "name": "Faulty occupant sensor control unit",
+    "how": "common"
+   },
+   {
+    "name": "Phone, laptop or other electronics on or near the passenger seat, or a wet seat cushion (temporary)",
+    "how": "common"
+   },
+   {
+    "name": "Loose connector or damaged wiring under the passenger seat",
+    "how": "possible"
+   },
+   {
+    "name": "Occupant sensor needs resetting after seat work",
+    "how": "possible"
+   }
+  ],
+  "checks": [
+   "Take electronics off and away from the passenger seat and seatback pocket, and make sure the cushion is dry",
+   "Check your VIN for open recalls and warranty extensions",
+   "Ask a Hyundai dealer about warranty extension Z01",
+   "Have an airbag-capable scan tool read the codes"
+  ],
+  "fix": "If the code returns with the seat dry and clear, a trained technician replaces the faulty sensor part and resets the occupant sensor.",
+  "guide": "airbag-light-on",
+  "src": [
+   "https://static.nhtsa.gov/odi/tsbs/2026/MC-11032525-0001.pdf"
+  ],
+  "drive": "The car drives normally, but the passenger airbag may not deploy in a crash, or may deploy when it shouldn't. Until it's fixed, have children 12 and under ride in the back seat. Have it checked right away by a shop with an airbag scanner, and check your VIN for open recalls.",
+  "test_first": "Don't unplug, probe or remove airbag parts or the yellow connectors yourself; an airbag can deploy and cause serious injury. A trained technician should power the system down the way the service manual says and read every airbag code with an airbag-capable scan tool before replacing anything.",
+  "related": [
+   "B1447",
+   "B1448",
+   "B1764",
+   "B1767"
+  ],
+  "makes": [
+   "Hyundai"
+  ],
+  "group": "hyundai-kia"
+ },
+ {
+  "code": "B1764",
+  "title": "Occupant Classification Sensor Mat or Wiring Defect",
+  "plain": "The front passenger seat has a sensor system that tells the airbag computer whether an adult, a child or no one is sitting there, so it can turn the passenger airbag on or off. B1764 means the sensor mat in the passenger seat, or its wiring, reported a fault (Kia calls it the BodySense mat). Hyundai extended the sensor warranty to 18 years with unlimited miles on several 2012-2019 models (warranty extension Z01), and Kia's bulletin notes electronics or a wet seat can set it temporarily.",
+  "sys": "Airbags and seat belts",
+  "sev": "soon",
+  "common": true,
+  "symptoms": [
+   "Airbag warning light on, sometimes coming and going",
+   "The car drives normally",
+   "Passenger airbag on/off light may not match who is in the seat"
+  ],
+  "causes": [
+   {
+    "name": "Faulty occupant sensor wiring harness or sensor mat",
+    "how": "common"
+   },
+   {
+    "name": "Phone, laptop or other electronics on or near the passenger seat, or a wet seat cushion (temporary)",
+    "how": "common"
+   },
+   {
+    "name": "Loose connector or damaged wiring under the passenger seat",
+    "how": "possible"
+   },
+   {
+    "name": "Occupant sensor needs resetting after seat work",
+    "how": "possible"
+   }
+  ],
+  "checks": [
+   "Take electronics off and away from the passenger seat and seatback pocket, and make sure the cushion is dry",
+   "Check your VIN for open recalls and warranty extensions",
+   "On Hyundai, ask a dealer about warranty extension Z01",
+   "Have an airbag-capable scan tool read the codes"
+  ],
+  "fix": "If the code returns with the seat dry and clear, a trained technician replaces the faulty sensor part and resets the occupant sensor.",
+  "guide": "airbag-light-on",
+  "src": [
+   "https://static.nhtsa.gov/odi/tsbs/2026/MC-11032525-0001.pdf",
+   "https://www.vehicleservicepros.com/tsbs/article/53092983/temporary-airbag-warning-on-kia-models-2011-11-01"
+  ],
+  "drive": "The car drives normally, but the passenger airbag may not deploy in a crash, or may deploy when it shouldn't. Until it's fixed, have children 12 and under ride in the back seat. Have it checked right away by a shop with an airbag scanner, and check your VIN for open recalls.",
+  "test_first": "Don't unplug, probe or remove airbag parts or the yellow connectors yourself; an airbag can deploy and cause serious injury. A trained technician should power the system down the way the service manual says and read every airbag code with an airbag-capable scan tool before replacing anything.",
+  "related": [
+   "B1447",
+   "B1448",
+   "B1763",
+   "B1767"
+  ],
+  "makes": [
+   "Hyundai",
+   "Kia"
+  ],
+  "group": "hyundai-kia"
+ },
+ {
+  "code": "B1767",
+  "title": "BodySense Occupant Sensing Shut Off (Algorithm Cut-Off)",
+  "plain": "The front passenger seat has a sensor system that tells the airbag computer whether an adult, a child or no one is sitting there, so it can turn the passenger airbag on or off. B1767 means the BodySense occupant sensor stopped deciding (cut off its calculation), usually because something is confusing it. Kia's bulletin says electronics on or near the seat, or a wet cushion, can set it temporarily.",
+  "sys": "Airbags and seat belts",
+  "sev": "soon",
+  "common": false,
+  "symptoms": [
+   "Airbag warning light on, sometimes coming and going",
+   "The car drives normally",
+   "Passenger airbag on/off light may not match who is in the seat"
+  ],
+  "causes": [
+   {
+    "name": "Electronics or moisture confusing the seat sensor",
+    "how": "common"
+   },
+   {
+    "name": "Phone, laptop or other electronics on or near the passenger seat, or a wet seat cushion (temporary)",
+    "how": "common"
+   },
+   {
+    "name": "Loose connector or damaged wiring under the passenger seat",
+    "how": "possible"
+   },
+   {
+    "name": "Occupant sensor needs resetting after seat work",
+    "how": "possible"
+   }
+  ],
+  "checks": [
+   "Take electronics off and away from the passenger seat and seatback pocket, and make sure the cushion is dry",
+   "Check your VIN for open recalls and warranty extensions",
+   "Have an airbag-capable scan tool read the codes"
+  ],
+  "fix": "If the code returns with the seat dry and clear, a trained technician replaces the faulty sensor part and resets the occupant sensor.",
+  "guide": "airbag-light-on",
+  "src": [
+   "https://www.vehicleservicepros.com/tsbs/article/53092983/temporary-airbag-warning-on-kia-models-2011-11-01"
+  ],
+  "drive": "The car drives normally, but the passenger airbag may not deploy in a crash, or may deploy when it shouldn't. Until it's fixed, have children 12 and under ride in the back seat. Have it checked right away by a shop with an airbag scanner, and check your VIN for open recalls.",
+  "test_first": "Don't unplug, probe or remove airbag parts or the yellow connectors yourself; an airbag can deploy and cause serious injury. A trained technician should power the system down the way the service manual says and read every airbag code with an airbag-capable scan tool before replacing anything.",
+  "related": [
+   "B1447",
+   "B1448",
+   "B1763",
+   "B1764"
+  ],
+  "makes": [
+   "Kia"
+  ],
+  "group": "hyundai-kia"
+ },
+ {
+  "code": "B1620",
+  "title": "Airbag Control Module (SRSCM) Internal Fault",
+  "plain": "The airbag control module, the computer that decides when to fire the airbags, found a fault inside itself. While it is set, the airbags may not deploy. On 2018-2019 Hyundai Accent, Hyundai found a faulty airbag control unit can set this code and extended its warranty (warranty extension TXXQ, bulletin 24-BE-014H).",
+  "sys": "Airbags and seat belts",
+  "sev": "soon",
+  "common": true,
+  "symptoms": [
+   "Airbag warning light stays on",
+   "The car drives normally",
+   "Other airbag codes may be stored with it"
+  ],
+  "causes": [
+   {
+    "name": "Airbag control module internal fault",
+    "how": "common"
+   },
+   {
+    "name": "Loose or damaged connector or wiring under a seat or behind a panel",
+    "how": "common"
+   },
+   {
+    "name": "Faulty airbag control unit (covered by a Hyundai warranty extension on some 2016-2019 models)",
+    "how": "possible"
+   }
+  ],
+  "checks": [
+   "Check your VIN for open airbag recalls with NHTSA",
+   "Ask a Hyundai dealer whether warranty extension TXXQ covers your car",
+   "Have an airbag-capable scan tool read all airbag codes"
+  ],
+  "fix": "A trained technician repairs the wiring or replaces the faulty part; on covered cars the dealer replaces the airbag control unit.",
+  "guide": "airbag-light-on",
+  "src": [
+   "https://static.nhtsa.gov/odi/tsbs/2024/MC-11009022-0001.pdf"
+  ],
+  "drive": "The car drives normally, but the airbags or seat belt tensioners may not work in a crash. Have it checked right away by a shop with an airbag scanner, and check your VIN for open airbag recalls and warranty extensions.",
+  "test_first": "Don't unplug, probe or remove airbag parts or the yellow connectors yourself; an airbag can deploy and cause serious injury. A trained technician should power the system down the way the service manual says and read every airbag code with an airbag-capable scan tool before replacing anything.",
+  "related": [
+   "B1348",
+   "B1354",
+   "B1363",
+   "B0001"
+  ],
+  "makes": [
+   "Hyundai"
+  ],
+  "group": "hyundai-kia"
+ },
+ {
+  "code": "B1348",
+  "title": "Driver Airbag Circuit Short to Ground (1st Stage)",
+  "plain": "The airbag computer sees the circuit that fires the driver's front airbag (first stage) shorted to ground. The driver's airbag may not deploy in a crash. On 2018-2019 Hyundai Accent and 2016-2017 Tucson, Hyundai found a faulty airbag control unit can set this code and extended its warranty (warranty extension TXXQ, bulletin 24-BE-014H).",
+  "sys": "Airbags and seat belts",
+  "sev": "soon",
+  "common": true,
+  "symptoms": [
+   "Airbag warning light stays on",
+   "The car drives normally",
+   "Horn or steering wheel buttons may stop working if the clock spring is the cause"
+  ],
+  "causes": [
+   {
+    "name": "Worn clock spring (the coiled wire in the steering column) or chafed wiring",
+    "how": "common"
+   },
+   {
+    "name": "Loose or damaged connector or wiring under a seat or behind a panel",
+    "how": "common"
+   },
+   {
+    "name": "Faulty airbag control unit (covered by a Hyundai warranty extension on some 2016-2019 models)",
+    "how": "possible"
+   }
+  ],
+  "checks": [
+   "Check your VIN for open airbag recalls with NHTSA",
+   "Ask a Hyundai dealer whether warranty extension TXXQ covers your car",
+   "Have an airbag-capable scan tool read all airbag codes"
+  ],
+  "fix": "A trained technician repairs the wiring or replaces the faulty part; on covered cars the dealer replaces the airbag control unit.",
+  "guide": "airbag-light-on",
+  "src": [
+   "https://static.nhtsa.gov/odi/tsbs/2024/MC-11009022-0001.pdf"
+  ],
+  "drive": "The car drives normally, but the airbags or seat belt tensioners may not work in a crash. Have it checked right away by a shop with an airbag scanner, and check your VIN for open airbag recalls and warranty extensions.",
+  "test_first": "Don't unplug, probe or remove airbag parts or the yellow connectors yourself; an airbag can deploy and cause serious injury. A trained technician should power the system down the way the service manual says and read every airbag code with an airbag-capable scan tool before replacing anything.",
+  "related": [
+   "B1620",
+   "B1354",
+   "B1363",
+   "B0001"
+  ],
+  "makes": [
+   "Hyundai"
+  ],
+  "group": "hyundai-kia"
+ },
+ {
+  "code": "B1354",
+  "title": "Passenger Airbag Circuit Short to Ground (1st Stage)",
+  "plain": "The airbag computer sees the circuit that fires the front passenger airbag (first stage) shorted to ground. The passenger airbag may not deploy in a crash. On 2018-2019 Hyundai Accent and 2016-2017 Tucson, Hyundai found a faulty airbag control unit can set this code and extended its warranty (warranty extension TXXQ, bulletin 24-BE-014H).",
+  "sys": "Airbags and seat belts",
+  "sev": "soon",
+  "common": false,
+  "symptoms": [
+   "Airbag warning light stays on",
+   "The car drives normally",
+   "Passenger airbag indicator may act strangely"
+  ],
+  "causes": [
+   {
+    "name": "Damaged wiring or connector at the passenger airbag behind the dashboard",
+    "how": "common"
+   },
+   {
+    "name": "Loose or damaged connector or wiring under a seat or behind a panel",
+    "how": "common"
+   },
+   {
+    "name": "Faulty airbag control unit (covered by a Hyundai warranty extension on some 2016-2019 models)",
+    "how": "possible"
+   }
+  ],
+  "checks": [
+   "Check your VIN for open airbag recalls with NHTSA",
+   "Ask a Hyundai dealer whether warranty extension TXXQ covers your car",
+   "Have an airbag-capable scan tool read all airbag codes"
+  ],
+  "fix": "A trained technician repairs the wiring or replaces the faulty part; on covered cars the dealer replaces the airbag control unit.",
+  "guide": "airbag-light-on",
+  "src": [
+   "https://static.nhtsa.gov/odi/tsbs/2024/MC-11009022-0001.pdf"
+  ],
+  "drive": "The car drives normally, but the airbags or seat belt tensioners may not work in a crash. Have it checked right away by a shop with an airbag scanner, and check your VIN for open airbag recalls and warranty extensions.",
+  "test_first": "Don't unplug, probe or remove airbag parts or the yellow connectors yourself; an airbag can deploy and cause serious injury. A trained technician should power the system down the way the service manual says and read every airbag code with an airbag-capable scan tool before replacing anything.",
+  "related": [
+   "B1620",
+   "B1348",
+   "B1363",
+   "B0001"
+  ],
+  "makes": [
+   "Hyundai"
+  ],
+  "group": "hyundai-kia"
+ },
+ {
+  "code": "B1363",
+  "title": "Driver Seat Belt Pretensioner Circuit Short to Ground",
+  "plain": "The airbag computer sees the circuit for the driver's seat belt pretensioner shorted to ground. The pretensioner pulls the belt tight in a crash, and it may not work. On 2018-2019 Hyundai Accent and 2016-2017 Tucson, Hyundai found a faulty airbag control unit can set this code and extended its warranty (warranty extension TXXQ, bulletin 24-BE-014H).",
+  "sys": "Airbags and seat belts",
+  "sev": "soon",
+  "common": false,
+  "symptoms": [
+   "Airbag warning light stays on",
+   "The car drives normally",
+   "Seat belt still latches and holds normally"
+  ],
+  "causes": [
+   {
+    "name": "Damaged wiring or connector at the driver's seat belt or under the seat",
+    "how": "common"
+   },
+   {
+    "name": "Loose or damaged connector or wiring under a seat or behind a panel",
+    "how": "common"
+   },
+   {
+    "name": "Faulty airbag control unit (covered by a Hyundai warranty extension on some 2016-2019 models)",
+    "how": "possible"
+   }
+  ],
+  "checks": [
+   "Check your VIN for open airbag recalls with NHTSA",
+   "Ask a Hyundai dealer whether warranty extension TXXQ covers your car",
+   "Have an airbag-capable scan tool read all airbag codes"
+  ],
+  "fix": "A trained technician repairs the wiring or replaces the faulty part; on covered cars the dealer replaces the airbag control unit.",
+  "guide": "airbag-light-on",
+  "src": [
+   "https://static.nhtsa.gov/odi/tsbs/2024/MC-11009022-0001.pdf"
+  ],
+  "drive": "The car drives normally, but the airbags or seat belt tensioners may not work in a crash. Have it checked right away by a shop with an airbag scanner, and check your VIN for open airbag recalls and warranty extensions.",
+  "test_first": "Don't unplug, probe or remove airbag parts or the yellow connectors yourself; an airbag can deploy and cause serious injury. A trained technician should power the system down the way the service manual says and read every airbag code with an airbag-capable scan tool before replacing anything.",
+  "related": [
+   "B1620",
+   "B1348",
+   "B1354",
+   "B0001"
+  ],
+  "makes": [
+   "Hyundai"
+  ],
+  "group": "hyundai-kia"
+ }
+]
