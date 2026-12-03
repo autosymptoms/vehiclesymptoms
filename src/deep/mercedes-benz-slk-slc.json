@@ -349,14 +349,12 @@
    "sev": "med",
    "t": "Emergency call system may send the wrong location (recall)",
    "sym": "No warning in daily driving. The fault only matters if the car's emergency call (eCall) system is used.",
-   "why": "A software fault can make the emergency call system's clock wrong, so it may send an inaccurate location to emergency responders.",
-   "next": "Check the VIN for open recalls. The fix is a free software update, done over the air or at a dealer.",
+   "why": "Two recalls cover the emergency call (eCall) system. On 2013-2017 cars, a software fault can set the system's date and time wrong, so it may send an inaccurate location (recall 19V-787). On 2016-2021 cars, the communication module may send the wrong location after a crash (recall 21V-058). Either could delay help.",
+   "next": "Check your VIN at nhtsa.gov/recalls. The fixes are free software updates, done over the air or at a dealer.",
    "src": [
     "https://www.cars.com/research/mercedes_benz-slk_class-2013/recalls",
-    "https://www.cars.com/research/mercedes_benz-slk_class-2014/recalls",
-    "https://arfc.org/autos/mercedes/slk350/recalls.aspx",
-    "https://api.nhtsa.gov/recalls/recallsByVehicle?make=MERCEDES-BENZ&model=SLC%20300&modelYear=2019",
-    "https://api.nhtsa.gov/recalls/recallsByVehicle?make=MERCEDES-BENZ&model=SLC300&modelYear=2017"
+    "https://api.nhtsa.gov/recalls/campaignNumber?campaignNumber=19V787000",
+    "https://api.nhtsa.gov/recalls/campaignNumber?campaignNumber=21V058000"
    ]
   },
   {
@@ -369,10 +367,10 @@
    "sev": "high",
    "t": "Stability control may leave the brakes partly on (recall)",
    "sym": "After a stability control intervention, the car may keep slowing down as if the brakes were dragging, and the brakes can overheat.",
-   "why": "A software fault in the stability control system could keep some brake pressure applied. Mercedes-Benz recalled certain 2015 SLK250, 2016 SLK350 and later SLC models.",
+   "why": "A software fault in the stability control system can keep the brakes slightly applied. Dragging brakes can overheat, which weakens braking and could even start a fire. Recall 17V-308 covers certain 2015 SLK250, 2016 SLK350, 2016-2017 SLC300 and 2017 SLC43 AMG models.",
    "next": "Check the VIN for open recalls and have the free software update done. If the car drags or the brakes smell hot, stop safely and call a dealer.",
    "src": [
-    "https://arfc.org/autos/mercedes/slk350/recalls.aspx",
+    "https://api.nhtsa.gov/recalls/campaignNumber?campaignNumber=17V308000",
     "https://api.nhtsa.gov/recalls/recallsByVehicle?make=MERCEDES-BENZ&model=SLC300&modelYear=2017"
    ]
   },
@@ -469,7 +467,7 @@
   {
    "y": [
     2019,
-    2019
+    2020
    ],
    "sys": "Electrical",
    "cat": "Warning Lights",
@@ -480,7 +478,8 @@
    "next": "Check your VIN at nhtsa.gov/recalls. The fix is a free software update over the air or at a dealer.",
    "src": [
     "https://www.nhtsa.gov/recalls?nhtsaId=22V365000",
-    "https://api.nhtsa.gov/recalls/recallsByVehicle?make=MERCEDES-BENZ&model=SLC%20300&modelYear=2019"
+    "https://api.nhtsa.gov/recalls/recallsByVehicle?make=MERCEDES-BENZ&model=SLC%20300&modelYear=2019",
+    "https://api.nhtsa.gov/recalls/campaignNumber?campaignNumber=22V365000"
    ]
   }
  ]
