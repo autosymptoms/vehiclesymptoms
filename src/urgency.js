@@ -7,7 +7,7 @@ const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",
 const LEVELS={
   stop:{key:'stop',rank:0,cls:'high',label:"Stop — don't drive it",means:"Pull over when it's safe and turn the engine off. Get help or a tow instead of driving on."},
   soon:{key:'soon',rank:1,cls:'med',label:'Get it checked soon',means:"Within the next few days, or sooner if the advice says so. Until then, drive only if you must, gently and close to home."},
-  check:{key:'check',rank:2,cls:'info',label:'Book a check when convenient',means:"Not an emergency, but don't ignore it. Make an appointment."},
+  check:{key:'check',rank:2,cls:'info',label:'Book a check when convenient',means:"Usually not an emergency, but don't ignore it. Make an appointment."},
   self:{key:'self',rank:3,cls:'low',label:'Check it yourself first',means:"Start with the simple checks. If they don't sort it out, or it gets worse, get it checked."}
 };
 const ORDER=['stop','soon','check','self'];
