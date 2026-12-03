@@ -971,6 +971,19 @@ const modelSearchCopy = {
 
 // vehicle pages
 let noindexYears=0;
+// Year page title: "2012 Toyota Camry: Known Problems and Recalls", kept to about 60 characters (brand suffix only if it fits).
+function yearTitle(y,nm,has){const core=`${y} ${nm}: ${has?'Known Problems and Recalls':'Recalls and Symptom Help'}`;
+  if((core+BRAND).length<=60)return core+BRAND;if(core.length<=60)return core;
+  const short=`${y} ${nm} ${has?'Problems and Recalls':'Recall Lookup'}`;return short}
+// Year page search description from yearFacts() in src/app.js: counts, recalls, the most serious item and what is new.
+function yearDesc(f,nm){const y=f.year,n=f.list.length,r=f.recalls.length;
+  if(!n)return `Recall lookup and symptom guides for the ${y} ${nm}. We haven't documented model-specific problems for this year yet.`;
+  const parts=[`${y} ${nm}: ${n} known problem${n>1?'s':''}${r?`, ${r} recall campaign${r>1?'s':''} named`:''}.`];
+  if(f.top&&f.top.sev==='high')parts.push(`Most serious: ${f.top.t.replace(/[.\s]+$/,'')}.`);
+  if(f.newIss.length&&f.prevYear)parts.push(`New since ${f.prevYear}: ${f.newIss[0].t.replace(/[.\s]+$/,'')}.`);
+  else if(f.endIss.length&&f.nextYear)parts.push(`Last listed year for: ${f.endIss[0].t.replace(/[.\s]+$/,'')}.`);
+  parts.push('Signs, causes and what to do.');
+  return parts.join(' ')}
 for(const v of V){
   const nm=v.make+' '+v.model;
   const render=y=>{RW.eval(`state.q='';state.tab='All';renderVehicle(VEHICLES.find(x=>x.id==='${v.id}'),${y||null})`);return RW.document.getElementById('vehicleView').innerHTML};
@@ -980,11 +993,9 @@ for(const v of V){
   for(let y=v.years[0];y<=v.years[1];y++){if(!sold(v,y))continue;
     const nm=v.make+' '+modelAt(v,y);
     const is=v.issues.filter(i=>issueInYear(v,i,y));
-    const systems = [...new Set(is.map(issue => issue.sys).filter(Boolean))];
-    const subject = systems.length ? systems.slice(0, 2).join(' & ') + ' Problems' : 'Symptoms & Recall Lookup';
     // T-12: a year with no documented problems stays reachable but is kept out of search results and the sitemap.
-    const yp=page(`/vehicles/${v.id}/${y}/`,`${y} ${nm}: ${subject} | VehicleSymptoms.com`,
-      (is.length?`${is.length} known problem${is.length>1?'s':''} for the ${y} ${nm}: ${is.slice(0,3).map(i=>i.t.toLowerCase()).join('; ')}. Plus safety recalls and what to do.`:`Safety recall lookup and symptom guides for the ${y} ${nm}. We haven't documented model-specific problems for this year yet.`),{inner:render(y),noindex:!is.length});
+    // r4: the title and H1 name the car, not "your" problems; the description comes from that year's own facts.
+    const yp=page(`/vehicles/${v.id}/${y}/`,yearTitle(y,nm,is.length>0),yearDesc(RW.yearFacts(RW.VEHICLES.find(x=>x.id===v.id),y),nm),{inner:render(y),noindex:!is.length});
     if(is.length)urls.push(yp);else noindexYears++;
   }
 }
