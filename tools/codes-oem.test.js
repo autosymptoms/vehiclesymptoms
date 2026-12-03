@@ -67,13 +67,13 @@ const B = fs.readFileSync(path.join(ROOT, 'build.js'), 'utf8');
 const grab = re => { const m = B.match(re); assert.ok(m, 'build.js has ' + re); return m[0]; };
 const helperSrc = [
   "const escH=t=>String(t==null?'':t).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');",
-  grab(/const CURG=\{[^\n]*\};/), grab(/function codeSafety\(c\)\{[\s\S]*?\n  return null\}/),
+  grab(/const CURG=[^\n]*;/), grab(/function codeSafety\(c\)\{[\s\S]*?\n  return null\}/),
   grab(/const OVERHEAT_IF="[^\n]*";/), grab(/const FIRE_IF="[^\n]*";/), grab(/const STOP_FIRST_DEFAULT="[^\n]*";/),
   grab(/const isDEF=[^\n]*/), grab(/const DEF_LINE="[^\n]*";/), grab(/const ENGINE_SOON="[^\n]*";/), grab(/const DRIVE_DEFAULT=\{[\s\S]*?\n engine:\{[^\n]*\}\};/),
   grab(/function defaultDrive\(c\)\{[\s\S]*?return DRIVE_DEFAULT\[kind\]\[lvl\]\}/), grab(/const URG_ALSO='[^\n]*';/),
   "const sourceName=u=>{try{return new URL(u).hostname.replace(/^www\\./,'')}catch(_){return null}};const srcHost=u=>{try{return new URL(u).hostname}catch(_){return ''}};",
   "module.exports={escH,CURG,codeSafety,OVERHEAT_IF,FIRE_IF,STOP_FIRST_DEFAULT,isDEF,DEF_LINE,defaultDrive,URG_ALSO,sourceName,srcHost};"].join('\n');
-const mod = {exports: {}};vm.runInNewContext(helperSrc, {module: mod, URL});
+const mod = {exports: {}};vm.runInNewContext(helperSrc, {module: mod, URL, URGENCY: require(path.join(ROOT, 'src', 'urgency.js'))});
 const X = mod.exports;
 const MISFIRE_IF = "If the check engine light is flashing or the engine is shaking hard, pull over when it's safe and turn the engine off.";
 const H = Object.assign({}, X, {WEAK_SRC: /slideshare\.net$/, MISFIRE_IF, stopFirst: c => c.sev === 'stop' && !c.urgent_if ? X.STOP_FIRST_DEFAULT : ''});
