@@ -1,0 +1,3333 @@
+[
+ {
+  "code": "P1128",
+  "title": "Closed Loop Fueling Not Achieved (Bank 1)",
+  "plain": "On Chrysler, Dodge, Jeep and Ram engines, P1128 means the engine computer never switched to closed loop on bank 1 (the side with cylinder 1). In closed loop it uses the oxygen sensor to fine-tune fuel; without it, the engine runs on a fixed backup mixture.",
+  "sys": "Fuel and air",
+  "sev": "soon",
+  "common": true,
+  "symptoms": [
+   "Check engine light on",
+   "Hesitation or stumbling, especially when the engine is cold",
+   "Rough running or a misfire feel",
+   "Worse fuel economy",
+   "Occasional stalling on some vehicles"
+  ],
+  "causes": [
+   {
+    "name": "Front oxygen sensor on bank 1 that is slow or not heating up",
+    "how": "common"
+   },
+   {
+    "name": "Low system voltage or a noisy charging system (weak battery, alternator ripple)",
+    "how": "common"
+   },
+   {
+    "name": "Oxygen sensor wiring, connector or heater circuit fault",
+    "how": "possible"
+   },
+   {
+    "name": "Low fuel pressure from a weak pump, clogged pump strainer or regulator",
+    "how": "possible"
+   },
+   {
+    "name": "MAP or coolant temperature sensor giving a wrong reading",
+    "how": "possible"
+   },
+   {
+    "name": "Corroded power-module or sensor connectors, or a damaged harness",
+    "how": "possible"
+   },
+   {
+    "name": "Engine computer fault (rare)",
+    "how": "possible"
+   }
+  ],
+  "checks": [
+   "Test the battery and charging voltage, and check for alternator ripple",
+   "Watch the bank 1 front oxygen sensor on a scope or scan tool after warm-up; swapping bank 1 and bank 2 sensors shows if the code follows the sensor",
+   "Check fuel pressure, and look for other codes such as oxygen sensor heater or MAP codes"
+  ],
+  "fix": "Most often a new bank 1 upstream oxygen sensor; if the sensor tests good, the shop checks voltage, fuel pressure and wiring next.",
+  "src": [
+   "https://s3.amazonaws.com/jeepwranglerjk2010/7c033453.html",
+   "https://ricksfreeautorepairadvice.com/diagnose-p1128-chrysler-vehicles/",
+   "https://ricksfreeautorepairadvice.com/p1128-chrysler-dodge/"
+  ],
+  "guide": "check-engine-light-on",
+  "drive": "Usually drivable gently for a short time, but get it checked in the next few days. If it hesitates or stalls, avoid highways and busy traffic until it's fixed. If the check engine light starts flashing, pull over when it's safe and turn the engine off.",
+  "test_first": "Check battery and charging voltage first, then test the bank 1 front oxygen sensor and its heater, fuel pressure, and the MAP and coolant temperature readings before replacing the sensor or computer.",
+  "related": [
+   "P1129",
+   "P0135",
+   "P0131",
+   "P0171"
+  ],
+  "makes": [
+   "Chrysler",
+   "Dodge",
+   "Jeep",
+   "Ram"
+  ],
+  "group": "stellantis"
+ },
+ {
+  "code": "P1129",
+  "title": "Closed Loop Fueling Not Achieved (Bank 2)",
+  "plain": "On Chrysler, Dodge, Jeep and Ram V6 and V8 engines, P1129 means the engine computer never switched to closed loop on bank 2 (the side without cylinder 1). It is running on a fixed backup fuel mixture on that side instead of using the oxygen sensor.",
+  "sys": "Fuel and air",
+  "sev": "soon",
+  "common": false,
+  "symptoms": [
+   "Check engine light on",
+   "Hesitation or rough running when cold",
+   "Worse fuel economy"
+  ],
+  "causes": [
+   {
+    "name": "Front oxygen sensor on bank 2 that is slow or not heating up",
+    "how": "common"
+   },
+   {
+    "name": "Low system voltage or a noisy charging system",
+    "how": "common"
+   },
+   {
+    "name": "Oxygen sensor wiring, connector or heater circuit fault",
+    "how": "possible"
+   },
+   {
+    "name": "Low fuel pressure",
+    "how": "possible"
+   },
+   {
+    "name": "MAP or coolant temperature sensor giving a wrong reading",
+    "how": "possible"
+   }
+  ],
+  "checks": [
+   "Test the battery and charging voltage",
+   "Check the bank 2 front oxygen sensor and its heater; if both P1128 and P1129 are set, look for a shared cause such as fuel pressure or voltage",
+   "Inspect the sensor wiring and connector"
+  ],
+  "fix": "Usually a new bank 2 upstream oxygen sensor, once voltage and fuel pressure check out. If both banks are affected, the cause is usually shared.",
+  "src": [
+   "https://s3.amazonaws.com/jeepwranglerjk2010/7c033454.html",
+   "https://ricksfreeautorepairadvice.com/diagnose-p1128-chrysler-vehicles/"
+  ],
+  "guide": "check-engine-light-on",
+  "drive": "Usually drivable gently for a short time, but get it checked in the next few days. If the check engine light starts flashing or the engine shakes hard, pull over when it's safe and turn the engine off.",
+  "test_first": "Check battery and charging voltage, then test the bank 2 front oxygen sensor and heater, fuel pressure, and MAP and coolant temperature readings before replacing parts.",
+  "related": [
+   "P1128",
+   "P0155",
+   "P0151",
+   "P0174"
+  ],
+  "makes": [
+   "Chrysler",
+   "Dodge",
+   "Jeep",
+   "Ram"
+  ],
+  "group": "stellantis"
+ },
+ {
+  "code": "P1195",
+  "title": "O2 Sensor Slow During Catalyst Monitor (Bank 1 Sensor 1)",
+  "plain": "On older Chrysler-family vehicles, the engine computer found the front oxygen sensor on bank 1 switching too slowly while it was testing the catalytic converter. An aging sensor is the usual reason.",
+  "sys": "Emissions",
+  "sev": "check",
+  "common": false,
+  "symptoms": [
+   "Check engine light on",
+   "Usually no change in how the car drives",
+   "Possibly slightly worse fuel economy"
+  ],
+  "causes": [
+   {
+    "name": "Aging or contaminated front oxygen sensor (bank 1)",
+    "how": "common"
+   },
+   {
+    "name": "Exhaust leak ahead of the sensor",
+    "how": "possible"
+   },
+   {
+    "name": "Sensor wiring or connector problem",
+    "how": "possible"
+   },
+   {
+    "name": "Engine running rich or burning oil or coolant, which coats the sensor",
+    "how": "possible"
+   }
+  ],
+  "checks": [
+   "Watch the sensor switch on a scan tool at a steady 2,000 rpm; a healthy sensor flips rich and lean quickly",
+   "Look for exhaust leaks near the sensor",
+   "Check for other fuel or misfire codes first"
+  ],
+  "fix": "Usually a new upstream oxygen sensor on bank 1 after any exhaust leak is fixed.",
+  "src": [
+   "https://www.aa1car.com/trouble-codes/chrysler_codes_p1100-p1399.htm",
+   "https://ricksfreeautorepairadvice.com/chrysler-obd2-codes/"
+  ],
+  "guide": "check-engine-light-on",
+  "drive": "It usually doesn't change how the car drives, but book a check. It can make the car fail an emissions test.",
+  "test_first": "Check for exhaust leaks and other fuel codes, then watch the sensor's switching speed before replacing it.",
+  "related": [
+   "P1196",
+   "P0133",
+   "P0420"
+  ],
+  "makes": [
+   "Chrysler",
+   "Dodge",
+   "Jeep",
+   "Plymouth",
+   "Ram"
+  ],
+  "group": "stellantis"
+ },
+ {
+  "code": "P1196",
+  "title": "O2 Sensor Slow During Catalyst Monitor (Bank 2 Sensor 1)",
+  "plain": "On older Chrysler-family V6 and V8 engines, the engine computer found the front oxygen sensor on bank 2 switching too slowly while it was testing the catalytic converter.",
+  "sys": "Emissions",
+  "sev": "check",
+  "common": false,
+  "symptoms": [
+   "Check engine light on",
+   "Usually no change in how the car drives"
+  ],
+  "causes": [
+   {
+    "name": "Aging or contaminated front oxygen sensor (bank 2)",
+    "how": "common"
+   },
+   {
+    "name": "Exhaust leak ahead of the sensor",
+    "how": "possible"
+   },
+   {
+    "name": "Sensor wiring or connector problem",
+    "how": "possible"
+   }
+  ],
+  "checks": [
+   "Watch the bank 2 front sensor switch on a scan tool",
+   "Look for exhaust leaks near the sensor",
+   "Check for other fuel or misfire codes"
+  ],
+  "fix": "Usually a new upstream oxygen sensor on bank 2 after any exhaust leak is fixed.",
+  "src": [
+   "https://ricksfreeautorepairadvice.com/chrysler-obd2-codes/",
+   "https://www.aa1car.com/trouble-codes/chrysler_codes_p1100-p1399.htm"
+  ],
+  "guide": "check-engine-light-on",
+  "drive": "It usually doesn't change how the car drives, but book a check. It can make the car fail an emissions test.",
+  "test_first": "Check for exhaust leaks and other fuel codes, then watch the sensor's switching speed before replacing it.",
+  "related": [
+   "P1195",
+   "P0153",
+   "P0430"
+  ],
+  "makes": [
+   "Chrysler",
+   "Dodge",
+   "Jeep",
+   "Plymouth",
+   "Ram"
+  ],
+  "group": "stellantis"
+ },
+ {
+  "code": "P1281",
+  "title": "Engine Is Cold Too Long",
+  "plain": "On older Chrysler, Dodge, Jeep, Plymouth and Ram vehicles, the engine took too long to warm up. A thermostat stuck partly open is the most common reason. Newer models use P0128 for the same problem.",
+  "sys": "Cooling",
+  "sev": "check",
+  "common": true,
+  "symptoms": [
+   "Check engine light on",
+   "Temperature gauge stays low or takes a long time to rise",
+   "Heater blows lukewarm air",
+   "Slightly worse fuel economy"
+  ],
+  "causes": [
+   {
+    "name": "Thermostat stuck open or opening too early",
+    "how": "common"
+   },
+   {
+    "name": "Coolant temperature sensor reading too low",
+    "how": "common"
+   },
+   {
+    "name": "Low coolant level",
+    "how": "possible"
+   },
+   {
+    "name": "Radiator fan running all the time",
+    "how": "possible"
+   },
+   {
+    "name": "Wiring problem at the temperature sensor",
+    "how": "possible"
+   }
+  ],
+  "checks": [
+   "Check the coolant level with the engine cold",
+   "Watch the coolant temperature on a scan tool during a drive",
+   "Check that the radiator fan isn't running when the engine is cold"
+  ],
+  "fix": "Usually a new thermostat with fresh coolant; the temperature sensor is replaced if it reads wrong.",
+  "src": [
+   "https://www.aa1car.com/trouble-codes/chrysler_codes_p1100-p1399.htm",
+   "https://ricksfreeautorepairadvice.com/chrysler-obd2-codes/"
+  ],
+  "guide": "heater-blowing-cold-air",
+  "drive": "Usually drivable. Expect weak heat and slightly worse fuel economy. In cold weather a weak defroster can block your view, so get it fixed before winter. If the gauge ever reads high or you see steam, pull over and shut it off.",
+  "test_first": "Check the coolant level, compare the sensor reading to the real engine temperature, and make sure the fan isn't stuck on before replacing the thermostat.",
+  "related": [
+   "P0128",
+   "P0125",
+   "P1115"
+  ],
+  "makes": [
+   "Chrysler",
+   "Dodge",
+   "Jeep",
+   "Plymouth",
+   "Ram"
+  ],
+  "group": "stellantis"
+ },
+ {
+  "code": "P1282",
+  "title": "Fuel Pump Relay Control Circuit",
+  "plain": "On older Chrysler-family vehicles, the engine computer sees a problem in the circuit it uses to switch the fuel pump relay on and off. If the pump loses power, the engine can fail to start or stall.",
+  "sys": "Fuel and air",
+  "sev": "soon",
+  "common": false,
+  "symptoms": [
+   "Check engine light on",
+   "Hard starting or no start",
+   "Engine may stall or cut out",
+   "No humming from the fuel tank when the key is turned on"
+  ],
+  "causes": [
+   {
+    "name": "Faulty fuel pump relay",
+    "how": "common"
+   },
+   {
+    "name": "Wiring or connector problem in the relay control circuit",
+    "how": "common"
+   },
+   {
+    "name": "Blown fuse or poor ground",
+    "how": "possible"
+   },
+   {
+    "name": "Engine computer fault (rare)",
+    "how": "possible"
+   }
+  ],
+  "checks": [
+   "Listen for the fuel pump to run for a couple of seconds when the key is turned on",
+   "Swap in a known-good matching relay",
+   "Check the fuse, relay socket and control wire"
+  ],
+  "fix": "Usually a new fuel pump relay or a wiring repair.",
+  "src": [
+   "https://www.aa1car.com/trouble-codes/chrysler_codes_p1100-p1399.htm",
+   "https://ricksfreeautorepairadvice.com/chrysler-obd2-codes/"
+  ],
+  "guide": "car-wont-start",
+  "drive": "If it starts and runs normally, keep trips short and get it checked in the next few days; the pump could cut out without warning. If it stalls or won't start, have it towed.",
+  "test_first": "Check the fuse and relay, and test the relay control circuit before replacing the fuel pump or computer.",
+  "urgent_if": "If the engine stalls or cuts out while you're driving, steering and braking will feel much heavier. Hold the wheel firmly, brake steadily, turn on your hazards and get to the side of the road. Don't restart it and drive on; have it towed. If the check engine light is flashing or the engine is shaking hard, pull over when it's safe and turn the engine off.",
+  "urgent_group": "stall-crank-cam",
+  "related": [
+   "P0230",
+   "P1388",
+   "P1389"
+  ],
+  "makes": [
+   "Chrysler",
+   "Dodge",
+   "Jeep",
+   "Plymouth",
+   "Ram"
+  ],
+  "group": "stellantis"
+ },
+ {
+  "code": "P1294",
+  "title": "Target Idle Not Reached",
+  "plain": "On older Chrysler, Dodge, Jeep, Plymouth and Ram vehicles, the engine computer couldn't hold the idle speed it wanted. It usually points to the idle air control (IAC) motor, a dirty throttle body or a vacuum leak.",
+  "sys": "Speed and idle control",
+  "sev": "soon",
+  "common": true,
+  "symptoms": [
+   "Idle too low, too high or hunting up and down",
+   "Engine may stall when you stop or turn on the A/C",
+   "Check engine light on"
+  ],
+  "causes": [
+   {
+    "name": "Dirty or sticking idle air control (IAC) motor",
+    "how": "common"
+   },
+   {
+    "name": "Carbon buildup in the throttle body",
+    "how": "common"
+   },
+   {
+    "name": "Vacuum leak from a cracked hose or gasket",
+    "how": "common"
+   },
+   {
+    "name": "IAC wiring or connector fault",
+    "how": "possible"
+   },
+   {
+    "name": "Throttle position sensor problem",
+    "how": "possible"
+   }
+  ],
+  "checks": [
+   "Clean the throttle body and IAC passage",
+   "Check for vacuum leaks with the engine running",
+   "Watch the IAC steps and idle speed on a scan tool"
+  ],
+  "fix": "Often a throttle body cleaning or a new idle air control motor, plus fixing any vacuum leak.",
+  "src": [
+   "https://www.aa1car.com/trouble-codes/chrysler_codes_p1100-p1399.htm",
+   "https://ricksfreeautorepairadvice.com/chrysler-obd2-codes/"
+  ],
+  "guide": "car-dies-when-coming-to-stop",
+  "drive": "If it stalls at stops, limit driving and get it checked soon, since a stall in traffic makes steering and braking much harder. If the idle is just a little high or low, you can usually drive gently to a shop.",
+  "test_first": "Check for vacuum leaks and clean the throttle body and idle air passage before replacing the IAC motor.",
+  "urgent_if": "If the engine stalls or nearly stalls when you come to a stop, don't keep driving: steering and braking get much heavier without the engine. Have it towed.",
+  "urgent_group": "converter-stall",
+  "related": [
+   "P0505",
+   "P0506",
+   "P0507"
+  ],
+  "makes": [
+   "Chrysler",
+   "Dodge",
+   "Jeep",
+   "Plymouth",
+   "Ram"
+  ],
+  "group": "stellantis"
+ },
+ {
+  "code": "P1296",
+  "title": "No 5 Volts to MAP Sensor",
+  "plain": "On older Chrysler-family vehicles, the engine computer isn't seeing the 5-volt supply at the MAP (manifold pressure) sensor. Without that reading it has to guess engine load, so the engine can run poorly.",
+  "sys": "Fuel and air",
+  "sev": "soon",
+  "common": false,
+  "symptoms": [
+   "Check engine light on",
+   "Poor running, hesitation or black smoke",
+   "Hard starting or stalling"
+  ],
+  "causes": [
+   {
+    "name": "Damaged or shorted 5-volt supply wire",
+    "how": "common"
+   },
+   {
+    "name": "Another sensor on the same 5-volt supply shorting it out",
+    "how": "common"
+   },
+   {
+    "name": "Faulty MAP sensor",
+    "how": "possible"
+   },
+   {
+    "name": "Engine computer fault",
+    "how": "possible"
+   }
+  ],
+  "checks": [
+   "Measure the 5-volt supply at the MAP sensor connector",
+   "Unplug other sensors that share the supply one at a time to see if the voltage comes back",
+   "Inspect the wiring for chafing or damage"
+  ],
+  "fix": "Usually a wiring repair or replacing the sensor that is pulling the 5-volt supply down.",
+  "src": [
+   "https://www.aa1car.com/trouble-codes/chrysler_codes_p1100-p1399.htm",
+   "https://ricksfreeautorepairadvice.com/chrysler-obd2-codes/"
+  ],
+  "guide": "hesitation-when-accelerating",
+  "drive": "If it runs smoothly, keep trips short and get it checked in the next few days. If it hesitates, stalls or loses power, avoid traffic and highways and have it checked before driving further.",
+  "test_first": "Measure the 5-volt supply at the sensor and unplug sensors that share it one at a time before replacing the MAP sensor or computer.",
+  "urgent_if": "If the engine stalls or cuts out while you're driving, steering and braking will feel much heavier. Hold the wheel firmly, brake steadily, turn on your hazards and get to the side of the road. Don't restart it and drive on; have it towed. If the check engine light is flashing or the engine is shaking hard, pull over when it's safe and turn the engine off.",
+  "urgent_group": "stall-crank-cam",
+  "related": [
+   "P1297",
+   "P0106",
+   "P0107"
+  ],
+  "makes": [
+   "Chrysler",
+   "Dodge",
+   "Jeep",
+   "Plymouth",
+   "Ram"
+  ],
+  "group": "stellantis"
+ },
+ {
+  "code": "P1297",
+  "title": "No Change in MAP From Start to Run",
+  "plain": "On older Chrysler-family vehicles, the MAP (manifold pressure) sensor reading didn't change when the engine went from cranking to running. Normally engine vacuum makes it drop right away, so the computer thinks the sensor or its hose isn't working.",
+  "sys": "Fuel and air",
+  "sev": "soon",
+  "common": false,
+  "symptoms": [
+   "Check engine light on",
+   "Hesitation, rough idle or poor fuel economy",
+   "Possible stalling or black smoke"
+  ],
+  "causes": [
+   {
+    "name": "Cracked, plugged or disconnected MAP sensor vacuum hose or port",
+    "how": "common"
+   },
+   {
+    "name": "Faulty MAP sensor",
+    "how": "common"
+   },
+   {
+    "name": "MAP sensor wiring or connector problem",
+    "how": "possible"
+   },
+   {
+    "name": "Large vacuum leak",
+    "how": "possible"
+   }
+  ],
+  "checks": [
+   "Inspect the MAP sensor vacuum hose or port for cracks or blockage",
+   "Watch the MAP reading on a scan tool from key-on to idle",
+   "Check the sensor connector and wiring"
+  ],
+  "fix": "Often a new vacuum hose or MAP sensor.",
+  "src": [
+   "https://www.aa1car.com/trouble-codes/chrysler_codes_p1100-p1399.htm",
+   "https://ricksfreeautorepairadvice.com/chrysler-obd2-codes/"
+  ],
+  "guide": "rough-idle-shaking",
+  "drive": "Usually drivable gently to a shop in the next few days. If it hesitates when you pull out or stalls, avoid traffic and highways until it's fixed.",
+  "test_first": "Check the MAP hose or port and watch the MAP reading change at start-up before replacing the sensor.",
+  "related": [
+   "P1296",
+   "P0106"
+  ],
+  "makes": [
+   "Chrysler",
+   "Dodge",
+   "Jeep",
+   "Plymouth",
+   "Ram"
+  ],
+  "group": "stellantis"
+ },
+ {
+  "code": "P1388",
+  "title": "Auto Shutdown (ASD) Relay Control Circuit",
+  "plain": "On Chrysler-family vehicles, the ASD relay sends power to the fuel injectors and ignition coils. The engine computer sees a problem in the circuit it uses to switch that relay, so the engine may not start or may cut out.",
+  "sys": "Electrical",
+  "sev": "soon",
+  "common": false,
+  "symptoms": [
+   "Engine cranks but won't start",
+   "Engine may stall or cut out while driving",
+   "Check engine light on"
+  ],
+  "causes": [
+   {
+    "name": "Faulty ASD relay",
+    "how": "common"
+   },
+   {
+    "name": "Wiring or connector problem in the relay control circuit",
+    "how": "common"
+   },
+   {
+    "name": "Corroded relay socket or power module",
+    "how": "possible"
+   },
+   {
+    "name": "Engine computer fault",
+    "how": "possible"
+   }
+  ],
+  "checks": [
+   "Swap in a known-good matching relay",
+   "Check the relay socket and power distribution center for corrosion",
+   "Test the relay control wire from the engine computer"
+  ],
+  "fix": "Usually a new ASD relay or a wiring or socket repair.",
+  "src": [
+   "https://www.aa1car.com/trouble-codes/chrysler_codes_p1100-p1399.htm",
+   "https://ricksfreeautorepairadvice.com/chrysler-obd2-codes/"
+  ],
+  "guide": "car-wont-start",
+  "drive": "If it starts and runs, keep trips short and get it checked soon; the engine could shut off without warning. If it won't start or stalls, have it towed.",
+  "test_first": "Check the relay, socket and control circuit before replacing the power module or engine computer.",
+  "urgent_if": "If the engine stalls or cuts out while you're driving, steering and braking will feel much heavier. Hold the wheel firmly, brake steadily, turn on your hazards and get to the side of the road. Don't restart it and drive on; have it towed. If the check engine light is flashing or the engine is shaking hard, pull over when it's safe and turn the engine off.",
+  "urgent_group": "stall-crank-cam",
+  "related": [
+   "P1389",
+   "P1282"
+  ],
+  "makes": [
+   "Chrysler",
+   "Dodge",
+   "Jeep",
+   "Plymouth",
+   "Ram"
+  ],
+  "group": "stellantis"
+ },
+ {
+  "code": "P1389",
+  "title": "No ASD Relay Output Voltage at PCM",
+  "plain": "On Chrysler-family vehicles, the engine computer turned the auto shutdown (ASD) relay on but didn't see power come back from it. The ASD relay feeds the fuel injectors and ignition coils, so the engine may not start or may stall.",
+  "sys": "Electrical",
+  "sev": "soon",
+  "common": false,
+  "symptoms": [
+   "Engine cranks but won't start",
+   "Engine may stall or cut out",
+   "Check engine light on"
+  ],
+  "causes": [
+   {
+    "name": "Faulty ASD relay",
+    "how": "common"
+   },
+   {
+    "name": "Blown fuse feeding the relay",
+    "how": "common"
+   },
+   {
+    "name": "Corroded relay socket or wiring",
+    "how": "possible"
+   },
+   {
+    "name": "Engine computer fault",
+    "how": "possible"
+   }
+  ],
+  "checks": [
+   "Check the fuse that feeds the ASD relay",
+   "Swap in a known-good relay",
+   "Check for power at the relay output with the key on"
+  ],
+  "fix": "Usually a fuse, relay or wiring repair.",
+  "src": [
+   "https://www.aa1car.com/trouble-codes/chrysler_codes_p1100-p1399.htm",
+   "https://ricksfreeautorepairadvice.com/chrysler-obd2-codes/"
+  ],
+  "guide": "car-wont-start",
+  "drive": "If it starts and runs, keep trips short and get it checked soon; the engine could shut off without warning. If it won't start or stalls, have it towed.",
+  "test_first": "Check the fuse, relay and relay output wiring before replacing the engine computer.",
+  "urgent_if": "If the engine stalls or cuts out while you're driving, steering and braking will feel much heavier. Hold the wheel firmly, brake steadily, turn on your hazards and get to the side of the road. Don't restart it and drive on; have it towed. If the check engine light is flashing or the engine is shaking hard, pull over when it's safe and turn the engine off.",
+  "urgent_group": "stall-crank-cam",
+  "related": [
+   "P1388",
+   "P1282"
+  ],
+  "makes": [
+   "Chrysler",
+   "Dodge",
+   "Jeep",
+   "Plymouth",
+   "Ram"
+  ],
+  "group": "stellantis"
+ },
+ {
+  "code": "P1390",
+  "title": "Timing Belt Skipped One Tooth or More",
+  "plain": "On older Chrysler-family engines with a timing belt, the engine computer saw the camshaft and crankshaft signals drift out of line. The belt may have jumped a tooth, or a sensor signal is off.",
+  "sys": "Engine",
+  "sev": "soon",
+  "common": false,
+  "symptoms": [
+   "Check engine light on",
+   "Rough running or loss of power",
+   "Hard starting",
+   "Possible slapping or rattling noise from the timing cover"
+  ],
+  "causes": [
+   {
+    "name": "Worn or stretched timing belt that has jumped a tooth",
+    "how": "common"
+   },
+   {
+    "name": "Worn belt tensioner or idler",
+    "how": "common"
+   },
+   {
+    "name": "Cam or crank sensor or its tone wheel giving a bad signal",
+    "how": "possible"
+   },
+   {
+    "name": "Wrong belt installation after a repair",
+    "how": "possible"
+   }
+  ],
+  "checks": [
+   "Check how many miles are on the timing belt",
+   "Check belt timing marks and tension",
+   "Compare cam and crank signals on a scope"
+  ],
+  "fix": "Usually a new timing belt and tensioner set correctly; a sensor if the timing checks good.",
+  "src": [
+   "https://www.aa1car.com/trouble-codes/chrysler_codes_p1100-p1399.htm",
+   "https://ricksfreeautorepairadvice.com/chrysler-obd2-codes/"
+  ],
+  "guide": "engine-sputtering-misfire",
+  "drive": "Limit driving and get it checked soon. A belt that has jumped can jump again or break, and on many engines that bends valves. If you hear slapping or rattling from the front of the engine, it runs very rough or it stalls, stop and have it towed.",
+  "test_first": "Check the timing marks and belt condition before replacing cam or crank sensors.",
+  "urgent_if": "If the engine stalls or cuts out while you're driving, steering and braking will feel much heavier. Hold the wheel firmly, brake steadily, turn on your hazards and get to the side of the road. Don't restart it and drive on; have it towed. If the check engine light is flashing or the engine is shaking hard, pull over when it's safe and turn the engine off.",
+  "urgent_group": "stall-crank-cam",
+  "related": [
+   "P1391",
+   "P0016",
+   "P0335",
+   "P0340"
+  ],
+  "makes": [
+   "Chrysler",
+   "Dodge",
+   "Jeep",
+   "Plymouth",
+   "Ram"
+  ],
+  "group": "stellantis"
+ },
+ {
+  "code": "P1391",
+  "title": "Intermittent Loss of CMP or CKP",
+  "plain": "On older Chrysler, Dodge, Jeep, Plymouth and Ram vehicles, the engine computer briefly lost the camshaft (CMP) or crankshaft (CKP) position signal. It needs both to fire the spark plugs and injectors, so the engine can cut out without warning.",
+  "sys": "Engine",
+  "sev": "soon",
+  "common": true,
+  "symptoms": [
+   "Engine stalls or cuts out, sometimes when hot",
+   "Hard starting or cranks without starting",
+   "Stumbling or misfire feel",
+   "Tachometer may drop to zero for a moment"
+  ],
+  "causes": [
+   {
+    "name": "Failing crankshaft position sensor",
+    "how": "common"
+   },
+   {
+    "name": "Failing camshaft position sensor",
+    "how": "common"
+   },
+   {
+    "name": "Loose, oil-soaked or corroded sensor connector or damaged wiring",
+    "how": "common"
+   },
+   {
+    "name": "Wrong sensor gap or damaged tone wheel",
+    "how": "possible"
+   },
+   {
+    "name": "Timing belt or chain that has jumped or stretched",
+    "how": "possible"
+   }
+  ],
+  "checks": [
+   "Note whether it fails when hot; heat often makes a failing sensor drop out",
+   "Inspect both sensor connectors and wiring",
+   "Watch both signals on a scope while the problem happens"
+  ],
+  "fix": "Most often a new crankshaft or camshaft position sensor, or a connector repair.",
+  "src": [
+   "https://www.aa1car.com/trouble-codes/chrysler_codes_p1100-p1399.htm",
+   "https://ricksfreeautorepairadvice.com/chrysler-obd2-codes/"
+  ],
+  "guide": "engine-stalls-while-driving",
+  "drive": "If it starts and runs normally, keep trips short, stay off highways and get it checked in the next few days. A failing sensor can cut out without warning. If it won't start, have it towed.",
+  "test_first": "Check both sensor signals with a scope, inspect wiring and connectors, and confirm timing before replacing sensors.",
+  "urgent_if": "If the engine stalls or cuts out while you're driving, steering and braking will feel much heavier. Hold the wheel firmly, brake steadily, turn on your hazards and get to the side of the road. Don't restart it and drive on; have it towed. If the check engine light is flashing or the engine is shaking hard, pull over when it's safe and turn the engine off.",
+  "urgent_group": "stall-crank-cam",
+  "related": [
+   "P0335",
+   "P0340",
+   "P1390",
+   "P1398"
+  ],
+  "makes": [
+   "Chrysler",
+   "Dodge",
+   "Jeep",
+   "Plymouth",
+   "Ram"
+  ],
+  "group": "stellantis"
+ },
+ {
+  "code": "P1398",
+  "title": "Misfire Adaptive Numerator at Limit",
+  "plain": "On older Chrysler-family engines, the computer couldn't finish learning the small differences in the crankshaft tone wheel it uses to spot misfires. Often the crank sensor or its relearn is the issue, but a real misfire can also cause it.",
+  "sys": "Ignition",
+  "sev": "soon",
+  "common": false,
+  "symptoms": [
+   "Check engine light on",
+   "May feel normal, or may have a slight misfire or stumble"
+  ],
+  "causes": [
+   {
+    "name": "Crankshaft position sensor or its signal (wiring, gap, tone wheel)",
+    "how": "common"
+   },
+   {
+    "name": "Crank sensor relearn not done after a repair or battery disconnect",
+    "how": "common"
+   },
+   {
+    "name": "Real misfire from plugs, coils or wires",
+    "how": "possible"
+   },
+   {
+    "name": "Engine computer fault",
+    "how": "possible"
+   }
+  ],
+  "checks": [
+   "Check for misfire codes and look at misfire counts",
+   "Inspect the crank sensor connector and wiring",
+   "Run the misfire or crank relearn with a scan tool if the sensor or computer was replaced"
+  ],
+  "fix": "Often a crank sensor relearn or a new crank sensor; fix any real misfire first.",
+  "src": [
+   "https://www.aa1car.com/trouble-codes/chrysler_codes_p1100-p1399.htm",
+   "https://ricksfreeautorepairadvice.com/chrysler-obd2-codes/"
+  ],
+  "guide": "engine-sputtering-misfire",
+  "drive": "If it runs smoothly, get it checked in the next few days. If the check engine light flashes or the engine shakes, pull over when it's safe and turn the engine off.",
+  "test_first": "Look for real misfires first, then check the crank sensor signal and run the relearn before replacing parts.",
+  "urgent_if": "If the check engine light is flashing or the engine is shaking hard, pull over when it's safe and turn the engine off. Don't keep driving; a heavy misfire can overheat and ruin the catalytic converter and leave you without power in traffic. Have it towed or checked right away.",
+  "urgent_group": "misfire-flashing-cel",
+  "related": [
+   "P1391",
+   "P0300",
+   "P0335"
+  ],
+  "makes": [
+   "Chrysler",
+   "Dodge",
+   "Jeep",
+   "Plymouth",
+   "Ram"
+  ],
+  "group": "stellantis"
+ },
+ {
+  "code": "P1399",
+  "title": "Wait to Start Lamp Circuit",
+  "plain": "On Ram trucks with the Cummins diesel, the computer sees a problem in the circuit for the dash light that tells you to wait before starting while the intake air heater warms up.",
+  "sys": "Electrical",
+  "sev": "check",
+  "common": false,
+  "symptoms": [
+   "Wait to Start light doesn't come on, or stays on",
+   "Possible hard starting in cold weather if you don't wait for the heater"
+  ],
+  "causes": [
+   {
+    "name": "Burned-out bulb or faulty cluster light",
+    "how": "common"
+   },
+   {
+    "name": "Wiring or connector problem in the lamp circuit",
+    "how": "common"
+   },
+   {
+    "name": "Instrument cluster or engine computer fault",
+    "how": "possible"
+   }
+  ],
+  "checks": [
+   "Watch whether the Wait to Start light comes on at key-on in cold weather",
+   "Check the lamp circuit and connectors"
+  ],
+  "fix": "Usually a bulb, cluster or wiring repair.",
+  "src": [
+   "https://www.aa1car.com/trouble-codes/chrysler_codes_p1100-p1399.htm",
+   "https://ricksfreeautorepairadvice.com/chrysler-obd2-codes/"
+  ],
+  "guide": "hard-to-start-when-cold",
+  "drive": "It doesn't change how the truck drives. In cold weather, give the intake heater a few seconds at key-on before starting, and book a check.",
+  "test_first": "Check the lamp and its circuit before replacing the cluster or engine computer.",
+  "related": [
+   "P0540",
+   "P0381"
+  ],
+  "makes": [
+   "Ram"
+  ],
+  "group": "stellantis"
+ },
+ {
+  "code": "P1486",
+  "title": "EVAP Leak Monitor Pinched Hose Found",
+  "plain": "On Chrysler-family vehicles, the leak-detection test found what looks like a blocked or pinched hose in the fuel vapor (EVAP) system, so vapor can't flow where it should.",
+  "sys": "Emissions",
+  "sev": "check",
+  "common": false,
+  "symptoms": [
+   "Check engine light on",
+   "Possibly trouble filling the tank (pump clicks off early)",
+   "Usually no change in how the car drives"
+  ],
+  "causes": [
+   {
+    "name": "Pinched, kinked or crushed EVAP hose",
+    "how": "common"
+   },
+   {
+    "name": "Blocked EVAP canister or vent filter",
+    "how": "common"
+   },
+   {
+    "name": "Faulty purge valve or leak detection pump",
+    "how": "possible"
+   },
+   {
+    "name": "Debris or water in the vapor lines",
+    "how": "possible"
+   }
+  ],
+  "checks": [
+   "Inspect EVAP hoses near the tank and canister for kinks or crush damage",
+   "Check the canister and vent filter for blockage",
+   "Run the EVAP test with a scan tool"
+  ],
+  "fix": "Usually straightening or replacing a damaged hose, or replacing a blocked canister or filter.",
+  "src": [
+   "https://www.aa1car.com/trouble-codes/chrysler_codes_p1400-p1899.htm",
+   "https://ricksfreeautorepairadvice.com/chrysler-obd2-codes/"
+  ],
+  "guide": "check-engine-light-on",
+  "drive": "It usually doesn't change how the car drives; book a check. It can make the car fail an emissions test.",
+  "test_first": "Inspect the EVAP lines for kinks and blockage before replacing the canister or leak detection pump.",
+  "urgent_if": "If you smell strong raw fuel or see fuel dripping, don't drive it: turn the engine off, keep sparks away and move away from the car. Have it towed.",
+  "urgent_group": "evap-fuel-smell",
+  "related": [
+   "P1494",
+   "P1495",
+   "P0455",
+   "P0456"
+  ],
+  "makes": [
+   "Chrysler",
+   "Dodge",
+   "Jeep",
+   "Plymouth",
+   "Ram"
+  ],
+  "group": "stellantis"
+ },
+ {
+  "code": "P1491",
+  "title": "Radiator Fan Control Relay Circuit",
+  "plain": "On Chrysler-family vehicles, the engine computer sees a problem in the circuit that switches the radiator cooling fan relay. If the fan doesn't run, the engine can overheat in traffic or with the A/C on.",
+  "sys": "Cooling",
+  "sev": "soon",
+  "common": true,
+  "symptoms": [
+   "Temperature gauge climbs at idle or in slow traffic",
+   "A/C blows warmer when stopped",
+   "Cooling fan doesn't run, or runs all the time",
+   "Check engine light on"
+  ],
+  "causes": [
+   {
+    "name": "Faulty radiator fan relay",
+    "how": "common"
+   },
+   {
+    "name": "Wiring or connector problem in the relay circuit",
+    "how": "common"
+   },
+   {
+    "name": "Blown fan fuse",
+    "how": "possible"
+   },
+   {
+    "name": "Failed fan motor or fan control module",
+    "how": "possible"
+   },
+   {
+    "name": "Engine computer fault (rare)",
+    "how": "possible"
+   }
+  ],
+  "checks": [
+   "With the engine warm or the A/C on, check whether the fan runs",
+   "Check the fan fuse and swap in a known-good relay",
+   "Test the relay control wire from the computer"
+  ],
+  "fix": "Usually a new fan relay, fuse or wiring repair; sometimes a new fan motor.",
+  "src": [
+   "https://www.aa1car.com/trouble-codes/chrysler_codes_p1400-p1899.htm",
+   "https://ricksfreeautorepairadvice.com/chrysler-obd2-codes/"
+  ],
+  "guide": "overheats-only-in-traffic",
+  "drive": "Watch the temperature gauge closely. Highway driving may be fine because air flows through the radiator, but traffic and idling can make it overheat. Get it checked in the next few days.",
+  "test_first": "Confirm whether the fan runs, then check the fuse, relay and wiring before replacing the fan motor or computer.",
+  "urgent_if": "If the temperature gauge climbs toward H, a red temperature light comes on or you see steam, pull over when it's safe and turn the engine off. Never open the radiator or coolant cap while the engine is hot; it can spray scalding coolant. If it overheated, have it towed.",
+  "urgent_group": "overheat-hot-cap",
+  "related": [
+   "P0480",
+   "P0481",
+   "P0217"
+  ],
+  "makes": [
+   "Chrysler",
+   "Dodge",
+   "Jeep",
+   "Plymouth",
+   "Ram"
+  ],
+  "group": "stellantis"
+ },
+ {
+  "code": "P1494",
+  "title": "Leak Detection Pump Switch or Mechanical Fault",
+  "plain": "On Chrysler-family vehicles, the leak detection pump (LDP) is a small pump that pressurizes the fuel vapor (EVAP) system to test it for leaks. The computer found its switch or its mechanical action isn't working right.",
+  "sys": "Emissions",
+  "sev": "check",
+  "common": true,
+  "symptoms": [
+   "Check engine light on",
+   "Usually no change in how the car drives"
+  ],
+  "causes": [
+   {
+    "name": "Faulty leak detection pump",
+    "how": "common"
+   },
+   {
+    "name": "Cracked or disconnected vacuum or vapor hose at the pump",
+    "how": "common"
+   },
+   {
+    "name": "Blocked vent filter or canister",
+    "how": "possible"
+   },
+   {
+    "name": "Wiring or connector problem",
+    "how": "possible"
+   }
+  ],
+  "checks": [
+   "Inspect the hoses at the leak detection pump (often near the canister or rear of the vehicle)",
+   "Check the vent filter for dirt or water",
+   "Run the LDP test with a scan tool"
+  ],
+  "fix": "Often a new leak detection pump or hose; sometimes a blocked filter or canister.",
+  "src": [
+   "https://www.aa1car.com/trouble-codes/chrysler_codes_p1400-p1899.htm",
+   "https://ricksfreeautorepairadvice.com/chrysler-obd2-codes/"
+  ],
+  "guide": "check-engine-light-on",
+  "drive": "It usually doesn't change how the car drives; book a check. It can make the car fail an emissions test.",
+  "test_first": "Check the LDP hoses and vent filter, then test the pump with a scan tool before replacing it.",
+  "urgent_if": "If you smell strong raw fuel or see fuel dripping, don't drive it: turn the engine off, keep sparks away and move away from the car. Have it towed.",
+  "urgent_group": "evap-fuel-smell",
+  "related": [
+   "P1495",
+   "P1486",
+   "P0455",
+   "P0456"
+  ],
+  "makes": [
+   "Chrysler",
+   "Dodge",
+   "Jeep",
+   "Plymouth",
+   "Ram"
+  ],
+  "group": "stellantis"
+ },
+ {
+  "code": "P1495",
+  "title": "Leak Detection Pump Solenoid Circuit",
+  "plain": "On Chrysler-family vehicles, the computer sees an electrical problem in the solenoid that runs the leak detection pump, which tests the fuel vapor (EVAP) system for leaks.",
+  "sys": "Emissions",
+  "sev": "check",
+  "common": false,
+  "symptoms": [
+   "Check engine light on",
+   "Usually no change in how the car drives"
+  ],
+  "causes": [
+   {
+    "name": "Faulty leak detection pump solenoid",
+    "how": "common"
+   },
+   {
+    "name": "Corroded connector or damaged wiring at the pump",
+    "how": "common"
+   },
+   {
+    "name": "Engine computer fault (rare)",
+    "how": "possible"
+   }
+  ],
+  "checks": [
+   "Inspect the pump connector for corrosion",
+   "Check the solenoid resistance and its wiring"
+  ],
+  "fix": "Usually a wiring or connector repair, or a new leak detection pump.",
+  "src": [
+   "https://www.aa1car.com/trouble-codes/chrysler_codes_p1400-p1899.htm",
+   "https://ricksfreeautorepairadvice.com/chrysler-obd2-codes/"
+  ],
+  "guide": "check-engine-light-on",
+  "drive": "It usually doesn't change how the car drives; book a check. It can make the car fail an emissions test.",
+  "test_first": "Check the connector and wiring before replacing the leak detection pump.",
+  "urgent_if": "If you smell strong raw fuel or see fuel dripping, don't drive it: turn the engine off, keep sparks away and move away from the car. Have it towed.",
+  "urgent_group": "evap-fuel-smell",
+  "related": [
+   "P1494",
+   "P1486"
+  ],
+  "makes": [
+   "Chrysler",
+   "Dodge",
+   "Jeep",
+   "Plymouth",
+   "Ram"
+  ],
+  "group": "stellantis"
+ },
+ {
+  "code": "P1594",
+  "title": "Charging System Voltage Too High",
+  "plain": "On older Chrysler-family vehicles, the computer that controls the alternator sees system voltage higher than it should be. Too much voltage can overheat the battery and damage electronics.",
+  "sys": "Electrical",
+  "sev": "soon",
+  "common": false,
+  "symptoms": [
+   "Headlights very bright or bulbs burning out",
+   "Battery or charging warning",
+   "Rotten-egg smell from the battery",
+   "Gauges acting odd"
+  ],
+  "causes": [
+   {
+    "name": "Alternator field control problem",
+    "how": "common"
+   },
+   {
+    "name": "Poor battery connections or a bad voltage sense wire",
+    "how": "common"
+   },
+   {
+    "name": "Faulty alternator",
+    "how": "possible"
+   },
+   {
+    "name": "Engine computer (voltage regulator) fault",
+    "how": "possible"
+   }
+  ],
+  "checks": [
+   "Measure battery voltage with the engine running (normal is about 13.5 to 14.7 volts)",
+   "Clean and tighten battery cables and grounds",
+   "Check the alternator field circuit"
+  ],
+  "fix": "Depends on the test: often a ground or cable repair, sometimes an alternator or computer.",
+  "src": [
+   "https://www.aa1car.com/trouble-codes/chrysler_codes_p1400-p1899.htm",
+   "https://ricksfreeautorepairadvice.com/chrysler-obd2-codes/"
+  ],
+  "guide": "battery-light-on",
+  "drive": "Get it checked in the next few days. If you smell rotten eggs or see the battery swelling or leaking, turn the engine off and don't drive it. Too much voltage can damage the battery and electronics.",
+  "test_first": "Measure charging voltage, check cables and grounds, then test the field circuit before replacing the alternator or computer.",
+  "related": [
+   "P1682",
+   "P0563",
+   "P0622"
+  ],
+  "makes": [
+   "Chrysler",
+   "Dodge",
+   "Jeep",
+   "Plymouth",
+   "Ram"
+  ],
+  "group": "stellantis"
+ },
+ {
+  "code": "P1682",
+  "title": "Charging System Voltage Too Low",
+  "plain": "On older Chrysler-family vehicles, the computer sees system voltage lower than it should be with the engine running. The battery may be running down as you drive.",
+  "sys": "Electrical",
+  "sev": "soon",
+  "common": false,
+  "symptoms": [
+   "Battery light on",
+   "Dim lights",
+   "Slow cranking or a dead battery",
+   "Engine may stall if voltage gets too low"
+  ],
+  "causes": [
+   {
+    "name": "Worn alternator",
+    "how": "common"
+   },
+   {
+    "name": "Loose or slipping drive belt",
+    "how": "common"
+   },
+   {
+    "name": "Loose or corroded battery cables or grounds",
+    "how": "common"
+   },
+   {
+    "name": "Weak battery",
+    "how": "possible"
+   },
+   {
+    "name": "Alternator field circuit or engine computer fault",
+    "how": "possible"
+   }
+  ],
+  "checks": [
+   "Measure battery voltage with the engine running",
+   "Check the drive belt and its tensioner",
+   "Load test the battery and check the cables"
+  ],
+  "fix": "Most often an alternator, belt or cable repair.",
+  "src": [
+   "https://www.aa1car.com/trouble-codes/chrysler_codes_p1400-p1899.htm",
+   "https://ricksfreeautorepairadvice.com/chrysler-obd2-codes/"
+  ],
+  "guide": "battery-light-on",
+  "drive": "Low voltage can mean the battery is draining as you drive, and the car may stall or not restart. Turn off anything you don't need and drive only as far as a safe place off the road. If the temperature gauge climbs or the steering gets heavy, stop and turn the engine off.",
+  "test_first": "Load test the battery, check the belt, cables and grounds, and measure charging voltage before replacing the alternator.",
+  "related": [
+   "P1594",
+   "P0562",
+   "P0622"
+  ],
+  "makes": [
+   "Chrysler",
+   "Dodge",
+   "Jeep",
+   "Plymouth",
+   "Ram"
+  ],
+  "group": "stellantis"
+ },
+ {
+  "code": "P1602",
+  "title": "PCM Not Programmed",
+  "plain": "On Chrysler-family vehicles, the engine computer (PCM) doesn't have its software or vehicle setup loaded. This usually shows up after a computer was replaced or a software update was interrupted.",
+  "sys": "Computer",
+  "sev": "soon",
+  "common": false,
+  "symptoms": [
+   "Engine may not start or may run poorly",
+   "Check engine light on",
+   "Other warning lights on"
+  ],
+  "causes": [
+   {
+    "name": "New or used computer installed without programming",
+    "how": "common"
+   },
+   {
+    "name": "Software update that was interrupted or failed",
+    "how": "common"
+   },
+   {
+    "name": "Low battery voltage during programming",
+    "how": "possible"
+   },
+   {
+    "name": "Faulty computer",
+    "how": "possible"
+   }
+  ],
+  "checks": [
+   "Ask whether the computer was replaced or updated recently",
+   "Have a shop with dealer-level software check and program the computer, with a battery charger connected"
+  ],
+  "fix": "Programming the computer with the correct software and vehicle setup.",
+  "src": [
+   "https://ricksfreeautorepairadvice.com/chrysler-obd2-codes/"
+  ],
+  "guide": "car-wont-start",
+  "drive": "If it won't start or runs poorly, have it towed to a shop that can program it. Don't rely on it for trips until it's programmed.",
+  "test_first": "Confirm the software and setup with a dealer-level scan tool before replacing the computer.",
+  "related": [
+   "P0602"
+  ],
+  "makes": [
+   "Chrysler",
+   "Dodge",
+   "Jeep",
+   "Plymouth",
+   "Ram"
+  ],
+  "group": "stellantis"
+ },
+ {
+  "code": "P1684",
+  "title": "Battery Disconnected Within Last 50 Starts",
+  "plain": "On Chrysler, Dodge, Jeep, Plymouth and Ram vehicles, this is a note, not a fault. The computer is telling a technician that its memory lost power, usually because the battery was disconnected, went dead or was replaced.",
+  "sys": "Computer",
+  "sev": "check",
+  "common": true,
+  "symptoms": [
+   "Usually no symptoms",
+   "Shifting or idle may feel a little different for a few drives while the computer relearns"
+  ],
+  "causes": [
+   {
+    "name": "Battery was disconnected, replaced or went dead",
+    "how": "common"
+   },
+   {
+    "name": "Engine or transmission computer was unplugged or replaced",
+    "how": "common"
+   },
+   {
+    "name": "Loose battery cable or a poor computer power or ground connection, if you haven't had any battery work done",
+    "how": "possible"
+   }
+  ],
+  "checks": [
+   "Think back: was the battery disconnected, jumped or replaced recently?",
+   "If not, check the battery cables and the computer's power fuse and grounds"
+  ],
+  "fix": "Usually nothing; the code clears on its own after enough starts. If no battery work was done, find the loose power or ground connection.",
+  "src": [
+   "https://s3.amazonaws.com/jeepwranglerjk2010/7c0335fb.html",
+   "https://www.aa1car.com/trouble-codes/chrysler_codes_p1400-p1899.htm",
+   "https://ricksfreeautorepairadvice.com/chrysler-obd2-codes/"
+  ],
+  "guide": "check-engine-light-on",
+  "drive": "Yes, it's safe to drive as long as nothing else is wrong. It's just a note that the computer's memory was reset. If it keeps coming back with no battery work done, have the battery cables and grounds checked.",
+  "test_first": "Ask about recent battery work first; if there was none, check battery cables, the computer's power fuse and grounds before anything else.",
+  "related": [
+   "P0562",
+   "P1682"
+  ],
+  "makes": [
+   "Chrysler",
+   "Dodge",
+   "Jeep",
+   "Plymouth",
+   "Ram"
+  ],
+  "group": "stellantis"
+ },
+ {
+  "code": "P1685",
+  "title": "SKIM System (Invalid Key or Communication Error)",
+  "plain": "On Chrysler-family vehicles, the anti-theft system (SKIM or SKREEM) and the engine computer didn't agree on the key. Older systems call this an invalid key. The engine may start and then die after a couple of seconds.",
+  "sys": "Electrical",
+  "sev": "soon",
+  "common": true,
+  "symptoms": [
+   "Engine starts then dies after a second or two",
+   "Security or theft light flashing",
+   "No start"
+  ],
+  "causes": [
+   {
+    "name": "Key not programmed to the vehicle, or a damaged key chip",
+    "how": "common"
+   },
+   {
+    "name": "Communication problem between the anti-theft module and engine computer",
+    "how": "common"
+   },
+   {
+    "name": "Wrong vehicle VIN programmed after a computer was replaced",
+    "how": "possible"
+   },
+   {
+    "name": "Faulty anti-theft (SKIM/SKREEM) module or engine computer",
+    "how": "possible"
+   }
+  ],
+  "checks": [
+   "Try your spare key",
+   "Keep other keys and key fobs away from the ignition when starting",
+   "Have a shop with dealer-level software check the anti-theft codes and key programming"
+  ],
+  "fix": "Often key programming or a spare key; sometimes module programming or replacement.",
+  "src": [
+   "https://s3.amazonaws.com/jeepwranglerjk2010/7c038e43.html",
+   "https://www.aa1car.com/trouble-codes/chrysler_codes_p1400-p1899.htm",
+   "https://ricksfreeautorepairadvice.com/chrysler-obd2-codes/"
+  ],
+  "guide": "security-light-flashing-wont-start",
+  "drive": "If it starts and stays running, it should drive normally, but it may not restart next time. Get it checked soon so you aren't stranded.",
+  "test_first": "Try a spare key and check the anti-theft codes and VIN programming with a dealer-level tool before replacing modules.",
+  "related": [
+   "P1686",
+   "P0513",
+   "P0633"
+  ],
+  "makes": [
+   "Chrysler",
+   "Dodge",
+   "Jeep",
+   "Plymouth",
+   "Ram"
+  ],
+  "group": "stellantis"
+ },
+ {
+  "code": "P1686",
+  "title": "No SKIM Bus Message Received",
+  "plain": "On older Chrysler-family vehicles, the engine computer didn't get the 'key is OK' message from the anti-theft module (SKIM). Without it, the engine may start and then die after a couple of seconds.",
+  "sys": "Electrical",
+  "sev": "soon",
+  "common": false,
+  "symptoms": [
+   "Engine starts then dies after a second or two",
+   "Security light flashing or on",
+   "No start"
+  ],
+  "causes": [
+   {
+    "name": "Communication wiring problem between the anti-theft module and engine computer",
+    "how": "common"
+   },
+   {
+    "name": "Anti-theft module (SKIM) lost power or ground",
+    "how": "common"
+   },
+   {
+    "name": "Faulty SKIM module",
+    "how": "possible"
+   },
+   {
+    "name": "Engine computer fault",
+    "how": "possible"
+   }
+  ],
+  "checks": [
+   "Check the anti-theft module's fuse, power and ground",
+   "Check whether other modules can talk on the data bus",
+   "Inspect wiring at the ignition switch area"
+  ],
+  "fix": "Usually a power, ground or wiring repair at the anti-theft module, or replacing and programming the module.",
+  "src": [
+   "https://www.aa1car.com/trouble-codes/chrysler_codes_p1400-p1899.htm",
+   "https://ricksfreeautorepairadvice.com/chrysler-obd2-codes/"
+  ],
+  "guide": "security-light-flashing-wont-start",
+  "drive": "If it starts and stays running, it should drive normally, but it may not restart. Get it checked soon so you aren't stranded.",
+  "test_first": "Check the anti-theft module's power, ground and data wiring before replacing the module or computer.",
+  "related": [
+   "P1685",
+   "P0513"
+  ],
+  "makes": [
+   "Chrysler",
+   "Dodge",
+   "Jeep",
+   "Plymouth",
+   "Ram"
+  ],
+  "group": "stellantis"
+ },
+ {
+  "code": "P1688",
+  "title": "Internal Fuel Injection Pump Controller Failure",
+  "plain": "On 1998 to 2002 Ram trucks with the 5.9L Cummins diesel and the electronic (VP44) injection pump, the pump's built-in controller reports an internal fault. These pumps are known to fail, and the engine can lose power or stall.",
+  "sys": "Fuel and air",
+  "sev": "soon",
+  "common": false,
+  "symptoms": [
+   "Loss of power",
+   "Hard starting or no start",
+   "Engine may stall or cut out",
+   "Rough running"
+  ],
+  "causes": [
+   {
+    "name": "Failing VP44 injection pump",
+    "how": "common"
+   },
+   {
+    "name": "Low fuel supply pressure from a weak lift pump or clogged filter, which can damage the pump",
+    "how": "common"
+   },
+   {
+    "name": "Poor power or ground to the pump",
+    "how": "possible"
+   },
+   {
+    "name": "Engine computer fault",
+    "how": "possible"
+   }
+  ],
+  "checks": [
+   "Check fuel supply pressure to the injection pump",
+   "Check power and ground at the pump",
+   "Look for related pump codes such as P1689 and P0216"
+  ],
+  "fix": "Often a new injection pump, along with fixing low fuel supply pressure so the new pump lasts.",
+  "src": [
+   "https://www.aa1car.com/trouble-codes/chrysler_codes_p1400-p1899.htm",
+   "https://ricksfreeautorepairadvice.com/chrysler-obd2-codes/"
+  ],
+  "guide": "loss-of-power-when-accelerating",
+  "drive": "If it loses power or stalls, don't keep driving in traffic; have it towed. If it runs normally, keep trips short and get it checked soon.",
+  "test_first": "Check fuel supply pressure and the pump's power and grounds before replacing the injection pump.",
+  "urgent_if": "If the engine stalls or cuts out while you're driving, steering and braking will feel much heavier. Hold the wheel firmly, brake steadily, turn on your hazards and get to the side of the road. Don't restart it and drive on; have it towed. If the check engine light is flashing or the engine is shaking hard, pull over when it's safe and turn the engine off.",
+  "urgent_group": "stall-crank-cam",
+  "related": [
+   "P1689",
+   "P1693",
+   "P0216",
+   "P0251"
+  ],
+  "makes": [
+   "Ram"
+  ],
+  "years": [
+   1998,
+   2002
+  ],
+  "group": "stellantis"
+ },
+ {
+  "code": "P1689",
+  "title": "No Communication Between ECM and Injection Pump Module",
+  "plain": "On 1998 to 2002 Ram trucks with the 5.9L Cummins diesel and the electronic (VP44) injection pump, the engine computer can't talk to the injection pump's controller. The engine may not start or may stall.",
+  "sys": "Fuel and air",
+  "sev": "soon",
+  "common": false,
+  "symptoms": [
+   "No start or hard start",
+   "Engine may stall or cut out",
+   "Loss of power"
+  ],
+  "causes": [
+   {
+    "name": "Wiring or connector problem between the engine computer and pump",
+    "how": "common"
+   },
+   {
+    "name": "Poor power or ground to the pump",
+    "how": "common"
+   },
+   {
+    "name": "Failing VP44 injection pump",
+    "how": "possible"
+   },
+   {
+    "name": "Engine computer fault",
+    "how": "possible"
+   }
+  ],
+  "checks": [
+   "Inspect the pump connector and wiring",
+   "Check the pump's power and ground",
+   "Look for related pump codes"
+  ],
+  "fix": "Usually a wiring or connector repair; sometimes a new injection pump.",
+  "src": [
+   "https://www.aa1car.com/trouble-codes/chrysler_codes_p1400-p1899.htm",
+   "https://ricksfreeautorepairadvice.com/chrysler-obd2-codes/"
+  ],
+  "guide": "car-wont-start",
+  "drive": "If it stalls or won't start, have it towed. If it runs normally, keep trips short and get it checked soon.",
+  "test_first": "Check the data wiring, power and ground at the pump before replacing the pump or computer.",
+  "urgent_if": "If the engine stalls or cuts out while you're driving, steering and braking will feel much heavier. Hold the wheel firmly, brake steadily, turn on your hazards and get to the side of the road. Don't restart it and drive on; have it towed. If the check engine light is flashing or the engine is shaking hard, pull over when it's safe and turn the engine off.",
+  "urgent_group": "stall-crank-cam",
+  "related": [
+   "P1688",
+   "P1693"
+  ],
+  "makes": [
+   "Ram"
+  ],
+  "years": [
+   1998,
+   2002
+  ],
+  "group": "stellantis"
+ },
+ {
+  "code": "P1693",
+  "title": "DTC Detected in ECM or PCM (Companion Code)",
+  "plain": "On Ram trucks with the Cummins diesel, there are two computers: the engine computer (ECM) and the powertrain computer (PCM). P1693 is a messenger: it means the other computer has stored its own fault code.",
+  "sys": "Computer",
+  "sev": "soon",
+  "common": false,
+  "symptoms": [
+   "Check engine light on",
+   "Other symptoms depend on the real fault stored in the other computer"
+  ],
+  "causes": [
+   {
+    "name": "A fault code stored in the other computer (engine computer or powertrain computer)",
+    "how": "common"
+   },
+   {
+    "name": "Communication problem between the two computers",
+    "how": "possible"
+   }
+  ],
+  "checks": [
+   "Read codes from both computers with a scan tool that can reach the diesel engine computer",
+   "Fix the real code first; P1693 usually clears with it"
+  ],
+  "fix": "Find and repair the fault stored in the other computer.",
+  "src": [
+   "https://www.aa1car.com/trouble-codes/chrysler_codes_p1400-p1899.htm",
+   "https://ricksfreeautorepairadvice.com/chrysler-obd2-codes/"
+  ],
+  "guide": "check-engine-light-on",
+  "drive": "It depends on the real fault behind it. If the truck runs normally, drive gently and get it checked soon. If it loses power, stalls or other warnings come on, stop and have it checked before driving further.",
+  "test_first": "Read codes from both computers before replacing anything; P1693 only points to the other code.",
+  "related": [
+   "P1688",
+   "P1689"
+  ],
+  "makes": [
+   "Ram"
+  ],
+  "group": "stellantis"
+ },
+ {
+  "code": "P1740",
+  "title": "TCC or Overdrive Solenoid Performance",
+  "plain": "On older Dodge, Jeep and Ram trucks and SUVs with a rear-wheel-drive automatic (RE series), the computer found that the torque converter lockup or overdrive solenoid isn't working as expected.",
+  "sys": "Transmission",
+  "sev": "soon",
+  "common": false,
+  "symptoms": [
+   "No overdrive or no shift into top gear",
+   "Torque converter doesn't lock up (higher rpm at highway speed)",
+   "Shudder at highway speed",
+   "Check engine light on"
+  ],
+  "causes": [
+   {
+    "name": "Faulty overdrive / lockup solenoid assembly",
+    "how": "common"
+   },
+   {
+    "name": "Low or worn transmission fluid",
+    "how": "common"
+   },
+   {
+    "name": "Wiring or connector problem at the transmission",
+    "how": "possible"
+   },
+   {
+    "name": "Valve body or torque converter problem",
+    "how": "possible"
+   }
+  ],
+  "checks": [
+   "Check transmission fluid level and condition",
+   "Check the solenoid wiring and connector",
+   "Test the solenoid with a scan tool"
+  ],
+  "fix": "Often a new overdrive/lockup solenoid assembly with a fluid and filter service.",
+  "src": [
+   "https://www.aa1car.com/trouble-codes/chrysler_codes_p1400-p1899.htm",
+   "https://ricksfreeautorepairadvice.com/chrysler-obd2-codes/"
+  ],
+  "guide": "harsh-or-hard-shifting",
+  "drive": "If it shifts normally, drive gently and get it checked in the next few days; avoid towing and heavy loads. If it gets stuck in one gear (limp mode), slips, flares or won't go into gear, keep it to a short, slow trip off the road. If it won't move or slips badly, have it towed.",
+  "test_first": "Check fluid level and condition and the solenoid wiring before replacing the solenoid or transmission.",
+  "related": [
+   "P1756",
+   "P0740",
+   "P0700"
+  ],
+  "makes": [
+   "Dodge",
+   "Jeep",
+   "Ram"
+  ],
+  "group": "stellantis"
+ },
+ {
+  "code": "P1756",
+  "title": "Governor Pressure Not Equal to Target at 15-20 PSI",
+  "plain": "On older Dodge, Jeep and Ram trucks and SUVs with a rear-wheel-drive automatic (RE series), the governor pressure that controls shift timing isn't matching what the computer asked for. Shifts may come late, early or not at all.",
+  "sys": "Transmission",
+  "sev": "soon",
+  "common": false,
+  "symptoms": [
+   "Starts out in second or third gear, or won't upshift",
+   "Erratic or harsh shifting",
+   "Check engine light on"
+  ],
+  "causes": [
+   {
+    "name": "Faulty governor pressure solenoid or sensor",
+    "how": "common"
+   },
+   {
+    "name": "Low or dirty transmission fluid, or a clogged governor solenoid screen",
+    "how": "common"
+   },
+   {
+    "name": "Wiring or connector problem at the governor",
+    "how": "possible"
+   },
+   {
+    "name": "Internal transmission leak or valve body problem",
+    "how": "possible"
+   }
+  ],
+  "checks": [
+   "Check transmission fluid level and condition",
+   "Watch governor pressure on a scan tool while driving",
+   "Inspect the governor wiring and connector"
+  ],
+  "fix": "Often a new governor pressure solenoid and sensor, with a fluid and filter service.",
+  "src": [
+   "https://www.aa1car.com/trouble-codes/chrysler_codes_p1400-p1899.htm",
+   "https://ricksfreeautorepairadvice.com/chrysler-obd2-codes/"
+  ],
+  "guide": "harsh-or-hard-shifting",
+  "drive": "If it shifts normally, drive gently and get it checked in the next few days; avoid towing and heavy loads. If it gets stuck in one gear (limp mode), slips, flares or won't go into gear, keep it to a short, slow trip off the road. If it won't move or slips badly, have it towed.",
+  "test_first": "Check fluid level and condition, then compare actual and desired governor pressure before replacing the solenoid or sensor.",
+  "related": [
+   "P1762",
+   "P1763",
+   "P1764",
+   "P1740"
+  ],
+  "makes": [
+   "Dodge",
+   "Jeep",
+   "Ram"
+  ],
+  "group": "stellantis"
+ },
+ {
+  "code": "P1762",
+  "title": "Governor Pressure Sensor Offset Improper Voltage",
+  "plain": "On older Dodge, Jeep and Ram trucks and SUVs with a rear-wheel-drive automatic (RE series), the governor pressure sensor's resting reading is out of range. The computer can't trust it to time shifts.",
+  "sys": "Transmission",
+  "sev": "soon",
+  "common": false,
+  "symptoms": [
+   "Erratic, late or harsh shifts",
+   "May not upshift",
+   "Check engine light on"
+  ],
+  "causes": [
+   {
+    "name": "Faulty governor pressure sensor",
+    "how": "common"
+   },
+   {
+    "name": "Wiring or connector problem",
+    "how": "possible"
+   },
+   {
+    "name": "Low or dirty transmission fluid",
+    "how": "possible"
+   },
+   {
+    "name": "Engine computer fault",
+    "how": "possible"
+   }
+  ],
+  "checks": [
+   "Check the governor pressure sensor reading with the truck stopped",
+   "Inspect the wiring and connector",
+   "Check fluid level and condition"
+  ],
+  "fix": "Usually a new governor pressure sensor.",
+  "src": [
+   "https://www.aa1car.com/trouble-codes/chrysler_codes_p1400-p1899.htm",
+   "https://ricksfreeautorepairadvice.com/chrysler-obd2-codes/"
+  ],
+  "guide": "harsh-or-hard-shifting",
+  "drive": "If it shifts normally, drive gently and get it checked in the next few days; avoid towing and heavy loads. If it gets stuck in one gear (limp mode), slips, flares or won't go into gear, keep it to a short, slow trip off the road. If it won't move or slips badly, have it towed.",
+  "test_first": "Check the sensor reading at rest and its wiring before replacing the sensor.",
+  "related": [
+   "P1756",
+   "P1763",
+   "P1764"
+  ],
+  "makes": [
+   "Dodge",
+   "Jeep",
+   "Ram"
+  ],
+  "group": "stellantis"
+ },
+ {
+  "code": "P1763",
+  "title": "Governor Pressure Sensor Voltage Too High",
+  "plain": "On older Dodge, Jeep and Ram trucks and SUVs with a rear-wheel-drive automatic (RE series), the governor pressure sensor signal is higher than it can really be, so the computer can't use it to time shifts.",
+  "sys": "Transmission",
+  "sev": "soon",
+  "common": false,
+  "symptoms": [
+   "Erratic or harsh shifting",
+   "May stay in one gear",
+   "Check engine light on"
+  ],
+  "causes": [
+   {
+    "name": "Faulty governor pressure sensor",
+    "how": "common"
+   },
+   {
+    "name": "Sensor signal wire shorted to voltage or open ground",
+    "how": "common"
+   },
+   {
+    "name": "Engine computer fault",
+    "how": "possible"
+   }
+  ],
+  "checks": [
+   "Measure the sensor signal and ground",
+   "Inspect the wiring and connector at the transmission"
+  ],
+  "fix": "Usually a new governor pressure sensor or a wiring repair.",
+  "src": [
+   "https://www.aa1car.com/trouble-codes/chrysler_codes_p1400-p1899.htm",
+   "https://ricksfreeautorepairadvice.com/chrysler-obd2-codes/"
+  ],
+  "guide": "harsh-or-hard-shifting",
+  "drive": "If it shifts normally, drive gently and get it checked in the next few days; avoid towing and heavy loads. If it gets stuck in one gear (limp mode), slips, flares or won't go into gear, keep it to a short, slow trip off the road. If it won't move or slips badly, have it towed.",
+  "test_first": "Check the sensor's 5-volt supply, signal and ground before replacing the sensor.",
+  "related": [
+   "P1764",
+   "P1762",
+   "P1756"
+  ],
+  "makes": [
+   "Dodge",
+   "Jeep",
+   "Ram"
+  ],
+  "group": "stellantis"
+ },
+ {
+  "code": "P1764",
+  "title": "Governor Pressure Sensor Voltage Too Low",
+  "plain": "On older Dodge, Jeep and Ram trucks and SUVs with a rear-wheel-drive automatic (RE series), the governor pressure sensor signal is lower than it can really be, so the computer can't use it to time shifts.",
+  "sys": "Transmission",
+  "sev": "soon",
+  "common": false,
+  "symptoms": [
+   "Erratic or harsh shifting",
+   "May stay in one gear",
+   "Check engine light on"
+  ],
+  "causes": [
+   {
+    "name": "Faulty governor pressure sensor",
+    "how": "common"
+   },
+   {
+    "name": "Sensor signal shorted to ground or an open 5-volt supply",
+    "how": "common"
+   },
+   {
+    "name": "Engine computer fault",
+    "how": "possible"
+   }
+  ],
+  "checks": [
+   "Measure the sensor supply and signal",
+   "Inspect the wiring and connector at the transmission"
+  ],
+  "fix": "Usually a new governor pressure sensor or a wiring repair.",
+  "src": [
+   "https://www.aa1car.com/trouble-codes/chrysler_codes_p1400-p1899.htm",
+   "https://ricksfreeautorepairadvice.com/chrysler-obd2-codes/"
+  ],
+  "guide": "harsh-or-hard-shifting",
+  "drive": "If it shifts normally, drive gently and get it checked in the next few days; avoid towing and heavy loads. If it gets stuck in one gear (limp mode), slips, flares or won't go into gear, keep it to a short, slow trip off the road. If it won't move or slips badly, have it towed.",
+  "test_first": "Check the sensor's 5-volt supply, signal and ground before replacing the sensor.",
+  "related": [
+   "P1763",
+   "P1762",
+   "P1756"
+  ],
+  "makes": [
+   "Dodge",
+   "Jeep",
+   "Ram"
+  ],
+  "group": "stellantis"
+ },
+ {
+  "code": "P1765",
+  "title": "Transmission 12 Volt Supply Relay Control Circuit",
+  "plain": "On older Chrysler-family vehicles, the computer sees a problem in the circuit for the relay that powers the transmission solenoids. Without that power the transmission can drop into limp mode.",
+  "sys": "Transmission",
+  "sev": "soon",
+  "common": false,
+  "symptoms": [
+   "Transmission stuck in one gear (limp mode)",
+   "Harsh shifts or no upshifts",
+   "Check engine light on"
+  ],
+  "causes": [
+   {
+    "name": "Faulty transmission relay",
+    "how": "common"
+   },
+   {
+    "name": "Wiring or connector problem in the relay circuit",
+    "how": "common"
+   },
+   {
+    "name": "Blown fuse",
+    "how": "possible"
+   },
+   {
+    "name": "Computer fault",
+    "how": "possible"
+   }
+  ],
+  "checks": [
+   "Check the transmission relay and its fuse",
+   "Inspect the relay socket and wiring"
+  ],
+  "fix": "Usually a new relay, fuse or wiring repair.",
+  "src": [
+   "https://www.aa1car.com/trouble-codes/chrysler_codes_p1400-p1899.htm",
+   "https://ricksfreeautorepairadvice.com/chrysler-obd2-codes/"
+  ],
+  "guide": "transmission-warning-light",
+  "drive": "If it shifts normally, drive gently and get it checked in the next few days; avoid towing and heavy loads. If it gets stuck in one gear (limp mode), slips, flares or won't go into gear, keep it to a short, slow trip off the road. If it won't move or slips badly, have it towed.",
+  "test_first": "Check the relay, fuse and relay circuit before replacing the transmission computer.",
+  "related": [
+   "P0700",
+   "P0890"
+  ],
+  "makes": [
+   "Chrysler",
+   "Dodge",
+   "Jeep",
+   "Plymouth",
+   "Ram"
+  ],
+  "group": "stellantis"
+ },
+ {
+  "code": "P1899",
+  "title": "Park/Neutral Position Switch Stuck in Park or in Gear",
+  "plain": "On older Chrysler-family vehicles, the computer sees the park/neutral switch reading that doesn't make sense for how the vehicle is moving, for example 'Park' while driving.",
+  "sys": "Transmission",
+  "sev": "soon",
+  "common": false,
+  "symptoms": [
+   "Check engine light on",
+   "Engine may not crank in Park, or may crank in another gear",
+   "Idle speed may be wrong when shifting into gear",
+   "Reverse lights may act oddly"
+  ],
+  "causes": [
+   {
+    "name": "Faulty or misadjusted park/neutral switch",
+    "how": "common"
+   },
+   {
+    "name": "Shift cable or linkage out of adjustment",
+    "how": "common"
+   },
+   {
+    "name": "Wiring or connector problem",
+    "how": "possible"
+   },
+   {
+    "name": "Computer fault",
+    "how": "possible"
+   }
+  ],
+  "checks": [
+   "Check whether the engine cranks only in Park and Neutral",
+   "Check the shift cable or linkage adjustment",
+   "Test the switch with a scan tool through each gear"
+  ],
+  "fix": "Usually a new or adjusted park/neutral switch or shift cable.",
+  "src": [
+   "https://www.aa1car.com/trouble-codes/chrysler_codes_p1400-p1899.htm",
+   "https://ricksfreeautorepairadvice.com/chrysler-obd2-codes/"
+  ],
+  "guide": "car-wont-start",
+  "drive": "Get it checked in the next few days. If the engine ever cranks with the shifter in a gear other than Park or Neutral, keep your foot on the brake when starting and don't drive it until it's fixed.",
+  "test_first": "Check the shift linkage adjustment and test the switch in each gear before replacing the switch.",
+  "related": [
+   "P0705",
+   "P0706"
+  ],
+  "makes": [
+   "Chrysler",
+   "Dodge",
+   "Jeep",
+   "Plymouth",
+   "Ram"
+  ],
+  "group": "stellantis"
+ },
+ {
+  "code": "P1521",
+  "title": "Incorrect Engine Oil Type",
+  "plain": "On Chrysler, Dodge, Jeep and Ram engines (often the HEMI V8 with the cylinder-shutoff fuel saver, MDS), the engine computer uses oil pressure and oil temperature to judge oil thickness. It thinks the oil is the wrong grade, old, or thinned out.",
+  "sys": "Engine",
+  "sev": "soon",
+  "common": true,
+  "symptoms": [
+   "Check engine light on",
+   "Fuel saver (MDS or ECO) mode may stop working or work less often",
+   "Possible ticking noise if oil is low or very thin"
+  ],
+  "causes": [
+   {
+    "name": "Wrong oil grade (thickness) used at the last oil change",
+    "how": "common"
+   },
+   {
+    "name": "Oil change overdue or oil very dirty",
+    "how": "common"
+   },
+   {
+    "name": "Oil thinned by fuel or mixed with coolant",
+    "how": "possible"
+   },
+   {
+    "name": "Worn engine or oil pump giving low oil pressure",
+    "how": "possible"
+   },
+   {
+    "name": "Oil pressure or oil temperature sensor problem",
+    "how": "possible"
+   }
+  ],
+  "checks": [
+   "Check the oil level and look at the receipt from the last oil change",
+   "Compare the oil grade with the one printed on the oil filler cap or in the owner's manual",
+   "Check for other oil pressure or temperature codes",
+   "Look for a fuel smell in the oil or milky oil"
+  ],
+  "fix": "Usually an oil and filter change with the grade the owner's manual calls for. If it comes back, the shop checks oil pressure and the sensors.",
+  "src": [
+   "https://manuals.autorepairshq.com/Dodge/2007/Charger%20V6-2.7L%20VIN%20R/Repair%20and%20Diagnosis/A%20L%20L%20%20Diagnostic%20Trouble%20Codes%20%28%20DTC%20%29/Testing%20and%20Inspection/P%20Code%20Charts/P1521"
+  ],
+  "guide": "burning-oil-low-oil-level",
+  "drive": "Check the oil level as soon as you can safely stop. If the oil is full and the engine sounds normal, drive gently and get the oil changed to the right grade soon.",
+  "test_first": "Check the oil level and grade, and the oil change history, before testing oil pressure or replacing sensors.",
+  "urgent_if": "If the red oil pressure light comes on or the gauge drops to zero, pull over as soon as it's safe and turn the engine off. Check the oil level, and don't drive it until real oil pressure has been tested.",
+  "related": [
+   "P0520",
+   "P0521",
+   "P0522",
+   "P3400"
+  ],
+  "makes": [
+   "Chrysler",
+   "Dodge",
+   "Jeep",
+   "Ram"
+  ],
+  "group": "stellantis"
+ },
+ {
+  "code": "P1115",
+  "title": "General Temperature Rationality",
+  "plain": "On many 2007 and newer Chrysler, Dodge, Jeep and Ram vehicles, the computer compares three temperature sensors (outside air, coolant and intake air) after the car has sat overnight. They should all read about the same. One of them disagrees with the other two.",
+  "sys": "Engine",
+  "sev": "check",
+  "common": false,
+  "symptoms": [
+   "Check engine light on",
+   "Usually no change in how the car drives",
+   "Sometimes a wrong outside temperature or coolant gauge reading"
+  ],
+  "causes": [
+   {
+    "name": "Faulty temperature sensor (coolant, intake air or outside air)",
+    "how": "common"
+   },
+   {
+    "name": "High resistance in a sensor's signal or ground wire or connector",
+    "how": "common"
+   },
+   {
+    "name": "Engine block heater use, or parking in a warm garage then a cold spot, can confuse the test",
+    "how": "possible"
+   },
+   {
+    "name": "Engine computer fault (rare)",
+    "how": "possible"
+   }
+  ],
+  "checks": [
+   "After the car sits cold overnight, compare all three temperature readings on a scan tool",
+   "Inspect the connector of the sensor that disagrees",
+   "Ask whether a block heater was plugged in"
+  ],
+  "fix": "Usually a new temperature sensor or a connector repair for the one that disagrees.",
+  "src": [
+   "https://s3.amazonaws.com/jeepwranglerjk2010/7c033452.html"
+  ],
+  "guide": "check-engine-light-on",
+  "drive": "This code doesn't usually change how the car drives, but book a check. If the temperature gauge ever reads high or you see steam, pull over and shut the engine off.",
+  "test_first": "Compare the three temperature readings after a cold soak and check the odd sensor's wiring before replacing it.",
+  "related": [
+   "P1281",
+   "P0128",
+   "P0116"
+  ],
+  "makes": [
+   "Chrysler",
+   "Dodge",
+   "Jeep",
+   "Ram"
+  ],
+  "group": "stellantis"
+ },
+ {
+  "code": "P1745",
+  "title": "Transmission Line Pressure Too High for Too Long",
+  "plain": "On some Chrysler-built automatics (such as the 42RLE in Jeep and Dodge models), this code means the transmission has been running on backup line-pressure control for too long, about 2,000 miles, because of an earlier line pressure fault. The computer puts it in limp mode to protect it.",
+  "sys": "Transmission",
+  "sev": "soon",
+  "common": false,
+  "symptoms": [
+   "Transmission stuck in one gear (limp mode)",
+   "Slow acceleration and high rpm",
+   "Other line pressure codes stored"
+  ],
+  "causes": [
+   {
+    "name": "An earlier line pressure sensor or pressure code that was never fixed",
+    "how": "common"
+   },
+   {
+    "name": "Line pressure sensor or wiring problem",
+    "how": "possible"
+   },
+   {
+    "name": "Low or worn transmission fluid",
+    "how": "possible"
+   }
+  ],
+  "checks": [
+   "Read all transmission codes; fix the line pressure code first",
+   "Check fluid level and condition"
+  ],
+  "fix": "Repair the original line pressure fault, then clear codes and run the transmission relearn.",
+  "src": [
+   "https://s3.amazonaws.com/jeepwranglerjk2010/7c0335fd.html"
+  ],
+  "guide": "transmission-warning-light",
+  "drive": "If it shifts normally, drive gently and get it checked in the next few days; avoid towing and heavy loads. If it gets stuck in one gear (limp mode), slips, flares or won't go into gear, keep it to a short, slow trip off the road. If it won't move or slips badly, have it towed.",
+  "test_first": "Read and fix the stored line pressure codes before replacing transmission parts.",
+  "related": [
+   "P0868",
+   "P0869",
+   "P0934",
+   "P0935"
+  ],
+  "makes": [
+   "Jeep",
+   "Dodge"
+  ],
+  "group": "stellantis"
+ },
+ {
+  "code": "P1775",
+  "title": "Solenoid Switch Valve Latched in TCC Position",
+  "plain": "On Chrysler-built front-wheel-drive and some rear-wheel-drive automatics (such as the 41TE, 42RLE and 62TE), a valve inside the transmission is stuck in the wrong spot. The computer couldn't get first gear, so the car takes off in second and torque converter lockup is turned off.",
+  "sys": "Transmission",
+  "sev": "soon",
+  "common": true,
+  "symptoms": [
+   "Slow, sluggish takeoff from a stop (starting in second gear)",
+   "No first gear",
+   "Higher rpm at highway speed (no converter lockup)",
+   "Check engine light on"
+  ],
+  "causes": [
+   {
+    "name": "Solenoid switch valve sticking in the valve body",
+    "how": "common"
+   },
+   {
+    "name": "Low or worn transmission fluid",
+    "how": "common"
+   },
+   {
+    "name": "Low-reverse pressure switch or its wiring",
+    "how": "possible"
+   },
+   {
+    "name": "Wiring or connector problem at the transmission",
+    "how": "possible"
+   },
+   {
+    "name": "Internal transmission or computer fault",
+    "how": "possible"
+   }
+  ],
+  "checks": [
+   "Check fluid level and condition with the correct fluid type",
+   "Look for related codes such as P0841",
+   "Check the pressure switch and wiring"
+  ],
+  "fix": "Depends on the test: a fluid service, a pressure switch or solenoid pack, or valve body repair.",
+  "src": [
+   "https://s3.amazonaws.com/jeepwranglerjk2010/7c0335fe.html",
+   "https://s3.amazonaws.com/jeepwranglerjk2010/7c038fa9.html"
+  ],
+  "guide": "harsh-or-hard-shifting",
+  "drive": "If it shifts normally, drive gently and get it checked in the next few days; avoid towing and heavy loads. If it gets stuck in one gear (limp mode), slips, flares or won't go into gear, keep it to a short, slow trip off the road. If it won't move or slips badly, have it towed.",
+  "test_first": "Check fluid level and type and look for related pressure switch codes before replacing the valve body or transmission.",
+  "related": [
+   "P1776",
+   "P0841",
+   "P0700"
+  ],
+  "makes": [
+   "Chrysler",
+   "Dodge",
+   "Jeep",
+   "Ram"
+  ],
+  "group": "stellantis"
+ },
+ {
+  "code": "P1776",
+  "title": "Solenoid Switch Valve Latched in LR Position",
+  "plain": "On Chrysler-built front-wheel-drive and some rear-wheel-drive automatics (such as the 41TE, 42RLE and 62TE), a valve inside the transmission seems stuck in its low-reverse spot while the computer tries to lock the torque converter. The computer turns lockup off to protect the transmission.",
+  "sys": "Transmission",
+  "sev": "soon",
+  "common": true,
+  "symptoms": [
+   "Higher rpm at highway speed (no converter lockup)",
+   "Possible harsh shifts or a bump at cruising speed",
+   "Check engine light on"
+  ],
+  "causes": [
+   {
+    "name": "Solenoid switch valve sticking in its bore",
+    "how": "common"
+   },
+   {
+    "name": "Shift cable out of adjustment",
+    "how": "common"
+   },
+   {
+    "name": "Low-reverse pressure switch or its wiring",
+    "how": "possible"
+   },
+   {
+    "name": "Low or worn fluid",
+    "how": "possible"
+   },
+   {
+    "name": "Valve body or computer fault",
+    "how": "possible"
+   }
+  ],
+  "checks": [
+   "Check fluid level and condition with the correct fluid",
+   "Check the shift cable adjustment",
+   "Look for related codes such as P0841 and check the pressure switch wiring"
+  ],
+  "fix": "Depends on the test: shift cable adjustment, fluid service, pressure switch or valve body repair.",
+  "src": [
+   "https://s3.amazonaws.com/jeepwranglerjk2010/7c0335ff.html",
+   "https://s3.amazonaws.com/jeepwranglerjk2010/7c038faa.html"
+  ],
+  "guide": "harsh-or-hard-shifting",
+  "drive": "If it shifts normally, drive gently and get it checked in the next few days; avoid towing and heavy loads. If it gets stuck in one gear (limp mode), slips, flares or won't go into gear, keep it to a short, slow trip off the road. If it won't move or slips badly, have it towed.",
+  "test_first": "Check fluid, shift cable adjustment and related pressure switch codes before replacing the valve body.",
+  "related": [
+   "P1775",
+   "P0841",
+   "P0740"
+  ],
+  "makes": [
+   "Chrysler",
+   "Dodge",
+   "Jeep",
+   "Ram"
+  ],
+  "group": "stellantis"
+ },
+ {
+  "code": "P1797",
+  "title": "Manual Shift Overheat",
+  "plain": "On some Chrysler-built automatics with AutoStick (the manual shift mode), the computer saw the engine or transmission getting very hot and turned AutoStick off until things cool down. Engine coolant above about 255 F or transmission fluid above about 275 F can set it.",
+  "sys": "Transmission",
+  "sev": "soon",
+  "common": false,
+  "symptoms": [
+   "AutoStick (manual shift mode) stops working for a while",
+   "Temperature gauge may read high",
+   "Often after towing, hard driving, or driving in a low gear for a long time"
+  ],
+  "causes": [
+   {
+    "name": "Hard driving, towing, or driving in a low gear for a long time",
+    "how": "common"
+   },
+   {
+    "name": "Engine running hot from a cooling problem",
+    "how": "common"
+   },
+   {
+    "name": "Transmission running hot from low fluid or a clogged cooler",
+    "how": "possible"
+   },
+   {
+    "name": "Torque converter slipping",
+    "how": "possible"
+   }
+  ],
+  "checks": [
+   "Check engine coolant level (only when cold) and that the cooling fans work",
+   "Check transmission fluid level and condition",
+   "Look for other overheating codes"
+  ],
+  "fix": "Ease off and let it cool. If it happens in normal driving, fix the cooling or transmission problem behind it.",
+  "src": [
+   "https://s3.amazonaws.com/jeepwranglerjk2010/7c033601.html"
+  ],
+  "guide": "engine-overheating",
+  "drive": "Ease off, stop towing and let it cool. If it happened in normal driving, or the temperature gauge reads high, get it checked before driving far.",
+  "test_first": "Check coolant and transmission fluid levels and look for other overheating codes before replacing parts.",
+  "urgent_if": "If the temperature gauge climbs toward H, a red temperature light comes on or you see steam, pull over when it's safe and turn the engine off. Never open the radiator or coolant cap while the engine is hot; it can spray scalding coolant. If it overheated, have it towed.",
+  "urgent_group": "overheat-hot-cap",
+  "related": [
+   "P0218",
+   "P0217",
+   "P0711"
+  ],
+  "makes": [
+   "Chrysler",
+   "Dodge",
+   "Jeep",
+   "Ram"
+  ],
+  "group": "stellantis"
+ },
+ {
+  "code": "P0522",
+  "title": "Oil Pressure Too Low (Chrysler meaning)",
+  "plain": "On some Chrysler, Dodge, Jeep and Ram engines, the computer names this code 'oil pressure too low'. It sets when the oil pressure signal drops to almost zero. That can be a wiring or sensor fault, but it can also be real loss of oil pressure, so treat it as real until tested.",
+  "sys": "Engine",
+  "sev": "stop",
+  "common": false,
+  "symptoms": [
+   "Oil pressure light on or gauge at zero",
+   "Check engine light on",
+   "Possible ticking or knocking from the engine"
+  ],
+  "causes": [
+   {
+    "name": "Low engine oil level",
+    "how": "common"
+   },
+   {
+    "name": "Oil pressure sensor or switch fault",
+    "how": "common"
+   },
+   {
+    "name": "Oil pressure signal wire open or shorted, or an oil-soaked connector",
+    "how": "common"
+   },
+   {
+    "name": "Real low oil pressure from a worn engine, clogged pickup or failing oil pump",
+    "how": "possible"
+   },
+   {
+    "name": "Engine computer fault (rare)",
+    "how": "possible"
+   }
+  ],
+  "checks": [
+   "Check the oil level first",
+   "Have real oil pressure tested with a mechanical gauge",
+   "Inspect the sensor connector and wiring"
+  ],
+  "fix": "Depends on the test: oil top-up or change, a new oil pressure sensor, a wiring repair, or engine repair if real pressure is low.",
+  "src": [
+   "https://s3.amazonaws.com/jeepwranglerjk2010/7c033428.html",
+   "https://s3.amazonaws.com/jeepwranglerjk2010/7c038e0d.html"
+  ],
+  "guide": "oil-pressure-light-on",
+  "drive": "Pull over when it's safe and turn the engine off. Check the oil level. Don't drive it until real oil pressure has been tested, because low oil pressure can wreck an engine in minutes. Have it towed if the oil is full and the light stays on.",
+  "test_first": "Check the oil level, then confirm real oil pressure with a mechanical gauge before replacing the sensor.",
+  "urgent_if": "If the red oil pressure light comes on or the gauge drops to zero, pull over as soon as it's safe and turn the engine off. Check the oil level, and don't drive it until real oil pressure has been tested.",
+  "related": [
+   "P0520",
+   "P0521",
+   "P0523",
+   "P0524",
+   "P1521"
+  ],
+  "makes": [
+   "Chrysler",
+   "Dodge",
+   "Jeep",
+   "Ram"
+  ],
+  "group": "stellantis"
+ },
+ {
+  "code": "P0841",
+  "title": "LR Pressure Switch Rationality (Chrysler meaning)",
+  "plain": "On Chrysler-built automatics (such as the 41TE, 42RLE and 62TE), P0841 means the low-reverse (LR) clutch pressure switch read open or closed at the wrong time for the gear. The computer may block first gear so the car starts in second.",
+  "sys": "Transmission",
+  "sev": "soon",
+  "common": true,
+  "symptoms": [
+   "Sluggish takeoff (starting in second gear)",
+   "No torque converter lockup",
+   "Limp mode if the problem repeats over several starts",
+   "Check engine light on"
+  ],
+  "causes": [
+   {
+    "name": "Low or worn transmission fluid",
+    "how": "common"
+   },
+   {
+    "name": "Faulty solenoid and pressure switch assembly (solenoid pack)",
+    "how": "common"
+   },
+   {
+    "name": "Pressure switch wiring open or shorted",
+    "how": "possible"
+   },
+   {
+    "name": "Transmission power circuit or loss-of-prime problem",
+    "how": "possible"
+   },
+   {
+    "name": "Computer fault",
+    "how": "possible"
+   }
+  ],
+  "checks": [
+   "Check fluid level and condition using the correct fluid",
+   "Look for other transmission codes such as loss of prime or power codes",
+   "Check the pressure switch wiring and connector"
+  ],
+  "fix": "Often a fluid correction or a new solenoid and pressure switch assembly.",
+  "src": [
+   "https://s3.amazonaws.com/jeepwranglerjk2010/7c0335e5.html",
+   "https://s3.amazonaws.com/jeepwranglerjk2010/7c038f93.html"
+  ],
+  "guide": "harsh-or-hard-shifting",
+  "drive": "If it shifts normally, drive gently and get it checked in the next few days; avoid towing and heavy loads. If it gets stuck in one gear (limp mode), slips, flares or won't go into gear, keep it to a short, slow trip off the road. If it won't move or slips badly, have it towed.",
+  "test_first": "Check fluid level and type, then read all transmission codes and check the pressure switch circuit before replacing the solenoid pack.",
+  "urgent_if": "If the transmission slips, is slow to go into gear, runs hot or goes into limp mode, stop driving and have it towed. Low fluid pressure can burn up the clutches quickly.",
+  "urgent_group": "trans-pressure",
+  "related": [
+   "P0846",
+   "P0871",
+   "P1775",
+   "P1776"
+  ],
+  "makes": [
+   "Chrysler",
+   "Dodge",
+   "Jeep",
+   "Ram"
+  ],
+  "group": "stellantis"
+ },
+ {
+  "code": "P0846",
+  "title": "2/4 Pressure Switch Rationality (Chrysler meaning)",
+  "plain": "On Chrysler-built automatics (such as the 41TE, 42RLE and 62TE), P0846 means the 2/4 clutch pressure switch read open or closed at the wrong time. If it keeps happening over three starts, the transmission goes into limp mode.",
+  "sys": "Transmission",
+  "sev": "soon",
+  "common": false,
+  "symptoms": [
+   "Limp mode (stuck in one gear)",
+   "Harsh or missed shifts",
+   "Check engine light on"
+  ],
+  "causes": [
+   {
+    "name": "Low or worn transmission fluid",
+    "how": "common"
+   },
+   {
+    "name": "Faulty solenoid and pressure switch assembly (solenoid pack)",
+    "how": "common"
+   },
+   {
+    "name": "Pressure switch wiring open or shorted",
+    "how": "possible"
+   },
+   {
+    "name": "Transmission power circuit or loss-of-prime problem",
+    "how": "possible"
+   },
+   {
+    "name": "Computer fault",
+    "how": "possible"
+   }
+  ],
+  "checks": [
+   "Check fluid level and condition using the correct fluid",
+   "Look for related transmission codes",
+   "Check the pressure switch wiring and connector"
+  ],
+  "fix": "Often a fluid correction or a new solenoid and pressure switch assembly.",
+  "src": [
+   "https://s3.amazonaws.com/jeepwranglerjk2010/7c0335e7.html",
+   "https://s3.amazonaws.com/jeepwranglerjk2010/7c038f95.html"
+  ],
+  "guide": "transmission-warning-light",
+  "drive": "If it shifts normally, drive gently and get it checked in the next few days; avoid towing and heavy loads. If it gets stuck in one gear (limp mode), slips, flares or won't go into gear, keep it to a short, slow trip off the road. If it won't move or slips badly, have it towed.",
+  "test_first": "Check fluid level and type, then read all transmission codes and check the pressure switch circuit before replacing the solenoid pack.",
+  "urgent_if": "If the transmission slips, is slow to go into gear, runs hot or goes into limp mode, stop driving and have it towed. Low fluid pressure can burn up the clutches quickly.",
+  "urgent_group": "trans-pressure",
+  "related": [
+   "P0841",
+   "P0871",
+   "P0845"
+  ],
+  "makes": [
+   "Chrysler",
+   "Dodge",
+   "Jeep",
+   "Ram"
+  ],
+  "group": "stellantis"
+ },
+ {
+  "code": "P0871",
+  "title": "OD Pressure Switch Rationality (Chrysler meaning)",
+  "plain": "On Chrysler-built automatics (such as the 41TE, 42RLE and 62TE), P0871 means the overdrive (OD) clutch pressure switch read open or closed at the wrong time. Limp mode can follow, mostly when it shows up with a range sensor code.",
+  "sys": "Transmission",
+  "sev": "soon",
+  "common": false,
+  "symptoms": [
+   "Check engine light on",
+   "Possible harsh shifts or limp mode",
+   "Sometimes no symptoms"
+  ],
+  "causes": [
+   {
+    "name": "Low or worn transmission fluid",
+    "how": "common"
+   },
+   {
+    "name": "Faulty solenoid and pressure switch assembly (solenoid pack)",
+    "how": "common"
+   },
+   {
+    "name": "Pressure switch wiring open or shorted",
+    "how": "possible"
+   },
+   {
+    "name": "Transmission power circuit problem",
+    "how": "possible"
+   },
+   {
+    "name": "Computer fault",
+    "how": "possible"
+   }
+  ],
+  "checks": [
+   "Check fluid level and condition using the correct fluid",
+   "Look for related codes such as P0706",
+   "Check the pressure switch wiring and connector"
+  ],
+  "fix": "Often a fluid correction or a new solenoid and pressure switch assembly.",
+  "src": [
+   "https://s3.amazonaws.com/jeepwranglerjk2010/7c0335eb.html",
+   "https://s3.amazonaws.com/jeepwranglerjk2010/7c038f99.html"
+  ],
+  "guide": "harsh-or-hard-shifting",
+  "drive": "If it shifts normally, drive gently and get it checked in the next few days; avoid towing and heavy loads. If it gets stuck in one gear (limp mode), slips, flares or won't go into gear, keep it to a short, slow trip off the road. If it won't move or slips badly, have it towed.",
+  "test_first": "Check fluid level and type, then read all transmission codes and check the pressure switch circuit before replacing the solenoid pack.",
+  "urgent_if": "If the transmission slips, is slow to go into gear, runs hot or goes into limp mode, stop driving and have it towed. Low fluid pressure can burn up the clutches quickly.",
+  "urgent_group": "trans-pressure",
+  "related": [
+   "P0841",
+   "P0846",
+   "P0870"
+  ],
+  "makes": [
+   "Chrysler",
+   "Dodge",
+   "Jeep",
+   "Ram"
+  ],
+  "group": "stellantis"
+ },
+ {
+  "code": "U0141",
+  "title": "Lost Communication With Front Control Module / TIPM (Chrysler meaning)",
+  "plain": "On Chrysler, Dodge, Jeep and Ram vehicles, U0141 usually means the engine computer stopped hearing from the front power module under the hood (called the TIPM or front control module). That module runs many relays, including the fuel pump, fans and lights.",
+  "sys": "Network",
+  "sev": "soon",
+  "common": true,
+  "symptoms": [
+   "Several warning lights on at once",
+   "No start or intermittent stalling on some vehicles",
+   "Horn, wipers, lights or radiator fan acting on their own or not working",
+   "Check engine light on"
+  ],
+  "causes": [
+   {
+    "name": "Weak battery or poor battery and ground connections",
+    "how": "common"
+   },
+   {
+    "name": "Wiring or connector problem on the data network",
+    "how": "common"
+   },
+   {
+    "name": "Corroded or failing power module (TIPM / front control module)",
+    "how": "common"
+   },
+   {
+    "name": "Engine computer fault",
+    "how": "possible"
+   }
+  ],
+  "checks": [
+   "Test the battery and clean the battery terminals and grounds",
+   "Check the power module's fuses and connectors for corrosion or water",
+   "See which modules answer a scan tool to narrow down the break"
+  ],
+  "fix": "Often a battery, ground or connector repair; sometimes a new or reprogrammed power module.",
+  "src": [
+   "https://s3.amazonaws.com/jeepwranglerjk2010/7c033487.html",
+   "https://s3.amazonaws.com/jeepwranglerjk2010/7c038e6f.html"
+  ],
+  "guide": "dashboard-lights-all-on",
+  "drive": "While the car's computers can't talk to each other, warning lights and gauges may show the wrong thing or nothing at all, so don't rely on them. If the brakes, steering or gauges act up, or several warning lights come on at once, pull over when it's safe and have it towed. If none of that happens, get it checked in the next few days.",
+  "test_first": "Check battery voltage, grounds and the power module's connectors before replacing the TIPM or engine computer.",
+  "related": [
+   "U0100",
+   "U110E",
+   "U1110"
+  ],
+  "makes": [
+   "Chrysler",
+   "Dodge",
+   "Jeep",
+   "Ram"
+  ],
+  "group": "stellantis"
+ },
+ {
+  "code": "U1110",
+  "title": "Lost Vehicle Speed Message",
+  "plain": "On many 2007 and newer Chrysler, Dodge, Jeep and Ram vehicles, the engine computer isn't getting the vehicle speed message from the anti-lock brake (ABS) module over the data network.",
+  "sys": "Network",
+  "sev": "soon",
+  "common": false,
+  "symptoms": [
+   "Speedometer may stop working or read wrong",
+   "Cruise control may not work",
+   "Erratic shifting on some vehicles",
+   "ABS or traction control light on"
+  ],
+  "causes": [
+   {
+    "name": "ABS module problem or ABS codes stored",
+    "how": "common"
+   },
+   {
+    "name": "Network wiring open or shorted",
+    "how": "common"
+   },
+   {
+    "name": "Weak battery or poor grounds",
+    "how": "possible"
+   },
+   {
+    "name": "Engine computer fault",
+    "how": "possible"
+   }
+  ],
+  "checks": [
+   "Read ABS module codes too",
+   "Test the battery and grounds",
+   "Check the network wiring between the ABS module and engine computer"
+  ],
+  "fix": "Fix the ABS module or network fault; the code usually clears with it.",
+  "src": [
+   "https://s3.amazonaws.com/jeepwranglerjk2010/7c03348b.html",
+   "https://s3.amazonaws.com/jeepwranglerjk2010/7c03348d.html"
+  ],
+  "guide": "speedometer-or-gauges-not-working",
+  "drive": "While the car's computers can't talk to each other, warning lights and gauges may show the wrong thing or nothing at all, so don't rely on them. If the brakes, steering or gauges act up, or several warning lights come on at once, pull over when it's safe and have it towed. If none of that happens, get it checked in the next few days.",
+  "test_first": "Read codes in the ABS module and check battery, grounds and network wiring before replacing modules.",
+  "related": [
+   "U1412",
+   "U0121"
+  ],
+  "makes": [
+   "Chrysler",
+   "Dodge",
+   "Jeep",
+   "Ram"
+  ],
+  "group": "stellantis"
+ },
+ {
+  "code": "U1412",
+  "title": "Implausible Vehicle Speed Signal Received",
+  "plain": "On many 2007 and newer Chrysler, Dodge, Jeep and Ram vehicles, the engine computer is getting a vehicle speed message from the anti-lock brake (ABS) module, but the value doesn't make sense.",
+  "sys": "Network",
+  "sev": "soon",
+  "common": false,
+  "symptoms": [
+   "Speedometer jumping or wrong",
+   "Cruise control may not work",
+   "Erratic shifting on some vehicles",
+   "ABS or traction control light on"
+  ],
+  "causes": [
+   {
+    "name": "Wheel speed sensor problem reported by the ABS module",
+    "how": "common"
+   },
+   {
+    "name": "Network wiring problem",
+    "how": "common"
+   },
+   {
+    "name": "ABS module fault",
+    "how": "possible"
+   },
+   {
+    "name": "Engine computer fault",
+    "how": "possible"
+   }
+  ],
+  "checks": [
+   "Read ABS module codes and check wheel speed sensor readings",
+   "Inspect network wiring and connectors"
+  ],
+  "fix": "Usually fixing a wheel speed sensor or ABS fault; sometimes a wiring repair.",
+  "src": [
+   "https://s3.amazonaws.com/jeepwranglerjk2010/7c03348f.html"
+  ],
+  "guide": "speedometer-or-gauges-not-working",
+  "drive": "While the car's computers can't talk to each other, warning lights and gauges may show the wrong thing or nothing at all, so don't rely on them. If the brakes, steering or gauges act up, or several warning lights come on at once, pull over when it's safe and have it towed. If none of that happens, get it checked in the next few days.",
+  "test_first": "Read ABS codes and compare all four wheel speeds before replacing modules.",
+  "related": [
+   "U1110",
+   "C100A",
+   "C1015"
+  ],
+  "makes": [
+   "Chrysler",
+   "Dodge",
+   "Jeep",
+   "Ram"
+  ],
+  "group": "stellantis"
+ },
+ {
+  "code": "U110E",
+  "title": "Lost Ambient Temperature Message",
+  "plain": "On many 2007 and newer Chrysler, Dodge, Jeep and Ram vehicles, the engine computer isn't getting the outside air temperature from the front power module (TIPM), which reads the sensor and passes it on.",
+  "sys": "Network",
+  "sev": "check",
+  "common": false,
+  "symptoms": [
+   "Outside temperature display blank or wrong",
+   "Check engine light on",
+   "Sometimes no symptoms"
+  ],
+  "causes": [
+   {
+    "name": "Outside air temperature sensor or its wiring (often behind the grille)",
+    "how": "common"
+   },
+   {
+    "name": "Front power module (TIPM) problem",
+    "how": "common"
+   },
+   {
+    "name": "Network wiring problem",
+    "how": "possible"
+   },
+   {
+    "name": "Engine computer software; some diesel trucks have a software update for this",
+    "how": "possible"
+   }
+  ],
+  "checks": [
+   "Check the outside temperature reading on the dash",
+   "Inspect the sensor and wiring behind the grille",
+   "Check the power module for other codes"
+  ],
+  "fix": "Often a sensor or wiring repair; sometimes a software update or power module repair.",
+  "src": [
+   "https://s3.amazonaws.com/jeepwranglerjk2010/7c03348a.html",
+   "https://static.nhtsa.gov/odi/tsbs/2022/MC-10230332-9999.pdf"
+  ],
+  "guide": "check-engine-light-on",
+  "drive": "It may not change how the car drives, but book a check. Until it's fixed, warning lights and gauges may show the wrong thing; if the brakes, steering or gauges act up, pull over when it's safe and have it towed.",
+  "test_first": "Check the outside air temperature sensor and its wiring before replacing modules.",
+  "related": [
+   "U0141",
+   "P1115"
+  ],
+  "makes": [
+   "Chrysler",
+   "Dodge",
+   "Jeep",
+   "Ram"
+  ],
+  "group": "stellantis"
+ },
+ {
+  "code": "C100A",
+  "title": "Left Front Wheel Speed Sensor Circuit",
+  "plain": "On many 2007 and newer Chrysler, Dodge, Jeep and Ram vehicles, the anti-lock brake (ABS) module sees an electrical problem in the left front wheel speed sensor circuit. ABS and stability control usually switch off until it's fixed.",
+  "sys": "Brakes",
+  "sev": "soon",
+  "common": true,
+  "symptoms": [
+   "ABS light on",
+   "Traction or stability control light on",
+   "Speedometer may act up on some vehicles"
+  ],
+  "causes": [
+   {
+    "name": "Damaged or broken wheel speed sensor wire (often near the left front wheel or suspension)",
+    "how": "common"
+   },
+   {
+    "name": "Faulty left front wheel speed sensor",
+    "how": "common"
+   },
+   {
+    "name": "Corroded or loose connector",
+    "how": "possible"
+   },
+   {
+    "name": "ABS module fault (rare)",
+    "how": "possible"
+   }
+  ],
+  "checks": [
+   "Inspect the left front sensor wire for rubbing, cuts or a pulled connector",
+   "Compare all four wheel speeds on a scan tool while driving slowly",
+   "Check the sensor and its wiring for opens or shorts"
+  ],
+  "fix": "Usually a new left front wheel speed sensor or a wiring repair.",
+  "src": [
+   "https://s3.amazonaws.com/jeepwranglerjk2010/7c03330c.html"
+  ],
+  "guide": "abs-light-on",
+  "drive": "Normal brakes usually still work, but ABS and stability control may not. Leave extra stopping distance, brake gently on wet or icy roads, and get it checked in the next few days.",
+  "test_first": "Inspect the sensor wiring and compare wheel speeds before replacing the sensor or ABS module.",
+  "urgent_if": "If the brake pedal goes hard or sinks, the car takes longer to stop, or the red brake light comes on, slow down, pull off the road when it's safe and have it towed. Don't keep driving.",
+  "related": [
+   "C1015",
+   "C1020",
+   "C102B",
+   "C121C"
+  ],
+  "makes": [
+   "Chrysler",
+   "Dodge",
+   "Jeep",
+   "Ram"
+  ],
+  "group": "stellantis"
+ },
+ {
+  "code": "C1015",
+  "title": "Right Front Wheel Speed Sensor Circuit",
+  "plain": "On many 2007 and newer Chrysler, Dodge, Jeep and Ram vehicles, the anti-lock brake (ABS) module sees an electrical problem in the right front wheel speed sensor circuit. ABS and stability control usually switch off until it's fixed.",
+  "sys": "Brakes",
+  "sev": "soon",
+  "common": true,
+  "symptoms": [
+   "ABS light on",
+   "Traction or stability control light on",
+   "Speedometer may act up on some vehicles"
+  ],
+  "causes": [
+   {
+    "name": "Damaged or broken wheel speed sensor wire (often near the right front wheel or suspension)",
+    "how": "common"
+   },
+   {
+    "name": "Faulty right front wheel speed sensor",
+    "how": "common"
+   },
+   {
+    "name": "Corroded or loose connector",
+    "how": "possible"
+   },
+   {
+    "name": "ABS module fault (rare)",
+    "how": "possible"
+   }
+  ],
+  "checks": [
+   "Inspect the right front sensor wire for rubbing, cuts or a pulled connector",
+   "Compare all four wheel speeds on a scan tool while driving slowly",
+   "Check the sensor and its wiring for opens or shorts"
+  ],
+  "fix": "Usually a new right front wheel speed sensor or a wiring repair.",
+  "src": [
+   "https://s3.amazonaws.com/jeepwranglerjk2010/7c036e6e.html"
+  ],
+  "guide": "abs-light-on",
+  "drive": "Normal brakes usually still work, but ABS and stability control may not. Leave extra stopping distance, brake gently on wet or icy roads, and get it checked in the next few days.",
+  "test_first": "Inspect the sensor wiring and compare wheel speeds before replacing the sensor or ABS module.",
+  "urgent_if": "If the brake pedal goes hard or sinks, the car takes longer to stop, or the red brake light comes on, slow down, pull off the road when it's safe and have it towed. Don't keep driving.",
+  "related": [
+   "C100A",
+   "C1020",
+   "C102B",
+   "C121C"
+  ],
+  "makes": [
+   "Chrysler",
+   "Dodge",
+   "Jeep",
+   "Ram"
+  ],
+  "group": "stellantis"
+ },
+ {
+  "code": "C1020",
+  "title": "Left Rear Wheel Speed Sensor Circuit",
+  "plain": "On many 2007 and newer Chrysler, Dodge, Jeep and Ram vehicles, the anti-lock brake (ABS) module sees an electrical problem in the left rear wheel speed sensor circuit. ABS and stability control usually switch off until it's fixed.",
+  "sys": "Brakes",
+  "sev": "soon",
+  "common": true,
+  "symptoms": [
+   "ABS light on",
+   "Traction or stability control light on",
+   "Speedometer may act up on some vehicles"
+  ],
+  "causes": [
+   {
+    "name": "Damaged or broken wheel speed sensor wire (often near the left rear wheel or suspension)",
+    "how": "common"
+   },
+   {
+    "name": "Faulty left rear wheel speed sensor",
+    "how": "common"
+   },
+   {
+    "name": "Corroded or loose connector",
+    "how": "possible"
+   },
+   {
+    "name": "ABS module fault (rare)",
+    "how": "possible"
+   }
+  ],
+  "checks": [
+   "Inspect the left rear sensor wire for rubbing, cuts or a pulled connector",
+   "Compare all four wheel speeds on a scan tool while driving slowly",
+   "Check the sensor and its wiring for opens or shorts"
+  ],
+  "fix": "Usually a new left rear wheel speed sensor or a wiring repair.",
+  "src": [
+   "https://s3.amazonaws.com/jeepwranglerjk2010/7c033312.html"
+  ],
+  "guide": "abs-light-on",
+  "drive": "Normal brakes usually still work, but ABS and stability control may not. Leave extra stopping distance, brake gently on wet or icy roads, and get it checked in the next few days.",
+  "test_first": "Inspect the sensor wiring and compare wheel speeds before replacing the sensor or ABS module.",
+  "urgent_if": "If the brake pedal goes hard or sinks, the car takes longer to stop, or the red brake light comes on, slow down, pull off the road when it's safe and have it towed. Don't keep driving.",
+  "related": [
+   "C102B",
+   "C100A",
+   "C1015",
+   "C121C"
+  ],
+  "makes": [
+   "Chrysler",
+   "Dodge",
+   "Jeep",
+   "Ram"
+  ],
+  "group": "stellantis"
+ },
+ {
+  "code": "C102B",
+  "title": "Right Rear Wheel Speed Sensor Circuit",
+  "plain": "On many 2007 and newer Chrysler, Dodge, Jeep and Ram vehicles, the anti-lock brake (ABS) module sees an electrical problem in the right rear wheel speed sensor circuit. ABS and stability control usually switch off until it's fixed.",
+  "sys": "Brakes",
+  "sev": "soon",
+  "common": true,
+  "symptoms": [
+   "ABS light on",
+   "Traction or stability control light on",
+   "Speedometer may act up on some vehicles"
+  ],
+  "causes": [
+   {
+    "name": "Damaged or broken wheel speed sensor wire (often near the right rear wheel or suspension)",
+    "how": "common"
+   },
+   {
+    "name": "Faulty right rear wheel speed sensor",
+    "how": "common"
+   },
+   {
+    "name": "Corroded or loose connector",
+    "how": "possible"
+   },
+   {
+    "name": "ABS module fault (rare)",
+    "how": "possible"
+   }
+  ],
+  "checks": [
+   "Inspect the right rear sensor wire for rubbing, cuts or a pulled connector",
+   "Compare all four wheel speeds on a scan tool while driving slowly",
+   "Check the sensor and its wiring for opens or shorts"
+  ],
+  "fix": "Usually a new right rear wheel speed sensor or a wiring repair.",
+  "src": [
+   "https://s3.amazonaws.com/jeepwranglerjk2010/7c033315.html"
+  ],
+  "guide": "abs-light-on",
+  "drive": "Normal brakes usually still work, but ABS and stability control may not. Leave extra stopping distance, brake gently on wet or icy roads, and get it checked in the next few days.",
+  "test_first": "Inspect the sensor wiring and compare wheel speeds before replacing the sensor or ABS module.",
+  "urgent_if": "If the brake pedal goes hard or sinks, the car takes longer to stop, or the red brake light comes on, slow down, pull off the road when it's safe and have it towed. Don't keep driving.",
+  "related": [
+   "C1020",
+   "C100A",
+   "C1015",
+   "C121C"
+  ],
+  "makes": [
+   "Chrysler",
+   "Dodge",
+   "Jeep",
+   "Ram"
+  ],
+  "group": "stellantis"
+ },
+ {
+  "code": "C121C",
+  "title": "Torque Request Signal Denied",
+  "plain": "On many Chrysler, Dodge, Jeep and Ram vehicles, the anti-lock brake (ABS) module asked the engine computer to cut power for traction or stability control, and the engine computer said no. It often shows up when the engine computer has its own fault stored.",
+  "sys": "Brakes",
+  "sev": "soon",
+  "common": true,
+  "symptoms": [
+   "Traction control or stability control light on",
+   "ABS light may be on",
+   "Check engine light often on too"
+  ],
+  "causes": [
+   {
+    "name": "Engine fault stored in the engine computer (it stops allowing torque requests)",
+    "how": "common"
+   },
+   {
+    "name": "Hard driving under heavy load can set it once",
+    "how": "common"
+   },
+   {
+    "name": "ABS module fault",
+    "how": "possible"
+   },
+   {
+    "name": "Engine computer fault",
+    "how": "possible"
+   }
+  ],
+  "checks": [
+   "Read engine computer codes; fix any engine fault first",
+   "Clear the code and see if it comes back",
+   "Check the engine computer's torque request status on a scan tool"
+  ],
+  "fix": "Usually fixing the engine code behind it; then this code clears.",
+  "src": [
+   "https://s3.amazonaws.com/jeepwranglerjk2010/7c033327.html"
+  ],
+  "guide": "traction-control-light-on",
+  "drive": "Normal brakes usually still work, but ABS and stability control may not. Leave extra stopping distance, brake gently on wet or icy roads, and get it checked in the next few days.",
+  "test_first": "Read and fix engine computer codes first before replacing the ABS module or engine computer.",
+  "urgent_if": "If the brake pedal goes hard or sinks, the car takes longer to stop, or the red brake light comes on, slow down, pull off the road when it's safe and have it towed. Don't keep driving.",
+  "related": [
+   "U1110",
+   "C100A",
+   "P0700"
+  ],
+  "makes": [
+   "Chrysler",
+   "Dodge",
+   "Jeep",
+   "Ram"
+  ],
+  "group": "stellantis"
+ },
+ {
+  "code": "C1073",
+  "title": "ABS Pump Motor Control Circuit",
+  "plain": "On many Chrysler, Dodge, Jeep and Ram vehicles, the anti-lock brake (ABS) module tried to run its pump motor and didn't see the right voltage. ABS and stability control will likely be off.",
+  "sys": "Brakes",
+  "sev": "soon",
+  "common": false,
+  "symptoms": [
+   "ABS light on",
+   "Traction or stability control light on",
+   "Brakes may feel normal"
+  ],
+  "causes": [
+   {
+    "name": "Blown ABS pump fuse",
+    "how": "common"
+   },
+   {
+    "name": "Poor power or ground connection to the ABS unit",
+    "how": "common"
+   },
+   {
+    "name": "Damaged wiring or connector",
+    "how": "possible"
+   },
+   {
+    "name": "Faulty ABS pump and module unit",
+    "how": "possible"
+   }
+  ],
+  "checks": [
+   "Check the ABS pump fuse",
+   "Check power and ground at the ABS unit",
+   "Run the pump test with a scan tool"
+  ],
+  "fix": "Often a fuse, power or ground repair; sometimes a new ABS unit.",
+  "src": [
+   "https://s3.amazonaws.com/jeepwranglerjk2010/7c033320.html"
+  ],
+  "guide": "abs-light-on",
+  "drive": "Normal brakes usually still work, but ABS and stability control may not. Leave extra stopping distance, brake gently on wet or icy roads, and get it checked in the next few days.",
+  "test_first": "Check the pump fuse, power and ground before replacing the ABS unit.",
+  "urgent_if": "If the brake pedal goes hard or sinks, the car takes longer to stop, or the red brake light comes on, slow down, pull off the road when it's safe and have it towed. Don't keep driving.",
+  "related": [
+   "C2100",
+   "C100A"
+  ],
+  "makes": [
+   "Chrysler",
+   "Dodge",
+   "Jeep",
+   "Ram"
+  ],
+  "group": "stellantis"
+ },
+ {
+  "code": "C2100",
+  "title": "Battery Voltage Low (ABS module)",
+  "plain": "On many Chrysler, Dodge, Jeep and Ram vehicles, the anti-lock brake (ABS) module saw system voltage drop below about 9.5 volts. ABS and stability control may turn off until voltage comes back up.",
+  "sys": "Brakes",
+  "sev": "soon",
+  "common": false,
+  "symptoms": [
+   "ABS and traction control lights on",
+   "Battery light or slow cranking",
+   "Lights dim"
+  ],
+  "causes": [
+   {
+    "name": "Weak or failing battery",
+    "how": "common"
+   },
+   {
+    "name": "Charging system problem",
+    "how": "common"
+   },
+   {
+    "name": "Loose or corroded battery cables or grounds",
+    "how": "possible"
+   },
+   {
+    "name": "ABS module fault (rare)",
+    "how": "possible"
+   }
+  ],
+  "checks": [
+   "Test the battery and charging voltage",
+   "Clean and tighten battery cables and grounds",
+   "Check the engine computer for charging codes"
+  ],
+  "fix": "Usually a battery, charging or cable repair.",
+  "src": [
+   "https://s3.amazonaws.com/jeepwranglerjk2010/7c033330.html"
+  ],
+  "guide": "battery-light-on",
+  "drive": "Normal brakes usually still work, but ABS and stability control may not. Leave extra stopping distance, brake gently on wet or icy roads, and get it checked in the next few days.",
+  "test_first": "Test the battery and charging system before replacing the ABS module.",
+  "urgent_if": "If the brake pedal goes hard or sinks, the car takes longer to stop, or the red brake light comes on, slow down, pull off the road when it's safe and have it towed. Don't keep driving.",
+  "related": [
+   "C1073",
+   "P0562",
+   "P1682"
+  ],
+  "makes": [
+   "Chrysler",
+   "Dodge",
+   "Jeep",
+   "Ram"
+  ],
+  "group": "stellantis"
+ },
+ {
+  "code": "C1219",
+  "title": "Steering Angle Sensor Erratic Performance",
+  "plain": "On many Chrysler, Dodge, Jeep and Ram vehicles with stability control, the anti-lock brake (ABS) module sees a steering angle reading that is impossible. Stability control usually turns off until it's fixed.",
+  "sys": "Brakes",
+  "sev": "soon",
+  "common": false,
+  "symptoms": [
+   "Stability control or traction control light on",
+   "ABS light may be on"
+  ],
+  "causes": [
+   {
+    "name": "Steering angle sensor loose, damaged or installed wrong",
+    "how": "common"
+   },
+   {
+    "name": "Steering column or shaft damage after a repair or impact",
+    "how": "common"
+   },
+   {
+    "name": "Wiring or connector problem",
+    "how": "possible"
+   },
+   {
+    "name": "Sensor needs calibration after an alignment or steering repair",
+    "how": "possible"
+   },
+   {
+    "name": "Faulty steering angle sensor or ABS module",
+    "how": "possible"
+   }
+  ],
+  "checks": [
+   "Ask whether steering or alignment work was done recently",
+   "Check that the steering wheel is straight when driving straight",
+   "Check the sensor mounting and wiring, then calibrate with a scan tool"
+  ],
+  "fix": "Often a steering angle sensor calibration; sometimes a new sensor or a mounting or wiring repair.",
+  "src": [
+   "https://s3.amazonaws.com/jeepwranglerjk2010/7c033325.html"
+  ],
+  "guide": "traction-control-light-on",
+  "drive": "Normal brakes and steering usually still work, but stability control may not. Drive gently on wet or icy roads and get it checked in the next few days. If the steering feels loose, binds or takes more effort than normal, pull over when it's safe and have it towed.",
+  "test_first": "Check recent steering or alignment work and calibrate the sensor before replacing it.",
+  "urgent_if": "If the brake pedal goes hard or sinks, the car takes longer to stop, or the red brake light comes on, slow down, pull off the road when it's safe and have it towed. Don't keep driving.",
+  "related": [
+   "C121C",
+   "C100A"
+  ],
+  "makes": [
+   "Chrysler",
+   "Dodge",
+   "Jeep",
+   "Ram"
+  ],
+  "group": "stellantis"
+ },
+ {
+  "code": "P1451",
+  "title": "Diesel Particulate Filter System Performance",
+  "plain": "On Ram trucks with the 6.7L Cummins diesel, the engine computer found the soot filter (DPF) system isn't working as expected. Some trucks have a software update from Ram for this and related codes.",
+  "sys": "Emissions",
+  "sev": "soon",
+  "common": false,
+  "symptoms": [
+   "Check engine light on",
+   "More frequent or failed filter cleaning (regeneration)",
+   "Possible loss of power on some trucks"
+  ],
+  "causes": [
+   {
+    "name": "Soot filter that is clogged or not cleaning itself (lots of short trips or idling)",
+    "how": "common"
+   },
+   {
+    "name": "Engine software that needs an update",
+    "how": "common"
+   },
+   {
+    "name": "DPF pressure sensor or its hoses",
+    "how": "possible"
+   },
+   {
+    "name": "Exhaust temperature sensor problem",
+    "how": "possible"
+   },
+   {
+    "name": "Exhaust leak or other engine fault causing extra soot",
+    "how": "possible"
+   }
+  ],
+  "checks": [
+   "Ask a dealer whether a software update applies to the truck",
+   "Check for other exhaust and sensor codes",
+   "Check the DPF pressure sensor hoses for cracks or blockage"
+  ],
+  "fix": "Depends on the cause: a software update, a sensor or hose repair, or a filter cleaning (regeneration).",
+  "src": [
+   "https://static.nhtsa.gov/odi/tsbs/2022/MC-10230332-9999.pdf"
+  ],
+  "guide": "reduced-engine-power-warning",
+  "drive": "It usually drives normally at first; get it checked in the next few days. If the truck loses power or a dash message asks for a filter clean, follow the message and avoid long idling.",
+  "test_first": "Check for software updates and other exhaust codes, and inspect the DPF pressure sensor hoses before replacing the filter.",
+  "urgent_if": "If the car suddenly won't speed up or drops to idle, turn on your hazards, move right and get off the road when it's safe. Don't drive in traffic or on the highway until it's checked.",
+  "urgent_group": "limited-power",
+  "related": [
+   "P2002",
+   "P2459",
+   "P242F",
+   "P2463"
+  ],
+  "makes": [
+   "Ram"
+  ],
+  "group": "stellantis"
+ }
+]
