@@ -65,6 +65,7 @@ test('guide result urgency is announced in words, not only by colour', () => {
   w.JOURNEY = guide; w.VEHICLES = [];
   w.fetch = async () => ({ ok: true, json: async () => ({ enabled: false }) });
   w.HTMLElement.prototype.scrollIntoView = () => {};
+  w.eval(fs.readFileSync(path.join(ROOT, 'src/urgency.js'), 'utf8'));
   w.eval(fs.readFileSync(path.join(ROOT, 'src/guide.js'), 'utf8'));
   // Keep choosing the first answer until a result shows.
   for (let i = 0; i < 20 && w.document.querySelector('.opt'); i++) w.document.querySelector('.opt').click();

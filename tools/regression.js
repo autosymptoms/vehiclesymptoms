@@ -201,24 +201,24 @@ for(const id of ['oil-pressure-light','engine-temperature-light','battery-light'
   const u=h.indexOf('class="urg '),f=h.indexOf('urg-next'),m=h.indexOf('<h2>What it means');
   T('URG-'+id,id+': first step sits inside the urgency box, above "What it means", and links to the full steps',u>0&&f>u&&f<m&&/id="todo"/.test(h)&&/href="#todo"/.test(h),'urg='+u+' next='+f+' means='+m)}
 
-// Vehicle badges match the first action: a high-severity issue that starts with "pull over" says Stop now.
+// Vehicle badges match the first action: a high-severity issue that starts with "pull over" is at the top level of the shared scale.
 {const p=load('/vehicles/acura-zdx/2011/',{});await sleep(400);const cards=[...p.doc.querySelectorAll('#vehicleView .issue')];
  const c=cards.find(x=>/Low oil pressure light with correct oil level/.test(x.textContent));
- T('SEV-01','Acura ZDX oil-pressure issue badge says Stop now, matching "Pull over" as the first step',c&&/Stop now/.test(c.querySelector('.sev').textContent),c?c.querySelector('.sev').textContent:'card not found ('+cards.length+' cards)')}
+ T('SEV-01','Acura ZDX oil-pressure issue badge says "Stop — don\'t drive it", matching "Pull over" as the first step',c&&/^Stop — don't drive it$/.test(c.querySelector('.sev').textContent)&&c.querySelector('.sev.high'),c?c.querySelector('.sev').textContent:'card not found ('+cards.length+' cards)')}
 // T-05 (calm, Nov 2026): the vehicle view opens with a neutral "At a glance" card. No red box or severity chips above the
 // year/engine pickers; the serious problems are still named there as links, and the coloured tags stay on the problem cards.
 {const topOf=html=>{const i=html.indexOf('class="yearbar"');return i>0?html.slice(0,i):html};
  const alarm=h=>/class="[^"]*\bsafety\b|class="sev\b|var\(--red\)|var\(--orange\)|rgba\(255,\s*90,\s*95/.test(h);
  const p=load('/vehicles/honda-accord/2015/',{fetch:nh(k=>empty(k))});await sleep(400);const vv=p.doc.getElementById('vehicleView'),s=p.doc.getElementById('vsum');
- const highCards=[...vv.querySelectorAll('.issue')].filter(c=>c.querySelector('.sev.high'));
+ const highCards=[...vv.querySelectorAll('.issue')].filter(c=>c.querySelector('.sev.high,.sev.med'));
  const links=s?[...s.querySelectorAll('a[data-iss]')]:[];
  T('T-05','2015 Accord opens with the calm "At a glance" card: plain counts, serious problems named as links, recall line kept',
    !!s&&s.classList.contains('livebox')&&!s.classList.contains('safety')&&/^At a glance/.test(s.textContent.trim())
    &&/^\d+ known problems? documented for the 2015 Honda Accord/.test(s.querySelector('.vsum-n').textContent)&&/Worth reading first:/.test(s.textContent)&&/Not every car has these problems\./.test(s.textContent)
-   &&highCards.length>0&&links.length===Math.min(4,highCards.length)&&links.every(a=>{const c=p.doc.getElementById(a.getAttribute('href').slice(1));return c&&c.querySelector('.sev.high')&&c.querySelector('h3').textContent===a.textContent})
+   &&highCards.length>0&&links.length===Math.min(4,highCards.length)&&links.every(a=>{const c=p.doc.getElementById(a.getAttribute('href').slice(1));return c&&c.querySelector('.sev.high,.sev.med')&&c.querySelector('h3').textContent===a.textContent})
    &&p.doc.getElementById('vsumRec')?.getAttribute('role')==='status',s?s.textContent.slice(0,300):'no #vsum');
  T('T-05-CALM','Top of the 2015 Accord view has no red/"safety" styling or severity chips; the cards keep their coloured tags',
-   !alarm(topOf(vv.innerHTML))&&!s.querySelector('.sev')&&highCards.every(c=>/^(Stop now|Stop soon)$/.test(c.querySelector('.sev').textContent)),topOf(vv.innerHTML).match(/class="(?:safety|sev)[^"]*"/)?.[0]||'');
+   !alarm(topOf(vv.innerHTML))&&!s.querySelector('.sev')&&highCards.every(c=>/^(Stop — don't drive it|Get it checked soon)$/.test(c.querySelector('.sev').textContent)),topOf(vv.innerHTML).match(/class="(?:safety|sev)[^"]*"/)?.[0]||'');
  const m=load('/vehicles/honda-accord/',{});await sleep(400);const mv=m.doc.getElementById('vehicleView').innerHTML;
  T('T-05-MODEL','All-years Accord page has no red block or severity chips before the year/engine pickers',mv.length>500&&!alarm(topOf(mv))&&/Pick your model year below/.test(topOf(mv)),topOf(mv).match(/class="(?:safety|sev)[^"]*"/)?.[0]||'');
  const st=fs.readFileSync(D('vehicles/honda-accord/2015/index.html'),'utf8'),sv=st.slice(st.indexOf('id="vehicleView"'));
@@ -271,7 +271,8 @@ for(const code of ['p2300','p2335','p06d1']){const h=fs.readFileSync(D('codes/'+
  // Guides: safety box under the H1, then the intro; pull-over line; linked sources; recall line.
  const g=main(R('symptoms/engine-overheating/index.html'));
  T('SG-ORDER','Guide: pull-over line and safety box come before the intro',g.indexOf('class="pullover"')>0&&g.indexOf('id="safety"')>g.indexOf('</h1>')&&g.indexOf('id="safety"')<g.indexOf('gintro'));
- T('SG-M5','Guide safety heading is "Stop and get help right away:" with a separate "Stay safe while you check:"',/Stop and get help right away:<\/b>/.test(g)&&/Stay safe while you check:/.test(g)&&!/right away if:/.test(g));
+ T('SG-M5','Guide safety heading is "When to stop and get help:" with a separate "Stay safe while you check:"',/When to stop and get help:<\/b>/.test(g)&&/Stay safe while you check:/.test(g)&&!/right away if:/.test(g));
+ T('SG-PULL','Guide opener asks "Driving right now?" instead of telling everyone to pull over',/class="pullover"><b>Driving right now\? Pull over somewhere safe before you read on\.<\/b>/.test(g)&&!/Pull over before you read this/.test(g));
  T('SG-H1','Guide sources link whitelisted pages with titles',/<ul class="srcs"><li><a href="https:\/\/www\.aaa\.com\/[^"]+" target="_blank" rel="noopener nofollow">AAA: /.test(g));
  // Warning lights.
  const op=R('warning-lights/oil-pressure-light/index.html');

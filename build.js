@@ -9,6 +9,9 @@ const {JSDOM}=require('jsdom');
 const SHOW_ANIMATIONS=false;
 const animations = SHOW_ANIMATIONS ? require('./src/animations/render').createLibrary() : null;
 const SITE='https://www.vehiclesymptoms.com';
+// One urgency scale for every page type (labels, order, colours): src/urgency.js. It also ships at the top of /guide.js.
+const URGENCY=require('./src/urgency.js');
+const GUIDE_JS=()=>fs.readFileSync('src/urgency.js','utf8')+'\n'+fs.readFileSync('src/guide.js','utf8');
 const BYLINE='<p class="byline">VehicleSymptoms team · Updated November 2026 · <a href="/about/">How we work</a></p>';
 // Symptom guides and roadside pages show the page's own lastmod date (src/lastmod.json): the day its visible content last
 // changed. The marker is an HTML comment, so it is not part of the page's content fingerprint; page() fills it in.
@@ -325,7 +328,8 @@ fs.rmSync('dist',{recursive:true,force:true});fs.mkdirSync('dist');
   "(function(){const c={};window.VS_LOAD=function(id){const v=(window.VEHICLES||[]).find(x=>x.id===id);if(!v)return Promise.resolve(null);if(v._full)return Promise.resolve(v);"+
   "return c[id]=c[id]||fetch('/data/v/'+id+'.json').then(r=>{if(!r.ok)throw new Error('HTTP '+r.status);return r.json()}).then(d=>{if(!d||!Array.isArray(d.issues))throw new Error('bad data');Object.assign(v,d,{_full:true,_loadFailed:false});return v}).catch(()=>{delete c[id];v._loadFailed=true;return v})}})();\n");
  fs.mkdirSync('dist/data/v',{recursive:true});for(const v of V)fs.writeFileSync('dist/data/v/'+v.id+'.json',publicJson({issues:v.issues,own:v.own||null,engines:v.engines||[],reset:v.reset||null,tsbs:v.tsbs||[]},'vehicle '+v.id));}fs.writeFileSync('dist/guide-index.js',indexJs);
-for(const f of ['app.js','guide.js','site.css','pdf.js','powertrain.js'])fs.copyFileSync('src/'+f,'dist/'+f);
+for(const f of ['app.js','site.css','pdf.js','powertrain.js'])fs.copyFileSync('src/'+f,'dist/'+f);
+fs.writeFileSync('dist/guide.js',GUIDE_JS());
 // Browser tab icons and the image shown when a page link is shared.
 for(const [from,to] of [['favicon.ico','favicon.ico'],['favicon.svg','favicon.svg'],['icon-180.png','apple-touch-icon.png'],['icon-192.png','icon-192.png'],['og-image.png','og-image.png']])fs.copyFileSync('src/brand/'+from,'dist/'+to);
 // T-20: the Public Sans font is served from this site (SIL Open Font License, src/fonts/OFL-public-sans.txt), not from Google.
@@ -337,8 +341,8 @@ const LIGHTS=require('./src/lights.js');
 const RESETS=fs.existsSync('src/resets.json')?JSON.parse(fs.readFileSync('src/resets.json','utf8')):{};
 const LDEEP=fs.existsSync('src/lights-deep.json')?JSON.parse(fs.readFileSync('src/lights-deep.json','utf8')):{};
 const LCOL={red:'#FF5A5F',amber:'#FFB020',green:'#34C77B',blue:'#5AB0FF'};
-const lsev=l=>l.sevLabel?[l.sevLabel,l.sevClass||LSEV[l.sev][1]]:LSEV[l.sev];
-const LSEV={stop:["Stop driving as soon as it's safe","high"],soon:["Get it checked soon","med"],check:["Check it when you can","info"],info:["Information only","low"]};
+// [badge text, colour class] from the shared scale: the light's own first step when it has one, otherwise the scale label.
+const lsev=l=>{const u=URGENCY.forLight(l);return [u.text,u.cls]};
 const LCOLNAME={red:'Red: serious, act now',amber:'Amber/yellow: check soon',green:'Green: system on',blue:'Blue: information'};
 const lIcon=(l,size)=>`<svg class="licon" width="${size}" height="${size}" viewBox="0 0 48 48" fill="none" style="color:${LCOL[l.color]}" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${l.icon}</svg>`;
 // the row of most-looked-up lights shown high on the home page
@@ -355,7 +359,7 @@ const VERIFY=JSON.parse(fs.readFileSync('src/verify.json','utf8'));
 const VMETA=(VERIFY.google?`<meta name="google-site-verification" content="${VERIFY.google}">`:'')+(VERIFY.bing?`<meta name="msvalidate.01" content="${VERIFY.bing}">`:'');
 const LIGHTSROW=(()=>{const pick=ROWIDS.map(id=>LIGHTS.find(l=>l.id===id)).filter(Boolean);
  return `<div class="lrow dashboard-lights">${pick.map(l=>`<a class="lr${FIRSTQ[l.id]?' lr-q':''}" href="/warning-lights/${l.id}/${FIRSTQ[l.id]?'#first':''}">${lIcon(l,56)}<b>${escH(l.name.replace(/ \(.*\)$/,'').replace(/ light$/i,'').replace(/ warning$/i, l.id === 'master-warning-light' ? ' warning' : ''))}</b>${FIRSTQ[l.id]?`<span class="lsev lq">${escH(FIRSTQ[l.id].card)}</span>`:`<span class="lsev ${lsev(l)[1]}">${escH(lsev(l)[0])}</span>`}</a>`).join('')}<a class="lr lr-all" href="/warning-lights/"><b>All lights</b><span>Red, amber, green and blue</span></a></div>`})();
-const scripts=['vehicles.js','guide-index.js','guide.js','powertrain.js','app.js'].map(f=>f==='vehicles.js'?data:f==='guide-index.js'?indexJs:fs.readFileSync('src/'+f,'utf8'));
+const scripts=['vehicles.js','guide-index.js','guide.js','powertrain.js','app.js'].map(f=>f==='vehicles.js'?data:f==='guide-index.js'?indexJs:f==='guide.js'?GUIDE_JS():fs.readFileSync('src/'+f,'utf8'));
 
 // one browser instance renders every vehicle page
 const shell=tpl.replace(/{{[A-Z]+}}/g,'').replace(/<script (?:defer )?src="\/[a-z-]+\.js"><\/script>\n?/g,'');
@@ -445,14 +449,14 @@ function sourceList(sources){const seen=new Set();
 // Optional journey field "roadside": ["<roadside id>"] links to the matching /roadside/ page near the top of the guide.
 const rsJump=j=>(Array.isArray(j.roadside)?j.roadside:[]).map(id=>{const r=RS.find(x=>x.id===id);if(!r){if(HAS_RS)console.log('guide '+j.id+': roadside id not found:',id);return ''}
   return `<a class="rs-jump" href="/roadside/${r.id}/" data-va="roadside_tap">What to do right now: ${escH(r.title)} →</a>`}).join('');
-const PULLOVER='<p class="pullover"><b>Pull over before you read this.</b> Don\'t use your phone while driving.</p>';
-// SG-M5: real stop conditions ("If…", "When…") go under "Stop and get help right away:"; other safety notes under "Stay safe while you check:".
+const PULLOVER='<p class="pullover"><b>Driving right now? Pull over somewhere safe before you read on.</b> Don\'t use your phone while driving.</p>';
+// SG-M5: real stop conditions ("If…", "When…") go under "When to stop and get help:"; other safety notes under "Stay safe while you check:".
 // An optional journey field "safetyTips" adds more "Stay safe while you check:" bullets.
 function safetyBox(list,tips){const stop=list.filter(t=>/^(?:If|When)\b/.test(t)),care=[...list.filter(t=>!/^(?:If|When)\b/.test(t)),...(Array.isArray(tips)?tips:[])];if(!stop.length&&!care.length)return '';
-  return `<div class="safety" id="safety">${stop.length?`<b>Stop and get help right away:</b><ul>${stop.map(t=>`<li>${escH(t)}</li>`).join('')}</ul>`:''}${care.length?`<b class="safety-care">Stay safe while you check:</b><ul>${care.map(t=>`<li>${escH(t)}</li>`).join('')}</ul>`:''}</div>`}
+  return `<div class="safety" id="safety">${stop.length?`<b>When to stop and get help:</b><ul>${stop.map(t=>`<li>${escH(t)}</li>`).join('')}</ul>`:''}${care.length?`<b class="safety-care">Stay safe while you check:</b><ul>${care.map(t=>`<li>${escH(t)}</li>`).join('')}</ul>`:''}</div>`}
 // symptom guide pages
 const GL={start:"Won't start",light:"Warning light",noise:"Noise",shake:"Shaking",leaksmell:"Leak, smell or smoke",hot:"Running hot",drive:"Driving & handling"};
-const UL={stop:["Stop — don't drive it","high"],soon:["Get it checked in the next few days","med"],check:["Book a check when convenient","info"],diy:["Check it yourself first","low"]};
+const UL=Object.fromEntries(['stop','soon','check','diy'].map(k=>[k,[URGENCY.level(k).label,URGENCY.level(k).cls]]));
 for(const j of J){
   const results=Object.values(j.nodes).filter(n=>n.result).map(n=>n.result);
   const firstQ=j.nodes[j.start];
@@ -463,7 +467,7 @@ ${PULLOVER}${safetyBox(j.safety,j.safetyTips)}${rsJump(j)}<p class="sub gintro">
 ${SHOW_SOUNDS&&j.id===sound.guide?`<p><a href="/sounds/#${sound.section}">Hear a whir inside a moving car</a></p>`:''}
 ${GUIDE_BYLINE}<div id="guideApp"><div class="flow card"><div class="step-n">Question 1</div><h2 class="fq">${escH(firstQ.q)}</h2>${firstQ.help?`<p class="help">${escH(firstQ.help)}</p>`:''}<div class="opts">${firstQ.opts.map(o=>`<button class="opt">${escH(o.a)}</button>`).join('')}</div></div></div>
 ${animation}
-<div class="fullguide"><h2 style="font-size:20px">Full guide: every possible outcome</h2><p class="muted" style="margin-top:-4px">Prefer to read it all? Here's every result this guide can reach.</p>
+${URGENCY.keyHtml()}<div class="fullguide"><h2 style="font-size:20px">Full guide: every possible outcome</h2><p class="muted" style="margin-top:-4px">Prefer to read it all? Here's every result this guide can reach.</p>
 ${results.map(r=>`<details><summary>${escH(r.title)}<span class="urg ${UL[r.urgency][1]}"><span class="sr-only">. How urgent: </span>${UL[r.urgency][0]}</span></summary><div class="fg"><p><b>What to do now:</b> ${escH(r.now)}</p>${(r.links||[]).filter(l=>l&&/^\/[a-z0-9\/#-]*$/.test(l.u)).map(l=>`<p><a class="rs-jump" href="${escA(l.u)}">${escH(l.t)} →</a></p>`).join('')}${(r.if||[]).length?`<p><b>Watch for:</b></p><ul class="fg-if">${r.if.map(x=>`<li>${escH(x)}</li>`).join('')}</ul>`:''}<p><b>Why:</b> ${escH(r.why)}</p><p><b>Possible causes:</b> ${r.causes.map(c=>escH(c.name)).join('; ')}.</p><p><b>A shop will usually test:</b> ${r.confirm.shop.map(escH).join('; ')}.</p></div></details>`).join('\n')}
 ${j.related.length?`<h2 style="font-size:20px;margin-top:26px">Related guides</h2><div class="glist">${j.related.map(id=>{const r=J.find(x=>x.id===id);return`<a class="gcard" href="/symptoms/${r.id}/"><b>${escH(r.title)}</b><span>${escH(r.h1)}</span></a>`}).join('')}</div>`:''}
 <section class="srcs-sec"><h2 style="font-size:18px">Sources and references</h2><ul class="srcs">${sourceList(j.sources)||'<li>Editorial evidence on file</li>'}</ul>${recallLine()}</section>
@@ -479,7 +483,8 @@ const CODEBY=new Map(CODES.map(c=>[c.code,c]));
 // vehicles whose known problems mention a code
 const codeVeh={};
 for(const v of V)for(const i of v.issues){const t=[i.t,i.sym,i.why,i.next].join(' ');for(const m of new Set(t.match(/\b[PBCU][0-3][0-9A-F]{3}\b/g)||[])){(codeVeh[m]=codeVeh[m]||[]).push({v,i})}}
-const CURG={stop:["Stop driving as soon as it's safe. This can cause damage or be unsafe.","high"],soon:["Get it checked in the next few days","med"],check:["Book a check when convenient","info"]};
+const CURG=Object.fromEntries(['stop','soon','check'].map(k=>[k,[URGENCY.level(k).label,URGENCY.level(k).cls]]));
+const UCOL={high:'#C62F37',med:'#D08700',info:'#0B63CE',low:'#5F6E7C'};
 const cpr=k=>{const lo=rnd(k.parts[0]+k.hours[0]*RATE[0],false),hi=Math.max(rnd(k.parts[1]+k.hours[1]*RATE[1],true),lo+10);return '$'+lo.toLocaleString('en-US')+'–$'+hi.toLocaleString('en-US')};
 const WH='Insufficient verified pricing for this vehicle and repair';
 // Code pages: a general repair range is shown only with a qualifying evidence pair; otherwise the price is withheld.
@@ -625,11 +630,11 @@ for(let k=0;k<CODES.length;k++){const c=CODES[k],low=c.code.toLowerCase(),u=CURG
   const ld='<script type="application/ld+json">'+JSON.stringify({'@context':'https://schema.org','@type':'FAQPage',mainEntity:faq.map(f=>({'@type':'Question',name:f.q,acceptedAnswer:{'@type':'Answer',text:f.a}}))}).replace(/</g,'\\u003c')+'</script>\n';
   const inner=`<div class="crumb"><a href="/">Home</a> › <a href="/codes/">Code lookup</a> › ${c.code}</div>
 <div class="ghead"><div class="eyebrow">${escH(famName(c.code))} code · ${escH(c.sys)}</div><h1><span class="code-big">${c.code}</span> ${escH(c.title)}</h1></div>
-${c.urgent_if?`<div class="urg-first" role="alert"><b class="urg-first-h">Stop-driving signs:</b> ${escH(c.urgent_if)} ${escH(URG_ALSO)}</div>`:sf?`<div class="urg-first" role="alert"><b class="urg-first-h">Stop driving:</b> ${escH(sf)} ${escH(URG_ALSO)}</div>`:''}<div class="urg ${u[1]}"><b>How urgent?</b> ${c.urgent_if?'Otherwise: ':''}${escH(u[0])}</div>
+${c.urgent_if?`<div class="urg-first" role="alert"><b class="urg-first-h">Stop-driving signs:</b> ${escH(c.urgent_if)} ${escH(URG_ALSO)}</div>`:sf?`<div class="urg-first" role="alert"><b class="urg-first-h">Stop driving:</b> ${escH(sf)} ${escH(URG_ALSO)}</div>`:''}<div class="urg ${u[1]}"><b>How urgent?</b> ${c.urgent_if?'Otherwise: ':''}${escH(u[0])}</div>${URGENCY.keyHtml()}
 ${BYLINE}<div id="codeMy"></div>
 <section class="card csec"><h2>What it means</h2><p class="lead2">${escH(c.plain)}</p>${bankNote(c)}</section>
 ${CODEREAD}
-<section class="card csec drivebox" style="border-left-color:${c.sev==='stop'||c.urgent_if?'#C62F37':c.sev==='soon'?'#D08700':'#0B63CE'}"><h2>Can I keep driving?</h2>${c.urgent_if?`<p><b>${escH(c.urgent_if)}</b></p><p>Otherwise: ${escH(otherwise)}</p>`:`<p>${escH(drive)}</p>`}</section>
+<section class="card csec drivebox" style="border-left-color:${c.urgent_if?UCOL.high:UCOL[u[1]]}"><h2>Can I keep driving?</h2>${c.urgent_if?`<p><b>${escH(c.urgent_if)}</b></p><p>Otherwise: ${escH(otherwise)}</p>`:`<p>${escH(drive)}</p>`}</section>
 <section class="card csec"><h2>What to test before replacing parts</h2><p>${escH(testFirst)}</p><ol class="nums">${c.checks.map(x=>`<li>${escH(x).replace(/the Bulletins page/g,'<a href="/bulletins/">the Bulletins page</a>')}</li>`).join('')}</ol></section>
 <div class="cgrid">
 <section class="card csec"><h2>Signs you may notice</h2><ul class="dots">${c.symptoms.map(x=>`<li>${escH(x)}</li>`).join('')}</ul></section>
@@ -705,7 +710,7 @@ for(const l of LIGHTS){const u=lsev(l);const gs=l.guides.filter(g=>JT[g]).map(g=
   const inner=`<div class="crumb"><a href="/">Home</a> › <a href="/warning-lights/">Warning lights</a> › ${escH(l.name)}</div>
 <div class="lhead"><div class="lbig" style="border-color:${LCOL[l.color]}55">${lIcon(l,72)}</div><div><div class="eyebrow">${escH(l.color==='red'&&l.sev==='info'?'Red reminder light':LCOLNAME[l.color])}</div><h1>${escH(l.name)}</h1>${l.aka.length?`<p class="muted" style="margin:4px 0 0">Also called: ${l.aka.map(escH).join(', ')}</p>`:''}</div></div>
 ${FIRSTQ[l.id]?(f=>`<section class="card csec firstq" id="first"><h2>${escH(f.q)}</h2><p class="pg-sub">${escH(f.help)}</p><div class="fq-opts">${f.opts.map(o=>`<a class="fq-o ${o.cls}" href="${o.href}"><b>${escH(o.a)}</b><span>${escH(o.d)}</span></a>`).join('')}</div></section>`)(FIRSTQ[l.id]):''}
-<div class="urg ${u[1]}"><b>How urgent?</b> ${FIRSTQ[l.id]?'If steady: ':''}${escH(u[0])}${l.stopIf?`<span class="urg-stopif"><b>Stop if:</b> ${escH(String(l.stopIf).replace(/^stop if:?\s*/i,''))}</span>`:''}${l.sev==='stop'&&l.todo.length?`<span class="urg-next"><b>First step:</b> ${escH(l.todo[0])} <a href="#todo">All steps</a></span>`:''}</div>
+<div class="urg ${u[1]}"><b>How urgent?</b> ${FIRSTQ[l.id]?'If steady: ':''}${escH(u[0])}${l.stopIf?`<span class="urg-stopif"><b>Stop if:</b> ${escH(String(l.stopIf).replace(/^stop if:?\s*/i,''))}</span>`:''}${l.sev==='stop'&&l.todo.length?`<span class="urg-next"><b>First step:</b> ${escH(l.todo[0])} <a href="#todo">All steps</a></span>`:''}</div>${URGENCY.keyHtml({lights:true})}
 ${BYLINE}<section class="card csec"><h2>What it means</h2><p class="lead2">${escH(l.meaning)}</p>${d.look?`<p class="lmuted">${escH(d.look)}</p>`:''}</section>
 <section class="card csec drivebox" style="border-left-color:${LCOL[l.color]}"><h2>Can I keep driving?</h2><p>${escH(l.drive)}</p>${d.flash?`<p class="lflash"><b>If it's flashing or blinking:</b> ${escH(d.flash)}</p>`:''}</section>
 <div class="cgrid"><section class="card csec" id="todo"><h2>What to do now</h2><ol class="nums">${l.todo.map(x=>`<li>${escH(x)}</li>`).join('')}</ol></section>
@@ -745,15 +750,15 @@ const LSHAPE={'check-engine-light':'engine motor cel mil service engine soon eng
  'hybrid-system-light':'hybrid car exclamation','water-in-fuel-light':'water fuel wif','wrench-light':'wrench reduced power ford'};
 const lkeys=l=>[l.name,...(l.aka||[]),LSHAPE[l.id]||'',l.keywords||''].join(' ').toLowerCase().replace(/[^a-z0-9]+/g,' ').trim();
 // The homepage search checks dashboard lights too (a01, RS-09): [id, name, color, sev, keywords], the same keywords as the hub's data-k.
-fs.appendFileSync('dist/guide-index.js','window.LIGHT_INDEX='+JSON.stringify(LIGHTS.map(l=>[l.id,l.name,l.color,l.sev,lkeys(l)])).replace(/</g,'\\u003c')+';\n');
+fs.appendFileSync('dist/guide-index.js','window.LIGHT_INDEX='+JSON.stringify(LIGHTS.map(l=>[l.id,l.name,l.color,lsev(l)[0],lkeys(l)])).replace(/</g,'\\u003c')+';\n');
 const lcard=l=>`<a class="lcard c-${l.color}" href="/warning-lights/${l.id}/${FIRSTQ[l.id]?'#first':''}" data-c="${l.color}" data-k="${escH(lkeys(l))}">${lIcon(l,44)}<b>${escH(l.name.replace(/ \(.*\)$/,''))}</b>${FIRSTQ[l.id]?`<span class="lsev lq">${escH(FIRSTQ[l.id].card)}</span>`:`<span class="lsev ${lsev(l)[1]}">${escH(lsev(l)[0])}</span>`}</a>`;
 urls.push(page('/warning-lights/','Dashboard Warning Lights: What Each Light Means | VehicleSymptoms.com','Every common dashboard warning light explained: what it means, whether you can keep driving, and what to do now. Red, amber, green and blue lights.',{inner:`<div class="crumb"><a href="/">Home</a> › Warning lights</div>
 <div class="ghead"><div class="eyebrow">Warning lights</div><h1>Which light is on?</h1><p class="sub">Tap the symbol that matches your dashboard. Each light tells you what it means, how urgent it is, what you can check yourself and how to reset it when resetting is the right thing to do.</p></div>
 <p class="lflash-tip"><b>Light flashing?</b> A flashing red light or a flashing check engine light is more urgent than a steady one.</p>
-<div class="lkey"><span><i style="background:#FF5A5F"></i>Red: serious, act now</span><span><i style="background:#FFB020"></i>Amber: check soon</span><span><i style="background:#34C77B"></i>Green or blue: information</span></div>
+<div class="lkey"><span><i style="background:#FF5A5F"></i>Red: serious, act now</span><span><i style="background:#FFB020"></i>Amber: check soon</span><span><i style="background:#34C77B"></i>Green or blue: information</span></div>${URGENCY.keyHtml({lights:true})}
 <div class="codesearch"><input id="lsearch" type="search" placeholder="Search a light by name, like &quot;oil&quot; or &quot;ABS&quot;" aria-label="Search warning lights"></div>
 <div class="lfilter" id="lfilter" role="group" aria-label="Filter lights by color"><button class="on" data-c="all" aria-pressed="true">All</button><button data-c="red" aria-pressed="false">Red</button><button data-c="amber" aria-pressed="false">Amber</button><button data-c="info" aria-pressed="false">Green / blue</button></div><p class="lcount" id="lcount" role="status" aria-live="polite"></p>
-<div class="lgrid" id="lgrid">${[...LIGHTS].sort((a,b)=>{const r={stop:0,soon:1,check:2,info:3};const k=l=>r[l.sev]-(l.sevClass==='high'?0.5:0);return k(a)-k(b)||a.name.localeCompare(b.name)}).map(lcard).join('')}</div>
+<div class="lgrid" id="lgrid">${[...LIGHTS].sort((a,b)=>{const r={stop:0,soon:1,check:2,info:3};const k=l=>URGENCY.forLight(l).level.rank*4+r[l.sev];return k(a)-k(b)||a.name.localeCompare(b.name)}).map(lcard).join('')}</div>
 <div class="lnone" id="lnone" hidden></div>
 ${LIGHTS.some(l=>(LDEEP[l.id]||{}).reset&&LDEEP[l.id].reset.real)?`<section class="csec"><h2 style="font-size:18px">Service and reminder lights you can reset</h2><p class="pg-sub">Service reminders come on by mileage or time and are meant to be reset once the work is done. Tire pressure, DEF and DPF lights are different: they mean something needs attention, so fix the cause first and reset only after. ${Object.keys(RESETS).length?`<a href="/warning-lights/reset/">Reset steps by make</a>.`:''}</p><div class="glist">${LIGHTS.filter(l=>(LDEEP[l.id]||{}).reset&&LDEEP[l.id].reset.real).map(l=>`<a class="gcard" href="/warning-lights/${l.id}/#reset"><b>${escH(l.name)}</b><span>How to reset it</span></a>`).join('')}</div></section>`:''}
 <p class="muted" style="margin-top:18px;font-size:14px">Several lights on at once, or the whole dash lit up? See <a href="/symptoms/dashboard-lights-all-on/" style="color:var(--blue2)">all dashboard lights on</a>. Got a code from a scanner? Use <a href="/codes/" style="color:var(--blue2)">Code lookup</a>.</p>`}));
@@ -927,7 +932,7 @@ ${tsbN?'<p>Bulletins we have checked show on your vehicle\'s year page, under "K
 <section class="srcs-sec"><h2 style="font-size:18px">Sources</h2><ul class="srcs"><li>Consumer Reports: How to get a technical service bulletin (TSB) repair</li><li>${extLink('https://www.nhtsa.gov/nhtsa-datasets-and-apis','National Highway Traffic Safety Administration (NHTSA): Datasets and APIs, including manufacturer communications').replace('<a ','<a data-va="nhtsa_open" ')}</li></ul></section>
 <div class="trust">Whether a bulletin applies to your car depends on its VIN, engine and history. Only a dealer can confirm it and say what's covered.</div>`}));
 // ---------- /roadside/ hub and pages (contract 1). Urgent steps first, big tap targets, linked sources. ----------
-const RSLABEL={stop:'Act now',soon:'Act soon',info:'Good to know'};
+const RSLABEL=Object.fromEntries(Object.entries(URGENCY.ROADSIDE).map(([k,v])=>[k,v.text]));
 const PRINTABLE=new Set(['emergency-kit']);// pages with a "Print this list" button and a checklist print layout
 const rsRelated=id=>{const r=RS.find(x=>x.id===id);if(r)return {href:'/roadside/'+r.id+'/',t:r.title,d:RSLABEL[r.danger]};const j=JT[id];if(j)return {href:'/symptoms/'+j.id+'/',t:j.title,d:j.h1};
   const l=LIGHTS.find(x=>x.id===id);if(l)return {href:'/warning-lights/'+l.id+'/',t:l.name,d:lsev(l)[0]};console.log('roadside related id not found:',id);return null};

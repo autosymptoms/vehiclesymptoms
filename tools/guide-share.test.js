@@ -4,7 +4,8 @@ const { test } = require('node:test');
 const { JSDOM } = require('jsdom');
 const guide = require('../src/journeys/grinding-brakes.json');
 const buildEmail = require('../api/_email');
-const script = readFileSync(require.resolve('../src/guide'), 'utf8');
+// /guide.js ships with the shared urgency scale at the top (build.js); load both, as the page does.
+const script = readFileSync(require.resolve('../src/urgency'), 'utf8') + '\n' + readFileSync(require.resolve('../src/guide'), 'utf8');
 const question = guide.nodes[guide.start];
 const stopChoice = question.opts[1];
 const stopResult = guide.nodes[stopChoice.go].result;
