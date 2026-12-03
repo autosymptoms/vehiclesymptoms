@@ -1,0 +1,3059 @@
+[
+ {
+  "code": "P1456",
+  "title": "EVAP System Leak Detected (Fuel Tank Side)",
+  "plain": "On Honda and Acura vehicles, the computer found a leak in the fuel vapor (EVAP) system on the fuel tank side. A gas cap that is loose, worn or not clicked tight is the most common cause.",
+  "sys": "Emissions",
+  "sev": "check",
+  "common": true,
+  "symptoms": [
+   "Check engine light on",
+   "No change in how the car drives",
+   "May fail an emissions or smog test",
+   "Sometimes a faint fuel smell near the filler door"
+  ],
+  "causes": [
+   {
+    "name": "Gas cap loose, worn, cross-threaded or not clicked tight",
+    "how": "common"
+   },
+   {
+    "name": "Dirty or damaged filler neck sealing surface where the cap seals",
+    "how": "common"
+   },
+   {
+    "name": "Fuel tank pressure sensor or its small hoses",
+    "how": "possible"
+   },
+   {
+    "name": "Two-way valve, bypass solenoid or fuel tank vapor control valve leaking",
+    "how": "possible"
+   },
+   {
+    "name": "Leaking fuel tank seal, fuel pump seal or tank hose",
+    "how": "possible"
+   }
+  ],
+  "checks": [
+   "Take the gas cap off, check the rubber seal for cracks, then tighten it until it clicks (Honda caps note at least 3 clicks)",
+   "Look at the filler neck lip for dirt, rust or dents",
+   "Ask a shop to run the EVAP function test with a Honda scan tool, then a smoke or vacuum test to find the leak"
+  ],
+  "fix": "Often a new gas cap or cleaning the filler neck. If not, the shop follows Honda's step-by-step leak test to find the leaking sensor, valve, hose or tank seal.",
+  "guide": "check-engine-light-on",
+  "src": [
+   "https://static.nhtsa.gov/odi/tsbs/2013/SB-10053545-3978.pdf",
+   "https://static.nhtsa.gov/odi/tsbs/2015/SB-10099960-9340.pdf",
+   "https://www.s2000.club/recalls/Service%20Bulletin%2003-020%20OBD%20II%20DTCs%20and%20Their%20Associated%20Monitors.pdf"
+  ],
+  "drive": "Check the gas cap first and tighten it until it clicks. The light can take several days of normal driving to go off by itself. This code usually doesn't change how the car drives; book a check if the light stays on.",
+  "test_first": "Run the EVAP function test and the leak test in Honda's service bulletin before replacing parts. Check the cap and filler neck first, then the fuel tank pressure sensor and tank-side valves.",
+  "urgent_if": "If you smell strong raw fuel or see fuel dripping, don't drive it: turn the engine off, keep sparks away and move away from the car. Have it towed.",
+  "urgent_group": "evap-fuel-smell",
+  "examples": [
+   "Honda service bulletins cover this code on many 1996-2006 Hondas and Acuras, and it still appears on later models"
+  ],
+  "related": [
+   "P1457",
+   "P1454",
+   "P0455",
+   "P0456",
+   "P0442"
+  ],
+  "makes": [
+   "Honda",
+   "Acura"
+  ],
+  "group": "honda"
+ },
+ {
+  "code": "P1457",
+  "title": "EVAP System Leak Detected (Canister Side)",
+  "plain": "On Honda and Acura vehicles, the computer found a leak in the fuel vapor (EVAP) system on the charcoal canister side, not at the tank. The canister vent valve is a frequent cause, but a loose gas cap can also set it.",
+  "sys": "Emissions",
+  "sev": "check",
+  "common": true,
+  "symptoms": [
+   "Check engine light on",
+   "No change in how the car drives",
+   "May fail an emissions or smog test"
+  ],
+  "causes": [
+   {
+    "name": "Canister vent shut valve (or EVAP vent solenoid) stuck, blocked or leaking at its O-ring",
+    "how": "common"
+   },
+   {
+    "name": "Gas cap loose or worn",
+    "how": "common"
+   },
+   {
+    "name": "Cracked EVAP charcoal canister or its hoses",
+    "how": "possible"
+   },
+   {
+    "name": "Purge control valve leaking",
+    "how": "possible"
+   },
+   {
+    "name": "Fuel tank pressure sensor or its hose, two-way valve or bypass valve",
+    "how": "possible"
+   }
+  ],
+  "checks": [
+   "Check the gas cap seal and tighten it until it clicks",
+   "Look under the car near the canister for a cracked, loose or mud-packed vent valve and hoses",
+   "Ask a shop to run the Honda EVAP function test, which can test the vent valve directly"
+  ],
+  "fix": "Often a canister vent valve (vent solenoid) or its seal. Some Civic and CR-V years have a Honda repair kit for a blocked vent valve. Otherwise the canister, purge valve or a hose.",
+  "guide": "check-engine-light-on",
+  "src": [
+   "https://static.nhtsa.gov/odi/tsbs/2013/SB-10053545-3978.pdf",
+   "https://www.brakeandfrontend.com/tech-tip-honda-mil-comes-on-with-dtc-p1457-set/",
+   "https://static.nhtsa.gov/odi/tsbs/2015/SB-10099960-9340.pdf"
+  ],
+  "drive": "Check the gas cap first. This code usually doesn't change how the car drives; book a check if the light stays on.",
+  "test_first": "Run the EVAP function test with a Honda scan tool and follow the bulletin's leak test. Test the canister vent valve before replacing the canister.",
+  "urgent_if": "If you smell strong raw fuel or see fuel dripping, don't drive it: turn the engine off, keep sparks away and move away from the car. Have it towed.",
+  "urgent_group": "evap-fuel-smell",
+  "examples": [
+   "A blocked EVAP vent valve is a known cause on 2001-2005 Civic and 2002-2004 CR-V"
+  ],
+  "related": [
+   "P1456",
+   "P1454",
+   "P0455",
+   "P0456",
+   "P0496"
+  ],
+  "makes": [
+   "Honda",
+   "Acura"
+  ],
+  "group": "honda"
+ },
+ {
+  "code": "P1454",
+  "title": "Fuel Tank Pressure Sensor Range/Performance",
+  "plain": "On Honda and Acura vehicles, the fuel tank pressure sensor is giving readings that don't make sense. The computer uses this sensor to check the fuel vapor system for leaks.",
+  "sys": "Emissions",
+  "sev": "check",
+  "common": false,
+  "symptoms": [
+   "Check engine light on",
+   "No change in how the car drives",
+   "EVAP leak codes may show up with it"
+  ],
+  "causes": [
+   {
+    "name": "Faulty fuel tank pressure sensor",
+    "how": "common"
+   },
+   {
+    "name": "Cracked, kinked or disconnected sensor hose",
+    "how": "common"
+   },
+   {
+    "name": "Wiring or connector problem at the sensor",
+    "how": "possible"
+   },
+   {
+    "name": "Blocked canister vent valve trapping pressure",
+    "how": "possible"
+   }
+  ],
+  "checks": [
+   "Check the gas cap",
+   "Inspect the sensor hoses and connector near the tank or canister",
+   "Have a shop compare the sensor reading with the cap off and on"
+  ],
+  "fix": "Usually a fuel tank pressure sensor or a hose or connector repair.",
+  "guide": "check-engine-light-on",
+  "src": [
+   "https://www.s2000.club/recalls/Service%20Bulletin%2003-020%20OBD%20II%20DTCs%20and%20Their%20Associated%20Monitors.pdf",
+   "https://ericthecarguy.com/hondaacura-p1200-to-p1586-obd-ii",
+   "https://blog.myairbags.com/honda-acura-dtc-code-definitions"
+  ],
+  "test_first": "Check the sensor reading with the cap off (it should read near zero), then test hoses, wiring and the vent valve before replacing the sensor.",
+  "urgent_if": "If you smell strong raw fuel or see fuel dripping, don't drive it: turn the engine off, keep sparks away and move away from the car. Have it towed.",
+  "urgent_group": "evap-fuel-smell",
+  "related": [
+   "P1456",
+   "P1457",
+   "P0451",
+   "P0452"
+  ],
+  "makes": [
+   "Honda",
+   "Acura"
+  ],
+  "group": "honda"
+ },
+ {
+  "code": "P1459",
+  "title": "EVAP Purge Flow Switch Malfunction",
+  "plain": "On some older Honda and Acura models, the switch that confirms fuel vapor is flowing from the charcoal canister into the engine isn't reporting what the computer expects.",
+  "sys": "Emissions",
+  "sev": "check",
+  "common": false,
+  "symptoms": [
+   "Check engine light on",
+   "No change in how the car drives"
+  ],
+  "causes": [
+   {
+    "name": "Faulty purge flow switch",
+    "how": "common"
+   },
+   {
+    "name": "Cracked or disconnected purge hose",
+    "how": "common"
+   },
+   {
+    "name": "Purge control valve stuck",
+    "how": "possible"
+   },
+   {
+    "name": "Wiring or connector problem",
+    "how": "possible"
+   }
+  ],
+  "checks": [
+   "Inspect the purge hoses between the canister and engine",
+   "Have a shop test the purge valve and the flow switch"
+  ],
+  "fix": "Usually a hose, the purge flow switch or the purge valve.",
+  "guide": "check-engine-light-on",
+  "src": [
+   "https://www.s2000.club/recalls/Service%20Bulletin%2003-020%20OBD%20II%20DTCs%20and%20Their%20Associated%20Monitors.pdf",
+   "https://ricksfreeautorepairadvice.com/honda-obd2-codes/",
+   "https://ericthecarguy.com/hondaacura-p1200-to-p1586-obd-ii"
+  ],
+  "related": [
+   "P1456",
+   "P1457",
+   "P0441",
+   "P0443"
+  ],
+  "makes": [
+   "Honda",
+   "Acura"
+  ],
+  "group": "honda"
+ },
+ {
+  "code": "P1259",
+  "title": "VTEC System Malfunction",
+  "plain": "On Honda and Acura engines with VTEC, the computer saw that the VTEC system didn't switch the way it was told. VTEC uses engine oil pressure to change the valve timing, so low or dirty oil is often behind it. If the red oil light is on, stop driving.",
+  "sys": "Engine",
+  "sev": "soon",
+  "common": true,
+  "symptoms": [
+   "Check engine light on",
+   "Weak power at higher engine speed (VTEC doesn't kick in)",
+   "Oil light may come on if oil is low",
+   "Engine may run a little rough"
+  ],
+  "causes": [
+   {
+    "name": "Low engine oil level",
+    "how": "common"
+   },
+   {
+    "name": "Dirty or wrong-grade oil",
+    "how": "common"
+   },
+   {
+    "name": "Faulty VTEC oil pressure switch",
+    "how": "common"
+   },
+   {
+    "name": "Clogged filter screen at the VTEC solenoid",
+    "how": "common"
+   },
+   {
+    "name": "Faulty VTEC solenoid or its wiring",
+    "how": "possible"
+   },
+   {
+    "name": "Low oil pressure from a worn engine or oil pump",
+    "how": "possible"
+   }
+  ],
+  "checks": [
+   "Check the oil level first and top it up with the right grade",
+   "Change the oil and filter if it is dirty or overdue",
+   "Have a shop check the VTEC oil pressure switch and solenoid, and clean or replace the solenoid's filter screen and gasket"
+  ],
+  "fix": "Start with the oil level and an oil change. If the code comes back, the VTEC oil pressure switch is the most common part; then the solenoid screen or the solenoid.",
+  "guide": "check-engine-light-on",
+  "src": [
+   "https://www.manualslib.com/manual/813630/Honda-Civic.html?page=330",
+   "https://ricksfreeautorepairadvice.com/troubleshooting-p1259-code-on-a-honda/",
+   "https://www.s2000.club/recalls/Service%20Bulletin%2003-020%20OBD%20II%20DTCs%20and%20Their%20Associated%20Monitors.pdf"
+  ],
+  "drive": "Check the oil level as soon as you can safely stop, with the engine off on level ground. If the oil is low, add the grade listed in the owner's manual. If the oil light is off and the engine sounds normal, drive gently and get it checked soon; the engine may feel weak above about 4,000 rpm.",
+  "test_first": "Honda's manual starts with the oil level. Then test the VTEC oil pressure switch for continuity and check its wiring, and inspect the solenoid screen, before replacing the solenoid.",
+  "urgent_if": "If the red oil pressure light comes on, or you hear ticking or knocking, pull over as soon as it's safe and turn the engine off. Check the oil level, and don't drive it until the oil is full and real oil pressure has been tested.",
+  "urgent_group": "oil-pressure-light",
+  "examples": [
+   "Common on 1990s-2000s Civic, Accord, CR-V and Integra when oil runs low between changes"
+  ],
+  "related": [
+   "P1253",
+   "P2646",
+   "P2647",
+   "P0521",
+   "P0011"
+  ],
+  "makes": [
+   "Honda",
+   "Acura"
+  ],
+  "group": "honda"
+ },
+ {
+  "code": "P1253",
+  "title": "VTEC System Malfunction",
+  "plain": "On some Honda and Acura engines, this code means the VTEC system isn't switching the way the computer expects. VTEC runs on engine oil pressure, so check the oil first. If the red oil light is on, stop driving.",
+  "sys": "Engine",
+  "sev": "soon",
+  "common": false,
+  "symptoms": [
+   "Check engine light on",
+   "Weak power at higher engine speed",
+   "Oil light may come on if oil is low"
+  ],
+  "causes": [
+   {
+    "name": "Low or dirty engine oil",
+    "how": "common"
+   },
+   {
+    "name": "Faulty VTEC oil pressure switch",
+    "how": "common"
+   },
+   {
+    "name": "Clogged VTEC solenoid screen or faulty solenoid",
+    "how": "possible"
+   },
+   {
+    "name": "Wiring problem at the switch or solenoid",
+    "how": "possible"
+   }
+  ],
+  "checks": [
+   "Check the oil level and condition",
+   "Have a shop test the VTEC oil pressure switch and solenoid"
+  ],
+  "fix": "Often an oil change or top-up; otherwise the VTEC pressure switch or solenoid.",
+  "guide": "check-engine-light-on",
+  "src": [
+   "https://www.s2000.club/recalls/Service%20Bulletin%2003-020%20OBD%20II%20DTCs%20and%20Their%20Associated%20Monitors.pdf",
+   "https://ricksfreeautorepairadvice.com/honda-obd2-codes/",
+   "https://ericthecarguy.com/hondaacura-p1200-to-p1586-obd-ii"
+  ],
+  "drive": "Check the oil level as soon as you can safely stop, with the engine off on level ground. If the oil is low, add the grade listed in the owner's manual. If the oil light is off and the engine sounds normal, drive gently and get it checked soon; the engine may feel weak above about 4,000 rpm.",
+  "test_first": "Check the oil level and condition first, then test the VTEC oil pressure switch and solenoid circuit before replacing parts.",
+  "urgent_if": "If the red oil pressure light comes on, or you hear ticking or knocking, pull over as soon as it's safe and turn the engine off. Check the oil level, and don't drive it until the oil is full and real oil pressure has been tested.",
+  "urgent_group": "oil-pressure-light",
+  "related": [
+   "P1259",
+   "P2646",
+   "P2647"
+  ],
+  "makes": [
+   "Honda",
+   "Acura"
+  ],
+  "group": "honda"
+ },
+ {
+  "code": "P2646",
+  "title": "VTEC Rocker Arm Oil Pressure Switch Circuit Low (Stuck Off)",
+  "plain": "On Honda and Acura engines with VTEC, the computer told VTEC to turn on but the rocker arm oil pressure switch didn't see oil pressure. VTEC may be shut off, so the engine feels weak at higher speed. Check the oil first; if the red oil light is on, stop driving.",
+  "sys": "Engine",
+  "sev": "soon",
+  "common": true,
+  "symptoms": [
+   "Check engine light on",
+   "Sluggish when accelerating hard or at higher engine speed",
+   "Engine may limit how high it revs"
+  ],
+  "causes": [
+   {
+    "name": "Faulty rocker arm (VTEC) oil pressure switch",
+    "how": "common"
+   },
+   {
+    "name": "Low, dirty or wrong-grade engine oil",
+    "how": "common"
+   },
+   {
+    "name": "Clogged VTEC solenoid filter screen",
+    "how": "common"
+   },
+   {
+    "name": "Faulty VTEC solenoid",
+    "how": "possible"
+   },
+   {
+    "name": "Wiring or connector problem at the switch",
+    "how": "possible"
+   },
+   {
+    "name": "Low oil pressure",
+    "how": "possible"
+   }
+  ],
+  "checks": [
+   "Check the oil level and change the oil if it's dirty or overdue",
+   "Ask the shop about Honda's service bulletin for this code, which replaces the switch on many 2002-2013 models",
+   "Have the switch, its wiring and the VTEC solenoid screen checked"
+  ],
+  "fix": "Often a new rocker arm oil pressure switch, which Honda updated in a service bulletin. If the code returns, the shop checks the oil pressure, the solenoid screen and the solenoid.",
+  "guide": "check-engine-light-on",
+  "src": [
+   "https://www.vehicleservicepros.com/tsbs/article/53093293/honda-rocker-oil-switch-2016-03-01",
+   "https://ricksfreeautorepairadvice.com/honda-p2646-code-why-your-vtec-system-isnt-working/",
+   "https://artsautomotive.com/art-icles/articles-for-the-curious/p2647/"
+  ],
+  "drive": "Check the oil level as soon as you can safely stop, with the engine off on level ground. If the oil is low, add the grade listed in the owner's manual. If the oil light is off and the engine sounds normal, drive gently and get it checked soon; the engine may feel weak above about 4,000 rpm.",
+  "test_first": "Check the oil level and grade, then test the switch and its wiring, and inspect the VTEC solenoid screen. The switch can fail on and off, so the code may not come right back after clearing.",
+  "urgent_if": "If the red oil pressure light comes on, or you hear ticking or knocking, pull over as soon as it's safe and turn the engine off. Check the oil level, and don't drive it until the oil is full and real oil pressure has been tested.",
+  "urgent_group": "oil-pressure-light",
+  "examples": [
+   "Honda bulletin covers 2003-2012 Accord 4-cylinder, 2002-2009 CR-V, 2003-2011 Element, 2007-2011 Fit, 2011 CR-Z, 2002-2005 Civic Si and 2012-2013 Civic"
+  ],
+  "related": [
+   "P2647",
+   "P1259",
+   "P2651",
+   "P2652"
+  ],
+  "makes": [
+   "Honda",
+   "Acura"
+  ],
+  "group": "honda"
+ },
+ {
+  "code": "P2647",
+  "title": "VTEC Rocker Arm Oil Pressure Switch Circuit High (Stuck On)",
+  "plain": "On Honda and Acura engines with VTEC, the rocker arm oil pressure switch says there is VTEC oil pressure when VTEC should be off, such as at idle. The switch itself is the most common cause. If the red oil light is on, stop driving.",
+  "sys": "Engine",
+  "sev": "soon",
+  "common": true,
+  "symptoms": [
+   "Check engine light on",
+   "Often no change in how the car drives",
+   "Sometimes rough running or weak power"
+  ],
+  "causes": [
+   {
+    "name": "Faulty rocker arm (VTEC) oil pressure switch",
+    "how": "common"
+   },
+   {
+    "name": "Wiring or connector problem at the switch (open circuit)",
+    "how": "common"
+   },
+   {
+    "name": "VTEC solenoid stuck open",
+    "how": "possible"
+   },
+   {
+    "name": "Dirty or wrong-grade oil",
+    "how": "possible"
+   }
+  ],
+  "checks": [
+   "Check the oil level and condition",
+   "Ask the shop about Honda's service bulletin that replaces the switch",
+   "Have the switch and its wiring tested at idle"
+  ],
+  "fix": "Usually a new rocker arm oil pressure switch from Honda's service bulletin; if not, the wiring or the VTEC solenoid.",
+  "guide": "check-engine-light-on",
+  "src": [
+   "https://artsautomotive.com/art-icles/articles-for-the-curious/p2647/",
+   "https://www.vehicleservicepros.com/tsbs/article/53093293/honda-rocker-oil-switch-2016-03-01",
+   "https://carcomplaints.com/Honda/Civic/2012/tsbs/tsb-a-13-021.shtml"
+  ],
+  "drive": "Check the oil level as soon as you can safely stop, with the engine off on level ground. If the oil is low, add the grade listed in the owner's manual. If the oil light is off and the engine sounds normal, drive gently and get it checked soon; the engine may feel weak above about 4,000 rpm.",
+  "test_first": "Check the switch state at idle with a scan tool and test its wiring. This is a VTEC code, not a VTC (cam phaser) code, so the timing actuator doesn't need checking for it.",
+  "urgent_if": "If the red oil pressure light comes on, or you hear ticking or knocking, pull over as soon as it's safe and turn the engine off. Check the oil level, and don't drive it until the oil is full and real oil pressure has been tested.",
+  "urgent_group": "oil-pressure-light",
+  "examples": [
+   "Same Honda bulletin as P2646: many 2002-2013 four-cylinder Hondas"
+  ],
+  "related": [
+   "P2646",
+   "P1259",
+   "P2651",
+   "P2652"
+  ],
+  "makes": [
+   "Honda",
+   "Acura"
+  ],
+  "group": "honda"
+ },
+ {
+  "code": "P2651",
+  "title": "VTEC Rocker Arm Oil Pressure Switch Circuit Low (Bank 2 or Second Switch)",
+  "plain": "On some Honda engines this is the same fault as P2646, reported for a second rocker arm oil pressure switch or bank: VTEC was told to turn on, but the switch saw no oil pressure. Check the oil first; if the red oil light is on, stop driving.",
+  "sys": "Engine",
+  "sev": "soon",
+  "common": false,
+  "symptoms": [
+   "Check engine light on",
+   "Weak power at higher engine speed"
+  ],
+  "causes": [
+   {
+    "name": "Faulty rocker arm oil pressure switch",
+    "how": "common"
+   },
+   {
+    "name": "Low, dirty or wrong-grade engine oil",
+    "how": "common"
+   },
+   {
+    "name": "Clogged VTEC solenoid filter screen",
+    "how": "common"
+   },
+   {
+    "name": "Faulty VTEC solenoid",
+    "how": "possible"
+   },
+   {
+    "name": "Wiring or connector problem at the switch",
+    "how": "possible"
+   },
+   {
+    "name": "Low oil pressure",
+    "how": "possible"
+   }
+  ],
+  "checks": [
+   "Check the oil level and condition",
+   "Ask the shop about Honda's rocker arm oil pressure switch bulletin",
+   "Have the switch and wiring tested"
+  ],
+  "fix": "Often a new rocker arm oil pressure switch; otherwise the oil supply, solenoid screen or solenoid.",
+  "guide": "check-engine-light-on",
+  "src": [
+   "https://www.vehicleservicepros.com/tsbs/article/53093293/honda-rocker-oil-switch-2016-03-01",
+   "https://carcomplaints.com/Honda/Civic/2012/tsbs/tsb-a-13-021.shtml"
+  ],
+  "drive": "Check the oil level as soon as you can safely stop, with the engine off on level ground. If the oil is low, add the grade listed in the owner's manual. If the oil light is off and the engine sounds normal, drive gently and get it checked soon; the engine may feel weak above about 4,000 rpm.",
+  "test_first": "Check the oil, then test the switch and its wiring before replacing the VTEC solenoid.",
+  "urgent_if": "If the red oil pressure light comes on, or you hear ticking or knocking, pull over as soon as it's safe and turn the engine off. Check the oil level, and don't drive it until the oil is full and real oil pressure has been tested.",
+  "urgent_group": "oil-pressure-light",
+  "related": [
+   "P2646",
+   "P2652",
+   "P1259"
+  ],
+  "makes": [
+   "Honda",
+   "Acura"
+  ],
+  "group": "honda"
+ },
+ {
+  "code": "P2652",
+  "title": "VTEC Rocker Arm Oil Pressure Switch Circuit High (Bank 2 or Second Switch)",
+  "plain": "On some Honda engines this is the same fault as P2647, for a second rocker arm oil pressure switch or bank: the switch reports VTEC oil pressure when VTEC should be off. The switch is the usual cause. If the red oil light is on, stop driving.",
+  "sys": "Engine",
+  "sev": "soon",
+  "common": false,
+  "symptoms": [
+   "Check engine light on",
+   "Often no change in how the car drives"
+  ],
+  "causes": [
+   {
+    "name": "Faulty rocker arm oil pressure switch",
+    "how": "common"
+   },
+   {
+    "name": "Wiring or connector problem",
+    "how": "common"
+   },
+   {
+    "name": "VTEC solenoid stuck open",
+    "how": "possible"
+   }
+  ],
+  "checks": [
+   "Check the oil level",
+   "Ask the shop about Honda's rocker arm oil pressure switch bulletin",
+   "Have the switch and wiring tested at idle"
+  ],
+  "fix": "Usually a new rocker arm oil pressure switch.",
+  "guide": "check-engine-light-on",
+  "src": [
+   "https://www.vehicleservicepros.com/tsbs/article/53093293/honda-rocker-oil-switch-2016-03-01",
+   "https://carcomplaints.com/Honda/Civic/2012/tsbs/tsb-a-13-021.shtml"
+  ],
+  "drive": "Check the oil level as soon as you can safely stop, with the engine off on level ground. If the oil is low, add the grade listed in the owner's manual. If the oil light is off and the engine sounds normal, drive gently and get it checked soon; the engine may feel weak above about 4,000 rpm.",
+  "test_first": "Check the switch state at idle and test its wiring before replacing other VTEC parts.",
+  "urgent_if": "If the red oil pressure light comes on, or you hear ticking or knocking, pull over as soon as it's safe and turn the engine off. Check the oil level, and don't drive it until the oil is full and real oil pressure has been tested.",
+  "urgent_group": "oil-pressure-light",
+  "related": [
+   "P2647",
+   "P2651",
+   "P1259"
+  ],
+  "makes": [
+   "Honda",
+   "Acura"
+  ],
+  "group": "honda"
+ },
+ {
+  "code": "P1399",
+  "title": "Random Cylinder Misfire Detected",
+  "plain": "On Honda and Acura vehicles, the computer is seeing misfires that move between cylinders. It often shows up with, or before, a code that names one cylinder (P0301 and up). If the check engine light is flashing, pull over when it's safe and turn the engine off.",
+  "sys": "Ignition",
+  "sev": "soon",
+  "common": true,
+  "symptoms": [
+   "Check engine light on, and it may flash during a heavy misfire",
+   "Rough or shaky idle",
+   "Stumbling or loss of power",
+   "Worse fuel economy"
+  ],
+  "causes": [
+   {
+    "name": "Valves out of adjustment (many Honda engines need periodic valve adjustment)",
+    "how": "common"
+   },
+   {
+    "name": "Worn spark plugs",
+    "how": "common"
+   },
+   {
+    "name": "Weak ignition coils, or on older models the plug wires, cap and rotor",
+    "how": "common"
+   },
+   {
+    "name": "Clogged EGR passages letting too little or uneven exhaust gas back in",
+    "how": "possible"
+   },
+   {
+    "name": "Vacuum leak or dirty fuel injectors",
+    "how": "possible"
+   },
+   {
+    "name": "Low compression",
+    "how": "possible"
+   }
+  ],
+  "checks": [
+   "Look for other codes, especially P0301-P0306, which name a cylinder",
+   "Check when the spark plugs were last changed and when the valves were last adjusted",
+   "Have a shop check the coils and, on older engines, the cap, rotor and plug wires",
+   "Ask about the EGR passages on older Accord, Odyssey and Pilot engines"
+  ],
+  "fix": "Often spark plugs and a valve adjustment. If that doesn't cure it, the shop checks coils, EGR passages, injectors and compression.",
+  "guide": "engine-sputtering-misfire",
+  "src": [
+   "https://www.yourmechanic.com/question/obd-code-p1399",
+   "https://www.iatn.net/techmail/summaries/2015/07/P1399-dtc.html",
+   "https://www.manualslib.com/manual/466755/Honda-S2000.html?page=294"
+  ],
+  "drive": "If the check engine light is flashing, pull over when it's safe and turn the engine off. If the light is steady and the engine runs only a little rough, drive gently to a shop within a few days.",
+  "test_first": "Look for cylinder-specific misfire codes, then check plugs, coils, valve clearance and EGR flow before replacing expensive parts.",
+  "urgent_if": "If the check engine light is flashing or the engine is shaking hard, pull over when it's safe and turn the engine off. Don't keep driving; a heavy misfire can overheat and ruin the catalytic converter and leave you without power in traffic. Have it towed or checked right away.",
+  "urgent_group": "misfire-flashing-cel",
+  "related": [
+   "P0300",
+   "P0301",
+   "P0302",
+   "P0303",
+   "P0304",
+   "P1300"
+  ],
+  "makes": [
+   "Honda",
+   "Acura"
+  ],
+  "group": "honda"
+ },
+ {
+  "code": "P1300",
+  "title": "Random Misfire",
+  "plain": "On some older Honda and Acura models, this code means the computer saw random misfires across cylinders. If the check engine light is flashing, pull over when it's safe and turn the engine off.",
+  "sys": "Ignition",
+  "sev": "soon",
+  "common": false,
+  "symptoms": [
+   "Check engine light on, and it may flash",
+   "Rough idle or shaking",
+   "Loss of power"
+  ],
+  "causes": [
+   {
+    "name": "Worn spark plugs, plug wires, distributor cap or rotor",
+    "how": "common"
+   },
+   {
+    "name": "Valves out of adjustment",
+    "how": "common"
+   },
+   {
+    "name": "Vacuum leak",
+    "how": "possible"
+   },
+   {
+    "name": "Fuel delivery problem or dirty injectors",
+    "how": "possible"
+   },
+   {
+    "name": "Clogged EGR passages",
+    "how": "possible"
+   }
+  ],
+  "checks": [
+   "Check for other misfire codes",
+   "Inspect the plugs, wires, cap and rotor",
+   "Check when the valves were last adjusted"
+  ],
+  "fix": "Often an ignition tune-up and valve adjustment; then vacuum, fuel and EGR checks.",
+  "guide": "engine-sputtering-misfire",
+  "src": [
+   "https://www.s2000.club/recalls/Service%20Bulletin%2003-020%20OBD%20II%20DTCs%20and%20Their%20Associated%20Monitors.pdf",
+   "https://ricksfreeautorepairadvice.com/honda-obd2-codes/",
+   "https://ericthecarguy.com/hondaacura-p1200-to-p1586-obd-ii"
+  ],
+  "drive": "If the check engine light is flashing, pull over when it's safe and turn the engine off. If it's steady and the engine runs only a little rough, drive gently to a shop within a few days.",
+  "test_first": "Check the ignition parts and valve clearance first, then look for vacuum leaks and fuel or EGR problems.",
+  "urgent_if": "If the check engine light is flashing or the engine is shaking hard, pull over when it's safe and turn the engine off. Don't keep driving; a heavy misfire can overheat and ruin the catalytic converter and leave you without power in traffic. Have it towed or checked right away.",
+  "urgent_group": "misfire-flashing-cel",
+  "related": [
+   "P1399",
+   "P0300",
+   "P0301"
+  ],
+  "makes": [
+   "Honda",
+   "Acura"
+  ],
+  "group": "honda"
+ },
+ {
+  "code": "P1336",
+  "title": "Crankshaft Speed Fluctuation (CSF) Sensor Intermittent",
+  "plain": "On some older Honda and Acura models, the sensor the computer uses to spot misfires by watching tiny changes in crankshaft speed is dropping out now and then.",
+  "sys": "Ignition",
+  "sev": "soon",
+  "common": false,
+  "symptoms": [
+   "Check engine light on",
+   "Misfire monitoring may not work",
+   "Usually runs normally"
+  ],
+  "causes": [
+   {
+    "name": "Loose or corroded connector at the sensor",
+    "how": "common"
+   },
+   {
+    "name": "Faulty crankshaft speed fluctuation sensor",
+    "how": "common"
+   },
+   {
+    "name": "Damaged wiring",
+    "how": "possible"
+   },
+   {
+    "name": "Damaged sensor pickup",
+    "how": "possible"
+   }
+  ],
+  "checks": [
+   "Inspect the sensor connector and wiring",
+   "Have a shop check the sensor signal"
+  ],
+  "fix": "Usually a connector repair or a new sensor.",
+  "guide": "check-engine-light-on",
+  "src": [
+   "https://www.s2000.club/recalls/Service%20Bulletin%2003-020%20OBD%20II%20DTCs%20and%20Their%20Associated%20Monitors.pdf",
+   "https://ricksfreeautorepairadvice.com/honda-obd2-codes/",
+   "https://ericthecarguy.com/hondaacura-p1200-to-p1586-obd-ii"
+  ],
+  "test_first": "Check the connector and wiring and look at the signal before replacing the sensor.",
+  "urgent_if": "If the engine stalls or cuts out while you're driving, steering and braking will feel much heavier. Hold the wheel firmly, brake steadily, turn on your hazards and get to the side of the road. Don't restart it and drive on; have it towed. If the check engine light is flashing or the engine is shaking hard, pull over when it's safe and turn the engine off.",
+  "urgent_group": "stall-crank-cam",
+  "related": [
+   "P1337",
+   "P0335",
+   "P1361"
+  ],
+  "makes": [
+   "Honda",
+   "Acura"
+  ],
+  "group": "honda"
+ },
+ {
+  "code": "P1337",
+  "title": "Crankshaft Speed Fluctuation (CSF) Sensor No Signal",
+  "plain": "On some older Honda and Acura models, the computer gets no signal from the sensor that watches crankshaft speed for misfires.",
+  "sys": "Ignition",
+  "sev": "soon",
+  "common": false,
+  "symptoms": [
+   "Check engine light on",
+   "Misfire monitoring may not work",
+   "May run normally"
+  ],
+  "causes": [
+   {
+    "name": "Faulty crankshaft speed fluctuation sensor",
+    "how": "common"
+   },
+   {
+    "name": "Unplugged, loose or corroded connector",
+    "how": "common"
+   },
+   {
+    "name": "Broken wiring",
+    "how": "possible"
+   },
+   {
+    "name": "Damaged sensor pickup",
+    "how": "possible"
+   }
+  ],
+  "checks": [
+   "Inspect the sensor connector and wiring",
+   "Have a shop test the sensor signal"
+  ],
+  "fix": "Usually a new sensor or a wiring repair.",
+  "guide": "check-engine-light-on",
+  "src": [
+   "https://www.s2000.club/recalls/Service%20Bulletin%2003-020%20OBD%20II%20DTCs%20and%20Their%20Associated%20Monitors.pdf",
+   "https://ricksfreeautorepairadvice.com/honda-obd2-codes/",
+   "https://ericthecarguy.com/hondaacura-p1200-to-p1586-obd-ii"
+  ],
+  "test_first": "Check for power, ground and signal at the sensor before replacing it.",
+  "urgent_if": "If the engine stalls or cuts out while you're driving, steering and braking will feel much heavier. Hold the wheel firmly, brake steadily, turn on your hazards and get to the side of the road. Don't restart it and drive on; have it towed. If the check engine light is flashing or the engine is shaking hard, pull over when it's safe and turn the engine off.",
+  "urgent_group": "stall-crank-cam",
+  "related": [
+   "P1336",
+   "P0335"
+  ],
+  "makes": [
+   "Honda",
+   "Acura"
+  ],
+  "group": "honda"
+ },
+ {
+  "code": "P1361",
+  "title": "TDC Sensor (Camshaft Position Sensor) Intermittent Signal",
+  "plain": "On Honda and Acura vehicles, the signal from the TDC sensor drops out now and then. On many models the TDC sensor is a camshaft position sensor. The computer uses it to time the spark and fuel.",
+  "sys": "Ignition",
+  "sev": "soon",
+  "common": true,
+  "symptoms": [
+   "Check engine light on",
+   "Engine may stall, stumble or cut out",
+   "May crank but not start",
+   "Can come and go, often when hot"
+  ],
+  "causes": [
+   {
+    "name": "Loose, oily or corroded sensor connector",
+    "how": "common"
+   },
+   {
+    "name": "Faulty TDC (camshaft position) sensor",
+    "how": "common"
+   },
+   {
+    "name": "Open or rubbing wire in the sensor's power or ground",
+    "how": "possible"
+   },
+   {
+    "name": "Timing belt or chain problem",
+    "how": "possible"
+   },
+   {
+    "name": "Engine computer needs a software update, or rarely is faulty",
+    "how": "possible"
+   }
+  ],
+  "checks": [
+   "Inspect the sensor connector for oil, corrosion or loose pins",
+   "Have a shop check the sensor's power, ground and signal with the engine running"
+  ],
+  "fix": "Often a connector or wiring repair, or a new sensor. Rarely the engine computer.",
+  "guide": "engine-stalls-while-driving",
+  "src": [
+   "https://www.manualslib.com/manual/813630/Honda-Civic.html?page=302",
+   "https://www.s2000.club/recalls/Service%20Bulletin%2003-020%20OBD%20II%20DTCs%20and%20Their%20Associated%20Monitors.pdf",
+   "https://ericthecarguy.com/hondaacura-p1200-to-p1586-obd-ii"
+  ],
+  "drive": "If it starts and runs normally, keep trips short, stay off highways and get it checked in the next few days. These sensors can cut out without warning, and the engine may not restart until it cools. If it won't start, have it towed.",
+  "test_first": "Check the connector, power, ground and signal first. Honda's manual has the shop try a known-good sensor and check for a computer software update before replacing the computer.",
+  "urgent_if": "If the engine stalls or cuts out while you're driving, steering and braking will feel much heavier. Hold the wheel firmly, brake steadily, turn on your hazards and get to the side of the road. Don't restart it and drive on; have it towed. If the check engine light is flashing or the engine is shaking hard, pull over when it's safe and turn the engine off.",
+  "urgent_group": "stall-crank-cam",
+  "related": [
+   "P1362",
+   "P1381",
+   "P0340",
+   "P0335"
+  ],
+  "makes": [
+   "Honda",
+   "Acura"
+  ],
+  "group": "honda"
+ },
+ {
+  "code": "P1362",
+  "title": "TDC Sensor (Camshaft Position Sensor) No Signal",
+  "plain": "On Honda and Acura vehicles, the computer gets no signal at all from the TDC sensor. On many models it is a camshaft position sensor. Without it the engine may not start or may stall.",
+  "sys": "Ignition",
+  "sev": "soon",
+  "common": true,
+  "symptoms": [
+   "Check engine light on",
+   "Engine may stall, stumble or cut out",
+   "May crank but not start",
+   "Can come and go, often when hot"
+  ],
+  "causes": [
+   {
+    "name": "Faulty TDC (camshaft position) sensor",
+    "how": "common"
+   },
+   {
+    "name": "Unplugged or damaged connector or wiring",
+    "how": "common"
+   },
+   {
+    "name": "Blown fuse or open power feed from the main relay",
+    "how": "possible"
+   },
+   {
+    "name": "Timing belt broken or jumped",
+    "how": "possible"
+   },
+   {
+    "name": "Engine computer needs a software update, or rarely is faulty",
+    "how": "possible"
+   }
+  ],
+  "checks": [
+   "If the engine cranks but won't start, have the timing belt checked before replacing sensors",
+   "Inspect the sensor connector for oil, corrosion or loose pins",
+   "Have a shop check the sensor's power, ground and signal with the engine running"
+  ],
+  "fix": "Often a connector or wiring repair, or a new sensor. Rarely the engine computer.",
+  "guide": "engine-stalls-while-driving",
+  "src": [
+   "https://www.manualslib.com/manual/813630/Honda-Civic.html?page=302",
+   "https://www.s2000.club/recalls/Service%20Bulletin%2003-020%20OBD%20II%20DTCs%20and%20Their%20Associated%20Monitors.pdf",
+   "https://ericthecarguy.com/hondaacura-p1200-to-p1586-obd-ii"
+  ],
+  "drive": "If it starts and runs normally, keep trips short, stay off highways and get it checked in the next few days. These sensors can cut out without warning, and the engine may not restart until it cools. If it won't start, have it towed.",
+  "test_first": "Check the connector, power, ground and signal first. Honda's manual has the shop try a known-good sensor and check for a computer software update before replacing the computer.",
+  "urgent_if": "If the engine stalls or cuts out while you're driving, steering and braking will feel much heavier. Hold the wheel firmly, brake steadily, turn on your hazards and get to the side of the road. Don't restart it and drive on; have it towed. If the check engine light is flashing or the engine is shaking hard, pull over when it's safe and turn the engine off.",
+  "urgent_group": "stall-crank-cam",
+  "related": [
+   "P1361",
+   "P1382",
+   "P0340",
+   "P0335"
+  ],
+  "makes": [
+   "Honda",
+   "Acura"
+  ],
+  "group": "honda"
+ },
+ {
+  "code": "P1366",
+  "title": "TDC Sensor 2 (Camshaft Position Sensor B) Intermittent Signal",
+  "plain": "On some Honda and Acura engines, often V6 models, the second TDC (camshaft position) sensor signal drops out now and then.",
+  "sys": "Ignition",
+  "sev": "soon",
+  "common": false,
+  "symptoms": [
+   "Check engine light on",
+   "Engine may stall, stumble or cut out",
+   "May crank but not start",
+   "Can come and go, often when hot"
+  ],
+  "causes": [
+   {
+    "name": "Loose, oily or corroded connector",
+    "how": "common"
+   },
+   {
+    "name": "Faulty sensor",
+    "how": "common"
+   },
+   {
+    "name": "Damaged wiring",
+    "how": "possible"
+   },
+   {
+    "name": "Timing belt problem",
+    "how": "possible"
+   }
+  ],
+  "checks": [
+   "Inspect the sensor connector for oil, corrosion or loose pins",
+   "Have a shop check the sensor's power, ground and signal with the engine running"
+  ],
+  "fix": "Often a connector or wiring repair, or a new sensor. Rarely the engine computer.",
+  "guide": "engine-stalls-while-driving",
+  "src": [
+   "https://www.s2000.club/recalls/Service%20Bulletin%2003-020%20OBD%20II%20DTCs%20and%20Their%20Associated%20Monitors.pdf",
+   "https://ricksfreeautorepairadvice.com/honda-obd2-codes/",
+   "https://ericthecarguy.com/hondaacura-p1200-to-p1586-obd-ii"
+  ],
+  "drive": "If it starts and runs normally, keep trips short, stay off highways and get it checked in the next few days. These sensors can cut out without warning, and the engine may not restart until it cools. If it won't start, have it towed.",
+  "test_first": "Check the connector, power, ground and signal first. Honda's manual has the shop try a known-good sensor and check for a computer software update before replacing the computer.",
+  "urgent_if": "If the engine stalls or cuts out while you're driving, steering and braking will feel much heavier. Hold the wheel firmly, brake steadily, turn on your hazards and get to the side of the road. Don't restart it and drive on; have it towed. If the check engine light is flashing or the engine is shaking hard, pull over when it's safe and turn the engine off.",
+  "urgent_group": "stall-crank-cam",
+  "related": [
+   "P1367",
+   "P1361"
+  ],
+  "makes": [
+   "Honda",
+   "Acura"
+  ],
+  "group": "honda"
+ },
+ {
+  "code": "P1367",
+  "title": "TDC Sensor 2 (Camshaft Position Sensor B) No Signal",
+  "plain": "On some Honda and Acura engines, often V6 models, the computer gets no signal from the second TDC (camshaft position) sensor.",
+  "sys": "Ignition",
+  "sev": "soon",
+  "common": false,
+  "symptoms": [
+   "Check engine light on",
+   "Engine may stall, stumble or cut out",
+   "May crank but not start",
+   "Can come and go, often when hot"
+  ],
+  "causes": [
+   {
+    "name": "Faulty sensor",
+    "how": "common"
+   },
+   {
+    "name": "Unplugged or damaged connector or wiring",
+    "how": "common"
+   },
+   {
+    "name": "Timing belt broken or jumped",
+    "how": "possible"
+   }
+  ],
+  "checks": [
+   "Inspect the sensor connector for oil, corrosion or loose pins",
+   "Have a shop check the sensor's power, ground and signal with the engine running"
+  ],
+  "fix": "Often a connector or wiring repair, or a new sensor. Rarely the engine computer.",
+  "guide": "engine-stalls-while-driving",
+  "src": [
+   "https://www.s2000.club/recalls/Service%20Bulletin%2003-020%20OBD%20II%20DTCs%20and%20Their%20Associated%20Monitors.pdf",
+   "https://ricksfreeautorepairadvice.com/honda-obd2-codes/",
+   "https://ericthecarguy.com/hondaacura-p1200-to-p1586-obd-ii"
+  ],
+  "drive": "If it starts and runs normally, keep trips short, stay off highways and get it checked in the next few days. These sensors can cut out without warning, and the engine may not restart until it cools. If it won't start, have it towed.",
+  "test_first": "Check the connector, power, ground and signal first. Honda's manual has the shop try a known-good sensor and check for a computer software update before replacing the computer.",
+  "urgent_if": "If the engine stalls or cuts out while you're driving, steering and braking will feel much heavier. Hold the wheel firmly, brake steadily, turn on your hazards and get to the side of the road. Don't restart it and drive on; have it towed. If the check engine light is flashing or the engine is shaking hard, pull over when it's safe and turn the engine off.",
+  "urgent_group": "stall-crank-cam",
+  "related": [
+   "P1366",
+   "P1362"
+  ],
+  "makes": [
+   "Honda",
+   "Acura"
+  ],
+  "group": "honda"
+ },
+ {
+  "code": "P1381",
+  "title": "Cylinder Position (CYP) Sensor Intermittent Signal",
+  "plain": "On Honda and Acura vehicles, the cylinder position sensor signal drops out now and then. The computer uses it to know which cylinder is firing. On many older models it sits in the distributor.",
+  "sys": "Ignition",
+  "sev": "soon",
+  "common": true,
+  "symptoms": [
+   "Check engine light on",
+   "Engine may stall, stumble or cut out",
+   "May crank but not start",
+   "Can come and go, often when hot"
+  ],
+  "causes": [
+   {
+    "name": "Faulty distributor or the CYP sensor inside it (older models)",
+    "how": "common"
+   },
+   {
+    "name": "Loose or corroded connector",
+    "how": "common"
+   },
+   {
+    "name": "Damaged wiring",
+    "how": "possible"
+   },
+   {
+    "name": "Timing belt problem",
+    "how": "possible"
+   }
+  ],
+  "checks": [
+   "On older models with a distributor, ask the shop to check it for oil leaks and worn parts",
+   "Inspect the sensor connector for oil, corrosion or loose pins",
+   "Have a shop check the sensor's power, ground and signal with the engine running"
+  ],
+  "fix": "Often a connector or wiring repair, or a new sensor. Rarely the engine computer.",
+  "guide": "engine-stalls-while-driving",
+  "src": [
+   "https://www.s2000.club/recalls/Service%20Bulletin%2003-020%20OBD%20II%20DTCs%20and%20Their%20Associated%20Monitors.pdf",
+   "https://ricksfreeautorepairadvice.com/honda-obd2-codes/",
+   "https://ericthecarguy.com/hondaacura-p1200-to-p1586-obd-ii"
+  ],
+  "drive": "If it starts and runs normally, keep trips short, stay off highways and get it checked in the next few days. These sensors can cut out without warning, and the engine may not restart until it cools. If it won't start, have it towed.",
+  "test_first": "Check the connector, power, ground and signal first. Honda's manual has the shop try a known-good sensor and check for a computer software update before replacing the computer.",
+  "urgent_if": "If the engine stalls or cuts out while you're driving, steering and braking will feel much heavier. Hold the wheel firmly, brake steadily, turn on your hazards and get to the side of the road. Don't restart it and drive on; have it towed. If the check engine light is flashing or the engine is shaking hard, pull over when it's safe and turn the engine off.",
+  "urgent_group": "stall-crank-cam",
+  "related": [
+   "P1382",
+   "P1361",
+   "P1362",
+   "P0340"
+  ],
+  "makes": [
+   "Honda",
+   "Acura"
+  ],
+  "group": "honda"
+ },
+ {
+  "code": "P1382",
+  "title": "Cylinder Position (CYP) Sensor No Signal",
+  "plain": "On Honda and Acura vehicles, the computer gets no signal from the cylinder position sensor. On many older models it sits inside the distributor.",
+  "sys": "Ignition",
+  "sev": "soon",
+  "common": false,
+  "symptoms": [
+   "Check engine light on",
+   "Engine may stall, stumble or cut out",
+   "May crank but not start",
+   "Can come and go, often when hot"
+  ],
+  "causes": [
+   {
+    "name": "Faulty distributor or CYP sensor",
+    "how": "common"
+   },
+   {
+    "name": "Unplugged or damaged connector or wiring",
+    "how": "common"
+   },
+   {
+    "name": "Timing belt broken or jumped",
+    "how": "possible"
+   }
+  ],
+  "checks": [
+   "Inspect the sensor connector for oil, corrosion or loose pins",
+   "Have a shop check the sensor's power, ground and signal with the engine running"
+  ],
+  "fix": "Often a connector or wiring repair, or a new sensor. Rarely the engine computer.",
+  "guide": "engine-stalls-while-driving",
+  "src": [
+   "https://www.s2000.club/recalls/Service%20Bulletin%2003-020%20OBD%20II%20DTCs%20and%20Their%20Associated%20Monitors.pdf",
+   "https://ricksfreeautorepairadvice.com/honda-obd2-codes/",
+   "https://ericthecarguy.com/hondaacura-p1200-to-p1586-obd-ii"
+  ],
+  "drive": "If it starts and runs normally, keep trips short, stay off highways and get it checked in the next few days. These sensors can cut out without warning, and the engine may not restart until it cools. If it won't start, have it towed.",
+  "test_first": "Check the connector, power, ground and signal first. Honda's manual has the shop try a known-good sensor and check for a computer software update before replacing the computer.",
+  "urgent_if": "If the engine stalls or cuts out while you're driving, steering and braking will feel much heavier. Hold the wheel firmly, brake steadily, turn on your hazards and get to the side of the road. Don't restart it and drive on; have it towed. If the check engine light is flashing or the engine is shaking hard, pull over when it's safe and turn the engine off.",
+  "urgent_group": "stall-crank-cam",
+  "related": [
+   "P1381",
+   "P1362"
+  ],
+  "makes": [
+   "Honda",
+   "Acura"
+  ],
+  "group": "honda"
+ },
+ {
+  "code": "P1359",
+  "title": "Crankshaft Position/TDC Sensor Connector Disconnected",
+  "plain": "On some Honda and Acura models, the computer thinks the crankshaft position/TDC sensor connector is unplugged or has lost contact.",
+  "sys": "Ignition",
+  "sev": "soon",
+  "common": false,
+  "symptoms": [
+   "Check engine light on",
+   "Engine may stall, stumble or cut out",
+   "May crank but not start",
+   "Can come and go, often when hot"
+  ],
+  "causes": [
+   {
+    "name": "Connector unplugged or not fully latched, often after other repairs",
+    "how": "common"
+   },
+   {
+    "name": "Corroded or spread connector pins",
+    "how": "common"
+   },
+   {
+    "name": "Damaged wiring",
+    "how": "possible"
+   },
+   {
+    "name": "Faulty sensor",
+    "how": "possible"
+   }
+  ],
+  "checks": [
+   "If any engine work was done recently, check the sensor connector is fully clicked in",
+   "Inspect the sensor connector for oil, corrosion or loose pins",
+   "Have a shop check the sensor's power, ground and signal with the engine running"
+  ],
+  "fix": "Often a connector or wiring repair, or a new sensor. Rarely the engine computer.",
+  "guide": "engine-stalls-while-driving",
+  "src": [
+   "https://www.s2000.club/recalls/Service%20Bulletin%2003-020%20OBD%20II%20DTCs%20and%20Their%20Associated%20Monitors.pdf",
+   "https://ricksfreeautorepairadvice.com/honda-obd2-codes/",
+   "https://ericthecarguy.com/hondaacura-p1200-to-p1586-obd-ii"
+  ],
+  "drive": "If it starts and runs normally, keep trips short, stay off highways and get it checked in the next few days. These sensors can cut out without warning, and the engine may not restart until it cools. If it won't start, have it towed.",
+  "test_first": "Check the connector, power, ground and signal first. Honda's manual has the shop try a known-good sensor and check for a computer software update before replacing the computer.",
+  "urgent_if": "If the engine stalls or cuts out while you're driving, steering and braking will feel much heavier. Hold the wheel firmly, brake steadily, turn on your hazards and get to the side of the road. Don't restart it and drive on; have it towed. If the check engine light is flashing or the engine is shaking hard, pull over when it's safe and turn the engine off.",
+  "urgent_group": "stall-crank-cam",
+  "related": [
+   "P1361",
+   "P1381",
+   "P0335"
+  ],
+  "makes": [
+   "Honda",
+   "Acura"
+  ],
+  "group": "honda"
+ },
+ {
+  "code": "P1298",
+  "title": "Electrical Load Detector (ELD) Circuit High Voltage",
+  "plain": "On Honda and Acura vehicles, the electrical load detector, a sensor in the under-hood fuse box that tells the computer how much power the car is using, is sending a signal that's too high. The computer uses it to control the alternator and idle.",
+  "sys": "Electrical",
+  "sev": "check",
+  "common": true,
+  "symptoms": [
+   "Check engine light on",
+   "Idle may dip when lights, fan or AC turn on",
+   "Headlights may dim at idle",
+   "Often no other change"
+  ],
+  "causes": [
+   {
+    "name": "Faulty electrical load detector (built into the under-hood fuse box on many models)",
+    "how": "common"
+   },
+   {
+    "name": "Blown fuse feeding the detector",
+    "how": "common"
+   },
+   {
+    "name": "Open wire or poor connection between the detector and the engine computer",
+    "how": "common"
+   },
+   {
+    "name": "Water or corrosion in the under-hood fuse box",
+    "how": "possible"
+   },
+   {
+    "name": "Engine computer fault (rare)",
+    "how": "possible"
+   }
+  ],
+  "checks": [
+   "Check the fuses listed in the owner's manual for the charging system",
+   "Look inside the under-hood fuse box for water or corrosion",
+   "Have a shop watch the ELD reading change as the headlights are turned on"
+  ],
+  "fix": "Often a fuse or wiring repair; if the detector itself has failed, it may mean replacing the under-hood fuse box it's built into.",
+  "guide": "battery-light-on",
+  "src": [
+   "https://www.manualslib.com/manual/813630/Honda-Civic.html?page=300",
+   "https://www.s2000.club/recalls/Service%20Bulletin%2003-020%20OBD%20II%20DTCs%20and%20Their%20Associated%20Monitors.pdf",
+   "https://ericthecarguy.com/hondaacura-p1200-to-p1586-obd-ii"
+  ],
+  "drive": "This code doesn't usually stop the car from driving, but the charging and idle control may not work as they should. Watch for a battery light, dim lights or stalling at idle, and get it checked if you see them.",
+  "test_first": "Honda's manual has the shop check the detector's fuse, power and signal wire to the engine computer, with the headlights on, before replacing the detector or fuse box.",
+  "related": [
+   "P1297",
+   "P0562",
+   "P0620"
+  ],
+  "makes": [
+   "Honda",
+   "Acura"
+  ],
+  "group": "honda"
+ },
+ {
+  "code": "P1297",
+  "title": "Electrical Load Detector (ELD) Circuit Low Voltage",
+  "plain": "On Honda and Acura vehicles, the electrical load detector in the under-hood fuse box is sending a signal that's too low. The computer uses it to control the alternator and idle.",
+  "sys": "Electrical",
+  "sev": "check",
+  "common": false,
+  "symptoms": [
+   "Check engine light on",
+   "Idle may dip when loads turn on",
+   "Lights may dim at idle"
+  ],
+  "causes": [
+   {
+    "name": "Faulty electrical load detector or under-hood fuse box",
+    "how": "common"
+   },
+   {
+    "name": "Wire shorted to ground between the detector and the computer",
+    "how": "common"
+   },
+   {
+    "name": "Water or corrosion in the fuse box",
+    "how": "possible"
+   },
+   {
+    "name": "Engine computer fault (rare)",
+    "how": "possible"
+   }
+  ],
+  "checks": [
+   "Look for water or corrosion in the under-hood fuse box",
+   "Have a shop check the ELD signal with loads on and off"
+  ],
+  "fix": "A wiring repair, or the detector (often part of the fuse box).",
+  "guide": "battery-light-on",
+  "src": [
+   "https://www.s2000.club/recalls/Service%20Bulletin%2003-020%20OBD%20II%20DTCs%20and%20Their%20Associated%20Monitors.pdf",
+   "https://ericthecarguy.com/hondaacura-p1200-to-p1586-obd-ii",
+   "https://blog.myairbags.com/honda-acura-dtc-code-definitions"
+  ],
+  "drive": "This code doesn't usually stop the car from driving. Watch for a battery light, dim lights or stalling at idle, and get it checked if you see them.",
+  "test_first": "Check the detector's power, ground and signal wire before replacing the fuse box.",
+  "related": [
+   "P1298",
+   "P0562"
+  ],
+  "makes": [
+   "Honda",
+   "Acura"
+  ],
+  "group": "honda"
+ },
+ {
+  "code": "P1166",
+  "title": "Air/Fuel Ratio Sensor 1 Heater Circuit Malfunction",
+  "plain": "On Honda and Acura vehicles, the heater inside the front air/fuel ratio sensor (the oxygen sensor before the catalytic converter) has an electrical problem. The heater helps the sensor start working soon after a cold start.",
+  "sys": "Fuel and air",
+  "sev": "check",
+  "common": true,
+  "symptoms": [
+   "Check engine light on",
+   "Usually no change in how the car drives",
+   "Fuel economy may drop a little",
+   "May fail an emissions test"
+  ],
+  "causes": [
+   {
+    "name": "Failed heater inside the air/fuel ratio sensor",
+    "how": "common"
+   },
+   {
+    "name": "Blown A/F heater fuse",
+    "how": "common"
+   },
+   {
+    "name": "Faulty A/F sensor relay",
+    "how": "possible"
+   },
+   {
+    "name": "Wiring or connector problem",
+    "how": "possible"
+   },
+   {
+    "name": "Engine computer fault (rare)",
+    "how": "possible"
+   }
+  ],
+  "checks": [
+   "Have a shop check the A/F sensor heater fuse and relay",
+   "Check the heater resistance at the sensor",
+   "Inspect the sensor wiring near the exhaust for melting or rubbing"
+  ],
+  "fix": "Often a new air/fuel ratio sensor, after the fuses, relay and wiring test good.",
+  "guide": "check-engine-light-on",
+  "src": [
+   "https://www.manualslib.com/manual/813630/Honda-Civic.html?page=296",
+   "https://www.s2000.club/recalls/Service%20Bulletin%2003-020%20OBD%20II%20DTCs%20and%20Their%20Associated%20Monitors.pdf",
+   "https://blog.myairbags.com/honda-acura-dtc-code-definitions"
+  ],
+  "test_first": "Honda's manual checks the heater fuses and relay and the wiring to the computer before the sensor. A blown fuse means there's a short to find first.",
+  "related": [
+   "P1167",
+   "P0135",
+   "P1157",
+   "P1163"
+  ],
+  "makes": [
+   "Honda",
+   "Acura"
+  ],
+  "group": "honda"
+ },
+ {
+  "code": "P1167",
+  "title": "Air/Fuel Ratio Sensor 1 Heater System Malfunction",
+  "plain": "On Honda and Acura vehicles, the heater in the front air/fuel ratio sensor isn't heating the way it should. The sensor needs heat to read the exhaust correctly.",
+  "sys": "Fuel and air",
+  "sev": "check",
+  "common": true,
+  "symptoms": [
+   "Check engine light on",
+   "Usually no change in how the car drives",
+   "May fail an emissions test"
+  ],
+  "causes": [
+   {
+    "name": "Failed air/fuel ratio sensor heater",
+    "how": "common"
+   },
+   {
+    "name": "A/F heater fuse or relay",
+    "how": "possible"
+   },
+   {
+    "name": "Wiring or connector problem",
+    "how": "possible"
+   },
+   {
+    "name": "Engine computer fault (rare)",
+    "how": "possible"
+   }
+  ],
+  "checks": [
+   "Have a shop check the heater fuse, relay and heater resistance",
+   "Inspect wiring near the exhaust"
+  ],
+  "fix": "Usually a new air/fuel ratio sensor.",
+  "guide": "check-engine-light-on",
+  "src": [
+   "https://www.s2000.club/recalls/Service%20Bulletin%2003-020%20OBD%20II%20DTCs%20and%20Their%20Associated%20Monitors.pdf",
+   "https://blog.myairbags.com/honda-acura-dtc-code-definitions",
+   "https://ricksfreeautorepairadvice.com/honda-obd2-codes/"
+  ],
+  "test_first": "Check the heater fuse, relay and resistance before replacing the sensor.",
+  "related": [
+   "P1166",
+   "P0135",
+   "P1157"
+  ],
+  "makes": [
+   "Honda",
+   "Acura"
+  ],
+  "group": "honda"
+ },
+ {
+  "code": "P1157",
+  "title": "Air/Fuel Ratio Sensor 1 Circuit High Voltage",
+  "plain": "On Honda and Acura vehicles, the signal from the front air/fuel ratio sensor is higher than it should be. The computer uses this sensor to set the fuel mix.",
+  "sys": "Fuel and air",
+  "sev": "soon",
+  "common": false,
+  "symptoms": [
+   "Check engine light on",
+   "Fuel economy may drop",
+   "Engine may run a little rough"
+  ],
+  "causes": [
+   {
+    "name": "Faulty air/fuel ratio sensor",
+    "how": "common"
+   },
+   {
+    "name": "Damaged wiring or connector at the sensor",
+    "how": "common"
+   },
+   {
+    "name": "Engine computer fault (rare)",
+    "how": "possible"
+   }
+  ],
+  "checks": [
+   "Inspect the sensor wiring for melting or rubbing near the exhaust",
+   "Have a shop check the sensor signal"
+  ],
+  "fix": "Often a new air/fuel ratio sensor or a wiring repair.",
+  "guide": "check-engine-light-on",
+  "src": [
+   "https://www.s2000.club/recalls/Service%20Bulletin%2003-020%20OBD%20II%20DTCs%20and%20Their%20Associated%20Monitors.pdf",
+   "https://blog.myairbags.com/honda-acura-dtc-code-definitions",
+   "https://ricksfreeautorepairadvice.com/honda-obd2-codes/"
+  ],
+  "test_first": "Check wiring and connector, then test the sensor signal before replacing it.",
+  "related": [
+   "P1163",
+   "P1166",
+   "P0134"
+  ],
+  "makes": [
+   "Honda",
+   "Acura"
+  ],
+  "group": "honda"
+ },
+ {
+  "code": "P1163",
+  "title": "Air/Fuel Ratio Sensor 1 Slow Response",
+  "plain": "On Honda and Acura vehicles, the front air/fuel ratio sensor is reacting too slowly to changes in the exhaust. It is often worn out with age.",
+  "sys": "Fuel and air",
+  "sev": "check",
+  "common": false,
+  "symptoms": [
+   "Check engine light on",
+   "Fuel economy may drop",
+   "May fail an emissions test"
+  ],
+  "causes": [
+   {
+    "name": "Worn or contaminated air/fuel ratio sensor",
+    "how": "common"
+   },
+   {
+    "name": "Exhaust leak ahead of the sensor",
+    "how": "possible"
+   },
+   {
+    "name": "Engine burning oil or coolant and coating the sensor",
+    "how": "possible"
+   },
+   {
+    "name": "Wiring problem",
+    "how": "possible"
+   }
+  ],
+  "checks": [
+   "Check for exhaust leaks near the sensor",
+   "Have a shop watch the sensor response on a scan tool"
+  ],
+  "fix": "Usually a new air/fuel ratio sensor, after exhaust leaks are ruled out.",
+  "guide": "poor-gas-mileage",
+  "src": [
+   "https://www.s2000.club/recalls/Service%20Bulletin%2003-020%20OBD%20II%20DTCs%20and%20Their%20Associated%20Monitors.pdf",
+   "https://blog.myairbags.com/honda-acura-dtc-code-definitions",
+   "https://ricksfreeautorepairadvice.com/honda-obd2-codes/"
+  ],
+  "test_first": "Rule out exhaust leaks and other engine codes before replacing the sensor.",
+  "related": [
+   "P1157",
+   "P1166",
+   "P0133"
+  ],
+  "makes": [
+   "Honda",
+   "Acura"
+  ],
+  "group": "honda"
+ },
+ {
+  "code": "P1491",
+  "title": "EGR Valve Lift Insufficient",
+  "plain": "On Honda and Acura vehicles, the EGR valve isn't opening as far as the computer asked, or not enough exhaust gas is getting through. On many older models, carbon-clogged EGR passages in the intake are the cause.",
+  "sys": "Emissions",
+  "sev": "soon",
+  "common": true,
+  "symptoms": [
+   "Check engine light on",
+   "Engine may ping or knock when accelerating",
+   "Possible rough running or misfire",
+   "May fail an emissions test"
+  ],
+  "causes": [
+   {
+    "name": "Carbon-clogged EGR passages or ports in the intake manifold",
+    "how": "common"
+   },
+   {
+    "name": "Carbon-stuck or failed EGR valve",
+    "how": "common"
+   },
+   {
+    "name": "EGR control solenoid or vacuum hose problem (older vacuum-type systems)",
+    "how": "possible"
+   },
+   {
+    "name": "Wiring problem at the EGR valve or its lift sensor",
+    "how": "possible"
+   }
+  ],
+  "checks": [
+   "Ask the shop whether your model is known for clogged EGR ports",
+   "Have the EGR valve and its passages inspected and cleaned",
+   "Check the EGR valve's wiring and lift sensor reading"
+  ],
+  "fix": "Often cleaning the EGR passages and valve; the valve is replaced if it still doesn't move correctly.",
+  "guide": "engine-knocking",
+  "src": [
+   "https://www.iatn.net/techhelp/29/20732/2001-honda-accord-lx-3.0l-mil-lamp-on",
+   "https://www.s2000.club/recalls/Service%20Bulletin%2003-020%20OBD%20II%20DTCs%20and%20Their%20Associated%20Monitors.pdf",
+   "https://www.ifixit.com/Guide/1999+2000+2001+2002+2003+2004+Honda+Odyssey+EGR+Port+Cleaning/89029"
+  ],
+  "test_first": "Check whether the EGR valve moves when commanded and whether exhaust gas actually flows, before buying a new valve. Clogged passages are common and a new valve alone won't fix them.",
+  "examples": [
+   "Seen on 1990s-2000s Accord, Odyssey and Pilot engines with clogged EGR ports"
+  ],
+  "related": [
+   "P1498",
+   "P0401",
+   "P1399"
+  ],
+  "makes": [
+   "Honda",
+   "Acura"
+  ],
+  "group": "honda"
+ },
+ {
+  "code": "P1498",
+  "title": "EGR Valve Lift Sensor High Voltage",
+  "plain": "On Honda and Acura vehicles, the sensor on top of the EGR valve that reports how far the valve opens is sending a signal that's too high.",
+  "sys": "Emissions",
+  "sev": "check",
+  "common": false,
+  "symptoms": [
+   "Check engine light on",
+   "Usually little change in driving",
+   "Possible pinging under load"
+  ],
+  "causes": [
+   {
+    "name": "Faulty EGR valve (the lift sensor is part of it)",
+    "how": "common"
+   },
+   {
+    "name": "Wiring or connector problem at the EGR valve",
+    "how": "common"
+   },
+   {
+    "name": "Engine computer fault (rare)",
+    "how": "possible"
+   }
+  ],
+  "checks": [
+   "Inspect the EGR valve connector and wiring",
+   "Have a shop check the lift sensor signal"
+  ],
+  "fix": "Usually an EGR valve or a wiring repair.",
+  "guide": "check-engine-light-on",
+  "src": [
+   "https://www.s2000.club/recalls/Service%20Bulletin%2003-020%20OBD%20II%20DTCs%20and%20Their%20Associated%20Monitors.pdf",
+   "https://ricksfreeautorepairadvice.com/honda-obd2-codes/",
+   "https://ericthecarguy.com/hondaacura-p1200-to-p1586-obd-ii"
+  ],
+  "test_first": "Check the wiring and sensor reference voltage before replacing the EGR valve.",
+  "related": [
+   "P1491",
+   "P0401",
+   "P0405"
+  ],
+  "makes": [
+   "Honda",
+   "Acura"
+  ],
+  "group": "honda"
+ },
+ {
+  "code": "P1486",
+  "title": "Thermostat Range/Performance (Engine Warms Up Too Slowly)",
+  "plain": "On Honda and Acura vehicles, the engine is taking too long to warm up. A thermostat stuck open is the usual cause. It is not an overheating code.",
+  "sys": "Cooling",
+  "sev": "check",
+  "common": false,
+  "symptoms": [
+   "Check engine light on",
+   "Heater blows cool or takes a long time to warm up",
+   "Temperature gauge reads low",
+   "Fuel economy may drop"
+  ],
+  "causes": [
+   {
+    "name": "Thermostat stuck open",
+    "how": "common"
+   },
+   {
+    "name": "Coolant temperature sensor reading wrong",
+    "how": "possible"
+   },
+   {
+    "name": "Low coolant level",
+    "how": "possible"
+   },
+   {
+    "name": "Cooling fan running all the time",
+    "how": "possible"
+   }
+  ],
+  "checks": [
+   "With the engine cold, check the coolant level in the overflow tank",
+   "Watch the temperature gauge on a drive: it should reach the middle within about 10-15 minutes",
+   "Have a shop check the thermostat and coolant temperature sensor"
+  ],
+  "fix": "Usually a new thermostat; sometimes the coolant temperature sensor.",
+  "guide": "heater-blowing-cold-air",
+  "src": [
+   "https://www.s2000.club/recalls/Service%20Bulletin%2003-020%20OBD%20II%20DTCs%20and%20Their%20Associated%20Monitors.pdf",
+   "https://blog.myairbags.com/honda-acura-dtc-code-definitions",
+   "https://ricksfreeautorepairadvice.com/honda-obd2-codes/"
+  ],
+  "drive": "This code usually means the engine runs too cool, not too hot. It's fine to drive gently to a shop, but book a check. If the temperature gauge ever climbs toward H, pull over and turn the engine off.",
+  "test_first": "Check the coolant level and compare the sensor reading with real engine temperature before replacing the thermostat.",
+  "related": [
+   "P0128",
+   "P0125",
+   "P0116"
+  ],
+  "makes": [
+   "Honda",
+   "Acura"
+  ],
+  "group": "honda"
+ },
+ {
+  "code": "P1505",
+  "title": "PCV System Air Leak",
+  "plain": "On some Honda and Acura models, the computer sees air getting in through the PCV (crankcase ventilation) system where it shouldn't.",
+  "sys": "Fuel and air",
+  "sev": "check",
+  "common": false,
+  "symptoms": [
+   "Check engine light on",
+   "Possible high or uneven idle",
+   "Possible whistling sound"
+  ],
+  "causes": [
+   {
+    "name": "Cracked or disconnected PCV hose",
+    "how": "common"
+   },
+   {
+    "name": "Faulty PCV valve or its grommet",
+    "how": "common"
+   },
+   {
+    "name": "Oil filler cap loose or seal worn",
+    "how": "possible"
+   },
+   {
+    "name": "Intake leak near the PCV connection",
+    "how": "possible"
+   }
+  ],
+  "checks": [
+   "Check the oil filler cap is tight",
+   "Inspect the PCV valve, grommet and hoses for cracks"
+  ],
+  "fix": "Usually a PCV hose, valve or grommet.",
+  "guide": "check-engine-light-on",
+  "src": [
+   "https://www.s2000.club/recalls/Service%20Bulletin%2003-020%20OBD%20II%20DTCs%20and%20Their%20Associated%20Monitors.pdf",
+   "https://ericthecarguy.com/hondaacura-p1200-to-p1586-obd-ii",
+   "https://www.manualslib.com/manual/813630/Honda-Civic.html?page=216"
+  ],
+  "test_first": "Check the oil cap and PCV hoses before looking further.",
+  "related": [
+   "P0171",
+   "P0507"
+  ],
+  "makes": [
+   "Honda",
+   "Acura"
+  ],
+  "group": "honda"
+ },
+ {
+  "code": "P1077",
+  "title": "Intake Manifold Runner Control Malfunction (Low RPM)",
+  "plain": "On some Honda and Acura engines, often V6s, the valve inside the intake manifold that changes air flow path for better power isn't in the right position at low engine speed.",
+  "sys": "Fuel and air",
+  "sev": "check",
+  "common": false,
+  "symptoms": [
+   "Check engine light on",
+   "Possible weak power at low or mid engine speed"
+  ],
+  "causes": [
+   {
+    "name": "Intake runner control solenoid or valve stuck",
+    "how": "common"
+   },
+   {
+    "name": "Cracked or disconnected vacuum hose",
+    "how": "common"
+   },
+   {
+    "name": "Vacuum tank or check valve leaking",
+    "how": "possible"
+   },
+   {
+    "name": "Wiring problem",
+    "how": "possible"
+   }
+  ],
+  "checks": [
+   "Inspect the vacuum hoses on the intake",
+   "Have a shop test the runner solenoid and check the valve moves"
+  ],
+  "fix": "Often a vacuum hose, the runner solenoid or the valve linkage.",
+  "guide": "loss-of-power-when-accelerating",
+  "src": [
+   "https://www.s2000.club/recalls/Service%20Bulletin%2003-020%20OBD%20II%20DTCs%20and%20Their%20Associated%20Monitors.pdf",
+   "https://blog.myairbags.com/honda-acura-dtc-code-definitions"
+  ],
+  "test_first": "Check vacuum supply and the solenoid before replacing the intake manifold.",
+  "related": [
+   "P1078",
+   "P2004",
+   "P2008"
+  ],
+  "makes": [
+   "Honda",
+   "Acura"
+  ],
+  "group": "honda"
+ },
+ {
+  "code": "P1078",
+  "title": "Intake Manifold Runner Control Malfunction (High RPM)",
+  "plain": "On some Honda and Acura engines, often V6s, the intake runner control valve isn't in the right position at higher engine speed.",
+  "sys": "Fuel and air",
+  "sev": "check",
+  "common": false,
+  "symptoms": [
+   "Check engine light on",
+   "Possible weak power at higher engine speed"
+  ],
+  "causes": [
+   {
+    "name": "Intake runner control solenoid or valve stuck",
+    "how": "common"
+   },
+   {
+    "name": "Vacuum hose problem",
+    "how": "common"
+   },
+   {
+    "name": "Wiring problem",
+    "how": "possible"
+   }
+  ],
+  "checks": [
+   "Inspect vacuum hoses on the intake",
+   "Have a shop test the runner solenoid and valve"
+  ],
+  "fix": "Often a vacuum hose, the runner solenoid or the valve linkage.",
+  "guide": "loss-of-power-when-accelerating",
+  "src": [
+   "https://www.s2000.club/recalls/Service%20Bulletin%2003-020%20OBD%20II%20DTCs%20and%20Their%20Associated%20Monitors.pdf",
+   "https://blog.myairbags.com/honda-acura-dtc-code-definitions"
+  ],
+  "test_first": "Check vacuum supply and the solenoid before replacing the intake manifold.",
+  "related": [
+   "P1077",
+   "P2004"
+  ],
+  "makes": [
+   "Honda",
+   "Acura"
+  ],
+  "group": "honda"
+ },
+ {
+  "code": "P1519",
+  "title": "Idle Air Control Valve Circuit Malfunction",
+  "plain": "On Honda and Acura vehicles, the computer sees an electrical problem with the idle air control valve, which sets the idle speed.",
+  "sys": "Speed and idle control",
+  "sev": "soon",
+  "common": true,
+  "symptoms": [
+   "Check engine light on",
+   "Idle too high, too low or surging",
+   "Engine may stall when coming to a stop",
+   "Hard starting in some cases"
+  ],
+  "causes": [
+   {
+    "name": "Faulty idle air control valve",
+    "how": "common"
+   },
+   {
+    "name": "Carbon-clogged idle air passages or throttle body",
+    "how": "common"
+   },
+   {
+    "name": "Wiring or connector problem at the valve",
+    "how": "possible"
+   },
+   {
+    "name": "Engine computer fault (rare)",
+    "how": "possible"
+   }
+  ],
+  "checks": [
+   "Have the throttle body and idle air passages cleaned",
+   "Check the idle air control valve connector and wiring",
+   "Have a shop test the valve"
+  ],
+  "fix": "Often a cleaning, or a new idle air control valve if it tests bad. An idle relearn may be needed afterward.",
+  "guide": "rough-idle-shaking",
+  "src": [
+   "https://www.s2000.club/recalls/Service%20Bulletin%2003-020%20OBD%20II%20DTCs%20and%20Their%20Associated%20Monitors.pdf",
+   "https://ricksfreeautorepairadvice.com/honda-obd2-codes/",
+   "https://ericthecarguy.com/hondaacura-p1200-to-p1586-obd-ii"
+  ],
+  "drive": "If the engine stalls when you slow down or stop, limit driving and get it checked soon. If the idle is just a bit high or low, you can usually drive to a shop. A high idle can push the car forward at stops, so keep firm brake pressure.",
+  "test_first": "Check the valve's wiring and clean the idle passages before replacing the valve.",
+  "urgent_if": "If the engine stalls when you slow down or stop, don't keep driving in traffic: steering and braking get much heavier without the engine. Have it towed or checked where it is.",
+  "urgent_group": "idle-stall",
+  "related": [
+   "P1508",
+   "P1509",
+   "P1519",
+   "P0505"
+  ],
+  "makes": [
+   "Honda",
+   "Acura"
+  ],
+  "group": "honda"
+ },
+ {
+  "code": "P1508",
+  "title": "Idle Air Control Valve Circuit Malfunction",
+  "plain": "On some Honda and Acura models, the computer sees an electrical problem with the idle air control valve, which sets idle speed.",
+  "sys": "Speed and idle control",
+  "sev": "soon",
+  "common": false,
+  "symptoms": [
+   "Check engine light on",
+   "Idle too high, too low or surging",
+   "Engine may stall when coming to a stop",
+   "Hard starting in some cases"
+  ],
+  "causes": [
+   {
+    "name": "Faulty idle air control valve",
+    "how": "common"
+   },
+   {
+    "name": "Carbon-clogged idle air passages or throttle body",
+    "how": "common"
+   },
+   {
+    "name": "Wiring or connector problem at the valve",
+    "how": "possible"
+   },
+   {
+    "name": "Engine computer fault (rare)",
+    "how": "possible"
+   }
+  ],
+  "checks": [
+   "Have the throttle body and idle air passages cleaned",
+   "Check the idle air control valve connector and wiring",
+   "Have a shop test the valve"
+  ],
+  "fix": "Often a cleaning, or a new idle air control valve if it tests bad. An idle relearn may be needed afterward.",
+  "guide": "rough-idle-shaking",
+  "src": [
+   "https://www.s2000.club/recalls/Service%20Bulletin%2003-020%20OBD%20II%20DTCs%20and%20Their%20Associated%20Monitors.pdf",
+   "https://ricksfreeautorepairadvice.com/honda-obd2-codes/",
+   "https://ericthecarguy.com/hondaacura-p1200-to-p1586-obd-ii"
+  ],
+  "drive": "If the engine stalls when you slow down or stop, limit driving and get it checked soon. If the idle is just a bit high or low, you can usually drive to a shop. A high idle can push the car forward at stops, so keep firm brake pressure.",
+  "test_first": "Check the valve's wiring and clean the idle passages before replacing the valve.",
+  "urgent_if": "If the engine stalls when you slow down or stop, don't keep driving in traffic: steering and braking get much heavier without the engine. Have it towed or checked where it is.",
+  "urgent_group": "idle-stall",
+  "related": [
+   "P1508",
+   "P1509",
+   "P1519",
+   "P0505"
+  ],
+  "makes": [
+   "Honda",
+   "Acura"
+  ],
+  "group": "honda"
+ },
+ {
+  "code": "P1509",
+  "title": "Idle Air Control Valve Circuit Failure",
+  "plain": "On some Honda and Acura models, the idle air control valve circuit has failed, so the computer can't set the idle speed properly.",
+  "sys": "Speed and idle control",
+  "sev": "soon",
+  "common": false,
+  "symptoms": [
+   "Check engine light on",
+   "Idle too high, too low or surging",
+   "Engine may stall when coming to a stop",
+   "Hard starting in some cases"
+  ],
+  "causes": [
+   {
+    "name": "Faulty idle air control valve",
+    "how": "common"
+   },
+   {
+    "name": "Carbon-clogged idle air passages or throttle body",
+    "how": "common"
+   },
+   {
+    "name": "Wiring or connector problem at the valve",
+    "how": "possible"
+   },
+   {
+    "name": "Engine computer fault (rare)",
+    "how": "possible"
+   }
+  ],
+  "checks": [
+   "Have the throttle body and idle air passages cleaned",
+   "Check the idle air control valve connector and wiring",
+   "Have a shop test the valve"
+  ],
+  "fix": "Often a cleaning, or a new idle air control valve if it tests bad. An idle relearn may be needed afterward.",
+  "guide": "rough-idle-shaking",
+  "src": [
+   "https://www.s2000.club/recalls/Service%20Bulletin%2003-020%20OBD%20II%20DTCs%20and%20Their%20Associated%20Monitors.pdf",
+   "https://ricksfreeautorepairadvice.com/honda-obd2-codes/",
+   "https://ericthecarguy.com/hondaacura-p1200-to-p1586-obd-ii"
+  ],
+  "drive": "If the engine stalls when you slow down or stop, limit driving and get it checked soon. If the idle is just a bit high or low, you can usually drive to a shop. A high idle can push the car forward at stops, so keep firm brake pressure.",
+  "test_first": "Check the valve's wiring and clean the idle passages before replacing the valve.",
+  "urgent_if": "If the engine stalls when you slow down or stop, don't keep driving in traffic: steering and braking get much heavier without the engine. Have it towed or checked where it is.",
+  "urgent_group": "idle-stall",
+  "related": [
+   "P1508",
+   "P1509",
+   "P1519",
+   "P0505"
+  ],
+  "makes": [
+   "Honda",
+   "Acura"
+  ],
+  "group": "honda"
+ },
+ {
+  "code": "P1683",
+  "title": "Throttle Valve Default Position Spring Problem",
+  "plain": "On Honda and Acura vehicles with an electronic throttle, the spring that holds the throttle at its rest position isn't working right. The computer may limit engine power to stay safe.",
+  "sys": "Speed and idle control",
+  "sev": "soon",
+  "common": false,
+  "symptoms": [
+   "Check engine light on",
+   "Reduced power or limp mode",
+   "High or unsteady idle"
+  ],
+  "causes": [
+   {
+    "name": "Dirty or sticking throttle body",
+    "how": "common"
+   },
+   {
+    "name": "Faulty electronic throttle body",
+    "how": "common"
+   },
+   {
+    "name": "Wiring problem at the throttle motor",
+    "how": "possible"
+   },
+   {
+    "name": "Engine computer fault (rare)",
+    "how": "possible"
+   }
+  ],
+  "checks": [
+   "Have the throttle body inspected and cleaned",
+   "Check for other throttle codes"
+  ],
+  "fix": "Often a throttle body cleaning or a new throttle body, followed by a relearn.",
+  "guide": "reduced-engine-power-warning",
+  "src": [
+   "https://www.s2000.club/recalls/Service%20Bulletin%2003-020%20OBD%20II%20DTCs%20and%20Their%20Associated%20Monitors.pdf",
+   "https://blog.myairbags.com/honda-acura-dtc-code-definitions"
+  ],
+  "drive": "Drive gently and get it checked in the next few days. Avoid passing or merging where you need full power.",
+  "test_first": "Check for other throttle codes and inspect the throttle body before replacing it.",
+  "urgent_if": "If the car suddenly won't speed up or drops to idle, turn on your hazards, move right and get off the road when it's safe. Don't drive in traffic or on the highway until it's checked.",
+  "urgent_group": "limited-power",
+  "related": [
+   "P1684",
+   "P2101",
+   "P2111",
+   "P2112"
+  ],
+  "makes": [
+   "Honda",
+   "Acura"
+  ],
+  "group": "honda"
+ },
+ {
+  "code": "P1684",
+  "title": "Throttle Valve Return Spring Problem",
+  "plain": "On Honda and Acura vehicles with an electronic throttle, the spring that closes the throttle isn't working right. The computer may limit engine power to stay safe.",
+  "sys": "Speed and idle control",
+  "sev": "soon",
+  "common": false,
+  "symptoms": [
+   "Check engine light on",
+   "Reduced power or limp mode",
+   "Idle may be high"
+  ],
+  "causes": [
+   {
+    "name": "Dirty or sticking throttle body",
+    "how": "common"
+   },
+   {
+    "name": "Faulty electronic throttle body",
+    "how": "common"
+   },
+   {
+    "name": "Wiring problem",
+    "how": "possible"
+   },
+   {
+    "name": "Engine computer fault (rare)",
+    "how": "possible"
+   }
+  ],
+  "checks": [
+   "Have the throttle body inspected and cleaned",
+   "Check for other throttle codes"
+  ],
+  "fix": "Often a throttle body cleaning or a new throttle body, followed by a relearn.",
+  "guide": "reduced-engine-power-warning",
+  "src": [
+   "https://www.s2000.club/recalls/Service%20Bulletin%2003-020%20OBD%20II%20DTCs%20and%20Their%20Associated%20Monitors.pdf",
+   "https://blog.myairbags.com/honda-acura-dtc-code-definitions"
+  ],
+  "drive": "Drive gently and get it checked in the next few days. Avoid passing or merging where you need full power.",
+  "test_first": "Inspect the throttle body and check for other throttle codes before replacing parts.",
+  "urgent_if": "If the car suddenly won't speed up or drops to idle, turn on your hazards, move right and get off the road when it's safe. Don't drive in traffic or on the highway until it's checked.",
+  "urgent_group": "limited-power",
+  "related": [
+   "P1683",
+   "P2101",
+   "P2111"
+  ],
+  "makes": [
+   "Honda",
+   "Acura"
+  ],
+  "group": "honda"
+ },
+ {
+  "code": "P1607",
+  "title": "Engine Computer (ECM/PCM) Internal Circuit Malfunction",
+  "plain": "On Honda and Acura vehicles, the engine computer found a problem inside itself. Low battery voltage or a software issue can cause it, so the computer isn't always the failed part.",
+  "sys": "Computer",
+  "sev": "soon",
+  "common": false,
+  "symptoms": [
+   "Check engine light on",
+   "Engine may stall or not start",
+   "Possible rough running or shifting problems",
+   "Sometimes no symptoms"
+  ],
+  "causes": [
+   {
+    "name": "Weak battery or poor battery connections",
+    "how": "common"
+   },
+   {
+    "name": "Engine computer software needs an update",
+    "how": "common"
+   },
+   {
+    "name": "Poor ground or power to the computer",
+    "how": "possible"
+   },
+   {
+    "name": "Failed engine computer",
+    "how": "possible"
+   }
+  ],
+  "checks": [
+   "Have the battery and charging system tested",
+   "Clean and tighten the battery terminals and check the main grounds",
+   "Ask a dealer whether a software update applies"
+  ],
+  "fix": "Fix any battery or ground problem and check for a software update; replace the computer only after those check out.",
+  "guide": "check-engine-light-on",
+  "src": [
+   "https://www.s2000.club/recalls/Service%20Bulletin%2003-020%20OBD%20II%20DTCs%20and%20Their%20Associated%20Monitors.pdf",
+   "https://blog.myairbags.com/honda-acura-dtc-code-definitions",
+   "https://www.manualslib.com/manual/813630/Honda-Civic.html?page=216"
+  ],
+  "drive": "If the car stalls, won't start or runs very rough, don't rely on it; a stall in traffic is dangerous. If it runs normally, get it checked soon.",
+  "test_first": "Test the battery, power and grounds and check for a software update before replacing the engine computer.",
+  "urgent_if": "If the engine stalls or cuts out while you're driving, steering and braking will feel much heavier. Hold the wheel firmly, brake steadily, turn on your hazards and get to the side of the road. Don't restart it and drive on; have it towed. If the check engine light is flashing or the engine is shaking hard, pull over when it's safe and turn the engine off.",
+  "urgent_group": "stall-crank-cam",
+  "related": [
+   "P0601",
+   "P0606",
+   "P0562"
+  ],
+  "makes": [
+   "Honda",
+   "Acura"
+  ],
+  "group": "honda"
+ },
+ {
+  "code": "P1705",
+  "title": "Transmission Range Switch Circuit Short (More Than One Position at Once)",
+  "plain": "On Honda and Acura automatics, the transmission range switch (which tells the computer what gear the shifter is in) is reporting more than one position at the same time.",
+  "sys": "Transmission",
+  "sev": "soon",
+  "common": true,
+  "symptoms": [
+   "Check engine light on, and the D or D4 light may blink",
+   "Gear display may not match the shifter",
+   "Car may not start in Park or Neutral, or reverse lights may not work",
+   "Shifting may feel wrong"
+  ],
+  "causes": [
+   {
+    "name": "Faulty or misadjusted transmission range switch",
+    "how": "common"
+   },
+   {
+    "name": "Shift cable out of adjustment",
+    "how": "common"
+   },
+   {
+    "name": "Water or corrosion in the switch connector",
+    "how": "possible"
+   },
+   {
+    "name": "Wiring shorted between switch circuits",
+    "how": "possible"
+   }
+  ],
+  "checks": [
+   "Make sure the gear display matches the shifter in every position",
+   "Have a shop check the range switch adjustment and readings for each position"
+  ],
+  "fix": "Often adjusting or replacing the transmission range switch, or a wiring repair.",
+  "guide": "transmission-warning-light",
+  "src": [
+   "https://www.s2000.club/recalls/Service%20Bulletin%2003-020%20OBD%20II%20DTCs%20and%20Their%20Associated%20Monitors.pdf",
+   "https://blog.myairbags.com/honda-acura-dtc-code-definitions",
+   "https://ricksfreeautorepairadvice.com/honda-obd2-codes/"
+  ],
+  "drive": "If it slips, shifts harshly, gets stuck in one gear or won't go into reverse, drive gently and only as far as you need to get off the road. If it drives normally, get it checked in the next few days and avoid towing or heavy loads until then.",
+  "test_first": "Check the fluid level and condition, then test the circuit and part named by the code before replacing the transmission.",
+  "urgent_if": "If the gear shown on the dash doesn't match the shifter, the car moves in a direction you didn't pick, or it won't stay in Park, stop, set the parking brake, turn the engine off and have it towed.",
+  "urgent_group": "gear-position",
+  "related": [
+   "P1706",
+   "P1717",
+   "P0705"
+  ],
+  "makes": [
+   "Honda",
+   "Acura"
+  ],
+  "group": "honda"
+ },
+ {
+  "code": "P1706",
+  "title": "Transmission Range Switch Circuit Open",
+  "plain": "On Honda and Acura automatics, the computer gets no position signal from the transmission range switch, so it doesn't know which gear the shifter is in.",
+  "sys": "Transmission",
+  "sev": "soon",
+  "common": false,
+  "symptoms": [
+   "Check engine light on, and the D or D4 light may blink",
+   "Gear display may not match the shifter",
+   "Car may not start in Park or Neutral, or reverse lights may not work",
+   "Shifting may feel wrong"
+  ],
+  "causes": [
+   {
+    "name": "Faulty transmission range switch",
+    "how": "common"
+   },
+   {
+    "name": "Unplugged or corroded connector",
+    "how": "common"
+   },
+   {
+    "name": "Broken wire",
+    "how": "possible"
+   },
+   {
+    "name": "Shift cable out of adjustment",
+    "how": "possible"
+   }
+  ],
+  "checks": [
+   "Make sure the gear display matches the shifter",
+   "Have a shop check the switch signal in each position"
+  ],
+  "fix": "Usually a range switch, connector or wiring repair.",
+  "guide": "transmission-warning-light",
+  "src": [
+   "https://www.s2000.club/recalls/Service%20Bulletin%2003-020%20OBD%20II%20DTCs%20and%20Their%20Associated%20Monitors.pdf",
+   "https://ricksfreeautorepairadvice.com/honda-obd2-codes/",
+   "https://blog.myairbags.com/honda-acura-dtc-code-definitions"
+  ],
+  "drive": "If it slips, shifts harshly, gets stuck in one gear or won't go into reverse, drive gently and only as far as you need to get off the road. If it drives normally, get it checked in the next few days and avoid towing or heavy loads until then.",
+  "test_first": "Check the fluid level and condition, then test the circuit and part named by the code before replacing the transmission.",
+  "urgent_if": "If the gear shown on the dash doesn't match the shifter, the car moves in a direction you didn't pick, or it won't stay in Park, stop, set the parking brake, turn the engine off and have it towed.",
+  "urgent_group": "gear-position",
+  "related": [
+   "P1705",
+   "P1717",
+   "P0706"
+  ],
+  "makes": [
+   "Honda",
+   "Acura"
+  ],
+  "group": "honda"
+ },
+ {
+  "code": "P1717",
+  "title": "Transmission Range Switch Reverse (ATP R) Circuit Open",
+  "plain": "On Honda and Acura automatics, the computer doesn't see the reverse signal from the transmission range switch when the shifter is in R. Honda's manual says this is an electrical fault, not a mechanical problem inside the transmission.",
+  "sys": "Transmission",
+  "sev": "soon",
+  "common": true,
+  "symptoms": [
+   "Check engine light on, and the D light may blink",
+   "Reverse may engage slowly or act up",
+   "Reverse lights may not work",
+   "Often drives normally forward"
+  ],
+  "causes": [
+   {
+    "name": "Faulty transmission range switch",
+    "how": "common"
+   },
+   {
+    "name": "Open wire between the range switch and the computer",
+    "how": "common"
+   },
+   {
+    "name": "Loose or corroded connector",
+    "how": "possible"
+   },
+   {
+    "name": "Engine computer fault (rare)",
+    "how": "possible"
+   }
+  ],
+  "checks": [
+   "Make sure reverse engages normally and the R shows on the dash",
+   "Have a shop check the reverse signal on a scan tool with the shifter in R"
+  ],
+  "fix": "Usually a new transmission range switch or a wiring repair.",
+  "guide": "transmission-warning-light",
+  "src": [
+   "https://manuals.autorepairshq.com/Acura/2012/ZDX%20V6-3.7L/Repair%20and%20Diagnosis/A%20L%20L%20%20Diagnostic%20Trouble%20Codes%20%28%20DTC%20%29/Testing%20and%20Inspection/P%20Code%20Charts/P1717/DTC%20Troubleshooting",
+   "https://blog.myairbags.com/honda-acura-dtc-code-definitions",
+   "https://www.s2000.club/recalls/Service%20Bulletin%2003-020%20OBD%20II%20DTCs%20and%20Their%20Associated%20Monitors.pdf"
+  ],
+  "drive": "If it slips, shifts harshly, gets stuck in one gear or won't go into reverse, drive gently and only as far as you need to get off the road. If it drives normally, get it checked in the next few days and avoid towing or heavy loads until then.",
+  "test_first": "Honda's manual has the shop check the reverse signal on a scan tool, jumper the switch circuit to tell the switch from the wiring, and test the wire to the computer before replacing anything.",
+  "urgent_if": "If the gear shown on the dash doesn't match the shifter, the car moves in a direction you didn't pick, or it won't stay in Park, stop, set the parking brake, turn the engine off and have it towed.",
+  "urgent_group": "gear-position",
+  "related": [
+   "P1705",
+   "P1706",
+   "P0705"
+  ],
+  "makes": [
+   "Honda",
+   "Acura"
+  ],
+  "group": "honda"
+ },
+ {
+  "code": "P1768",
+  "title": "A/T Clutch Pressure Control Solenoid A Circuit (Linear Solenoid)",
+  "plain": "On many 1995-2002 Honda and Acura automatics, this code means an electrical problem with clutch pressure control solenoid A, also called the linear solenoid. It controls how firmly the clutches apply, so shifts may be harsh or the transmission may hold one gear.",
+  "sys": "Transmission",
+  "sev": "soon",
+  "common": true,
+  "symptoms": [
+   "Check engine light on, and the D or D4 light may blink",
+   "Harsh, late or missing shifts",
+   "Transmission may stay in one gear (limp mode)"
+  ],
+  "causes": [
+   {
+    "name": "Faulty clutch pressure control (linear) solenoid A, often sold as an A/B assembly",
+    "how": "common"
+   },
+   {
+    "name": "Damaged wiring or loose connector at the solenoid",
+    "how": "common"
+   },
+   {
+    "name": "Blown fuse in the solenoid power feed",
+    "how": "possible"
+   },
+   {
+    "name": "Engine/transmission computer fault (rare)",
+    "how": "possible"
+   }
+  ],
+  "checks": [
+   "Check the transmission fluid level and condition",
+   "Have a shop measure the solenoid's resistance and check its wiring and fuse"
+  ],
+  "fix": "Often the solenoid assembly or a wiring repair. If the transmission is slipping, the shop also checks for internal damage.",
+  "guide": "transmission-warning-light",
+  "src": [
+   "https://www.2carpros.com/questions/honda-accord-1998-honda-accord-code-p1768",
+   "https://mail.troubleshootmyvehicle.com/honda/2200-2300/clutch-pressure-control-solenoid-tests",
+   "https://blog.myairbags.com/honda-acura-dtc-code-definitions"
+  ],
+  "drive": "If it slips, shifts harshly, gets stuck in one gear or won't go into reverse, drive gently and only as far as you need to get off the road. If it drives normally, get it checked in the next few days and avoid towing or heavy loads until then.",
+  "test_first": "Measure the solenoid resistance (about 5 ohms on many models), check for shorts and opens to the computer and check the fuse before replacing the solenoid.",
+  "urgent_if": "If the transmission slips, won't go into gear, is stuck in one gear, or the car won't move normally, drive only as far as you need to get off the road. Don't keep driving on the highway: have it towed.",
+  "urgent_group": "trans-limp",
+  "related": [
+   "P1773",
+   "P0745",
+   "P1753"
+  ],
+  "years": [
+   1995,
+   2003
+  ],
+  "makes": [
+   "Honda",
+   "Acura"
+  ],
+  "group": "honda"
+ },
+ {
+  "code": "P1773",
+  "title": "A/T Clutch Pressure Control Solenoid B Circuit",
+  "plain": "On many 1995-2002 Honda and Acura automatics, this code means an electrical problem with clutch pressure control solenoid B, which helps set clutch pressure for smooth shifts.",
+  "sys": "Transmission",
+  "sev": "soon",
+  "common": false,
+  "symptoms": [
+   "Check engine light on, and the D or D4 light may blink",
+   "Harsh, late or missing shifts",
+   "Transmission may stay in one gear (limp mode)"
+  ],
+  "causes": [
+   {
+    "name": "Faulty clutch pressure control solenoid B (often part of the A/B assembly)",
+    "how": "common"
+   },
+   {
+    "name": "Damaged wiring or loose connector",
+    "how": "common"
+   },
+   {
+    "name": "Engine/transmission computer fault (rare)",
+    "how": "possible"
+   }
+  ],
+  "checks": [
+   "Check the transmission fluid level and condition",
+   "Have a shop measure the solenoid resistance and check its wiring"
+  ],
+  "fix": "Often the solenoid assembly or a wiring repair.",
+  "guide": "transmission-warning-light",
+  "src": [
+   "https://mail.troubleshootmyvehicle.com/honda/2200-2300/clutch-pressure-control-solenoid-tests",
+   "https://www.s2000.club/recalls/Service%20Bulletin%2003-020%20OBD%20II%20DTCs%20and%20Their%20Associated%20Monitors.pdf"
+  ],
+  "drive": "If it slips, shifts harshly, gets stuck in one gear or won't go into reverse, drive gently and only as far as you need to get off the road. If it drives normally, get it checked in the next few days and avoid towing or heavy loads until then.",
+  "test_first": "Check the fluid level and condition, then test the circuit and part named by the code before replacing the transmission.",
+  "urgent_if": "If the transmission slips, won't go into gear, is stuck in one gear, or the car won't move normally, drive only as far as you need to get off the road. Don't keep driving on the highway: have it towed.",
+  "urgent_group": "trans-limp",
+  "related": [
+   "P1768",
+   "P0775"
+  ],
+  "years": [
+   1995,
+   2003
+  ],
+  "makes": [
+   "Honda",
+   "Acura"
+  ],
+  "group": "honda"
+ },
+ {
+  "code": "P1753",
+  "title": "Torque Converter Lock-up Clutch Solenoid Circuit",
+  "plain": "On older Honda and Acura automatics, the computer sees a problem in the circuit for the solenoid that locks the torque converter at cruising speed.",
+  "sys": "Transmission",
+  "sev": "soon",
+  "common": false,
+  "symptoms": [
+   "Check engine light on",
+   "Engine speed higher than normal at highway speed",
+   "Shudder or stalling when stopping in some cases",
+   "Worse fuel economy"
+  ],
+  "causes": [
+   {
+    "name": "Faulty lock-up control solenoid",
+    "how": "common"
+   },
+   {
+    "name": "Wiring or connector problem",
+    "how": "common"
+   },
+   {
+    "name": "Dirty or burnt transmission fluid",
+    "how": "possible"
+   },
+   {
+    "name": "Computer fault (rare)",
+    "how": "possible"
+   }
+  ],
+  "checks": [
+   "Check the transmission fluid",
+   "Have a shop test the lock-up solenoid and wiring"
+  ],
+  "fix": "Often the lock-up solenoid or a wiring repair.",
+  "guide": "transmission-warning-light",
+  "src": [
+   "https://www.s2000.club/recalls/Service%20Bulletin%2003-020%20OBD%20II%20DTCs%20and%20Their%20Associated%20Monitors.pdf",
+   "https://blog.myairbags.com/honda-acura-dtc-code-definitions",
+   "https://ricksfreeautorepairadvice.com/honda-obd2-codes/"
+  ],
+  "drive": "If it slips, shifts harshly, gets stuck in one gear or won't go into reverse, drive gently and only as far as you need to get off the road. If it drives normally, get it checked in the next few days and avoid towing or heavy loads until then.",
+  "test_first": "Check the fluid level and condition, then test the circuit and part named by the code before replacing the transmission.",
+  "urgent_if": "If the engine stalls or nearly stalls when you come to a stop, don't keep driving: steering and braking get much heavier without the engine. Have it towed.",
+  "urgent_group": "converter-stall",
+  "related": [
+   "P0740",
+   "P0743",
+   "P1768"
+  ],
+  "makes": [
+   "Honda",
+   "Acura"
+  ],
+  "group": "honda"
+ },
+ {
+  "code": "P1738",
+  "title": "2nd Clutch Pressure Switch Circuit",
+  "plain": "On Honda and Acura automatics, the computer sees a problem with the pressure switch that confirms the 2nd clutch is getting fluid pressure. It can be the switch or its wiring, or low pressure to that clutch.",
+  "sys": "Transmission",
+  "sev": "soon",
+  "common": false,
+  "symptoms": [
+   "Check engine light on, and the D or D4 light may blink",
+   "Harsh, late or missing shifts",
+   "Transmission may stay in one gear (limp mode)"
+  ],
+  "causes": [
+   {
+    "name": "Faulty clutch pressure switch",
+    "how": "common"
+   },
+   {
+    "name": "Low or dirty transmission fluid",
+    "how": "common"
+   },
+   {
+    "name": "Wiring or connector problem",
+    "how": "possible"
+   },
+   {
+    "name": "Worn clutch or internal leak lowering pressure",
+    "how": "possible"
+   }
+  ],
+  "checks": [
+   "Check the transmission fluid level and condition",
+   "Have a shop check the switch and its wiring, and measure clutch pressure"
+  ],
+  "fix": "Often the pressure switch or wiring; if pressure is really low, a transmission repair.",
+  "guide": "transmission-warning-light",
+  "src": [
+   "https://www.s2000.club/recalls/Service%20Bulletin%2003-020%20OBD%20II%20DTCs%20and%20Their%20Associated%20Monitors.pdf",
+   "https://blog.myairbags.com/honda-acura-dtc-code-definitions",
+   "https://ricksfreeautorepairadvice.com/honda-obd2-codes/"
+  ],
+  "drive": "If it slips, shifts harshly, gets stuck in one gear or won't go into reverse, drive gently and only as far as you need to get off the road. If it drives normally, get it checked in the next few days and avoid towing or heavy loads until then.",
+  "test_first": "Check the fluid level and condition, then test the circuit and part named by the code before replacing the transmission.",
+  "urgent_if": "If the transmission slips, won't go into gear, is stuck in one gear, or the car won't move normally, drive only as far as you need to get off the road. Don't keep driving on the highway: have it towed.",
+  "urgent_group": "trans-limp",
+  "related": [
+   "P1738",
+   "P1739",
+   "P1740",
+   "P0730"
+  ],
+  "makes": [
+   "Honda",
+   "Acura"
+  ],
+  "group": "honda"
+ },
+ {
+  "code": "P1739",
+  "title": "3rd Clutch Pressure Switch Circuit",
+  "plain": "On Honda and Acura automatics, the computer sees a problem with the pressure switch that confirms the 3rd clutch is getting fluid pressure. It can be the switch or its wiring, or low pressure to that clutch.",
+  "sys": "Transmission",
+  "sev": "soon",
+  "common": false,
+  "symptoms": [
+   "Check engine light on, and the D or D4 light may blink",
+   "Harsh, late or missing shifts",
+   "Transmission may stay in one gear (limp mode)"
+  ],
+  "causes": [
+   {
+    "name": "Faulty clutch pressure switch",
+    "how": "common"
+   },
+   {
+    "name": "Low or dirty transmission fluid",
+    "how": "common"
+   },
+   {
+    "name": "Wiring or connector problem",
+    "how": "possible"
+   },
+   {
+    "name": "Worn clutch or internal leak lowering pressure",
+    "how": "possible"
+   }
+  ],
+  "checks": [
+   "Check the transmission fluid level and condition",
+   "Have a shop check the switch and its wiring, and measure clutch pressure"
+  ],
+  "fix": "Often the pressure switch or wiring; if pressure is really low, a transmission repair.",
+  "guide": "transmission-warning-light",
+  "src": [
+   "https://www.s2000.club/recalls/Service%20Bulletin%2003-020%20OBD%20II%20DTCs%20and%20Their%20Associated%20Monitors.pdf",
+   "https://blog.myairbags.com/honda-acura-dtc-code-definitions",
+   "https://ricksfreeautorepairadvice.com/honda-obd2-codes/"
+  ],
+  "drive": "If it slips, shifts harshly, gets stuck in one gear or won't go into reverse, drive gently and only as far as you need to get off the road. If it drives normally, get it checked in the next few days and avoid towing or heavy loads until then.",
+  "test_first": "Check the fluid level and condition, then test the circuit and part named by the code before replacing the transmission.",
+  "urgent_if": "If the transmission slips, won't go into gear, is stuck in one gear, or the car won't move normally, drive only as far as you need to get off the road. Don't keep driving on the highway: have it towed.",
+  "urgent_group": "trans-limp",
+  "related": [
+   "P1738",
+   "P1739",
+   "P1740",
+   "P0730"
+  ],
+  "makes": [
+   "Honda",
+   "Acura"
+  ],
+  "group": "honda"
+ },
+ {
+  "code": "P1740",
+  "title": "4th Clutch Pressure Switch Circuit",
+  "plain": "On Honda and Acura automatics, the computer sees a problem with the pressure switch that confirms the 4th clutch is getting fluid pressure. It can be the switch or its wiring, or low pressure to that clutch.",
+  "sys": "Transmission",
+  "sev": "soon",
+  "common": false,
+  "symptoms": [
+   "Check engine light on, and the D or D4 light may blink",
+   "Harsh, late or missing shifts",
+   "Transmission may stay in one gear (limp mode)"
+  ],
+  "causes": [
+   {
+    "name": "Faulty clutch pressure switch",
+    "how": "common"
+   },
+   {
+    "name": "Low or dirty transmission fluid",
+    "how": "common"
+   },
+   {
+    "name": "Wiring or connector problem",
+    "how": "possible"
+   },
+   {
+    "name": "Worn clutch or internal leak lowering pressure",
+    "how": "possible"
+   }
+  ],
+  "checks": [
+   "Check the transmission fluid level and condition",
+   "Have a shop check the switch and its wiring, and measure clutch pressure"
+  ],
+  "fix": "Often the pressure switch or wiring; if pressure is really low, a transmission repair.",
+  "guide": "transmission-warning-light",
+  "src": [
+   "https://www.s2000.club/recalls/Service%20Bulletin%2003-020%20OBD%20II%20DTCs%20and%20Their%20Associated%20Monitors.pdf",
+   "https://blog.myairbags.com/honda-acura-dtc-code-definitions",
+   "https://ricksfreeautorepairadvice.com/honda-obd2-codes/"
+  ],
+  "drive": "If it slips, shifts harshly, gets stuck in one gear or won't go into reverse, drive gently and only as far as you need to get off the road. If it drives normally, get it checked in the next few days and avoid towing or heavy loads until then.",
+  "test_first": "Check the fluid level and condition, then test the circuit and part named by the code before replacing the transmission.",
+  "urgent_if": "If the transmission slips, won't go into gear, is stuck in one gear, or the car won't move normally, drive only as far as you need to get off the road. Don't keep driving on the highway: have it towed.",
+  "urgent_group": "trans-limp",
+  "related": [
+   "P1738",
+   "P1739",
+   "P1740",
+   "P0730"
+  ],
+  "makes": [
+   "Honda",
+   "Acura"
+  ],
+  "group": "honda"
+ },
+ {
+  "code": "P1660",
+  "title": "A/T-FI Data Line Failure (Engine and Transmission Computers Not Talking)",
+  "plain": "On some Honda and Acura models with separate engine and transmission computers, the data line between them has a problem.",
+  "sys": "Transmission",
+  "sev": "soon",
+  "common": false,
+  "symptoms": [
+   "Check engine light on, and the D or D4 light may blink",
+   "Harsh, late or missing shifts",
+   "Transmission may stay in one gear (limp mode)"
+  ],
+  "causes": [
+   {
+    "name": "Loose, corroded or damaged connector or wiring between the computers",
+    "how": "common"
+   },
+   {
+    "name": "Weak battery or poor ground",
+    "how": "common"
+   },
+   {
+    "name": "Failed transmission or engine computer",
+    "how": "possible"
+   }
+  ],
+  "checks": [
+   "Have the battery tested",
+   "Have a shop check the wiring between the two computers"
+  ],
+  "fix": "Often a wiring or ground repair; a computer only after that tests good.",
+  "guide": "transmission-warning-light",
+  "src": [
+   "https://www.s2000.club/recalls/Service%20Bulletin%2003-020%20OBD%20II%20DTCs%20and%20Their%20Associated%20Monitors.pdf",
+   "https://ricksfreeautorepairadvice.com/honda-obd2-codes/"
+  ],
+  "drive": "If it slips, shifts harshly, gets stuck in one gear or won't go into reverse, drive gently and only as far as you need to get off the road. If it drives normally, get it checked in the next few days and avoid towing or heavy loads until then.",
+  "test_first": "Check the fluid level and condition, then test the circuit and part named by the code before replacing the transmission.",
+  "urgent_if": "If the transmission slips, won't go into gear, is stuck in one gear, or the car won't move normally, drive only as far as you need to get off the road. Don't keep driving on the highway: have it towed.",
+  "urgent_group": "trans-limp",
+  "related": [
+   "P1655",
+   "U0101"
+  ],
+  "makes": [
+   "Honda",
+   "Acura"
+  ],
+  "group": "honda"
+ },
+ {
+  "code": "P1655",
+  "title": "Engine-Transmission Signal Line Failure (SEAF/SEFA/TMA/TMB)",
+  "plain": "On some Honda and Acura automatics and CVTs, a signal line that lets the engine and transmission computers coordinate shifts has a problem.",
+  "sys": "Transmission",
+  "sev": "soon",
+  "common": false,
+  "symptoms": [
+   "Check engine light on, and the D or D4 light may blink",
+   "Harsh, late or missing shifts",
+   "Transmission may stay in one gear (limp mode)"
+  ],
+  "causes": [
+   {
+    "name": "Damaged wiring or loose connector between the computers",
+    "how": "common"
+   },
+   {
+    "name": "Poor ground or weak battery",
+    "how": "possible"
+   },
+   {
+    "name": "Failed computer",
+    "how": "possible"
+   }
+  ],
+  "checks": [
+   "Have the battery tested",
+   "Have a shop check the signal wiring"
+  ],
+  "fix": "Often a wiring repair.",
+  "guide": "transmission-warning-light",
+  "src": [
+   "https://www.s2000.club/recalls/Service%20Bulletin%2003-020%20OBD%20II%20DTCs%20and%20Their%20Associated%20Monitors.pdf",
+   "https://ricksfreeautorepairadvice.com/honda-obd2-codes/"
+  ],
+  "drive": "If it slips, shifts harshly, gets stuck in one gear or won't go into reverse, drive gently and only as far as you need to get off the road. If it drives normally, get it checked in the next few days and avoid towing or heavy loads until then.",
+  "test_first": "Check the fluid level and condition, then test the circuit and part named by the code before replacing the transmission.",
+  "urgent_if": "If the transmission slips, won't go into gear, is stuck in one gear, or the car won't move normally, drive only as far as you need to get off the road. Don't keep driving on the highway: have it towed.",
+  "urgent_group": "trans-limp",
+  "related": [
+   "P1660"
+  ],
+  "makes": [
+   "Honda",
+   "Acura"
+  ],
+  "group": "honda"
+ },
+ {
+  "code": "P1447",
+  "title": "IMA Battery Module Deviation",
+  "plain": "On 2003-2005 Honda Civic Hybrids, the hybrid (IMA) battery modules are no longer evenly matched. Honda treats this as a sign the IMA battery has lost usable capacity.",
+  "sys": "Hybrid and EV",
+  "sev": "soon",
+  "common": true,
+  "makes": [
+   "Honda"
+  ],
+  "symptoms": [
+   "IMA warning light and check engine light on",
+   "Weak acceleration with little or no electric assist"
+  ],
+  "causes": [
+   {
+    "name": "Aged IMA (hybrid) battery",
+    "how": "common"
+   },
+   {
+    "name": "IMA battery software out of date",
+    "how": "possible"
+   },
+   {
+    "name": "Battery temperature or voltage sensing fault",
+    "how": "possible"
+   }
+  ],
+  "checks": [
+   "Have a hybrid-trained shop or dealer confirm the code and check for software updates",
+   "Ask about Honda's IMA battery bulletins and any extended warranty for your car"
+  ],
+  "fix": "Usually a replacement IMA battery, with the IMA software matched to it.",
+  "guide": "check-hybrid-system-warning",
+  "src": [
+   "https://static.nhtsa.gov/odi/tsbs/2013/SB-10051882-7060.pdf",
+   "https://www.s2000.club/recalls/Service%20Bulletin%2003-020%20OBD%20II%20DTCs%20and%20Their%20Associated%20Monitors.pdf"
+  ],
+  "drive": "The gas engine usually still drives the car, but with less power. Drive gently, leave extra room when merging, and get it checked by a hybrid-trained shop soon.",
+  "test_first": "Hybrid battery and motor parts carry high voltage. Don't touch the orange cables or open the battery cover; a trained hybrid technician should test the system with a Honda scan tool before replacing parts.",
+  "urgent_if": "If the car suddenly loses power, won't speed up, or a red hybrid or EV system warning tells you to stop, turn on your hazards, move right and get off the road when it's safe. Put it in Park and turn it off. Don't keep driving in traffic; have it towed.",
+  "urgent_group": "hybrid-power-loss",
+  "related": [
+   "P1433",
+   "P1449",
+   "P0A7F"
+  ],
+  "years": [
+   2003,
+   2005
+  ],
+  "group": "honda"
+ },
+ {
+  "code": "P1433",
+  "title": "IMA Battery Module Deterioration",
+  "plain": "On 2004-2005 Honda Civic Hybrids, the hybrid (IMA) battery's usable capacity has dropped below the level the battery computer accepts.",
+  "sys": "Hybrid and EV",
+  "sev": "soon",
+  "common": false,
+  "makes": [
+   "Honda"
+  ],
+  "symptoms": [
+   "IMA warning light and check engine light on",
+   "Weak acceleration with little or no electric assist"
+  ],
+  "causes": [
+   {
+    "name": "Aged IMA (hybrid) battery",
+    "how": "common"
+   },
+   {
+    "name": "IMA battery software out of date",
+    "how": "possible"
+   }
+  ],
+  "checks": [
+   "Have a dealer or hybrid-trained shop confirm the code and check for software updates",
+   "Ask about Honda's IMA battery bulletins"
+  ],
+  "fix": "Usually a replacement IMA battery, with the IMA software matched to it.",
+  "guide": "check-hybrid-system-warning",
+  "src": [
+   "https://static.nhtsa.gov/odi/tsbs/2013/SB-10051882-7060.pdf"
+  ],
+  "drive": "The gas engine usually still drives the car, but with less power. Drive gently, leave extra room when merging, and get it checked by a hybrid-trained shop soon.",
+  "test_first": "Hybrid battery and motor parts carry high voltage. Don't touch the orange cables or open the battery cover; a trained hybrid technician should test the system with a Honda scan tool before replacing parts.",
+  "urgent_if": "If the car suddenly loses power, won't speed up, or a red hybrid or EV system warning tells you to stop, turn on your hazards, move right and get off the road when it's safe. Put it in Park and turn it off. Don't keep driving in traffic; have it towed.",
+  "urgent_group": "hybrid-power-loss",
+  "related": [
+   "P1447",
+   "P1449",
+   "P0A7F"
+  ],
+  "years": [
+   2004,
+   2005
+  ],
+  "group": "honda"
+ },
+ {
+  "code": "P1449",
+  "title": "IMA Battery Module Problem (Deterioration, Deviation or Overheating)",
+  "plain": "On Honda hybrids with IMA, this code reports a problem with the hybrid battery modules. Depending on the model and year it can mean the battery has worn out, the modules are mismatched, or a module got too hot. On 2003 Civic Hybrids it means the battery has lost capacity.",
+  "sys": "Hybrid and EV",
+  "sev": "soon",
+  "common": false,
+  "makes": [
+   "Honda"
+  ],
+  "symptoms": [
+   "IMA warning light and check engine light on",
+   "Weak acceleration with little or no electric assist"
+  ],
+  "causes": [
+   {
+    "name": "Aged IMA (hybrid) battery",
+    "how": "common"
+   },
+   {
+    "name": "Blocked hybrid battery cooling fan or air intake (often behind the rear seat)",
+    "how": "possible"
+   },
+   {
+    "name": "Battery temperature or voltage sensing fault",
+    "how": "possible"
+   }
+  ],
+  "checks": [
+   "Make sure nothing blocks the hybrid battery air vents near the rear seat",
+   "Have a hybrid-trained shop read the full code details for your model"
+  ],
+  "fix": "Depends on the model: often a replacement IMA battery; sometimes the battery cooling fan or a sensor.",
+  "guide": "check-hybrid-system-warning",
+  "src": [
+   "https://static.nhtsa.gov/odi/tsbs/2013/SB-10051882-7060.pdf",
+   "https://www.s2000.club/recalls/Service%20Bulletin%2003-020%20OBD%20II%20DTCs%20and%20Their%20Associated%20Monitors.pdf",
+   "https://ericthecarguy.com/hondaacura-p1200-to-p1586-obd-ii"
+  ],
+  "drive": "The gas engine usually still drives the car, but with less power. Drive gently, leave extra room when merging, and get it checked by a hybrid-trained shop soon.",
+  "test_first": "Hybrid battery and motor parts carry high voltage. Don't touch the orange cables or open the battery cover; a trained hybrid technician should test the system with a Honda scan tool before replacing parts.",
+  "urgent_if": "If the car suddenly loses power, won't speed up, or a red hybrid or EV system warning tells you to stop, turn on your hazards, move right and get off the road when it's safe. Put it in Park and turn it off. Don't keep driving in traffic; have it towed.",
+  "urgent_group": "hybrid-power-loss",
+  "related": [
+   "P1447",
+   "P1433",
+   "P1440"
+  ],
+  "group": "honda"
+ },
+ {
+  "code": "P1440",
+  "title": "IMA System Problem",
+  "plain": "On Honda hybrids with IMA, the hybrid system found a general fault. Other hybrid codes stored with it usually point to the actual problem.",
+  "sys": "Hybrid and EV",
+  "sev": "soon",
+  "common": false,
+  "makes": [
+   "Honda"
+  ],
+  "symptoms": [
+   "IMA warning light and check engine light on",
+   "Weak acceleration with little or no electric assist"
+  ],
+  "causes": [
+   {
+    "name": "Hybrid (IMA) battery problem",
+    "how": "common"
+   },
+   {
+    "name": "Motor or motor control module fault",
+    "how": "possible"
+   },
+   {
+    "name": "Wiring or connector problem",
+    "how": "possible"
+   },
+   {
+    "name": "12-volt battery weak",
+    "how": "possible"
+   }
+  ],
+  "checks": [
+   "Have the 12-volt battery tested",
+   "Have a hybrid-trained shop read all hybrid codes"
+  ],
+  "fix": "Depends on the other codes stored with it.",
+  "guide": "check-hybrid-system-warning",
+  "src": [
+   "https://www.s2000.club/recalls/Service%20Bulletin%2003-020%20OBD%20II%20DTCs%20and%20Their%20Associated%20Monitors.pdf",
+   "https://ericthecarguy.com/hondaacura-p1200-to-p1586-obd-ii"
+  ],
+  "drive": "The gas engine usually still drives the car, but with less power. Drive gently, leave extra room when merging, and get it checked by a hybrid-trained shop soon.",
+  "test_first": "Hybrid battery and motor parts carry high voltage. Don't touch the orange cables or open the battery cover; a trained hybrid technician should test the system with a Honda scan tool before replacing parts.",
+  "urgent_if": "If the car suddenly loses power, won't speed up, or a red hybrid or EV system warning tells you to stop, turn on your hazards, move right and get off the road when it's safe. Put it in Park and turn it off. Don't keep driving in traffic; have it towed.",
+  "urgent_group": "hybrid-power-loss",
+  "related": [
+   "P1447",
+   "P1449",
+   "P1433"
+  ],
+  "group": "honda"
+ }
+]
