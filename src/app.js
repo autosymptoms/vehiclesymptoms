@@ -105,10 +105,10 @@ const makes=[...new Set(V.map(v=>v.make))];
 if(document.getElementById('mgrid'))document.getElementById('mgrid').outerHTML=`<div id="mgrid">${makes.map(m=>`<details class="mk"><summary>${esc(m)} <span>${V.filter(v=>v.make===m).length} ${V.filter(v=>v.make===m).length===1?'model':'models'}</span></summary><div class="mgrid">${V.filter(v=>v.make===m).map(v=>`<a href="${url(v)}">${esc(v.model)}<span>${v.years[0]===v.years[1]?v.years[0]:v.years[0]+'–'+v.years[1]}</span></a>`).join('')}</div></details>`).join('')}</div>`;
 
 const SNAP_NOTE="The problems here are the ones we've documented so far, not a complete list or a reliability rating.";
-function snapshot(v,year,list){
+function snapshot(v,year,list,docN){
   const serious=list.filter(i=>i.sev==='high').length,tiles=[];
   tiles.push(list.length?`<div class="tile"><span class="tl">Problems documented${year?' for '+year:''}</span><span class="tv">${list.length}</span><span class="tn">${serious?serious+' rated serious':'None on file rated serious'}</span></div>`:`<div class="tile"><span class="tl">Problems documented${year?' for '+year:''}</span><span class="tv sm2">Not yet</span><span class="tn">We haven't documented issues for this year yet. Not a reliability rating.</span></div>`);
-  tiles.push(`<div class="tile" id="recTile"><span class="tl">Safety recalls</span><span class="tv">${year?'…':'—'}</span><span class="tn">${year?'Checking NHTSA':'Pick a year'}</span></div>`);
+  tiles.push(`<div class="tile" id="recTile"><span class="tl">${year?'Recalls named on this page':'Safety recalls'}</span><span class="tv">${year&&docN&&docN.c+docN.u?docN.c+docN.u:'—'}</span><span class="tn">${!year?'Pick a year':docN&&docN.c+docN.u?'<a href="#nhtsa">See the campaigns</a>. Your VIN decides which apply.':'None listed in our notes. Check your VIN.'}</span></div>`);
   return `<section class="snap"><div class="snap-h"><h2>By the numbers</h2></div><div class="tiles">${tiles.join('')}</div><p class="snap-note">${SNAP_NOTE}</p></section>`;
 }
 // ---- Outbound links (owner approved nhtsa.gov links, Nov 27 2026). Everything else comes from the build's source whitelist. ----
@@ -201,9 +201,104 @@ function issueInYear(v,i,y){if(!(y>=i.y[0]&&y<=i.y[1]))return false;const tags=i
 function issueCard(i){return `<div class="issue"${i._k!=null?` id="iss-${i._k}"`:''}><div class="meta">${(u=>`<span class="sev ${u.cls}">${esc(u.label)}</span>`)(urgOf(i))}<span class="pill">${i.y[0]===i.y[1]?i.y[0]:i.y[0]+'–'+i.y[1]}</span><span class="pill">${esc(i.sys)}</span>${i.eng?`<span class="pill">${esc(i.eng)}</span>`:''}</div>
 <h3>${esc(i.t)}</h3><dl><div><dt>What you'll notice</dt><dd>${esc(i.sym)}</dd></div><div><dt>Why it happens</dt><dd>${esc(i.why)}</dd></div><div><dt>What to do</dt><dd>${esc(i.next)}</dd></div></dl>${issueFoot(i)}${i.animation?`<a class="mv-issue" href="${esc(i.animation.href)}">Repair animation · ${esc(i.animation.title)}</a>`:''}${(g=>g?`<a class="walk" href="${gurl(g.id)}#v=${i._v||''}${i._y?'&y='+i._y:''}">Walk through this symptom: ${esc(g.title)} →</a>`:'')(forIssue(i))}</div>`}
 
+// ---- Recalls we document for one model year (r4, Dec 2026). Written into the page when the site is built, so the page
+// lists real campaigns without JavaScript; the live NHTSA lookup below replaces the box in the browser. ----
+// Campaign numbers come from an issue's title, "why" and "what to do" text. A number with a model-year scope right next
+// to it ("21V-215 (2019-2020)", "recall 02V-070 for 1996-1997", "Recalls A and B cover 2013-2016", "on 2020–2022
+// models, recall 24V-064") is listed only for those years; any other number follows the issue's own years.
+const RC_ID='\\d{2}[VECT]-?\\d{3}(?:\\d{3})?',RC_YR='((?:19|20)\\d{2})(?:\\s*(?:-|–|—|to|through)\\s*((?:19|20)?\\d{2}))?';
+const RC_AFTER=new RegExp('^(?:\\s*(?:,|and|,\\s*and)\\s*(?:recall\\s+)?'+RC_ID+')*\\s*(?:\\(\\s*|,\\s*|\\)?\\s*(?:for|on|(?:to\\s+)?(?:covers?|covered))\\s+(?:the\\s+|some\\s+|many\\s+|certain\\s+)?)'+RC_YR+'(?![\\d])','i');
+const RC_BEFORE=new RegExp('\\b(?:on|for)\\s+(?:the\\s+|some\\s+|many\\s+|certain\\s+)?'+RC_YR+'\\b(?:\\s+[A-Za-z0-9-]+){0,2}\\s*,?\\s*(?:\\(?\\s*(?:NHTSA\\s+)?(?:recalls?|campaigns?)\\s+)?$','i');
+function rcSpan(m){if(!m)return null;const a=+m[1];let b=m[2]?+m[2]:a;if(b<100)b=Math.floor(a/100)*100+b;return b>=a&&b-a<40?[a,b]:null}
+function docRecalls(v,year,list){
+  const out=new Map();
+  (list||v.issues.filter(i=>issueInYear(v,i,year))).forEach(i=>{
+    const add=r=>{if(!r)return;const o=out.get(r.q)||{d:r.d,q:r.q,iss:[]};if(!o.iss.includes(i))o.iss.push(i);out.set(r.q,o)},inText=new Set();
+    for(const f of ['t','why','next'])for(const s of String(i[f]||'').split(/(?<=[.!?])\s+/)){
+      const re=new RegExp('\\b'+RC_ID+'\\b','gi');let m;
+      while((m=re.exec(s))){const r=recallId(m[0]);if(!r)continue;inText.add(r.q);
+        const sc=rcSpan(s.slice(m.index+m[0].length).match(RC_AFTER))||rcSpan(s.slice(0,m.index).match(RC_BEFORE));
+        if(!sc||(year>=sc[0]&&year<=sc[1]))add(r)}}
+    // rid (added by the build from the title, next step and NHTSA source links): a number the text scopes to other years stays out.
+    (Array.isArray(i.rid)?i.rid:[]).map(recallId).filter(r=>r&&!inText.has(r.q)).forEach(add);
+  });
+  return [...out.values()];
+}
+function nearSold(v,y,step){for(let x=y+step;x>=v.years[0]&&x<=v.years[1];x+=step)if(soldY(v,x))return x;return null}
+// Ranking for "most serious": Stop now, then the other high items, then medium, then low; a recall first within each.
+const sevRank=i=>(sevLabel(i)==='Stop now'?0:i.sev==='high'?1:i.sev==='med'?2:3)*2+(isRecallIssue(i)?0:1);
+const firstSentence=t=>(String(t||'').match(/^.*?[.!?](?=\s|$)/)||[String(t||'')])[0].trim();
+// Facts for one model year, all from the vehicle's own data: engines offered and what changed, how the problem list
+// differs from the nearest sold years, the documented recalls, the most serious item, and any park-outside or
+// do-not-drive instruction attached to a recall problem. Used for the year summary and the page's search description.
+function yearFacts(v,year){
+  const inY=y=>y?v.issues.filter(i=>issueInYear(v,i,y)):[],list=inY(year),py=nearSold(v,year,-1),ny=nearSold(v,year,1);
+  const has=(L,i)=>L.some(x=>x.t===i.t),engAt=y=>y?(v.engines||[]).filter(e=>y>=e.y[0]&&y<=e.y[1]):[];
+  const engs=engAt(year),pe=engAt(py),ne=engAt(ny),prev=inY(py),next=inY(ny);
+  const rec=docRecalls(v,year,list);
+  const top=list.slice().sort((a,b)=>sevRank(a)-sevRank(b))[0]||null;
+  const recIss=list.filter(i=>isRecallIssue(i)||docRecalls(v,year,[i]).length);
+  const park=recIss.map(i=>({i,s:[i.next,i.why].flatMap(t=>String(t||'').split(/(?<=[.!?])\s+/)).find(s=>/\bpark(?:ed|ing)?\b[^.]{0,50}\b(?:outside|outdoors)\b/i.test(s)&&!/^(?:if|when)\b/i.test(s))})).find(x=>x.s)||null;
+  // Do-not-drive: the first sentence of "what to do" is the instruction, or the title calls it a do-not-drive recall and a
+  // sentence gives the instruction. A conditional sentence ("If the pedal sinks…") is never quoted as one.
+  // Only an unconditional instruction counts ("Do not drive the truck until it is inspected"), not "Stop driving if it overheats".
+  const NODRIVE=/^(?:do not drive|don['’]t drive|stop driving)\b/i,COND=/\b(?:if|when|unless|without|with)\b/i;
+  const stop=recIss.map(i=>{const ss=String(i.next||'').split(/(?<=[.!?])\s+/);
+    return {i,s:NODRIVE.test(ss[0]||'')&&!COND.test(ss[0])?ss[0]:/\bdo[- ]not[- ]drive\b/i.test(i.t)?ss.find(x=>/\b(?:do not drive|don['’]t drive|stop driving)\b/i.test(x)&&!COND.test(x))||'':''}}).find(x=>x.s)||null;
+  return {year,model:modelAt(v,year),list,prevYear:py,nextYear:ny,prevN:prev.length,nextN:next.length,
+    newIss:py?list.filter(i=>!has(prev,i)):[],endIss:ny?list.filter(i=>!has(next,i)):[],
+    engines:engs,newEng:py&&pe.length?engs.filter(e=>!pe.some(x=>x.k===e.k)):[],endEng:ny&&ne.length?engs.filter(e=>!ne.some(x=>x.k===e.k)):[],
+    recalls:rec,noId:recIss.filter(i=>!docRecalls(v,year,[i]).length),top,topTied:top?list.filter(i=>sevRank(i)===sevRank(top)).length:0,park,stop};
+}
+const andList=a=>a.length<2?a.join(''):a.slice(0,-1).join(', ')+' and '+a[a.length-1];
+const rcQ=t=>"“"+t+"”";
+const someOf=(L,n)=>andList(L.length>n?[...L.slice(0,n-1).map(i=>rcQ(i.t)),(L.length-n+1)+' more']:L.map(i=>rcQ(i.t)));
+// The 2–4 sentence summary under the year page title. Plain text; the caller escapes it.
+function yearSummaryText(f){
+  const out=[],Y=f.year,M=f.model,n=f.list.length,r=f.recalls.length,u=f.noId.length;
+  if(f.engines.length){const ch=[];
+    if(f.newEng.length)ch.push(f.newEng.length===f.engines.length?(f.engines.length>1?'all new for ':'new for ')+Y:'new for '+Y+': '+andList(f.newEng.map(e=>e.name)));
+    if(f.endEng.length)ch.push('last year for the '+andList(f.endEng.map(e=>e.name)));
+    out.push('Engine'+(f.engines.length>1?'s':'')+' listed for the '+Y+' '+M+': '+andList(f.engines.map(e=>e.name))+(ch.length?' ('+ch.join('; ')+')':'')+'.')}
+  if(!n){out.push('We haven’t documented problems for the '+Y+' '+M+' yet. That is not a reliability rating.');return out}
+  const recs=[r?r+' recall campaign'+(r>1?'s':'')+' named':'',u?(r?u+' more problem'+(u>1?'s':''):u+(n>1?' of them':''))+' marked as a recall':''].filter(Boolean);
+  let s='We list '+n+' problem'+(n>1?'s':'')+' for '+Y+(recs.length?', with '+recs.join(' and '):'');
+  const ch=[],sameP=f.prevYear!=null&&!f.newIss.length&&f.prevN===n,sameN=f.nextYear!=null&&!f.endIss.length&&f.nextN===n;
+  if(sameP&&sameN)ch.push('the same list as '+f.prevYear+' and '+f.nextYear);
+  else{
+    if(sameP)ch.push('the same list as '+f.prevYear);
+    else if(f.prevYear!=null&&f.newIss.length)ch.push(f.newIss.length===n&&n>1?'none of them is listed for '+f.prevYear:'new since '+f.prevYear+': '+someOf(f.newIss,3));
+    if(sameN)ch.push('the same list as '+f.nextYear);
+    else if(f.nextYear!=null&&f.endIss.length)ch.push(f.endIss.length===n&&n>1?'none of them is listed for '+f.nextYear:'not listed for '+f.nextYear+': '+someOf(f.endIss,3));
+  }
+  out.push(s+(ch.length?'; '+ch.join('; '):'')+'.');
+  // A do-not-drive instruction (or, failing that, park-outside advice) from a recall problem, quoted word for word.
+  const note=f.stop||f.park,merge=note&&f.top&&note.i===f.top&&f.top.sev==='high',say=x=>x===f.stop?'our notes say: '+x.s.replace(/\s+$/,''):'our notes advise parking it outside.';
+  if(f.top&&f.top.sev==='high'){const rid=docRecalls({issues:[f.top],engines:[]},Y,[f.top]).map(x=>x.d);
+    out.push((f.topTied>1?'One of the most serious is ':'The most serious is ')+rcQ(f.top.t)+(rid.length&&!/\brecall/i.test(f.top.t)?' (recall'+(rid.length>1?'s ':' ')+andList(rid)+')':'')+(merge?'; '+say(note):'.'))}
+  if(note&&!merge)out.push('For '+rcQ(note.i.t)+', '+say(note));
+  return out;
+}
+// Recalls box as written into the page (and kept if the live lookup fails). Never says "no recalls".
+function recallNoId(v,year,list){return list.filter(i=>isRecallIssue(i)&&!docRecalls(v,year,[i]).length)}
+const issLink=i=>i._k!=null?`<a href="#iss-${i._k}" data-iss="${i._k}" ${LS}>${esc(i.t)}</a>`:esc(i.t);
+// "Safety recalls:" line in the At a glance card, before (or without) the live lookup.
+function docRecallLine(c,u){
+  if(!c&&!u)return 'none listed in our notes for this year, which doesn’t mean there are none.';
+  return (c?c+' campaign'+(c>1?'s':'')+' named in the problems below'+(u?' and '+u+' more problem'+(u>1?'s':'')+' marked as a recall':''):u+' problem'+(u>1?'s':'')+' below marked as a recall')+'. <a href="#nhtsa">See them</a>';
+}
+function docRecallBox(v,year,name,keyed){
+  const rec=docRecalls(v,year,keyed),noId=recallNoId(v,year,keyed);
+  const head=`<b>Safety recalls for the ${esc(name)}</b>`;
+  const vin=`<p><b>Is a recall open on my vehicle?</b> Only a VIN check can say whether your car is included and whether the repair was done. ${vinLink('recall_box')} A dealer can also check it.</p>`;
+  if(!rec.length&&!noId.length)return head+`<p>We haven’t listed any recall campaigns for this model year. That doesn’t mean there are none.</p>`+vin;
+  return head+(rec.length?`<p style="margin:6px 0 0">Recall campaigns named in the problems on this page (${rec.length}):</p><ul class="rc-list">${rec.map(r=>`<li>${ext('https://www.nhtsa.gov/recalls?nhtsaId='+r.q,'NHTSA '+esc(r.d)+' ↗','nhtsa_open','recall_doc')} · ${r.iss.map(issLink).join(' · ')}</li>`).join('')}</ul>`:'')+
+    (noId.length?`<p style="margin:6px 0 0">${rec.length?'Also marked as a recall':'Problems on this page marked as a recall'} (we haven’t noted the campaign number yet):</p><ul class="rc-list rc-noid">${noId.map(i=>`<li>${issLink(i)}</li>`).join('')}</ul>`:'')+
+    `<p class="muted" style="font-size:14px">This may not be every recall for the ${esc(String(year))} model year, and a recall can cover only some engines or build dates.</p>`+vin;
+}
 // Phone-first "At a glance" card right under the title (T-05, calm version, Nov 2026): plain counts, the serious problems
 // named as links (recall-related first), and the recall count. Neutral card: the coloured severity tags stay on the problem cards.
-function yearSummary(keyed,name,ename){
+function yearSummary(keyed,name,ename,docN={c:0,u:0}){
   const n=keyed.length,rec=keyed.filter(isRecallIssue).length;
   const high=keyed.filter(i=>urgOf(i).rank<=1).sort((a,b)=>urgOf(a).rank-urgOf(b).rank||(isRecallIssue(b)?1:0)-(isRecallIssue(a)?1:0)),top=high.slice(0,4);
   const link=i=>`<a href="#iss-${i._k}" data-iss="${i._k}" style="color:var(--blue2);text-decoration:underline">${esc(i.t)}</a>`;
@@ -214,7 +309,7 @@ function yearSummary(keyed,name,ename){
   return `<section class="livebox vsum" id="vsum" aria-label="Summary for the ${esc(name)}" style="margin:0 0 14px"><p class="vsum-h">At a glance</p><p class="vsum-n">${count}</p>`+
     (high.length?`<p style="margin:6px 0 0">Worth reading first: ${top.map(link).join(' · ')}${high.length>top.length?`, and ${high.length-top.length} more in the list below`:''}.</p><p style="margin:6px 0 0">Not every car has these problems. Tap one to see the signs and what to do.</p>`
       :n?`<p style="margin:6px 0 0">None of them is rated “Stop — don't drive it” or “Get it checked soon”. Not every car has these problems.</p>${calm}`:calm)+
-    `<p id="vsumRec" role="status" style="margin:10px 0 0"><strong>Safety recalls:</strong> checking NHTSA… · ${vinLink('summary')}</p></section>`;
+    `<p id="vsumRec" role="status" style="margin:10px 0 0"><strong>Safety recalls:</strong> ${docRecallLine(docN.c,docN.u)} · ${vinLink('summary')}</p></section>`;
 }
 function renderVehicle(v,year){
   const el=document.getElementById('vehicleView');
@@ -237,28 +332,29 @@ function renderVehicle(v,year){
   // Stable anchors for the summary links, and the manufacturer bulletins that fit this year and engine.
   const keyed=list.map((i,k)=>Object.assign({},i,{_k:k,_v:v.id,_y:year}));
   const bulletins=year?bulletinsFor(v,year,esel):[];
+  const docN=year?{c:docRecalls(v,year,keyed).length,u:recallNoId(v,year,keyed).length}:{c:0,u:0};
   const btns=`<div class="vh-btns" style="margin:0 0 12px"><button type="button" class="savecar dl" data-dl>Download this page (PDF)</button>${year?`<button type="button" class="savecar" id="saveCar">+ Save to my garage</button><button type="button" class="savecar rm" id="rmCar" hidden>Remove from garage</button>`:''}</div>`;
   let ylinks='';for(let y=v.years[1];y>=v.years[0];y--)if(soldY(v,y))ylinks+=y===year?`<span aria-current="page"><b>${y}</b></span>`:`<a href="${url(v,y)}">${y}</a>`;
   el.innerHTML=`<div class="crumb"><a href="/">Home</a> › <a href="/vehicles/#${mslug}">${esc(v.make)}</a> › ${year?`<a href="${url(v)}">${esc(v.model)}</a> › ${year}${modelAt(v,year)!==v.model?' '+esc(modelAt(v,year)):''}`:esc(v.model)}</div>
-  <div class="vhead"><div class="vh-top"><div class="eyebrow">${year?'My vehicle':'Vehicle guide'}</div></div><h1>${year?'Your '+esc(name):esc(name)} <span class="h1s">problems and recalls</span></h1>
-  <p class="sub">${year?`What we've documented about the ${esc(name)}: problems owners and shops report, and safety recalls.`:`Problems reported across ${v.years[0]}–${v.years[1]}. Pick your model year below to see what applies to your vehicle.`}${v.alt?' '+esc(v.alt.replace(/\.$/,''))+'.':''}${(v.aka||[]).length?' Also known as '+v.aka.map(esc).join(', ')+'.':''}</p></div>
-  ${year?yearSummary(keyed,name,ename):''}${btns}
+  <div class="vhead"><div class="vh-top"><div class="eyebrow">${year?'Model year guide':'Vehicle guide'}</div></div><h1>${esc(name)}: <span class="h1s">known problems and recalls</span></h1>
+  <p class="sub"${year?' id="ysum"':''}>${year?esc(yearSummaryText(yearFacts(v,year)).join(' ')):`Problems reported across ${v.years[0]}–${v.years[1]}. Pick your model year below to see what applies to your vehicle.`}${v.alt?' '+esc(v.alt.replace(/\.$/,''))+'.':''}${(v.aka||[]).length?' Also known as '+v.aka.map(esc).join(', ')+'.':''}</p></div>
+  ${year?yearSummary(keyed,name,ename,docN):''}${btns}
   <p class="byline">VehicleSymptoms team · Updated November 2026 · <a href="/about/">How we work</a></p>
   <div class="yearbar"><label for="vy" style="color:var(--muted);font-size:14px">Model year</label><select id="vy">${yopts}</select>${engs.length>1?`<label for="ve" style="color:var(--muted);font-size:14px;margin-left:6px">Engine</label><select id="ve"><option value="">All engines</option>${engs.map(e=>`<option value="${e.k}" ${e.k===esel?'selected':''}>${esc(e.name)}</option>`).join('')}</select>`:''}</div>${engs.length>1&&!esel&&list.some(i=>i.engs)?`<p class="enghint">Pick your engine to hide problems that only affect other engines. Not sure? It is on the sticker under the hood or in the owner's manual.</p>`:''}${esel?`<p class="enghint on">Showing problems for the <b>${esc(ename)}</b> plus everything that applies to every ${esc(v.model)}${allN>list.length?' ('+(allN-list.length)+' other-engine issue'+(allN-list.length>1?'s':'')+' hidden)':''}.</p>`:''}
   ${general.length?`<h2 style="font-size:20px">Walk through your symptom</h2><div class="glist" style="margin:10px 0 26px">${general.map(g=>`<a class="gcard" href="${gurl(g.id)}#v=${v.id}${year?'&y='+year:''}"><b>${esc(g.title)}</b><span>${esc(g.h1)}</span></a>`).join('')}</div>`:''}
-  <h2 style="font-size:22px">${shown.length?'Known problems'+(year?' for your '+esc(name):''):'We haven\'t documented model-specific issues for this year yet'}</h2>
+  <h2 style="font-size:22px">${shown.length?(year?'Problems reported on the '+esc(name):'Known problems'):'We haven\'t documented model-specific issues for this year yet'}</h2>
   <p class="lead">${list.length?list.length+' documented issue'+(list.length>1?'s':'')+(year?' apply to '+year:' across all years')+(esel?' with the '+esc(ename):'')+', most urgent first.':'This is not a reliability rating. We simply haven\'t researched this year in depth yet. If something\'s wrong, start with what the car is doing: our symptom guides work for every vehicle.'}</p>
   ${list.length?window.VS_URGENCY.keyHtml({id:'ukey'}):''}
   ${cats.length>2?`<div class="tabs">${cats.map(c=>`<button class="tab ${c===state.tab?'on':''}" data-tab="${c}">${c}</button>`).join('')}</div>`:''}
   ${sorted.map(i=>issueCard(Object.assign({},keyed[list.indexOf(i)],{_b:bulletins}))).join('')}
   ${bulletinCard(v,bulletins)}
-  ${snapshot(v,year,list)}
+  ${snapshot(v,year,list,docN)}
   ${resetSection(v,year,name)}
-  <div class="livebox" id="nhtsa"><b>Safety recalls${year?' for the '+esc(name):''}</b><br>${year?'Checking the NHTSA recall database…':'Pick a model year to see its safety recalls.'}</div>
+  <div class="livebox" id="nhtsa">${year?docRecallBox(v,year,name,keyed):'<b>Safety recalls</b><br>Pick a model year to see its safety recalls.'}</div>
   <details class="vin-d yall"><summary>Other ${esc(v.make+' '+v.model)} model years</summary><nav class="ylinks" aria-label="${esc(v.make+' '+v.model)} model years">${ylinks}</nav></details>
-  <div class="dlbox"><div><b>Keep a copy of this page</b><span>Download every problem and the recalls for ${year?'your ':'the '}${esc(name)} as a PDF you can save, print or bring to your shop.</span></div><button type="button" class="btn" data-dl>Download this page (PDF)</button></div>
+  <div class="dlbox"><div><b>Keep a copy of this page</b><span>Download every problem and the recalls for the ${esc(name)} as a PDF you can save, print or bring to your shop.</span></div><button type="button" class="btn" data-dl>Download this page (PDF)</button></div>
   <div class="trust">This page is a general guide based on widely reported problems. Not every vehicle is affected, and it doesn't replace an in-person diagnosis.</div>`;
-  window.VS_PAGE={v,year,list,name,ename,bulletins};
+  window.VS_PAGE={v,year,list,name,ename,bulletins,docRec:year?docRecallBox(v,year,name,keyed):''};
   // A summary link to a problem hidden by the category tabs shows every problem first.
   el.querySelectorAll('[data-iss]').forEach(a=>a.onclick=e=>{const id='iss-'+a.dataset.iss;if(document.getElementById(id))return;
     e.preventDefault();state.tab='All';renderVehicle(v,year);const t=document.getElementById(id);if(t)t.scrollIntoView({block:'start'})});
@@ -284,9 +380,11 @@ function keepServerVehicle(v,year,retry){
   const again=()=>{const b=document.getElementById('vLoadRetry');if(b){b.disabled=true;b.textContent='Loading…'}retry()};
   n.querySelector('#vLoadRetry').onclick=again;
   const name=year?year+' '+v.make+' '+modelAt(v,year):'';
-  const rs=document.getElementById('vsumRec');if(rs)rs.innerHTML='<strong>Safety recalls:</strong> count unavailable right now. · '+vinLink('summary');
-  const rt=document.getElementById('recTile');if(rt)rt.innerHTML='<span class="tl">Model-year safety recalls</span><span class="tv">—</span><span class="tn">Recall count unavailable.</span>';
-  const box=document.getElementById('nhtsa');if(box&&year)box.innerHTML=`<b>Safety recalls: lookup unavailable</b><p>We couldn’t load the details for the ${esc(name)}, so the recall check didn’t run. The recall count and the status of your individual VIN are unknown.</p><p>${vinLink('recall_box')} A dealer can also check it.</p>`;
+  // The recall campaigns written into the page when it was built stay; only the live check is reported as not run.
+  const box=document.getElementById('nhtsa'),hasDoc=!!(box&&box.querySelector('.rc-list')),saved=hasDoc&&!box.querySelector('.rc-doc')?box.innerHTML:'';
+  const rs=document.getElementById('vsumRec');if(rs&&!hasDoc)rs.innerHTML='<strong>Safety recalls:</strong> count unavailable right now. · '+vinLink('summary');
+  const rt=document.getElementById('recTile');if(rt&&!hasDoc)rt.innerHTML='<span class="tl">Model-year safety recalls</span><span class="tv">—</span><span class="tn">Recall count unavailable.</span>';
+  if(box&&year&&!box.querySelector('.rc-doc'))box.innerHTML=`<b>Safety recalls: lookup unavailable</b><p>We couldn’t load the details for the ${esc(name)}, so the live recall check didn’t run. The full recall count and the status of your individual VIN are unknown.</p><p>${vinLink('recall_box')} A dealer can also check it.</p>`+(saved?`<div class="rc-doc" style="margin-top:12px">${saved}</div>`:'');
   const vy=el.querySelector('#vy');if(vy)vy.onchange=e=>{location.href=url(v,+e.target.value||null)};
   el.querySelectorAll('.tab,[data-dl]').forEach(b=>b.onclick=again);
   const sc=el.querySelector('#saveCar');if(sc)sc.onclick=()=>{addG(v.id,year);sc.textContent='✓ In my garage';sc.disabled=true;showMy()};
@@ -360,8 +458,10 @@ async function loadNhtsa(v,year){
   }
   const fail=(why,retry=false)=>{
     if(rt)rt.innerHTML='<span class="tl">Model-year safety recalls</span><span class="tv">—</span><span class="tn">Recall count unavailable.</span>';
-    box.innerHTML=`<b>Safety recalls: lookup unavailable</b><p>We could not confirm the NHTSA campaign list for the ${esc(name)}. The recall count and the status of your individual VIN are unknown.</p><p>${vinLink('recall_box')} A dealer can also check it.</p>`;
-    sum('count unavailable right now.');
+    const doc=[...docRecalls(v,year),...recallNoId(v,year,v.issues.filter(i=>issueInYear(v,i,year)))];
+    box.innerHTML=`<b>Safety recalls: lookup unavailable</b><p>We could not confirm the NHTSA campaign list for the ${esc(name)}. The recall count and the status of your individual VIN are unknown.</p><p>${vinLink('recall_box')} A dealer can also check it.</p>`+
+      (doc.length&&window.VS_PAGE&&window.VS_PAGE.docRec?`<div class="rc-doc" style="margin-top:12px">${window.VS_PAGE.docRec}</div>`:'');
+    sum('live count unavailable right now'+(doc.length?'; '+doc.length+' recall'+(doc.length>1?'s':'')+' named on this page. <a href="#nhtsa">See them</a>':'.'));
     if(retry){
       const button=document.createElement('button');button.className='btn ghost';button.type='button';button.textContent='Retry recall lookup';
       button.onclick=()=>{button.disabled=true;button.textContent='Checking NHTSA…';refreshRecalls(v,year)};
@@ -389,7 +489,7 @@ async function loadNhtsa(v,year){
   const total=new Set(groups.flatMap(g=>g.results.map(x=>x.NHTSACampaignNumber))).size;
   if(!total&&!M.verified)return fail('zero results under an unverified model mapping');
   // Never say "no recalls" while this page lists a recall problem for the same year (T-23).
-  if(!total&&v.issues.some(i=>issueInYear(v,i,year)&&isRecallIssue(i)))return fail('zero results but this page lists recall problems for '+year);
+  if(!total&&(v.issues.some(i=>issueInYear(v,i,year)&&isRecallIssue(i))||docRecalls(v,year).length))return fail('zero results but this page lists recall problems for '+year);
   // Zero is only a real answer when every name was checked.
   if(!total&&failed.length)return fail('zero results with '+failed.length+' name(s) not checked',true);
   // A name NHTSA didn't answer makes the count "at least N" (page, tile, summary and PDF).
@@ -406,6 +506,10 @@ async function loadNhtsa(v,year){
       !M.verified?`<p class="muted" style="font-size:14px">Recall data for this model is in progress. Check your VIN to see every recall that applies to your car.</p>`:'')+
     `<p class="muted" style="font-size:13px">Checked ${esc(when)}.</p>`+
     `<p><b>Is a recall open on my vehicle?</b> A model-year search cannot confirm whether your VIN is included or whether its recall repair was completed. ${vinLink('recall_box')} A dealer can also check it.</p>`;
+  // Campaigns our problem notes name that this lookup didn't return (filed under another name or year) stay listed.
+  {const got=new Set(groups.flatMap(g=>g.results.map(x=>String(x.NHTSACampaignNumber).slice(0,6))));
+   const extra=docRecalls(v,year).filter(r=>!got.has(r.q));
+   if(extra.length)box.insertAdjacentHTML('beforeend',`<p style="font-size:14px">Also named in the problems on this page: ${extra.map(r=>ext('https://www.nhtsa.gov/recalls?nhtsaId='+r.q,'NHTSA '+esc(r.d)+' ↗','nhtsa_open','recall_doc')).join(', ')}.</p>`)}
   sum(total?`${complete?total+(M.verified?' filed':' found'):'at least '+total+' found (lookup incomplete)'} for this model year. <a href="#nhtsa">See them</a>`:'none listed for this model year');
   addVinNote();
   return res;
