@@ -1,0 +1,434 @@
+{
+ "id": "diesel-exhaust-fluid-warning",
+ "title": "DEF warning or speed-limited countdown (diesel)",
+ "h1": "What does a DEF (diesel exhaust fluid) warning or speed limit countdown mean?",
+ "metaDesc": "Diesel DEF light, \"speed limited in X miles\" or \"won't restart\" warning? Learn what to do before the countdown ends, and when to have it towed.",
+ "group": "light",
+ "cat": "Warning Lights",
+ "synonyms": [
+  "def warning light",
+  "def light on",
+  "low def warning",
+  "diesel exhaust fluid warning",
+  "diesel exhaust fluid low",
+  "adblue warning light",
+  "adblue low",
+  "urea warning light",
+  "speed limited to 5 mph",
+  "5 mph max speed refill def",
+  "def countdown",
+  "speed limited in miles warning",
+  "engine will not restart in miles def",
+  "service def system",
+  "incorrect def detected",
+  "scr warning light",
+  "put def in diesel tank"
+ ],
+ "intro": "Most newer diesel pickups, vans and SUVs use diesel exhaust fluid (DEF, also called AdBlue) to clean their exhaust. When DEF runs low or the system has a fault, the truck warns you, then counts down to a very low speed limit or a no-restart lockout. Acting before the countdown ends keeps you from getting stuck. Answer the questions below to see what to do.",
+ "safety": [
+  "If the truck is limited to a crawl (about 5 mph), don't try to drive it in traffic. Turn on your hazard lights and get it out of the traffic lanes.",
+  "If DEF went into the diesel fuel tank by mistake, don't start the engine. Have it towed and tell the shop what happened.",
+  "Never put anything but DEF in the DEF tank (usually the blue cap), and never put DEF in the fuel tank."
+ ],
+ "start": "q_what",
+ "nodes": {
+  "q_what": {
+   "q": "What does the dash show?",
+   "help": "DEF is a clear liquid that goes in its own tank, usually behind a blue cap next to the diesel filler or under the hood. The dash may call it DEF, AdBlue, urea or SCR.",
+   "opts": [
+    {
+     "a": "The speed is already limited (about 5 mph), or it says the engine won't restart",
+     "go": "q_limited"
+    },
+    {
+     "a": "A countdown: speed limited or no restart in a number of miles",
+     "go": "q_level"
+    },
+    {
+     "a": "\"DEF low\" or \"Refill soon\", with no countdown",
+     "go": "r_low"
+    },
+    {
+     "a": "\"Service DEF system\", \"Incorrect DEF\" or an emissions fault, and the tank isn't low",
+     "go": "r_fault"
+    },
+    {
+     "a": "I put DEF in the fuel tank, or something else in the DEF tank",
+     "go": "r_misfuel"
+    },
+    {
+     "a": "I'm not sure",
+     "go": "q_level"
+    }
+   ]
+  },
+  "q_level": {
+   "q": "Is the DEF tank low or empty?",
+   "help": "Most trucks show a DEF gauge or percentage on the dash or in the info screen.",
+   "opts": [
+    {
+     "a": "Yes, it's low or empty",
+     "go": "r_countdown_low"
+    },
+    {
+     "a": "No, I filled it, but the warning is still on",
+     "go": "r_after_fill"
+    },
+    {
+     "a": "It's below freezing and the truck sat outside overnight",
+     "go": "r_frozen"
+    },
+    {
+     "a": "I'm not sure",
+     "go": "r_countdown_low"
+    }
+   ]
+  },
+  "q_limited": {
+   "q": "What's the reason for the limit?",
+   "opts": [
+    {
+     "a": "The DEF tank ran empty",
+     "go": "r_empty"
+    },
+    {
+     "a": "The tank has DEF in it, but a system fault message is on",
+     "go": "r_limited_fault"
+    },
+    {
+     "a": "I put DEF in the fuel tank, or something else in the DEF tank",
+     "go": "r_misfuel"
+    },
+    {
+     "a": "I'm not sure",
+     "go": "r_limited_fault"
+    }
+   ]
+  },
+  "r_low": {
+   "result": {
+    "title": "The DEF tank is getting low",
+    "urgency": "diy",
+    "now": "Fill the DEF tank at your next stop. DEF is sold at most truck stops, many gas stations and parts stores. Use only fluid labeled DEF or AdBlue.",
+    "if": [
+     "If a countdown to a speed limit or no-restart starts, fill it the same day.",
+     "If the warning stays on after you fill it, drive normally for a short while, then see the fault steps in this guide.",
+     "If the fluid looks cloudy, colored or dirty, don't use it."
+    ],
+    "why": "DEF gets used up as you drive, a bit like windshield washer fluid. The truck warns you early, then gets more insistent. If it runs out, the truck is built to limit its speed, so filling it early avoids getting stuck.",
+    "causes": [
+     {
+      "name": "Normal DEF use",
+      "clues": "It's been a while since the last fill.",
+      "against": ""
+     },
+     {
+      "name": "Faster use from towing or heavy loads",
+      "clues": "Recent towing, hauling or long climbs.",
+      "against": ""
+     }
+    ],
+    "confirm": {
+     "you": [
+      "Check the DEF gauge on the dash.",
+      "Read your owner's manual for the DEF cap location and how much it holds."
+     ],
+     "shop": [
+      "DEF level and quality check, if the warning stays on"
+     ]
+    }
+   }
+  },
+  "r_countdown_low": {
+   "result": {
+    "title": "The countdown will end in a speed limit unless you add DEF",
+    "urgency": "soon",
+    "now": "Add DEF today, before the countdown reaches zero. On many trucks, adding a couple of gallons stops the countdown, but filling the tank is best. Your owner's manual says how much yours needs.",
+    "if": [
+     "If the countdown reaches zero, the truck may limit itself to about 5 mph the next time you restart, refuel or idle for a long time. Plan your stop so you're somewhere safe.",
+     "If the warning doesn't clear after filling, switch the engine off and on, then see the fault steps in this guide."
+    ],
+    "why": "Diesels with DEF are built to limit their speed when DEF runs out, so the truck counts down to give you time to refill. On many trucks the limit kicks in at the next restart, refuel or long idle, not in the middle of the road, but it can leave you stuck where you stop.",
+    "causes": [
+     {
+      "name": "DEF tank nearly empty",
+      "clues": "The DEF gauge is low and earlier \"DEF low\" warnings were ignored.",
+      "against": "If the tank is full, a system fault is more likely."
+     },
+     {
+      "name": "DEF level sensor reading wrong",
+      "clues": "The tank was filled recently but the gauge still shows low.",
+      "against": ""
+     }
+    ],
+    "confirm": {
+     "you": [
+      "Check the DEF gauge.",
+      "Fill the tank and watch whether the message clears."
+     ],
+     "shop": [
+      "DEF level sensor check",
+      "Emissions system code scan"
+     ]
+    }
+   }
+  },
+  "r_after_fill": {
+   "result": {
+    "title": "The DEF system may have a sensor fault or the wrong fluid",
+    "urgency": "soon",
+    "now": "Switch the engine off, wait a minute and restart it. If the warning or countdown is still there, get it to a dealer or diesel shop before the countdown ends.",
+    "if": [
+     "If anything other than DEF went into the DEF tank, don't drive it. Have it towed.",
+     "If the countdown reaches zero, the truck may limit itself to about 5 mph. Have it towed rather than driving in traffic at that speed."
+    ],
+    "why": "The truck checks the DEF level and quality with sensors in the tank. A faulty sensor, a failed heater, old or contaminated DEF, or the wrong fluid can keep the warning on even with a full tank.",
+    "causes": [
+     {
+      "name": "DEF quality or level sensor fault",
+      "clues": "The gauge or warning doesn't match what you put in.",
+      "against": ""
+     },
+     {
+      "name": "Old, diluted or contaminated DEF",
+      "clues": "The fluid came from an old or open container, or water got in.",
+      "against": ""
+     },
+     {
+      "name": "Wrong fluid in the DEF tank",
+      "clues": "Something other than DEF was added by mistake.",
+      "against": ""
+     }
+    ],
+    "confirm": {
+     "you": [
+      "Note the exact message and how many miles are left on any countdown.",
+      "Check your VIN for open recalls or software updates."
+     ],
+     "shop": [
+      "Emissions system code scan",
+      "DEF quality test",
+      "DEF sensor and heater tests"
+     ]
+    }
+   }
+  },
+  "r_frozen": {
+   "result": {
+    "title": "The DEF may be frozen",
+    "urgency": "soon",
+    "now": "Let the engine run and drive normally if you can. The tank has a heater that thaws the DEF, and the warning often clears once it melts. If it hasn't cleared after the truck is fully warm, get it checked.",
+    "if": [
+     "If a countdown is running and doesn't stop after the truck is warm, get it checked before it reaches zero.",
+     "If the speed is already limited, get the truck out of traffic and call for help."
+    ],
+    "why": "DEF freezes at about 12 degrees Fahrenheit. When it's frozen, the truck may not read the level correctly until it melts. A failed tank heater can keep it from thawing.",
+    "causes": [
+     {
+      "name": "Frozen DEF after a cold night",
+      "clues": "It happens on very cold mornings and clears as the day warms up.",
+      "against": ""
+     },
+     {
+      "name": "Failed DEF heater",
+      "clues": "The warning stays on even after a long drive.",
+      "against": ""
+     }
+    ],
+    "confirm": {
+     "you": [
+      "Note the outside temperature and how long the truck sat.",
+      "Don't overfill the DEF tank in freezing weather. It expands as it freezes."
+     ],
+     "shop": [
+      "DEF heater test",
+      "Emissions system code scan"
+     ]
+    }
+   }
+  },
+  "r_fault": {
+   "result": {
+    "title": "The DEF system has found a fault",
+    "urgency": "soon",
+    "now": "Get it to a dealer or diesel shop as soon as you can, before any countdown ends. Write down the exact message and the miles left.",
+    "if": [
+     "If a countdown is showing, don't put it off. When it reaches zero, the truck may limit itself to about 5 mph.",
+     "If the check engine light is flashing or the engine shakes, pull over when it's safe, turn the engine off and have it towed.",
+     "If anything other than DEF went into the DEF tank, don't drive it. Have it towed."
+    ],
+    "why": "The truck keeps track of the DEF pump, injector, heater, sensors and fluid quality. When something fails, it warns you and starts a countdown to a speed limit, because it can no longer clean its exhaust the way it was designed to.",
+    "causes": [
+     {
+      "name": "DEF sensor or heater failure",
+      "clues": "The warning came on with a full tank.",
+      "against": ""
+     },
+     {
+      "name": "Clogged DEF injector or crystals in the lines",
+      "clues": "White crust around the DEF cap or on parts under the truck.",
+      "against": ""
+     },
+     {
+      "name": "Wrong or contaminated fluid",
+      "clues": "The message says incorrect DEF or poor quality.",
+      "against": ""
+     }
+    ],
+    "confirm": {
+     "you": [
+      "Write down the exact message and miles left.",
+      "Check your VIN for open recalls or emissions software updates."
+     ],
+     "shop": [
+      "Emissions system code scan",
+      "DEF quality test",
+      "DEF pump, injector, heater and sensor tests"
+     ]
+    }
+   }
+  },
+  "r_empty": {
+   "result": {
+    "title": "The DEF ran out and the truck has limited itself",
+    "urgency": "stop",
+    "now": "Get the truck out of traffic. Add DEF (at least the amount your owner's manual lists), then switch the ignition on and wait for the message to clear before you start it. If the limit doesn't clear, have it towed.",
+    "if": [
+     "If you can't get DEF where you are, call roadside assistance (your insurer, a motor club, or the number in your owner's manual).",
+     "If the truck is stuck in a traffic lane, keep your hazard lights on, stay buckled in and call 911."
+    ],
+    "why": "When DEF runs out, a diesel is built to limit itself so it can't keep running with dirty exhaust. Refilling usually lifts the limit once the truck sees the new fluid.",
+    "causes": [
+     {
+      "name": "DEF tank empty",
+      "clues": "Earlier low-DEF warnings and a countdown.",
+      "against": ""
+     },
+     {
+      "name": "Frozen DEF reading as empty",
+      "clues": "A very cold morning after the truck sat outside.",
+      "against": ""
+     }
+    ],
+    "confirm": {
+     "you": [
+      "Check the DEF gauge after adding fluid.",
+      "Read your owner's manual for how to clear the limit after refilling."
+     ],
+     "shop": [
+      "Emissions system code scan, if the limit stays after refilling",
+      "DEF level sensor check"
+     ]
+    }
+   }
+  },
+  "r_limited_fault": {
+   "result": {
+    "title": "A DEF system fault has put the truck in limited mode",
+    "urgency": "stop",
+    "now": "Get the truck out of traffic and have it towed to a dealer or diesel shop. Don't try to drive it in traffic at a crawl.",
+    "if": [
+     "If the tank turns out to be empty, add DEF and follow the steps in your owner's manual to clear the limit.",
+     "If the truck is stuck in a traffic lane, keep your hazard lights on, stay buckled in and call 911."
+    ],
+    "why": "If a DEF fault isn't fixed before its countdown ends, the truck limits its speed until the system is repaired. Adding fluid won't clear a fault, so the truck needs a shop to diagnose and reset it.",
+    "causes": [
+     {
+      "name": "DEF pump, heater or sensor failure",
+      "clues": "Earlier \"Service DEF system\" messages.",
+      "against": ""
+     },
+     {
+      "name": "Wrong or contaminated fluid",
+      "clues": "An \"Incorrect DEF\" message.",
+      "against": ""
+     },
+     {
+      "name": "Clogged DEF injector",
+      "clues": "White crust on parts under the truck.",
+      "against": ""
+     }
+    ],
+    "confirm": {
+     "you": [
+      "Write down the exact message.",
+      "Check your VIN for open recalls or emissions software updates."
+     ],
+     "shop": [
+      "Emissions system code scan",
+      "DEF system repair and reset"
+     ]
+    }
+   }
+  },
+  "r_misfuel": {
+   "result": {
+    "title": "The wrong fluid went into the fuel or DEF tank",
+    "urgency": "stop",
+    "now": "Don't start the engine. If it's already running, pull over when it's safe and turn it off. Have it towed to a dealer or diesel shop and tell them exactly what went where.",
+    "if": [
+     "If you only spilled a little DEF on the outside of the truck, rinse it off with water. That isn't the same as DEF in the fuel tank."
+    ],
+    "why": "DEF in the diesel tank can badly damage the fuel pump and injectors once the engine runs. Diesel, water or other fluids in the DEF tank can ruin the DEF system and the exhaust catalyst. Draining it before the engine runs limits the damage.",
+    "causes": [
+     {
+      "name": "DEF added to the diesel tank",
+      "clues": "The fill caps are close together and the wrong one was used.",
+      "against": ""
+     },
+     {
+      "name": "Diesel or another fluid added to the DEF tank",
+      "clues": "Fuel or coolant was poured into the blue-capped tank.",
+      "against": ""
+     }
+    ],
+    "confirm": {
+     "you": [
+      "Don't try to start it to check.",
+      "Tell the shop or tow driver exactly what went into which tank, and about how much."
+     ],
+     "shop": [
+      "Tank drain and flush",
+      "Fuel or DEF system inspection",
+      "Code scan"
+     ]
+    }
+   }
+  }
+ },
+ "related": [
+  "reduced-engine-power-warning",
+  "check-engine-light-on",
+  "black-smoke-from-exhaust",
+  "loss-of-power-when-accelerating"
+ ],
+ "issueMatch": {
+  "cats": [
+   "Warning Lights",
+   "Driving"
+  ],
+  "words": [
+   "def",
+   "diesel exhaust fluid",
+   "adblue",
+   "urea",
+   "scr",
+   "nox sensor",
+   "derate"
+  ]
+ },
+ "sources": [
+  {
+   "u": "https://vehicleinfo.mopar.com/assets/publications/en-us/Ram/2022/2500_3500/om_html/GUID-A81499F6-559A-402C-A1FE-4B849737BDEA.html",
+   "t": "Diesel exhaust fluid warning messages (Ram owner's manual)"
+  },
+  {
+   "u": "https://vehicleinfo.mopar.com/assets/publications/en-us/Ram/2022/2500_3500/om_html/GUID-B622DB2D-7802-4CB1-984C-13A0080835FA.html",
+   "t": "DEF system fault warnings (Ram owner's manual)"
+  },
+  {
+   "u": "https://ownersmanual.hyundai.com/full_webhelp/US4/2025/en_GN/id9cb9d9d7986.html",
+   "t": "Selective catalytic reduction (SCR) for diesel engines"
+  }
+ ]
+}

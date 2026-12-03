@@ -1,0 +1,674 @@
+{
+ "id": "cruise-control-not-working",
+ "title": "Cruise control not working",
+ "h1": "Why is my cruise control not working?",
+ "metaDesc": "Cruise control won't set, keeps cutting out, or won't turn off? Find out what it means, check your brake lights, and know when to stop driving.",
+ "group": "drive",
+ "cat": "Driving",
+ "synonyms": [
+  "cruise control not working",
+  "cruise control wont work",
+  "cruise control wont set",
+  "cruise control wont turn on",
+  "cruise control stopped working",
+  "cruise control keeps cutting out",
+  "cruise control turns off by itself",
+  "cruise control disengages",
+  "cruise control light flashing",
+  "adaptive cruise control not available",
+  "adaptive cruise unavailable",
+  "cruise control wont turn off",
+  "cruise control wont disengage",
+  "cruise not working",
+  "cruse control not working"
+ ],
+ "intro": "Cruise control is a comfort feature, but it shares parts with things that matter for safety, like the brake light switch and the ABS system. Most of the time it's a simple setting or a dirty sensor. If cruise won't turn off, or your brake lights don't work, that needs attention right away. Answer the questions below to see which fits.",
+ "safety": [
+  "If the cruise control won't turn off or the car keeps speeding up: press the brake firmly and hold it, shift to Neutral, and steer to a safe spot. Once stopped, turn the engine off.",
+  "If your brake lights don't work, get them fixed before driving. Drivers behind you won't know you're stopping.",
+  "If the red BRAKE light is on or the brake pedal feels soft, don't drive until the brakes are checked.",
+  "Use cruise control only on open highways in good weather, never on wet, icy or snowy roads."
+ ],
+ "start": "q_what",
+ "nodes": {
+  "q_what": {
+   "q": "What is the cruise control doing?",
+   "opts": [
+    {
+     "a": "It won't turn off, or the car keeps going after I brake",
+     "go": "r_wont_cancel"
+    },
+    {
+     "a": "It won't turn on or won't set a speed",
+     "go": "q_brakelights"
+    },
+    {
+     "a": "It sets, then cuts out by itself",
+     "go": "q_dropout"
+    },
+    {
+     "a": "Adaptive cruise shows \"unavailable\" or a sensor message",
+     "go": "q_adaptive"
+    },
+    {
+     "a": "I'm not sure",
+     "go": "q_brakelights"
+    }
+   ]
+  },
+  "q_brakelights": {
+   "q": "Do your brake lights work?",
+   "help": "Ask someone to watch while you press the brake pedal. Or, at night, back up close to a wall or garage door and look for the red glow in your mirror when you press the pedal.",
+   "opts": [
+    {
+     "a": "One or more stay off, or they stay on all the time",
+     "go": "r_brake_switch"
+    },
+    {
+     "a": "Yes, they come on and go off normally",
+     "go": "q_lights"
+    },
+    {
+     "a": "I'm not sure or can't check",
+     "go": "q_lights"
+    }
+   ]
+  },
+  "q_lights": {
+   "q": "Is any warning light on?",
+   "opts": [
+    {
+     "a": "The red BRAKE light, or the brake pedal feels different",
+     "go": "r_red_brake"
+    },
+    {
+     "a": "ABS, traction control or stability control light",
+     "go": "r_abs"
+    },
+    {
+     "a": "Check engine light",
+     "go": "r_cel"
+    },
+    {
+     "a": "No warning lights",
+     "go": "q_buttons"
+    },
+    {
+     "a": "I'm not sure",
+     "go": "q_buttons"
+    }
+   ]
+  },
+  "q_buttons": {
+   "q": "What happens when you press the cruise buttons?",
+   "opts": [
+    {
+     "a": "The cruise light on the dash comes on, but it won't hold a speed",
+     "go": "r_wont_set"
+    },
+    {
+     "a": "Nothing at all, the cruise light never comes on",
+     "go": "r_switch"
+    },
+    {
+     "a": "The horn or other steering wheel buttons stopped working too",
+     "go": "r_switch"
+    },
+    {
+     "a": "I'm not sure",
+     "go": "r_general"
+    }
+   ]
+  },
+  "q_dropout": {
+   "q": "When does it cut out?",
+   "opts": [
+    {
+     "a": "On steep hills, at low speed, or when traffic slows",
+     "go": "r_normal_cancel"
+    },
+    {
+     "a": "Over bumps or at random, sometimes with the brake lights flickering",
+     "go": "r_brake_switch"
+    },
+    {
+     "a": "Along with a warning light (ABS, traction or check engine)",
+     "go": "q_lights"
+    },
+    {
+     "a": "In rain, snow or fog, with a sensor message",
+     "go": "r_sensor_blocked"
+    },
+    {
+     "a": "I'm not sure",
+     "go": "r_general"
+    }
+   ]
+  },
+  "q_adaptive": {
+   "q": "When does the message show?",
+   "opts": [
+    {
+     "a": "In rain, snow, fog or bright low sun, or when the front of the car is dirty",
+     "go": "r_sensor_blocked"
+    },
+    {
+     "a": "All the time, even in clear weather with the front clean",
+     "go": "r_adaptive_fault"
+    },
+    {
+     "a": "Since a windshield replacement, a bumper repair or a minor crash",
+     "go": "r_adaptive_fault"
+    },
+    {
+     "a": "I'm not sure",
+     "go": "r_sensor_blocked"
+    }
+   ]
+  },
+  "r_wont_cancel": {
+   "result": {
+    "title": "Cruise control that won't turn off is a safety problem",
+    "urgency": "stop",
+    "now": "Once you're safely stopped, turn the engine off and don't drive it again until it's checked. Have it towed or call roadside assistance (your insurer, a motor club, or the number in your owner's manual).",
+    "links": [
+     {
+      "t": "Car speeds up by itself",
+      "u": "/symptoms/car-speeds-up-by-itself/"
+     }
+    ],
+    "if": [
+     "If it happens while you're driving: press the brake firmly and hold it, shift to Neutral, and steer to a safe spot. Turn the engine off only if Neutral doesn't work, because steering and brakes get much heavier.",
+     "If a floor mat has slid under the pedals, take it out before you drive again.",
+     "Check your VIN for open recalls. Brake light switch problems have been recalled before for this reason."
+    ],
+    "why": "Cruise control is meant to switch off the moment you touch the brake. It learns that you pressed the brake from the brake light switch. If that switch or the cruise system fails, the car may keep holding speed, which is dangerous in traffic.",
+    "causes": [
+     {
+      "name": "Faulty brake light switch",
+      "clues": "The brake lights also act up, or a stability control light is on.",
+      "against": ""
+     },
+     {
+      "name": "Stuck cruise control button or wiring fault",
+      "clues": "The cruise light stays on when you press OFF.",
+      "against": ""
+     },
+     {
+      "name": "Floor mat or object holding the gas pedal down",
+      "clues": "The gas pedal sits lower than normal, or a mat is bunched up.",
+      "against": ""
+     }
+    ],
+    "confirm": {
+     "you": [
+      "With the engine off, look for a floor mat or object near the pedals.",
+      "Check your VIN for open recalls."
+     ],
+     "shop": [
+      "Brake light switch test",
+      "Cruise control and throttle code scan",
+      "Pedal and floor mat check"
+     ]
+    }
+   }
+  },
+  "r_brake_switch": {
+   "result": {
+    "title": "The brake light switch may be failing",
+    "urgency": "soon",
+    "now": "Get it fixed in the next few days. If none of your brake lights work, don't drive until they're fixed. Drivers behind you can't see you stopping.",
+    "links": [
+     {
+      "t": "Brake lights not working",
+      "u": "/symptoms/brake-lights-not-working/"
+     }
+    ],
+    "if": [
+     "If cruise control ever won't turn off when you brake, stop using it and have the car checked before driving again.",
+     "If you can't shift out of Park, or a push-button start won't work, it's likely the same switch. Get it fixed right away.",
+     "Check your VIN for open recalls. Some carmakers have recalled brake light switches."
+    ],
+    "why": "The brake light switch sits on top of the brake pedal. It turns on the brake lights and also tells the cruise control, the shifter lock and the stability system that you're braking. When it wears out or slips out of place, cruise control often won't set or keeps cutting out.",
+    "causes": [
+     {
+      "name": "Worn or out-of-adjustment brake light switch",
+      "clues": "Brake lights that stay on, don't come on, or flicker over bumps.",
+      "against": "If all the brake lights work normally, this is less likely."
+     },
+     {
+      "name": "Missing stopper pad on the brake pedal arm",
+      "clues": "A small plastic or rubber pad where the switch touches the pedal arm has fallen out, so the switch doesn't sit right.",
+      "against": ""
+     },
+     {
+      "name": "Wiring or fuse problem",
+      "clues": "Brake lights and cruise both stopped working at the same time.",
+      "against": ""
+     }
+    ],
+    "confirm": {
+     "you": [
+      "Have someone check each brake light while you press the pedal.",
+      "Look for a bumper or stopper on the pedal arm that has fallen off."
+     ],
+     "shop": [
+      "Brake light switch test and adjustment",
+      "Bulb and fuse check",
+      "Code scan of the stability and engine systems"
+     ]
+    }
+   }
+  },
+  "r_red_brake": {
+   "result": {
+    "title": "A brake problem may be switching cruise control off",
+    "urgency": "stop",
+    "now": "Don't drive it until the brakes are checked. Have it towed or have a mechanic come to you.",
+    "links": [
+     {
+      "t": "Red brake warning light",
+      "u": "/symptoms/brake-warning-light-on/"
+     }
+    ],
+    "if": [
+     "If the parking brake is on, release it fully and see if the red light goes out. If it stays on, don't drive it.",
+     "If the brake pedal feels soft, sinks, or the car takes longer to stop, don't drive it under any circumstances."
+    ],
+    "why": "Cruise control turns itself off when the car sees a brake problem. The red BRAKE light can mean low brake fluid or a fault in the brake system, which is far more important than the cruise control.",
+    "causes": [
+     {
+      "name": "Low brake fluid from a leak or worn pads",
+      "clues": "The fluid level in the reservoir is below the MIN line.",
+      "against": ""
+     },
+     {
+      "name": "Brake system fault",
+      "clues": "The ABS light is on as well.",
+      "against": ""
+     },
+     {
+      "name": "Parking brake not fully released",
+      "clues": "The light goes out when you release the parking brake fully.",
+      "against": ""
+     }
+    ],
+    "confirm": {
+     "you": [
+      "Make sure the parking brake is fully released.",
+      "With the engine off, check the brake fluid level against the MIN mark."
+     ],
+     "shop": [
+      "Brake fluid level and leak inspection",
+      "Brake system code scan",
+      "Brake pad and hydraulic check"
+     ]
+    }
+   }
+  },
+  "r_abs": {
+   "result": {
+    "title": "An ABS or stability control fault is switching cruise control off",
+    "urgency": "soon",
+    "now": "Get the ABS codes read in the next few days. Until then, anti-lock braking and stability control may be off, so leave extra following distance and brake earlier, especially on wet roads.",
+    "links": [
+     {
+      "t": "ABS light on",
+      "u": "/symptoms/abs-light-on/"
+     }
+    ],
+    "if": [
+     "If the red BRAKE light comes on too, or the pedal feels soft, don't drive it.",
+     "If the car pulls or a wheel feels like it's dragging, stop driving it and have it checked."
+    ],
+    "why": "Many cars need a working wheel speed sensor and stability system before they allow cruise control. A failed wheel speed sensor is a common cause. It turns on the ABS or traction light and disables cruise at the same time.",
+    "causes": [
+     {
+      "name": "Failed wheel speed sensor or damaged wiring",
+      "clues": "ABS and traction lights on together, and the speedometer may act oddly.",
+      "against": ""
+     },
+     {
+      "name": "Brake light switch fault",
+      "clues": "The stability light came on along with brake light problems.",
+      "against": ""
+     },
+     {
+      "name": "ABS module fault",
+      "clues": "Several brake-related lights on at once.",
+      "against": ""
+     }
+    ],
+    "confirm": {
+     "you": [
+      "Note which lights are on and whether the speedometer works normally."
+     ],
+     "shop": [
+      "ABS code scan",
+      "Wheel speed sensor test",
+      "Brake light switch test"
+     ]
+    }
+   }
+  },
+  "r_cel": {
+   "result": {
+    "title": "An engine fault may be blocking cruise control",
+    "urgency": "soon",
+    "now": "Get the codes read in the next few days. Many cars turn off cruise control while the engine computer has a fault stored.",
+    "links": [
+     {
+      "t": "Check engine light on",
+      "u": "/symptoms/check-engine-light-on/"
+     }
+    ],
+    "if": [
+     "If the check engine light is flashing or the engine shakes, pull over as soon as it's safe, turn the engine off and have it towed.",
+     "If the car has less power than normal or says reduced power, see our reduced engine power guide."
+    ],
+    "why": "The engine computer runs the cruise control on most modern cars. When it finds a problem with the throttle, pedal or engine sensors, it often turns cruise off as a precaution.",
+    "causes": [
+     {
+      "name": "Throttle or gas pedal sensor fault",
+      "clues": "A check engine light with uneven or reduced power.",
+      "against": ""
+     },
+     {
+      "name": "Vehicle speed sensor fault",
+      "clues": "The speedometer jumps or shifting is rough.",
+      "against": ""
+     },
+     {
+      "name": "Other engine fault",
+      "clues": "The car drives normally, but the light stays on.",
+      "against": ""
+     }
+    ],
+    "confirm": {
+     "you": [
+      "Have the codes read (many parts stores do this)."
+     ],
+     "shop": [
+      "Code scan and live data",
+      "Throttle and pedal sensor tests",
+      "Speed sensor test"
+     ]
+    }
+   }
+  },
+  "r_wont_set": {
+   "result": {
+    "title": "Cruise control may be waiting for the right conditions",
+    "urgency": "diy",
+    "now": "Press the brake pedal once after starting the car, get above the minimum cruise speed in your owner's manual (often around 20 to 25 mph), turn cruise on, then press SET.",
+    "if": [
+     "If it still won't set on a dry, open road, check your brake lights. A bad brake light switch is the most common cause.",
+     "If you drive a manual, keep the clutch fully out and the car in gear. Cruise won't hold in Neutral.",
+     "If a warning light comes on, have it checked."
+    ],
+    "why": "Cruise control has rules built in. It won't set below a minimum speed, and some cars want you to press the brake once after starting so they can check the brake switch. It also cancels when the parking brake is on or when a manual is in Neutral.",
+    "causes": [
+     {
+      "name": "Below the minimum cruise speed",
+      "clues": "It works on the highway but not in town.",
+      "against": ""
+     },
+     {
+      "name": "Brake not pressed since starting the car",
+      "clues": "It works later in the trip, after you've used the brake.",
+      "against": ""
+     },
+     {
+      "name": "Parking brake partly on",
+      "clues": "The parking brake light on the dash stays lit.",
+      "against": ""
+     },
+     {
+      "name": "Brake light switch starting to fail",
+      "clues": "It comes and goes, and the brake lights act up.",
+      "against": ""
+     }
+    ],
+    "confirm": {
+     "you": [
+      "Read the cruise control section of your owner's manual for the minimum speed and when it cancels.",
+      "Check your brake lights with a helper."
+     ],
+     "shop": [
+      "Brake light switch test",
+      "Cruise control code scan"
+     ]
+    }
+   }
+  },
+  "r_switch": {
+   "result": {
+    "title": "The cruise buttons, fuse or steering wheel wiring may have failed",
+    "urgency": "check",
+    "now": "Book a check when it's convenient. Look up the cruise control fuse in your owner's manual and check it first.",
+    "if": [
+     "If the airbag light is on too, get it checked soon. The same steering wheel wiring part (clock spring) feeds the airbag.",
+     "If the horn doesn't work, get that fixed soon. You may need it to warn others.",
+     "If the brake lights act up too, start with the brake light switch."
+    ],
+    "why": "The cruise buttons send their signal through a coiled wiring part in the steering column called a clock spring. When the buttons, the clock spring or a fuse fail, the cruise light never comes on. The horn and airbag often share that clock spring.",
+    "causes": [
+     {
+      "name": "Blown fuse",
+      "clues": "Cruise and another feature stopped working at the same time.",
+      "against": ""
+     },
+     {
+      "name": "Worn cruise control buttons",
+      "clues": "It works sometimes if you press harder.",
+      "against": ""
+     },
+     {
+      "name": "Failed clock spring in the steering column",
+      "clues": "The horn, steering wheel buttons or airbag light act up too.",
+      "against": ""
+     }
+    ],
+    "confirm": {
+     "you": [
+      "Check the cruise control fuse using the chart in your owner's manual.",
+      "Test the horn and other steering wheel buttons."
+     ],
+     "shop": [
+      "Switch and clock spring tests",
+      "Fuse and wiring checks",
+      "Body and engine code scan"
+     ]
+    }
+   }
+  },
+  "r_normal_cancel": {
+   "result": {
+    "title": "Cruise control is canceling itself as designed",
+    "urgency": "diy",
+    "now": "Nothing needs fixing. Cruise control turns off when the car slows well below the set speed, drops below the minimum speed, or the brake or clutch is pressed. Set it again with RESUME or SET once the road clears.",
+    "if": [
+     "If it cuts out on flat, dry roads at a steady speed, check your brake lights. The brake light switch may be failing.",
+     "If a warning light comes on when it cuts out, have it checked."
+    ],
+    "why": "Cruise control can't always hold speed on a steep climb, so many cars cancel it when the speed drops too far below the setting. Adaptive cruise also slows down or hands control back to you in slow traffic. On a steep downhill, the car can go faster than the set speed, so be ready to brake.",
+    "causes": [
+     {
+      "name": "Speed dropped too far below the set speed",
+      "clues": "It cancels on long, steep hills or when towing.",
+      "against": ""
+     },
+     {
+      "name": "Below the minimum cruise speed",
+      "clues": "It cancels in slower traffic.",
+      "against": ""
+     }
+    ],
+    "confirm": {
+     "you": [
+      "Read the cruise control section of your owner's manual for when it cancels."
+     ],
+     "shop": [
+      "Brake light switch and cruise code check, if it cuts out on flat roads"
+     ]
+    }
+   }
+  },
+  "r_sensor_blocked": {
+   "result": {
+    "title": "The radar or camera for adaptive cruise may be blocked",
+    "urgency": "diy",
+    "now": "When you're parked, clean the front grille emblem or bumper sensor area and the windshield in front of the mirror. Remove snow, ice, mud or bugs. Then restart the car.",
+    "links": [
+     {
+      "t": "Driver-assist warning",
+      "u": "/symptoms/driver-assist-warning/"
+     }
+    ],
+    "if": [
+     "If the message stays after cleaning, in clear weather, book a check.",
+     "Never clean sensors while driving. Pull over somewhere safe first."
+    ],
+    "why": "Adaptive cruise uses a radar sensor in the front of the car and often a camera behind the windshield. Heavy rain, snow, fog, dirt or low sun can block them, and the car turns adaptive cruise off until it can see again.",
+    "causes": [
+     {
+      "name": "Snow, ice, mud or bugs on the sensor",
+      "clues": "The message comes and goes with the weather.",
+      "against": ""
+     },
+     {
+      "name": "Heavy rain, fog or glare",
+      "clues": "It comes back once the weather clears.",
+      "against": ""
+     }
+    ],
+    "confirm": {
+     "you": [
+      "Find the sensor locations in your owner's manual and clean them while parked."
+     ],
+     "shop": [
+      "Driver-assist code scan, if it doesn't clear",
+      "Radar and camera alignment check"
+     ]
+    }
+   }
+  },
+  "r_adaptive_fault": {
+   "result": {
+    "title": "The adaptive cruise radar or camera may need repair or calibration",
+    "urgency": "check",
+    "now": "Book a check with a shop that can calibrate driver-assist systems. Use regular attention and normal following distance until it's fixed.",
+    "if": [
+     "If the car brakes hard or steers on its own when nothing is in the way, have it checked before relying on those features again.",
+     "If it started after a windshield or bumper repair, go back to that shop first. The sensors usually need to be calibrated after that work."
+    ],
+    "why": "The radar and camera must point exactly the right way. A small bump, a new windshield or a bumper repair can move them enough that the car turns adaptive cruise off. Lane keeping and automatic emergency braking may use the same sensors.",
+    "causes": [
+     {
+      "name": "Sensor knocked out of alignment",
+      "clues": "It started after a parking bump, a curb or a pothole.",
+      "against": ""
+     },
+     {
+      "name": "Not calibrated after repair",
+      "clues": "It started after a windshield or bumper was replaced.",
+      "against": ""
+     },
+     {
+      "name": "Failed radar or camera",
+      "clues": "Other driver-assist warnings are on as well.",
+      "against": ""
+     }
+    ],
+    "confirm": {
+     "you": [
+      "Note any other driver-assist messages.",
+      "Check your VIN for open recalls or software updates."
+     ],
+     "shop": [
+      "Driver-assist code scan",
+      "Radar and camera calibration",
+      "Sensor mounting inspection"
+     ]
+    }
+   }
+  },
+  "r_general": {
+   "result": {
+    "title": "Cruise control has a fault that needs a closer look",
+    "urgency": "check",
+    "now": "Check your brake lights with a helper first. If they work, book a check and ask the shop to scan for codes.",
+    "if": [
+     "If cruise ever won't turn off when you brake, stop using it and have the car checked before driving again.",
+     "If the brake lights don't work, get them fixed before driving.",
+     "If any warning light comes on, have it checked soon."
+    ],
+    "why": "Cruise control relies on the brake light switch, the speed sensors, the steering wheel buttons and the engine computer. A code scan and a brake light check usually narrow it down quickly.",
+    "causes": [
+     {
+      "name": "Brake light switch",
+      "clues": "Brake lights act up, or cruise cuts out at random.",
+      "against": ""
+     },
+     {
+      "name": "Cruise buttons or clock spring",
+      "clues": "The cruise light never comes on.",
+      "against": ""
+     },
+     {
+      "name": "Speed sensor or engine fault",
+      "clues": "A warning light, or an odd speedometer.",
+      "against": ""
+     }
+    ],
+    "confirm": {
+     "you": [
+      "Check the brake lights with a helper.",
+      "Check the cruise fuse using your owner's manual."
+     ],
+     "shop": [
+      "Code scan",
+      "Brake light switch test",
+      "Switch and wiring checks"
+     ]
+    }
+   }
+  }
+ },
+ "related": [
+  "brake-lights-not-working",
+  "car-speeds-up-by-itself",
+  "abs-light-on",
+  "driver-assist-warning",
+  "check-engine-light-on"
+ ],
+ "issueMatch": {
+  "cats": [
+   "Driving",
+   "Warning Lights"
+  ],
+  "words": [
+   "cruise control",
+   "brake light switch",
+   "stop lamp switch",
+   "clock spring",
+   "adaptive cruise",
+   "wheel speed sensor"
+  ]
+ },
+ "sources": [
+  {
+   "u": "https://www.mazdausa.com/static/manuals/2018/cx5/contents/05281305.html",
+   "t": "Cruise control function (owner's manual)"
+  },
+  {
+   "u": "https://ownersmanual.kia.com/docview/webhelp/doc/cea841cc-dc1f-4fc8-81ed-01dcb2abe5a3/topics/chapter6_9.html",
+   "t": "Cruise control"
+  },
+  {
+   "u": "https://www.cars.com/articles/2013/04/recall-alert-17-million-hyundai-and-kia-vehicles",
+   "t": "Recall alert: stop lamp switch on Hyundai and Kia vehicles"
+  },
+  "https://www.nhtsa.gov/recalls"
+ ]
+}

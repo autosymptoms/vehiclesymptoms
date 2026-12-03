@@ -413,6 +413,25 @@ for(const q of ['battery light on while driving','battery light came on driving'
  for(const [q,to] of [['pre collision system malfunction','/symptoms/driver-assist-warning/'],['hard to start when engine is hot','/symptoms/hard-to-start-when-hot/']]){
   assert.equal(window.VS_GUIDES.emergency(q),null,q);assert.equal(land(q),to,q)}
  assert.equal(window.VS_GUIDES.emergency('at oil temp light'),null,'AT OIL TEMP is the transmission light');}
+// Round 4 guides (audit guides-2 "missing topics"): natural phrasings reach them. "Turns off at a light" can be
+// normal start-stop or a stall, so both guides are offered; "dies"/"stalls" stay with the stall guide.
+{const land=q=>{const r=submit(q);const to=location.href||hrefs(r).find(h=>/^\/(?:symptoms|warning-lights)\/./.test(h));location.href='';return to};
+ for(const [q,id] of [['auto start stop not working','auto-start-stop-not-working'],['start stop not working','auto-start-stop-not-working'],
+   ['start/stop unavailable','auto-start-stop-not-working'],['engine shuts off at stop lights and restarts','auto-start-stop-not-working'],
+   ['auto start stop light flashing','auto-start-stop-not-working'],['engine didnt restart after auto stop','auto-start-stop-not-working'],
+   ['cruise control not working','cruise-control-not-working'],['cruise control wont set','cruise-control-not-working'],['cruise control stopped working','cruise-control-not-working'],
+   ['cruse control not working','cruise-control-not-working'],['DEF warning','diesel-exhaust-fluid-warning'],['speed limited to 5 mph','diesel-exhaust-fluid-warning'],
+   ['adblue warning','diesel-exhaust-fluid-warning'],['def countdown','diesel-exhaust-fluid-warning'],
+   ['backup camera not working','backup-camera-not-working'],['backup camera black screen','backup-camera-not-working'],['reverse camera blurry','backup-camera-not-working'],
+   ['rear view camera not working','backup-camera-not-working'],['parking sensors beeping constantly','backup-camera-not-working']])
+  assert.equal(land(q),'/symptoms/'+id+'/',q);
+ for(const q of ['my engine turns off at red lights','engine shuts off at red light','car turns off at stop light']){
+  const h=hrefs(submit(q));assert.equal(location.href,'',q+' offers a choice');location.href='';
+  for(const id of ['auto-start-stop-not-working','car-dies-when-coming-to-stop'])assert.ok(h.includes('/symptoms/'+id+'/'),q+' lists '+id)}
+ for(const q of ['engine dies at red light','car stalls at stop light'])assert.equal(land(q),'/symptoms/car-dies-when-coming-to-stop/',q);
+ // Cruise that won't turn off is the runaway-car emergency first; the cruise guide is still listed.
+ {const r=submit('my cruise control wont turn off');assert.ok(r.querySelector('.urgentnow'),'cruise stuck on shows the urgent step');
+  assert.ok(hrefs(r).includes('/symptoms/cruise-control-not-working/'),'and lists the cruise guide');location.href=''}}
 // Trouble codes as people type them.
 for(const [q,code] of [['code 420','P0420'],['420 code','P0420'],['code 300','P0300'],['po300','P0300'],['p 0300','P0300'],['p-0300','P0300'],['p 0171','P0171'],['p171','P0171'],['code b-1318','B1318'],['u0100','U0100']]){
  submit(q);assert.equal(location.href,'/codes/?q='+code,q);location.href=''}
