@@ -69,6 +69,31 @@ const SAFE_LINE='We can’t promise any car is safe to drive. Pull over and get 
 const ROAD_LINE='turn on your hazard lights and get off the road if you can. If you’re stuck in a traffic lane, stay inside with your seat belt on and call 911. Call 911 too if anyone is hurt. If you see smoke or fire, get out on the side away from traffic.';
 const safeRx=/^(?:(?:so|ok|okay|hey|um|please) )*(?:(?:is it|its|it is|is|am i|are we|would it be|will it be) (?:still |really )?(?:safe|ok|okay|alright|all right|fine|bad|dangerous) (?:for me )?to (?:keep |still )?(?:drive|driving|drive on)|(?:can|should|could|may) i (?:still |keep |continue to |continue )?(?:drive|driving)|how (?:long|far) can i (?:drive|go|keep driving)|safe to drive)(?: (?:my|the|this|a) (?:car|truck|vehicle|suv|van))?(?: it)?(?: (?:with|on|when|if|while|after|like this|like that|anymore|now|today|still))*\b/;
 Object.assign(window.VS_GUIDES,{SAFE_LINE,ROAD_LINE});
+// Trouble codes as people type them, plus the make if they named one (r4 carmaker codes): "P1456", "po300" (letter O),
+// "p 0171", "b-1318", "p171", "code 420", "p1456 honda", "honda code 1456", "gm code c0035". Returns
+// {code, text, make, group} or null. make is a display name as in the vehicle list ("Chevrolet"); group is set for "GM"/"Mopar".
+const CODE_MAKE_WORDS=[['chevrolet|chevy','Chevrolet'],['gmc','GMC'],['buick','Buick'],['cadillac|caddy','Cadillac'],['pontiac','Pontiac'],['saturn','Saturn'],['oldsmobile|olds','Oldsmobile'],['hummer','Hummer'],
+  ['ford','Ford'],['lincoln','Lincoln'],['mercury','Mercury'],['chrysler','Chrysler'],['dodge','Dodge'],['jeep','Jeep'],['ram','Ram'],['plymouth','Plymouth'],['fiat','Fiat'],
+  ['toyota','Toyota'],['lexus','Lexus'],['scion','Scion'],['honda','Honda'],['acura','Acura'],['nissan','Nissan'],['infiniti','Infiniti'],['hyundai','Hyundai'],['kia','Kia'],['genesis','Genesis'],
+  ['mazda','Mazda'],['subaru','Subaru'],['mitsubishi','Mitsubishi'],['volkswagen|vw','Volkswagen'],['audi','Audi'],['bmw','BMW'],['mercedes(?:[- ]benz)?|benz','Mercedes-Benz'],['volvo','Volvo'],
+  ['land ?rover|range ?rover','Land Rover'],['jaguar','Jaguar'],['porsche','Porsche'],['mini','MINI'],['suzuki','Suzuki'],['isuzu','Isuzu'],['saab','Saab'],['tesla','Tesla']]
+  .map(([w,n])=>[new RegExp('\\b(?:'+w+')\\b','i'),n]);
+const CODE_GROUP_WORDS=[[/\b(?:gm|general motors)\b/i,'gm'],[/\b(?:mopar|stellantis|fca)\b/i,'stellantis']];
+function codeQuery(q){
+  const s=String(q||'').replace(/\b([pbcu])o(\d{3})\b/ig,(m,l,d)=>l+'0'+d).replace(/\b(?:([pu]) |([pbcu])-)([0-3][0-9a-f]{3})\b/ig,(m,a,b,r)=>(a||b)+r)
+    .replace(/\bp(\d{3})\b/ig,(m,d)=>'P0'+d)
+    // "code 1456" / "1456 code": four characters after the word code are a P code ("code 0420" = P0420).
+    .replace(/\bcode\s*#?\s*([0-3][0-9a-f]{3})\b|\b([0-3][0-9a-f]{3})\s+code\b/ig,(m,a,b)=>'P'+(a||b))
+    .replace(/\bcode (\d{3})\b|\b(\d{3}) code\b/ig,(m,a,b)=>'P0'+(a||b));
+  const m=s.match(/\b([PBCU][0-3][0-9A-F]{3})\b/i);if(!m)return null;
+  const rest=s.replace(m[0],' ');const mk=CODE_MAKE_WORDS.find(([re])=>re.test(rest)),gr=CODE_GROUP_WORDS.find(([re])=>re.test(rest));
+  return {code:m[1].toUpperCase(),text:m[0],make:mk?mk[1]:null,group:gr?gr[1]:null};
+}
+// Which carmaker meaning fits: rows are window.CODE_OEM entries [code, group, title, sys, anchor, makes]; want is a make
+// name ("Honda") or a group id ("gm"). Returns the row or null.
+function oemFor(rows,code,want){if(!want)return null;const w=String(want).toLowerCase();
+  return (rows||[]).find(r=>r[0]===code&&r[1]===w)||(rows||[]).find(r=>r[0]===code&&(r[5]||[]).some(m=>m.toLowerCase()===w))||null}
+Object.assign(window.VS_GUIDES,{codeQuery,oemFor});
 function safeAsk(text){
   const lit=literalSymptom(text);const m=lit.match(safeRx)||lit.match(/\b(?:is it |its )?safe to (?:keep )?drive(?: (?:with|on|when|if|while))?\b/);
   if(!m)return{text:String(text),asked:false};
