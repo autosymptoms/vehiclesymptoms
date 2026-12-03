@@ -500,8 +500,8 @@
  },
  {
   "code": "P2651",
-  "title": "VTEC Rocker Arm Oil Pressure Switch Circuit Low (Bank 2 or Second Switch)",
-  "plain": "On some Honda engines this is the same fault as P2646, reported for a second rocker arm oil pressure switch or bank: VTEC was told to turn on, but the switch saw no oil pressure. Check the oil first; if the red oil light is on, stop driving.",
+  "title": "VTEC Rocker Arm Oil Pressure Switch Circuit Low Voltage",
+  "plain": "Honda lists P2651 with the same description as P2646 (rocker arm oil pressure switch circuit low voltage), and its bulletin treats the two codes together: VTEC was told to turn on, but the switch didn't see oil pressure. Check the oil first; if the red oil light is on, stop driving.",
   "sys": "Engine",
   "sev": "soon",
   "common": false,
@@ -556,15 +556,14 @@
    "P1259"
   ],
   "makes": [
-   "Honda",
-   "Acura"
+   "Honda"
   ],
   "group": "honda"
  },
  {
   "code": "P2652",
-  "title": "VTEC Rocker Arm Oil Pressure Switch Circuit High (Bank 2 or Second Switch)",
-  "plain": "On some Honda engines this is the same fault as P2647, for a second rocker arm oil pressure switch or bank: the switch reports VTEC oil pressure when VTEC should be off. The switch is the usual cause. If the red oil light is on, stop driving.",
+  "title": "VTEC Rocker Arm Oil Pressure Switch Circuit High Voltage",
+  "plain": "Honda lists P2652 with the same description as P2647 (rocker arm oil pressure switch circuit high voltage), and its bulletin treats the two codes together: the switch reports VTEC oil pressure when VTEC should be off. The switch is the usual cause. If the red oil light is on, stop driving.",
   "sys": "Engine",
   "sev": "soon",
   "common": false,
@@ -607,8 +606,7 @@
    "P1259"
   ],
   "makes": [
-   "Honda",
-   "Acura"
+   "Honda"
   ],
   "group": "honda"
  },
@@ -1198,8 +1196,8 @@
  },
  {
   "code": "P1359",
-  "title": "Crankshaft Position/TDC Sensor Connector Disconnected",
-  "plain": "On some Honda and Acura models, the computer thinks the crankshaft position/TDC sensor connector is unplugged or has lost contact.",
+  "title": "Crankshaft Position/TDC Sensor Circuit Malfunction",
+  "plain": "On some Honda and Acura models, the computer sees a problem in the crankshaft position/TDC sensor circuit, such as an unplugged or loose connector.",
   "sys": "Ignition",
   "sev": "soon",
   "common": false,
@@ -2074,13 +2072,13 @@
  {
   "code": "P1683",
   "title": "Throttle Valve Default Position Spring Problem",
-  "plain": "On Honda and Acura vehicles with an electronic throttle, the spring that holds the throttle at its rest position isn't working right. The computer may limit engine power to stay safe.",
+  "plain": "On Honda and Acura vehicles with an electronic throttle, the spring that holds the throttle at its rest position isn't working right. A throttle problem can change how the engine idles or responds to the gas pedal, so have it checked.",
   "sys": "Speed and idle control",
   "sev": "soon",
   "common": false,
   "symptoms": [
    "Check engine light on",
-   "Reduced power or limp mode",
+   "Engine may not respond normally to the gas pedal",
    "High or unsteady idle"
   ],
   "causes": [
@@ -2130,13 +2128,13 @@
  {
   "code": "P1684",
   "title": "Throttle Valve Return Spring Problem",
-  "plain": "On Honda and Acura vehicles with an electronic throttle, the spring that closes the throttle isn't working right. The computer may limit engine power to stay safe.",
+  "plain": "On Honda and Acura vehicles with an electronic throttle, the spring that closes the throttle isn't working right. A throttle problem can change how the engine idles or responds to the gas pedal, so have it checked.",
   "sys": "Speed and idle control",
   "sev": "soon",
   "common": false,
   "symptoms": [
    "Check engine light on",
-   "Reduced power or limp mode",
+   "Engine may not respond normally to the gas pedal",
    "Idle may be high"
   ],
   "causes": [
@@ -2413,8 +2411,8 @@
  },
  {
   "code": "P1768",
-  "title": "A/T Clutch Pressure Control Solenoid A Circuit (Linear Solenoid)",
-  "plain": "On many 1995-2002 Honda and Acura automatics, this code means an electrical problem with clutch pressure control solenoid A, also called the linear solenoid. It controls how firmly the clutches apply, so shifts may be harsh or the transmission may hold one gear.",
+  "title": "A/T Solenoid Valve Circuit Problem",
+  "plain": "On older Honda and Acura automatics, P1768 points to an electrical problem in one of the transmission's solenoid valves, which control clutch pressure or torque converter lock-up. Lists differ on exactly which solenoid it names (often given as clutch pressure control solenoid A), so a shop should read the description for your exact car. Shifts may be harsh or the transmission may hold one gear.",
   "sys": "Transmission",
   "sev": "soon",
   "common": true,
@@ -2425,7 +2423,7 @@
   ],
   "causes": [
    {
-    "name": "Faulty clutch pressure control (linear) solenoid A, often sold as an A/B assembly",
+    "name": "Faulty transmission solenoid valve (on many models sold as an A/B solenoid assembly)",
     "how": "common"
    },
    {
@@ -2448,12 +2446,11 @@
   "fix": "Often the solenoid assembly or a wiring repair. If the transmission is slipping, the shop also checks for internal damage.",
   "guide": "transmission-warning-light",
   "src": [
-   "https://www.2carpros.com/questions/honda-accord-1998-honda-accord-code-p1768",
-   "https://mail.troubleshootmyvehicle.com/honda/2200-2300/clutch-pressure-control-solenoid-tests",
-   "https://blog.myairbags.com/honda-acura-dtc-code-definitions"
+   "https://www.s2000.club/recalls/Service%20Bulletin%2003-020%20OBD%20II%20DTCs%20and%20Their%20Associated%20Monitors.pdf",
+   "https://ricksfreeautorepairadvice.com/honda-obd2-codes/"
   ],
   "drive": "If it slips, shifts harshly, gets stuck in one gear or won't go into reverse, drive gently and only as far as you need to get off the road. If it drives normally, get it checked in the next few days and avoid towing or heavy loads until then.",
-  "test_first": "Measure the solenoid resistance (about 5 ohms on many models), check for shorts and opens to the computer and check the fuse before replacing the solenoid.",
+  "test_first": "Check the transmission fluid level and condition, then have the solenoid named for your car and its wiring tested (resistance, shorts and opens to the computer) and the fuse checked before replacing the solenoid or the transmission.",
   "urgent_if": "If the transmission slips, won't go into gear, is stuck in one gear, or the car won't move normally, drive only as far as you need to get off the road. Don't keep driving on the highway: have it towed.",
   "urgent_group": "trans-limp",
   "related": [
@@ -2504,8 +2501,8 @@
   "fix": "Often the solenoid assembly or a wiring repair.",
   "guide": "transmission-warning-light",
   "src": [
-   "https://mail.troubleshootmyvehicle.com/honda/2200-2300/clutch-pressure-control-solenoid-tests",
-   "https://www.s2000.club/recalls/Service%20Bulletin%2003-020%20OBD%20II%20DTCs%20and%20Their%20Associated%20Monitors.pdf"
+   "https://www.s2000.club/recalls/Service%20Bulletin%2003-020%20OBD%20II%20DTCs%20and%20Their%20Associated%20Monitors.pdf",
+   "https://ricksfreeautorepairadvice.com/honda-obd2-codes/"
   ],
   "drive": "If it slips, shifts harshly, gets stuck in one gear or won't go into reverse, drive gently and only as far as you need to get off the road. If it drives normally, get it checked in the next few days and avoid towing or heavy loads until then.",
   "test_first": "Check the fluid level and condition, then test the circuit and part named by the code before replacing the transmission.",
