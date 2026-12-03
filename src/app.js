@@ -226,7 +226,7 @@ function docRecalls(v,year,list){
 }
 function nearSold(v,y,step){for(let x=y+step;x>=v.years[0]&&x<=v.years[1];x+=step)if(soldY(v,x))return x;return null}
 // Ranking for "most serious": Stop now, then the other high items, then medium, then low; a recall first within each.
-const sevRank=i=>(sevLabel(i)==='Stop now'?0:i.sev==='high'?1:i.sev==='med'?2:3)*2+(isRecallIssue(i)?0:1);
+const sevRank=i=>urgOf(i).rank*2+(isRecallIssue(i)?0:1);
 const firstSentence=t=>(String(t||'').match(/^.*?[.!?](?=\s|$)/)||[String(t||'')])[0].trim();
 // Facts for one model year, all from the vehicle's own data: engines offered and what changed, how the problem list
 // differs from the nearest sold years, the documented recalls, the most serious item, and any park-outside or

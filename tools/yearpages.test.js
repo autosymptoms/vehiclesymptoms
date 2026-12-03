@@ -17,7 +17,7 @@ function vehicles(){
 }
 let W;
 function site(){if(W)return W;
-  const js=['window.GUIDE_INDEX=[];window.GUIDE_LINKS={not:[],order:[],guides:{}};',...['guide.js','powertrain.js','app.js'].map(f=>fs.readFileSync(SRC(f),'utf8'))];
+  const js=['window.GUIDE_INDEX=[];window.GUIDE_LINKS={not:[],order:[],guides:{}};',...['urgency.js','guide.js','powertrain.js','app.js'].map(f=>fs.readFileSync(SRC(f),'utf8'))];
   const dom=new JSDOM('<!DOCTYPE html><html><body><div id="vehicleView"></div>'+js.map(s=>'<script>'+s.replace(/<\/script/g,'<\\/script')+'</script>').join('')+'</body></html>',
     {runScripts:'dangerously',url:'https://www.vehiclesymptoms.com/vehicles/x/',beforeParse(w){w.VEHICLES=vehicles();w.fetch=()=>new Promise(()=>{});w.scrollTo=()=>{};w.HTMLElement.prototype.scrollIntoView=()=>{}}});
   W=dom.window;return W}
