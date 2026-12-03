@@ -670,16 +670,20 @@ console.log(`${CODES.length} trouble codes`);
 const SEE={
  'oil-pressure-light':['oil-level-light','oil-change-light'],'oil-level-light':['oil-pressure-light','oil-change-light'],'oil-change-light':['oil-level-light','oil-pressure-light','maintenance-required-light'],
  'maintenance-required-light':['oil-change-light','service-light','wrench-light'],'service-light':['maintenance-required-light','oil-change-light','wrench-light'],'wrench-light':['service-light','check-engine-light'],
- 'brake-warning-light':['parking-brake-light','brake-pad-wear-light','abs-light'],'parking-brake-light':['brake-warning-light','electronic-parking-brake-light'],'electronic-parking-brake-light':['parking-brake-light','brake-warning-light'],'brake-pad-wear-light':['brake-warning-light','abs-light'],
- 'abs-light':['brake-warning-light','traction-control-light'],'traction-control-light':['stability-control-off-light','slip-indicator-light','esp-bas-light'],'stability-control-off-light':['traction-control-light','slip-indicator-light'],'slip-indicator-light':['traction-control-light','stability-control-off-light'],'esp-bas-light':['traction-control-light','abs-light'],
- 'check-engine-light':['exhaust-emission-light','wrench-light','epc-light'],'exhaust-emission-light':['check-engine-light','dpf-light'],'epc-light':['check-engine-light','wrench-light'],
+ 'brake-warning-light':['parking-brake-light','amber-brake-warning-light','brake-pad-wear-light','abs-light'],'parking-brake-light':['brake-warning-light','electronic-parking-brake-light'],'electronic-parking-brake-light':['parking-brake-light','brake-warning-light','amber-brake-warning-light'],'brake-pad-wear-light':['brake-warning-light','abs-light'],
+ 'abs-light':['brake-warning-light','traction-control-light'],'traction-control-light':['service-stabilitrak-light','stability-control-off-light','slip-indicator-light','esp-bas-light'],'stability-control-off-light':['traction-control-light','slip-indicator-light'],'slip-indicator-light':['traction-control-light','stability-control-off-light'],'esp-bas-light':['traction-control-light','abs-light'],
+ 'check-engine-light':['service-vehicle-soon-light','exhaust-emission-light','wrench-light','epc-light'],'exhaust-emission-light':['check-engine-light','dpf-light'],'epc-light':['check-engine-light','wrench-light'],
  'def-light':['dpf-light','water-in-fuel-light'],'dpf-light':['def-light','exhaust-emission-light'],'water-in-fuel-light':['def-light','check-engine-light'],
  'engine-temperature-light':['coolant-level-light'],'coolant-level-light':['engine-temperature-light'],
  'master-warning-light':['check-engine-light','door-open-light'],
  // New lights (a03, Nov 27 2026). Entries for ids not in src/lights.js are skipped when the page is built.
- 'glow-plug-light':['ev-plug-light'],'ev-plug-light':['glow-plug-light'],'reduced-power-light':['hybrid-system-light','wrench-light'],'hybrid-system-light':['reduced-power-light','check-engine-light'],
+ 'glow-plug-light':['ev-plug-light'],'ev-plug-light':['glow-plug-light'],'reduced-power-light':['hybrid-system-light','wrench-light'],'hybrid-system-light':['reduced-power-light','service-vehicle-soon-light','check-engine-light'],
  'pre-collision-light':['lane-assist-light','brake-warning-light'],'check-fuel-cap-light':['check-engine-light'],'bulb-out-light':['master-warning-light'],
- 'od-off-light':['transmission-warning-light'],'ready-light':['hybrid-system-light'],'auto-start-stop-light':['battery-light'],'washer-fluid-light':['low-fuel-light'],'key-battery-light':['security-light'],'security-light':['key-battery-light']};
+ // Round 4 (Dec 3 2026): new lights, and the red charging light and the key fob light point at each other ("low battery light").
+ 'battery-light':['key-battery-light','hybrid-system-light'],'amber-brake-warning-light':['brake-warning-light','electronic-parking-brake-light','abs-light'],
+ 'service-stabilitrak-light':['traction-control-light','abs-light','check-engine-light'],'service-vehicle-soon-light':['check-engine-light','hybrid-system-light','master-warning-light'],
+ 'airbag-light':['passenger-airbag-off-light','seat-belt-light'],'passenger-airbag-off-light':['airbag-light','seat-belt-light'],
+ 'od-off-light':['transmission-warning-light'],'ready-light':['hybrid-system-light'],'auto-start-stop-light':['battery-light'],'washer-fluid-light':['low-fuel-light'],'key-battery-light':['battery-light','security-light'],'security-light':['key-battery-light']};
 const codeSet=new Set(CODES.map(c=>c.code));
 const money=n=>'$'+Number(n).toLocaleString('en-US');
 const rngC=(lo,hi)=>lo===0&&hi===0?'No charge':money(lo)+'–'+money(hi);
@@ -700,12 +704,14 @@ function lightDesc(l){if(l.metaDesc)return l.metaDesc;if(LIGHTDESC[l.id])return 
 for(const l of LIGHTS){const u=lsev(l);const gs=l.guides.filter(g=>JT[g]).map(g=>JT[g]);const cs=l.codes.filter(c=>codeSet.has(c));
   const d=LDEEP[l.id]||{};
   const animation = animations?.contextual(animations.guide.get(l.id)) || '';
-  const faq=[{q:`What does the ${l.name.toLowerCase()} mean?`,a:l.meaning},{q:`Can I drive with the ${l.name.toLowerCase()} on?`,a:l.drive},...(d.faqs||[])];
+  const fn=l.name.replace(/ \([^)]*\)$/,'').replace(/^[A-Z](?=[a-z])/,c=>c.toLowerCase());
+  const faq=[{q:`What does the ${fn} mean?`,a:l.meaning},{q:`Can I drive with the ${fn} on?`,a:l.drive},...(d.faqs||[])];
   const ld='<script type="application/ld+json">'+JSON.stringify({'@context':'https://schema.org','@type':'FAQPage',mainEntity:faq.map(f=>({'@type':'Question',name:f.q,acceptedAnswer:{'@type':'Answer',text:f.a}}))}).replace(/</g,'\\u003c')+'</script>\n';
   const inner=`<div class="crumb"><a href="/">Home</a> › <a href="/warning-lights/">Warning lights</a> › ${escH(l.name)}</div>
 <div class="lhead"><div class="lbig" style="border-color:${LCOL[l.color]}55">${lIcon(l,72)}</div><div><div class="eyebrow">${escH(l.color==='red'&&l.sev==='info'?'Red reminder light':LCOLNAME[l.color])}</div><h1>${escH(l.name)}</h1>${l.aka.length?`<p class="muted" style="margin:4px 0 0">Also called: ${l.aka.map(escH).join(', ')}</p>`:''}</div></div>
 ${FIRSTQ[l.id]?(f=>`<section class="card csec firstq" id="first"><h2>${escH(f.q)}</h2><p class="pg-sub">${escH(f.help)}</p><div class="fq-opts">${f.opts.map(o=>`<a class="fq-o ${o.cls}" href="${o.href}"><b>${escH(o.a)}</b><span>${escH(o.d)}</span></a>`).join('')}</div></section>`)(FIRSTQ[l.id]):''}
 <div class="urg ${u[1]}"><b>How urgent?</b> ${FIRSTQ[l.id]?'If steady: ':''}${escH(u[0])}${l.stopIf?`<span class="urg-stopif"><b>Stop if:</b> ${escH(String(l.stopIf).replace(/^stop if:?\s*/i,''))}</span>`:''}${l.sev==='stop'&&l.todo.length?`<span class="urg-next"><b>First step:</b> ${escH(l.todo[0])} <a href="#todo">All steps</a></span>`:''}</div>
+${d.reset&&d.reset.real?`<p class="ljump" style="margin:-6px 0 14px;font-size:15px"><a href="#reset" style="display:inline-block;padding:6px 2px;min-height:24px;color:var(--blue2);font-weight:700">How to reset this light</a> <span class="muted">(after the fix or service is done)</span></p>`:''}
 ${BYLINE}<section class="card csec"><h2>What it means</h2><p class="lead2">${escH(l.meaning)}</p>${d.look?`<p class="lmuted">${escH(d.look)}</p>`:''}</section>
 <section class="card csec drivebox" style="border-left-color:${LCOL[l.color]}"><h2>Can I keep driving?</h2><p>${escH(l.drive)}</p>${d.flash?`<p class="lflash"><b>If it's flashing or blinking:</b> ${escH(d.flash)}</p>`:''}</section>
 <div class="cgrid"><section class="card csec" id="todo"><h2>What to do now</h2><ol class="nums">${l.todo.map(x=>`<li>${escH(x)}</li>`).join('')}</ol></section>
@@ -742,7 +748,8 @@ const LSHAPE={'check-engine-light':'engine motor cel mil service engine soon eng
  'washer-fluid-light':'washer windshield wiper fluid','glow-plug-light':'coil spiral diesel glow plug','def-light':'def adblue diesel exhaust fluid','dpf-light':'dpf particulate filter diesel',
  'lane-assist-light':'lane camera collision','blind-spot-light':'blind spot mirror','brake-pad-wear-light':'brake pad wear','maintenance-required-light':'maint reqd maintenance wrench',
  'stability-control-off-light':'esc off vsc off tcs off skid off','slip-indicator-light':'slip vdc','esp-bas-light':'esp bas','exhaust-emission-light':'exhaust emission','epc-light':'epc',
- 'hybrid-system-light':'hybrid car exclamation','water-in-fuel-light':'water fuel wif','wrench-light':'wrench reduced power ford'};
+ 'hybrid-system-light':'hybrid car exclamation','amber-brake-warning-light':'brake exclamation circle yellow','passenger-airbag-off-light':'airbag air bag person seat off',
+ 'service-stabilitrak-light':'stabilitrak skid skidding service','service-vehicle-soon-light':'service vehicle soon svs','water-in-fuel-light':'water fuel wif','wrench-light':'wrench reduced power ford'};
 const lkeys=l=>[l.name,...(l.aka||[]),LSHAPE[l.id]||'',l.keywords||''].join(' ').toLowerCase().replace(/[^a-z0-9]+/g,' ').trim();
 // The homepage search checks dashboard lights too (a01, RS-09): [id, name, color, sev, keywords], the same keywords as the hub's data-k.
 fs.appendFileSync('dist/guide-index.js','window.LIGHT_INDEX='+JSON.stringify(LIGHTS.map(l=>[l.id,l.name,l.color,l.sev,lkeys(l)])).replace(/</g,'\\u003c')+';\n');

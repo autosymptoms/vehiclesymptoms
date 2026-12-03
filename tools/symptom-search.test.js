@@ -403,11 +403,14 @@ for(const q of ['battery light on while driving','battery light came on driving'
  for(const q of ['low battery light','battery light'])assert.match(land(q),/\/(?:battery-light-on|battery-light)\//,q);
  for(const q of ['key fob battery','key battery light','remote battery low','key fob battery low light'])assert.equal(land(q),'/warning-lights/key-battery-light/',q);
  // Light names people type (warning-lights audit H5).
- for(const [q,to] of [['stabilitrak','/warning-lights/traction-control-light/'],['service stabilitrak','/warning-lights/traction-control-light/'],
+ // Round 4: GM's Service StabiliTrak, Service Vehicle Soon and the passenger airbag OFF indicator have their own pages.
+ for(const [q,to] of [['stabilitrak','/warning-lights/service-stabilitrak-light/'],['service stabilitrak','/warning-lights/service-stabilitrak-light/'],['service stabilitrak light','/warning-lights/service-stabilitrak-light/'],
    ['wait to start','/warning-lights/glow-plug-light/'],['wait to start light','/warning-lights/glow-plug-light/'],['e brake light','/warning-lights/parking-brake-light/'],
    ['ebrake light','/warning-lights/parking-brake-light/'],['lightning bolt','/warning-lights/epc-light/'],['car with lightning bolt light','/warning-lights/epc-light/'],
-   ['service vehicle soon','/warning-lights/master-warning-light/'],['service vehicle soon light','/warning-lights/master-warning-light/'],
-   ['passenger airbag off','/symptoms/airbag-light-on/'],['blue light on dash','/warning-lights/high-beam-light/']])assert.equal(land(q),to,q);
+   ['service vehicle soon','/warning-lights/service-vehicle-soon-light/'],['service vehicle soon light','/warning-lights/service-vehicle-soon-light/'],
+   ['passenger airbag off','/warning-lights/passenger-airbag-off-light/'],['passenger air bag off light','/warning-lights/passenger-airbag-off-light/'],
+   ['yellow brake light hybrid','/warning-lights/amber-brake-warning-light/'],['regenerative brake light','/warning-lights/amber-brake-warning-light/'],['blue light on dash','/warning-lights/high-beam-light/']])assert.equal(land(q),to,q);
+ {const r=submit('stabilitrak');const h=hrefs(r);location.href='';if(h.length)assert.ok(h.includes('/warning-lights/traction-control-light/')||h.includes('/symptoms/traction-control-light-on/'),'stabilitrak also offers the traction light')}
  for(const q of ['aladdin lamp light','genie lamp','teapot light']){assert.equal(window.VS_GUIDES.emergency(q).rule,'oil',q);assert.match(urgentText(q),/red oil light/,q)}
  // False alarms the audit found.
  for(const [q,to] of [['pre collision system malfunction','/symptoms/driver-assist-warning/'],['hard to start when engine is hot','/symptoms/hard-to-start-when-hot/']]){
