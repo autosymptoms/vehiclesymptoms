@@ -100,6 +100,7 @@ const deepDir='src/deep';let deepN=0;
 if(fs.existsSync(deepDir))for(const f of fs.readdirSync(deepDir).filter(f=>f.endsWith('.json'))){
   try{const d=JSON.parse(fs.readFileSync(path.join(deepDir,f),'utf8'));const k=V.findIndex(v=>v.id===d.id);if(k>=0){V[k]=d;deepN++}else{V.push(d);deepN++}}catch(e){console.log('BAD deep file',f,e.message)}}
 for(const v of V)for(const issue of v.issues)applyInstruction(v.id,issue,'next');
+for(const v of V)if(v.aka!==undefined&&(!Array.isArray(v.aka)||!v.aka.every(a=>typeof a==='string'&&a.trim())))throw new Error('aka must be a list of names in src/deep/'+v.id+'.json');
 // Years a model was not sold in the US (src/gaps.json): no year page, not offered in pickers.
 {const G=JSON.parse(fs.readFileSync('src/gaps.json','utf8'));for(const v of V){if(G[v.id])v.gaps=G[v.id];else delete v.gaps}}
 const sold=(v,y)=>y>=v.years[0]&&y<=v.years[1]&&!(v.gaps||[]).some(g=>y>=g[0]&&y<=g[1]);
@@ -992,7 +993,7 @@ for(const v of V){
  urls.push(page('/vehicles/','All Makes and Models: Car Problems and Recalls | VehicleSymptoms.com',`Browse every make and model we cover, ${YFIRST} and newer. Pick yours to see known problems and safety recalls by model year.`,{inner:`<div class="crumb"><a href="/">Home</a> › All vehicles</div>
 <div class="ghead"><div class="eyebrow">All vehicles</div><h1>Find your car by make and model</h1><p class="sub">${V.length} models from ${mk.length} makes. Pick your model, then your year.</p></div>
 <p class="codechips">${mk.map(m=>`<a href="#${ms(m)}">${escH(m)}</a>`).join('')}</p>
-${mk.map(m=>`<section class="csec" id="${ms(m)}"><h2>${escH(m)}</h2><div class="glist">${V.filter(v=>v.make===m).map(v=>`<a class="gcard" href="/vehicles/${v.id}/"><b>${escH(m+' '+v.model)}</b><span>${v.years[0]}–${v.years[1]}</span></a>`).join('')}</div></section>`).join('')}`}));}
+${mk.map(m=>`<section class="csec" id="${ms(m)}"><h2>${escH(m)}</h2><div class="glist">${V.filter(v=>v.make===m).map(v=>`<a class="gcard" href="/vehicles/${v.id}/"><b>${escH(m+' '+v.model)}</b><span>${v.years[0]}–${v.years[1]}${(v.aka||[]).length?' · also '+escH(v.aka.join(', ')):''}</span></a>`).join('')}</div></section>`).join('')}`}));}
 // Safety-critical instruction inventory: every rendered stop/urgent instruction and each place it appears.
 // The group is the normalized text, so one documented sign-off covers equivalent wording; each context is still listed and tested.
 const SAFE=[];{const grp=t=>'t:'+EV.slug(t).slice(0,70)+':'+require('crypto').createHash('sha1').update(String(t).toLowerCase().replace(/\s+/g,' ').trim()).digest('hex').slice(0,10);

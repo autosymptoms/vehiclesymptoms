@@ -43,11 +43,15 @@ function findVehicle(q){
   if(!vehicleSearchNames)vehicleSearchNames=V.map(v=>{
     const model=vehiclePattern(v.model),make=vehiclePattern(v.make);
     return {v,full:new RegExp('\\b'+make+'[^a-z0-9]*'+model+'\\b','i'),
-      model:new RegExp('\\b'+model+'\\b','i'),dated:new RegExp('\\b(?:19|20)\\d{2}\\s+'+model+'\\b','i')};
+      model:new RegExp('\\b'+model+'\\b','i'),dated:new RegExp('\\b(?:19|20)\\d{2}\\s+'+model+'\\b','i'),
+      // Other names owners use (old badges, twins, nicknames), e.g. "Geo Tracker", "Dodge Sprinter": matched as whole phrases.
+      aka:(v.aka||[]).map(a=>({re:new RegExp('\\b'+vehiclePattern(a)+'\\b','i'),len:norm(a).length}))};
   });
   let best=null,bestScore=0;
   for(const name of vehicleSearchNames){
     const full=q.match(name.full),dated=full?null:q.match(name.dated),match=full || dated || q.match(name.model);
+    // An alias counts like a full make+model match, a little below the real name.
+    if(!full)for(const a of name.aka){const m=q.match(a.re);if(m&&190+a.len>bestScore){bestScore=190+a.len;best={vehicle:name.v,text:m[0]}}}
     if(!match)continue;
     const model=norm(name.v.model);
     const ambiguous=ambiguousModels.has(model) || model.length<4 || /^\d+$/.test(model);
@@ -238,7 +242,7 @@ function renderVehicle(v,year){
   let ylinks='';for(let y=v.years[1];y>=v.years[0];y--)if(soldY(v,y))ylinks+=y===year?`<span aria-current="page"><b>${y}</b></span>`:`<a href="${url(v,y)}">${y}</a>`;
   el.innerHTML=`<div class="crumb"><a href="/">Home</a> › <a href="/vehicles/#${mslug}">${esc(v.make)}</a> › ${year?`<a href="${url(v)}">${esc(v.model)}</a> › ${year}${modelAt(v,year)!==v.model?' '+esc(modelAt(v,year)):''}`:esc(v.model)}</div>
   <div class="vhead"><div class="vh-top"><div class="eyebrow">${year?'My vehicle':'Vehicle guide'}</div></div><h1>${year?'Your '+esc(name):esc(name)} <span class="h1s">problems and recalls</span></h1>
-  <p class="sub">${year?`What we've documented about the ${esc(name)}: problems owners and shops report, and safety recalls.`:`Problems reported across ${v.years[0]}–${v.years[1]}. Pick your model year below to see what applies to your vehicle.`}${v.alt?' '+esc(v.alt.replace(/\.$/,''))+'.':''}</p></div>
+  <p class="sub">${year?`What we've documented about the ${esc(name)}: problems owners and shops report, and safety recalls.`:`Problems reported across ${v.years[0]}–${v.years[1]}. Pick your model year below to see what applies to your vehicle.`}${v.alt?' '+esc(v.alt.replace(/\.$/,''))+'.':''}${(v.aka||[]).length?' Also known as '+v.aka.map(esc).join(', ')+'.':''}</p></div>
   ${year?yearSummary(keyed,name,ename):''}${btns}
   <p class="byline">VehicleSymptoms team · Updated November 2026 · <a href="/about/">How we work</a></p>
   <div class="yearbar"><label for="vy" style="color:var(--muted);font-size:14px">Model year</label><select id="vy">${yopts}</select>${engs.length>1?`<label for="ve" style="color:var(--muted);font-size:14px;margin-left:6px">Engine</label><select id="ve"><option value="">All engines</option>${engs.map(e=>`<option value="${e.k}" ${e.k===esel?'selected':''}>${esc(e.name)}</option>`).join('')}</select>`:''}</div>${engs.length>1&&!esel&&list.some(i=>i.engs)?`<p class="enghint">Pick your engine to hide problems that only affect other engines. Not sure? It is on the sticker under the hood or in the owner's manual.</p>`:''}${esel?`<p class="enghint on">Showing problems for the <b>${esc(ename)}</b> plus everything that applies to every ${esc(v.model)}${allN>list.length?' ('+(allN-list.length)+' other-engine issue'+(allN-list.length>1?'s':'')+' hidden)':''}.</p>`:''}
