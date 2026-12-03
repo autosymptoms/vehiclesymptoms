@@ -1,0 +1,2164 @@
+[
+ {
+  "code": "P0A93",
+  "title": "Inverter \"A\" Cooling System Performance",
+  "plain": "Hybrids cool the inverter (the box that powers the electric motors) with its own coolant loop and electric pump. The computer says that loop isn't cooling the inverter as well as it should. A failed inverter coolant pump is a well-known cause on some Toyota hybrids.",
+  "sys": "Hybrid and EV",
+  "sev": "soon",
+  "common": true,
+  "symptoms": [
+   "Check engine light and often a hybrid system warning",
+   "Car may limit power to protect the inverter",
+   "The inverter coolant pump may be silent when the car is in Ready mode"
+  ],
+  "causes": [
+   {
+    "name": "Failed inverter (HV) coolant pump",
+    "how": "common"
+   },
+   {
+    "name": "Low inverter coolant or a leak",
+    "how": "common"
+   },
+   {
+    "name": "Air trapped in the inverter cooling loop after service",
+    "how": "possible"
+   },
+   {
+    "name": "Pump wiring, fuse or relay problem",
+    "how": "possible"
+   },
+   {
+    "name": "Blocked radiator or cooling fan problem",
+    "how": "possible"
+   }
+  ],
+  "checks": [
+   "With the engine cold, check the inverter coolant reservoir (a separate small tank on many hybrids). Never open it hot",
+   "Check whether the inverter coolant pump runs and moves coolant in Ready mode",
+   "Check the pump fuse, relay and wiring",
+   "Ask the dealer about software updates, bulletins and warranty coverage for the hybrid system (the Bulletins page explains what a bulletin is)"
+  ],
+  "fix": "Often a new inverter coolant pump, then refilling and bleeding the inverter cooling loop the way the service manual says. A Toyota bulletin for early 2004-2006 Prius says to replace the pump, not the inverter.",
+  "guide": "check-hybrid-system-warning",
+  "src": [
+   "https://bmwtechinfo.bmwgroup.com/sib_attachments/B123214_SAE_P-Code_List.pdf",
+   "https://attachments.priuschat.com/attachment-files/2016/09/113802_TSB_EG001-07.pdf"
+  ],
+  "drive": "The car may limit power, run the gas engine more than normal, or not go into Ready mode, to protect the hybrid system. Drive gently, stay off highways if power feels low, and get it checked soon by a shop that works on hybrids or EVs. Ask whether the hybrid system warranty may cover it. If the temperature gauge climbs or the car loses power, pull over and turn it off.",
+  "test_first": "Hybrid and EV systems use dangerous high voltage. Only a trained technician should test the battery pack, orange cables or inverter. A shop should read all hybrid codes and battery data before replacing the battery, since a fan, sensor, connection or software update can set the same code.",
+  "urgent_if": "If the car suddenly loses power, won't speed up, or a red hybrid or EV system warning tells you to stop, turn on your hazards, move right and get off the road when it's safe. Put it in Park and turn it off. Don't keep driving in traffic; have it towed.",
+  "urgent_group": "hybrid-power-loss",
+  "related": [
+   "P0C73",
+   "P0A78",
+   "P0A3F"
+  ],
+  "meta": "P0A93 means the hybrid inverter's coolant loop isn't cooling well, often from a failed inverter coolant pump. Sudden power loss means get off the road."
+ },
+ {
+  "code": "P0A78",
+  "title": "Drive Motor \"A\" Inverter Performance",
+  "plain": "The inverter turns the hybrid battery's power into the current that runs electric drive motor A. The computer says the inverter isn't doing that the way it expects. The car may lose power or not move.",
+  "sys": "Hybrid and EV",
+  "sev": "soon",
+  "common": false,
+  "symptoms": [
+   "Hybrid system warning and check engine light",
+   "Loss of power, or the car won't move or go into Ready mode",
+   "Car may shut down while driving"
+  ],
+  "causes": [
+   {
+    "name": "Inverter fault",
+    "how": "common"
+   },
+   {
+    "name": "Inverter overheating from a cooling pump or coolant problem",
+    "how": "common"
+   },
+   {
+    "name": "Damaged high-voltage cable or connection",
+    "how": "possible"
+   },
+   {
+    "name": "Drive motor or motor sensor fault",
+    "how": "possible"
+   },
+   {
+    "name": "Software that an update may fix",
+    "how": "possible"
+   }
+  ],
+  "checks": [
+   "Read all hybrid codes and their detail (information) codes with a scan tool",
+   "Check the inverter cooling loop and pump, cold",
+   "Have a hybrid-trained shop test the inverter and motor circuits",
+   "Ask the dealer about software updates, bulletins and warranty coverage for the hybrid system (the Bulletins page explains what a bulletin is)"
+  ],
+  "fix": "Depends on the test: a cooling repair, software update, high-voltage connection repair or a new inverter.",
+  "guide": "check-hybrid-system-warning",
+  "src": [
+   "https://bmwtechinfo.bmwgroup.com/sib_attachments/B123214_SAE_P-Code_List.pdf"
+  ],
+  "drive": "The car may limit power, run the gas engine more than normal, or not go into Ready mode, to protect the hybrid system. Drive gently, stay off highways if power feels low, and get it checked soon by a shop that works on hybrids or EVs. Ask whether the hybrid system warranty may cover it.",
+  "test_first": "Hybrid and EV systems use dangerous high voltage. Only a trained technician should test the battery pack, orange cables or inverter. A shop should read all hybrid codes and battery data before replacing the battery, since a fan, sensor, connection or software update can set the same code.",
+  "urgent_if": "If the car suddenly loses power, won't speed up, or a red hybrid or EV system warning tells you to stop, turn on your hazards, move right and get off the road when it's safe. Put it in Park and turn it off. Don't keep driving in traffic; have it towed.",
+  "urgent_group": "hybrid-power-loss",
+  "related": [
+   "P0A93",
+   "P0A3F",
+   "P0A92"
+  ]
+ },
+ {
+  "code": "P0A7E",
+  "title": "Hybrid/EV Battery Pack Over Temperature",
+  "plain": "The high-voltage battery is hotter than it should be. The car usually cuts power to protect it. A very hot battery is a safety concern, so take this one seriously.",
+  "sys": "Hybrid and EV",
+  "sev": "stop",
+  "common": false,
+  "symptoms": [
+   "Hybrid or EV system warning, often with a message to stop safely",
+   "Loss of power or reduced electric driving",
+   "Battery cooling fan runs loudly or constantly"
+  ],
+  "causes": [
+   {
+    "name": "Blocked battery cooling vent or dirty cooling fan",
+    "how": "common"
+   },
+   {
+    "name": "Failed battery cooling fan, or a coolant problem on liquid-cooled packs",
+    "how": "common"
+   },
+   {
+    "name": "Very hot weather or hard driving with a weak battery",
+    "how": "possible"
+   },
+   {
+    "name": "Battery temperature sensor fault",
+    "how": "possible"
+   },
+   {
+    "name": "Internal battery fault",
+    "how": "possible"
+   }
+  ],
+  "checks": [
+   "When the car is off and cool, check that the battery cooling vent (often near a rear seat) isn't blocked by bags, dust or pet hair",
+   "Have a shop read battery temperatures and fan or coolant pump operation with a scan tool",
+   "Ask the dealer about software updates, bulletins and warranty coverage for the hybrid system (the Bulletins page explains what a bulletin is)"
+  ],
+  "fix": "Often cleaning or replacing the battery cooling fan or fixing the cooling loop; sometimes a battery or sensor repair once tests confirm it.",
+  "guide": "check-hybrid-system-warning",
+  "src": [
+   "https://bmwtechinfo.bmwgroup.com/sib_attachments/B123214_SAE_P-Code_List.pdf"
+  ],
+  "drive": "Don't keep driving to see if it clears. Get off the road when it's safe, turn the car off and let a hybrid or EV shop check it before driving again. If the warning comes back after it cools, have it towed.",
+  "test_first": "Hybrid and EV systems use dangerous high voltage. Only a trained technician should test the battery pack, orange cables or inverter. A shop should read all hybrid codes and battery data before replacing the battery, since a fan, sensor, connection or software update can set the same code.",
+  "urgent_if": "If you see smoke, smell burning, or hear hissing or popping from under the car or the back seat, pull over when it's safe, turn the car off, get everyone out and away from the car and call 911; say it is a hybrid or electric car. If the car loses power or a red hybrid or EV warning tells you to stop, get off the road when it's safe and have it towed.",
+  "urgent_group": "hybrid-battery-heat",
+  "related": [
+   "P0A7F",
+   "P0A80",
+   "P0CA7"
+  ],
+  "meta": "P0A7E means the hybrid or EV battery is too hot. Smoke, a burning smell, or hissing from the battery means pull over, get everyone out and call 911."
+ },
+ {
+  "code": "P0A08",
+  "title": "DC/DC Converter Status Circuit",
+  "plain": "The DC/DC converter turns high voltage from the hybrid or EV battery into 12 volts to charge the small battery and run the lights and electronics. The computer sees a problem in the circuit that reports whether the converter is working.",
+  "sys": "Hybrid and EV",
+  "sev": "soon",
+  "common": false,
+  "symptoms": [
+   "Hybrid or EV warning, sometimes the battery (charging) light",
+   "12-volt battery runs down",
+   "Lights dim or electronics act up; the car may shut down if the 12-volt battery gets too low"
+  ],
+  "causes": [
+   {
+    "name": "DC/DC converter fault (often built into the inverter)",
+    "how": "common"
+   },
+   {
+    "name": "Wiring or connector problem in the status circuit",
+    "how": "common"
+   },
+   {
+    "name": "Blown fuse or bad connection to the 12-volt battery",
+    "how": "possible"
+   },
+   {
+    "name": "Weak 12-volt battery",
+    "how": "possible"
+   }
+  ],
+  "checks": [
+   "Test the 12-volt battery and its connections",
+   "Measure 12-volt system voltage with the car in Ready mode",
+   "Check the converter's fuses, connectors and coolant",
+   "Ask the dealer about software updates, bulletins and warranty coverage for the hybrid system (the Bulletins page explains what a bulletin is)"
+  ],
+  "fix": "Often a wiring or fuse repair, or a new DC/DC converter or inverter assembly once tests confirm it.",
+  "guide": "check-hybrid-system-warning",
+  "src": [
+   "https://bmwtechinfo.bmwgroup.com/sib_attachments/B123214_SAE_P-Code_List.pdf",
+   "https://github.com/brendan-w/python-OBD/blob/master/obd/codes.py"
+  ],
+  "drive": "Turn off everything you don't need (A/C, radio, seat heaters). Drive only as far as a safe place off the road, not a long trip. If the temperature gauge climbs or the steering gets heavy, stop and turn the car off. Your owner's manual may say what your car needs; follow it. The 12-volt battery may be draining, so the car could shut down or not restart.",
+  "test_first": "Hybrid and EV systems use dangerous high voltage. Only a trained technician should test the battery pack, orange cables or inverter. A shop should read all hybrid codes and battery data before replacing the battery, since a fan, sensor, connection or software update can set the same code.",
+  "urgent_if": "If the car suddenly loses power, won't speed up, or a red hybrid or EV system warning tells you to stop, turn on your hazards, move right and get off the road when it's safe. Put it in Park and turn it off. Don't keep driving in traffic; have it towed.",
+  "urgent_group": "hybrid-power-loss",
+  "related": [
+   "P0A09",
+   "P0A94"
+  ]
+ },
+ {
+  "code": "P0A09",
+  "title": "DC/DC Converter Status Circuit Low",
+  "plain": "The DC/DC converter turns high voltage from the hybrid or EV battery into 12 volts for the small battery and electronics. The signal that reports the converter's status is lower than it should be, often from a wiring short or a converter fault.",
+  "sys": "Hybrid and EV",
+  "sev": "soon",
+  "common": false,
+  "symptoms": [
+   "Hybrid or EV warning, sometimes the battery (charging) light",
+   "12-volt battery runs down",
+   "Lights dim or electronics act up; the car may shut down if the 12-volt battery gets too low"
+  ],
+  "causes": [
+   {
+    "name": "Status wire shorted to ground or a bad connector",
+    "how": "common"
+   },
+   {
+    "name": "DC/DC converter fault (often built into the inverter)",
+    "how": "common"
+   },
+   {
+    "name": "Blown fuse",
+    "how": "possible"
+   },
+   {
+    "name": "Weak 12-volt battery",
+    "how": "possible"
+   }
+  ],
+  "checks": [
+   "Test the 12-volt battery and its connections",
+   "Measure 12-volt system voltage with the car in Ready mode",
+   "Check the converter's fuses, connectors and wiring",
+   "Ask the dealer about software updates, bulletins and warranty coverage for the hybrid system (the Bulletins page explains what a bulletin is)"
+  ],
+  "fix": "Often a wiring or fuse repair, or a new DC/DC converter or inverter assembly once tests confirm it.",
+  "guide": "check-hybrid-system-warning",
+  "src": [
+   "https://bmwtechinfo.bmwgroup.com/sib_attachments/B123214_SAE_P-Code_List.pdf",
+   "https://github.com/brendan-w/python-OBD/blob/master/obd/codes.py"
+  ],
+  "drive": "Turn off everything you don't need (A/C, radio, seat heaters). Drive only as far as a safe place off the road, not a long trip. If the temperature gauge climbs or the steering gets heavy, stop and turn the car off. Your owner's manual may say what your car needs; follow it. The 12-volt battery may be draining, so the car could shut down or not restart.",
+  "test_first": "Hybrid and EV systems use dangerous high voltage. Only a trained technician should test the battery pack, orange cables or inverter. A shop should read all hybrid codes and battery data before replacing the battery, since a fan, sensor, connection or software update can set the same code.",
+  "urgent_if": "If the car suddenly loses power, won't speed up, or a red hybrid or EV system warning tells you to stop, turn on your hazards, move right and get off the road when it's safe. Put it in Park and turn it off. Don't keep driving in traffic; have it towed.",
+  "urgent_group": "hybrid-power-loss",
+  "related": [
+   "P0A08",
+   "P0A94"
+  ]
+ },
+ {
+  "code": "P0A0D",
+  "title": "High Voltage System Interlock Circuit High",
+  "plain": "The high-voltage interlock is a safety loop through the high-voltage connectors and covers. If a connector or cover isn't fully closed, the car turns high voltage off. The computer sees the interlock signal higher than it should be, which usually means an open loop.",
+  "sys": "Hybrid and EV",
+  "sev": "soon",
+  "common": false,
+  "symptoms": [
+   "Hybrid or EV system warning",
+   "Car may not go into Ready mode or may not start",
+   "Car may shut off high voltage while driving"
+  ],
+  "causes": [
+   {
+    "name": "High-voltage connector or service plug not fully seated",
+    "how": "common"
+   },
+   {
+    "name": "Damaged or corroded interlock wiring or connector",
+    "how": "common"
+   },
+   {
+    "name": "Inverter or battery cover switch problem",
+    "how": "possible"
+   },
+   {
+    "name": "Control module fault",
+    "how": "possible"
+   }
+  ],
+  "checks": [
+   "Ask whether any repair recently disturbed high-voltage parts, covers or the service plug",
+   "Have a hybrid-trained shop check the interlock loop with the high voltage safely shut down",
+   "Ask the dealer about software updates, bulletins and warranty coverage for the hybrid system (the Bulletins page explains what a bulletin is)"
+  ],
+  "fix": "Usually reseating or repairing a connector, cover switch or interlock wire; done only by a trained technician.",
+  "guide": "check-hybrid-system-warning",
+  "src": [
+   "https://bmwtechinfo.bmwgroup.com/sib_attachments/B123214_SAE_P-Code_List.pdf"
+  ],
+  "drive": "The car may limit power, run the gas engine more than normal, or not go into Ready mode, to protect the hybrid system. Drive gently, stay off highways if power feels low, and get it checked soon by a shop that works on hybrids or EVs. Ask whether the hybrid system warranty may cover it.",
+  "test_first": "Hybrid and EV systems use dangerous high voltage. Only a trained technician should test the battery pack, orange cables or inverter. A shop should read all hybrid codes and battery data before replacing the battery, since a fan, sensor, connection or software update can set the same code. Never pull orange high-voltage connectors or the service plug yourself.",
+  "urgent_if": "If the car suddenly loses power, won't speed up, or a red hybrid or EV system warning tells you to stop, turn on your hazards, move right and get off the road when it's safe. Put it in Park and turn it off. Don't keep driving in traffic; have it towed.",
+  "urgent_group": "hybrid-power-loss",
+  "related": [
+   "P0A1D"
+  ]
+ },
+ {
+  "code": "P0A1D",
+  "title": "Hybrid/EV Powertrain Control Module \"A\"",
+  "plain": "The hybrid control module runs the hybrid system: it decides when the gas engine, motors and battery work. It has found a problem inside itself.",
+  "sys": "Hybrid and EV",
+  "sev": "soon",
+  "common": false,
+  "symptoms": [
+   "Hybrid system warning and check engine light",
+   "Loss of power or the car won't go into Ready mode",
+   "Other hybrid or network codes at the same time"
+  ],
+  "causes": [
+   {
+    "name": "Low or unstable 12-volt battery voltage",
+    "how": "common"
+   },
+   {
+    "name": "Software problem that an update may fix",
+    "how": "common"
+   },
+   {
+    "name": "Water damage, poor ground or connector problem at the module",
+    "how": "possible"
+   },
+   {
+    "name": "Failed hybrid control module",
+    "how": "possible"
+   }
+  ],
+  "checks": [
+   "Test the 12-volt battery and its connections first",
+   "Read all codes in every module and note any that came on at the same time",
+   "Ask the dealer about software updates, bulletins and warranty coverage for the hybrid system (the Bulletins page explains what a bulletin is)"
+  ],
+  "fix": "Often a 12-volt battery, ground or software fix; sometimes a new or reprogrammed control module.",
+  "guide": "check-hybrid-system-warning",
+  "src": [
+   "https://bmwtechinfo.bmwgroup.com/sib_attachments/B123214_SAE_P-Code_List.pdf"
+  ],
+  "drive": "The car may limit power, run the gas engine more than normal, or not go into Ready mode, to protect the hybrid system. Drive gently, stay off highways if power feels low, and get it checked soon by a shop that works on hybrids or EVs. Ask whether the hybrid system warranty may cover it.",
+  "test_first": "Hybrid and EV systems use dangerous high voltage. Only a trained technician should test the battery pack, orange cables or inverter. A shop should read all hybrid codes and battery data before replacing the battery, since a fan, sensor, connection or software update can set the same code.",
+  "urgent_if": "If the car suddenly loses power, won't speed up, or a red hybrid or EV system warning tells you to stop, turn on your hazards, move right and get off the road when it's safe. Put it in Park and turn it off. Don't keep driving in traffic; have it towed.",
+  "urgent_group": "hybrid-power-loss",
+  "related": [
+   "U0293",
+   "P0A0D"
+  ]
+ },
+ {
+  "code": "P0A3F",
+  "title": "Drive Motor \"A\" Position Sensor Circuit",
+  "plain": "A sensor (often called a resolver) tells the computer exactly where electric drive motor A is turning. The computer sees a problem in that sensor's circuit, so it can't control the motor smoothly.",
+  "sys": "Hybrid and EV",
+  "sev": "soon",
+  "common": false,
+  "symptoms": [
+   "Hybrid system warning and check engine light",
+   "Jerking, loss of power or the car won't move",
+   "Car may not go into Ready mode"
+  ],
+  "causes": [
+   {
+    "name": "Damaged wiring or connector between the motor and inverter",
+    "how": "common"
+   },
+   {
+    "name": "Failed motor position sensor (resolver)",
+    "how": "possible"
+   },
+   {
+    "name": "Inverter or control module fault",
+    "how": "possible"
+   }
+  ],
+  "checks": [
+   "Read all hybrid codes and their detail codes",
+   "Have a hybrid-trained shop check the sensor wiring and connector for damage, water or corrosion",
+   "Ask the dealer about software updates, bulletins and warranty coverage for the hybrid system (the Bulletins page explains what a bulletin is)"
+  ],
+  "fix": "Usually a wiring or connector repair; a failed sensor can mean replacing part of the motor or transaxle.",
+  "guide": "check-hybrid-system-warning",
+  "src": [
+   "https://bmwtechinfo.bmwgroup.com/sib_attachments/B123214_SAE_P-Code_List.pdf"
+  ],
+  "drive": "The car may limit power, run the gas engine more than normal, or not go into Ready mode, to protect the hybrid system. Drive gently, stay off highways if power feels low, and get it checked soon by a shop that works on hybrids or EVs. Ask whether the hybrid system warranty may cover it.",
+  "test_first": "Hybrid and EV systems use dangerous high voltage. Only a trained technician should test the battery pack, orange cables or inverter. A shop should read all hybrid codes and battery data before replacing the battery, since a fan, sensor, connection or software update can set the same code.",
+  "urgent_if": "If the car suddenly loses power, won't speed up, or a red hybrid or EV system warning tells you to stop, turn on your hazards, move right and get off the road when it's safe. Put it in Park and turn it off. Don't keep driving in traffic; have it towed.",
+  "urgent_group": "hybrid-power-loss",
+  "related": [
+   "P0A78",
+   "P0A4B"
+  ]
+ },
+ {
+  "code": "P0A4B",
+  "title": "Generator Position Sensor Circuit",
+  "plain": "On many hybrids a second motor works as the generator. A sensor (resolver) tells the computer where it is turning. The computer sees a problem in that sensor's circuit.",
+  "sys": "Hybrid and EV",
+  "sev": "soon",
+  "common": false,
+  "symptoms": [
+   "Hybrid system warning and check engine light",
+   "Gas engine may not start or run normally in hybrid mode",
+   "Loss of power or the car won't go into Ready mode"
+  ],
+  "causes": [
+   {
+    "name": "Damaged wiring or connector between the generator and inverter",
+    "how": "common"
+   },
+   {
+    "name": "Failed generator position sensor (resolver)",
+    "how": "possible"
+   },
+   {
+    "name": "Inverter or control module fault",
+    "how": "possible"
+   }
+  ],
+  "checks": [
+   "Read all hybrid codes and their detail codes",
+   "Have a hybrid-trained shop check the sensor wiring and connector for damage, water or corrosion",
+   "Ask the dealer about software updates, bulletins and warranty coverage for the hybrid system (the Bulletins page explains what a bulletin is)"
+  ],
+  "fix": "Usually a wiring or connector repair; a failed sensor can mean replacing part of the transaxle.",
+  "guide": "check-hybrid-system-warning",
+  "src": [
+   "https://bmwtechinfo.bmwgroup.com/sib_attachments/B123214_SAE_P-Code_List.pdf"
+  ],
+  "drive": "The car may limit power, run the gas engine more than normal, or not go into Ready mode, to protect the hybrid system. Drive gently, stay off highways if power feels low, and get it checked soon by a shop that works on hybrids or EVs. Ask whether the hybrid system warranty may cover it.",
+  "test_first": "Hybrid and EV systems use dangerous high voltage. Only a trained technician should test the battery pack, orange cables or inverter. A shop should read all hybrid codes and battery data before replacing the battery, since a fan, sensor, connection or software update can set the same code.",
+  "urgent_if": "If the car suddenly loses power, won't speed up, or a red hybrid or EV system warning tells you to stop, turn on your hazards, move right and get off the road when it's safe. Put it in Park and turn it off. Don't keep driving in traffic; have it towed.",
+  "urgent_group": "hybrid-power-loss",
+  "related": [
+   "P0A3F",
+   "P0A92"
+  ]
+ },
+ {
+  "code": "P0A92",
+  "title": "Hybrid Generator Performance",
+  "plain": "The hybrid generator (a motor that charges the battery and helps start the gas engine) isn't working the way the computer expects.",
+  "sys": "Hybrid and EV",
+  "sev": "soon",
+  "common": false,
+  "symptoms": [
+   "Hybrid system warning and check engine light",
+   "Battery charge stays low, or the gas engine runs oddly",
+   "Loss of power"
+  ],
+  "causes": [
+   {
+    "name": "Inverter or generator wiring fault",
+    "how": "common"
+   },
+   {
+    "name": "Generator or its position sensor fault",
+    "how": "possible"
+   },
+   {
+    "name": "Inverter cooling problem",
+    "how": "possible"
+   },
+   {
+    "name": "Software that an update may fix",
+    "how": "possible"
+   }
+  ],
+  "checks": [
+   "Read all hybrid codes and their detail codes",
+   "Check the inverter cooling loop and pump, cold",
+   "Have a hybrid-trained shop test the generator and inverter circuits",
+   "Ask the dealer about software updates, bulletins and warranty coverage for the hybrid system (the Bulletins page explains what a bulletin is)"
+  ],
+  "fix": "Depends on the test: a wiring, cooling or software fix, or a new inverter or transaxle part.",
+  "guide": "check-hybrid-system-warning",
+  "src": [
+   "https://bmwtechinfo.bmwgroup.com/sib_attachments/B123214_SAE_P-Code_List.pdf"
+  ],
+  "drive": "The car may limit power, run the gas engine more than normal, or not go into Ready mode, to protect the hybrid system. Drive gently, stay off highways if power feels low, and get it checked soon by a shop that works on hybrids or EVs. Ask whether the hybrid system warranty may cover it.",
+  "test_first": "Hybrid and EV systems use dangerous high voltage. Only a trained technician should test the battery pack, orange cables or inverter. A shop should read all hybrid codes and battery data before replacing the battery, since a fan, sensor, connection or software update can set the same code.",
+  "urgent_if": "If the car suddenly loses power, won't speed up, or a red hybrid or EV system warning tells you to stop, turn on your hazards, move right and get off the road when it's safe. Put it in Park and turn it off. Don't keep driving in traffic; have it towed.",
+  "urgent_group": "hybrid-power-loss",
+  "related": [
+   "P0A4B",
+   "P0A78",
+   "P0A93"
+  ]
+ },
+ {
+  "code": "P0AFA",
+  "title": "Hybrid/EV Battery System Voltage Low",
+  "plain": "The high-voltage battery's total voltage is lower than it should be. The battery may be very low on charge, worn out, or have a weak section or connection.",
+  "sys": "Hybrid and EV",
+  "sev": "soon",
+  "common": false,
+  "symptoms": [
+   "Hybrid or EV warning, often with the check engine light",
+   "Less power, or the gas engine runs more than normal",
+   "Car may not go into Ready mode or start"
+  ],
+  "causes": [
+   {
+    "name": "Worn or weak battery sections",
+    "how": "common"
+   },
+   {
+    "name": "Battery left very low after sitting a long time",
+    "how": "common"
+   },
+   {
+    "name": "Loose or corroded connections inside the battery pack",
+    "how": "possible"
+   },
+   {
+    "name": "Voltage sensor or battery control module fault",
+    "how": "possible"
+   }
+  ],
+  "checks": [
+   "Read each battery section's voltage with a scan tool",
+   "Check that the battery cooling vent isn't blocked",
+   "Have the battery tested under load by a hybrid-trained shop",
+   "Ask the dealer about software updates, bulletins and warranty coverage for the hybrid system (the Bulletins page explains what a bulletin is)"
+  ],
+  "fix": "Depends on the test: recharging, a connection repair, replacing weak sections or a rebuilt or new battery.",
+  "guide": "check-hybrid-system-warning",
+  "src": [
+   "https://bmwtechinfo.bmwgroup.com/sib_attachments/B123214_SAE_P-Code_List.pdf"
+  ],
+  "drive": "The car may limit power or run the gas engine more than normal to protect the battery. Drive gently, stay off highways if power feels low, and get it checked soon by a shop that works on hybrids or EVs. Ask whether the hybrid battery warranty may cover it.",
+  "test_first": "Hybrid and EV systems use dangerous high voltage. Only a trained technician should test the battery pack, orange cables or inverter. A shop should read all hybrid codes and battery data before replacing the battery, since a fan, sensor, connection or software update can set the same code.",
+  "urgent_if": "If the car suddenly loses power, won't speed up, or a red hybrid or EV system warning tells you to stop, turn on your hazards, move right and get off the road when it's safe. Put it in Park and turn it off. Don't keep driving in traffic; have it towed.",
+  "urgent_group": "hybrid-power-loss",
+  "related": [
+   "P0A7F",
+   "P0A80",
+   "P0BBD"
+  ]
+ },
+ {
+  "code": "P0B3B",
+  "title": "Hybrid/EV Battery Voltage Sense \"A\" Circuit",
+  "plain": "The battery control module reads the voltage of each section of the high-voltage battery through sense wires. It sees a problem in the circuit for section A, so it can't trust that reading.",
+  "sys": "Hybrid and EV",
+  "sev": "soon",
+  "common": false,
+  "symptoms": [
+   "Hybrid or EV warning, often with the check engine light",
+   "Less power, or the gas engine runs more than normal"
+  ],
+  "causes": [
+   {
+    "name": "Corroded or loose sense wire or bus bar connection inside the pack",
+    "how": "common"
+   },
+   {
+    "name": "Weak battery section",
+    "how": "possible"
+   },
+   {
+    "name": "Battery control module fault",
+    "how": "possible"
+   }
+  ],
+  "checks": [
+   "Read each battery section's voltage with a scan tool",
+   "Have a hybrid-trained shop inspect the pack wiring and bus bars for corrosion",
+   "Ask the dealer about software updates, bulletins and warranty coverage for the hybrid system (the Bulletins page explains what a bulletin is)"
+  ],
+  "fix": "Often cleaning or replacing corroded bus bars or sense wiring; sometimes a battery module or control module.",
+  "guide": "check-hybrid-system-warning",
+  "src": [
+   "https://bmwtechinfo.bmwgroup.com/sib_attachments/B123214_SAE_P-Code_List.pdf"
+  ],
+  "drive": "The car may limit power or run the gas engine more than normal to protect the battery. Drive gently, stay off highways if power feels low, and get it checked soon by a shop that works on hybrids or EVs. Ask whether the hybrid battery warranty may cover it.",
+  "test_first": "Hybrid and EV systems use dangerous high voltage. Only a trained technician should test the battery pack, orange cables or inverter. A shop should read all hybrid codes and battery data before replacing the battery, since a fan, sensor, connection or software update can set the same code.",
+  "urgent_if": "If the car suddenly loses power, won't speed up, or a red hybrid or EV system warning tells you to stop, turn on your hazards, move right and get off the road when it's safe. Put it in Park and turn it off. Don't keep driving in traffic; have it towed.",
+  "urgent_group": "hybrid-power-loss",
+  "related": [
+   "P0BBD",
+   "P0AFA"
+  ]
+ },
+ {
+  "code": "P0BBD",
+  "title": "Hybrid/EV Battery Pack Voltage Variation Exceeded Limit",
+  "plain": "The sections of the high-voltage battery should all hold about the same voltage. The computer found that the difference between them is bigger than allowed. One or more sections may be wearing out.",
+  "sys": "Hybrid and EV",
+  "sev": "soon",
+  "common": false,
+  "symptoms": [
+   "Hybrid or EV warning, often with the check engine light",
+   "Less power, worse fuel economy or shorter electric range",
+   "Battery gauge swings quickly between low and high"
+  ],
+  "causes": [
+   {
+    "name": "Worn or weak battery sections",
+    "how": "common"
+   },
+   {
+    "name": "Corroded bus bar or sense wire connection",
+    "how": "possible"
+   },
+   {
+    "name": "Dirty or blocked battery cooling fan or vent",
+    "how": "possible"
+   }
+  ],
+  "checks": [
+   "Read each battery section's voltage with a scan tool to find weak ones",
+   "Check that the battery cooling vent isn't blocked",
+   "Ask the dealer about software updates, bulletins and warranty coverage for the hybrid system (the Bulletins page explains what a bulletin is)"
+  ],
+  "fix": "Usually replacing weak sections or a rebuilt or new battery; sometimes a connection repair.",
+  "guide": "check-hybrid-system-warning",
+  "src": [
+   "https://bmwtechinfo.bmwgroup.com/sib_attachments/B123214_SAE_P-Code_List.pdf"
+  ],
+  "drive": "The car may limit power or run the gas engine more than normal to protect the battery. Drive gently, stay off highways if power feels low, and get it checked soon by a shop that works on hybrids or EVs. Ask whether the hybrid battery warranty may cover it.",
+  "test_first": "Hybrid and EV systems use dangerous high voltage. Only a trained technician should test the battery pack, orange cables or inverter. A shop should read all hybrid codes and battery data before replacing the battery, since a fan, sensor, connection or software update can set the same code.",
+  "urgent_if": "If the car suddenly loses power, won't speed up, or a red hybrid or EV system warning tells you to stop, turn on your hazards, move right and get off the road when it's safe. Put it in Park and turn it off. Don't keep driving in traffic; have it towed.",
+  "urgent_group": "hybrid-power-loss",
+  "related": [
+   "P0A80",
+   "P0A7F",
+   "P0B3B"
+  ]
+ },
+ {
+  "code": "P0CA7",
+  "title": "Hybrid/EV Battery Discharging Current High",
+  "plain": "More current is flowing out of the high-voltage battery than the computer allows. The car usually limits power to protect the battery.",
+  "sys": "Hybrid and EV",
+  "sev": "soon",
+  "common": false,
+  "symptoms": [
+   "Hybrid or EV warning",
+   "Reduced power",
+   "Other hybrid codes at the same time"
+  ],
+  "causes": [
+   {
+    "name": "Fault in a high-voltage part drawing too much current (inverter, A/C compressor or heater)",
+    "how": "possible"
+   },
+   {
+    "name": "Current sensor fault",
+    "how": "possible"
+   },
+   {
+    "name": "Weak battery",
+    "how": "possible"
+   }
+  ],
+  "checks": [
+   "Read all hybrid codes; others usually point to the part drawing current",
+   "Have a hybrid-trained shop check current sensor data and high-voltage parts",
+   "Ask the dealer about software updates, bulletins and warranty coverage for the hybrid system (the Bulletins page explains what a bulletin is)"
+  ],
+  "fix": "Depends on what the tests find; the fix is to the part drawing too much current, or the current sensor.",
+  "guide": "check-hybrid-system-warning",
+  "src": [
+   "https://bmwtechinfo.bmwgroup.com/sib_attachments/B123214_SAE_P-Code_List.pdf"
+  ],
+  "drive": "The car may limit power, run the gas engine more than normal, or not go into Ready mode, to protect the hybrid system. Drive gently, stay off highways if power feels low, and get it checked soon by a shop that works on hybrids or EVs. Ask whether the hybrid system warranty may cover it. If you smell burning or see smoke, pull over, turn the car off and get everyone out.",
+  "test_first": "Hybrid and EV systems use dangerous high voltage. Only a trained technician should test the battery pack, orange cables or inverter. A shop should read all hybrid codes and battery data before replacing the battery, since a fan, sensor, connection or software update can set the same code.",
+  "urgent_if": "If the car suddenly loses power, won't speed up, or a red hybrid or EV system warning tells you to stop, turn on your hazards, move right and get off the road when it's safe. Put it in Park and turn it off. Don't keep driving in traffic; have it towed.",
+  "urgent_group": "hybrid-power-loss",
+  "related": [
+   "P0A7E",
+   "P0AFA"
+  ]
+ },
+ {
+  "code": "P0C73",
+  "title": "Motor Electronics Coolant Pump \"A\" Control Performance",
+  "plain": "An electric pump moves coolant through the inverter and motor electronics. The computer told pump A to run, but it isn't responding the way it should, so the electronics may run hot.",
+  "sys": "Hybrid and EV",
+  "sev": "soon",
+  "common": false,
+  "symptoms": [
+   "Hybrid system warning and check engine light",
+   "Car may limit power",
+   "Often comes with P0A93 (inverter cooling)"
+  ],
+  "causes": [
+   {
+    "name": "Failed electric coolant pump",
+    "how": "common"
+   },
+   {
+    "name": "Low coolant in the inverter loop",
+    "how": "common"
+   },
+   {
+    "name": "Pump wiring, fuse or relay problem",
+    "how": "possible"
+   },
+   {
+    "name": "Air trapped in the loop after service",
+    "how": "possible"
+   }
+  ],
+  "checks": [
+   "With the system cold, check the inverter coolant level. Never open it hot",
+   "Check that the pump runs in Ready mode",
+   "Check the pump fuse, relay and wiring",
+   "Ask the dealer about software updates, bulletins and warranty coverage for the hybrid system (the Bulletins page explains what a bulletin is)"
+  ],
+  "fix": "Usually a new electric coolant pump or wiring repair, then filling and bleeding the loop.",
+  "guide": "check-hybrid-system-warning",
+  "src": [
+   "https://bmwtechinfo.bmwgroup.com/sib_attachments/B123214_SAE_P-Code_List.pdf"
+  ],
+  "drive": "The car may limit power, run the gas engine more than normal, or not go into Ready mode, to protect the hybrid system. Drive gently, stay off highways if power feels low, and get it checked soon by a shop that works on hybrids or EVs. Ask whether the hybrid system warranty may cover it. If the temperature gauge climbs or the car loses power, pull over and turn it off.",
+  "test_first": "Hybrid and EV systems use dangerous high voltage. Only a trained technician should test the battery pack, orange cables or inverter. A shop should read all hybrid codes and battery data before replacing the battery, since a fan, sensor, connection or software update can set the same code.",
+  "urgent_if": "If the car suddenly loses power, won't speed up, or a red hybrid or EV system warning tells you to stop, turn on your hazards, move right and get off the road when it's safe. Put it in Park and turn it off. Don't keep driving in traffic; have it towed.",
+  "urgent_group": "hybrid-power-loss",
+  "related": [
+   "P0A93"
+  ]
+ },
+ {
+  "code": "P0D27",
+  "title": "Battery Charger \"A\" Input Voltage Too Low",
+  "plain": "On a plug-in hybrid or EV, the onboard charger sees lower voltage than it needs from the charging cable or charging station. Charging may be slow or stop.",
+  "sys": "Hybrid and EV",
+  "sev": "check",
+  "common": false,
+  "symptoms": [
+   "Car charges slowly or won't charge",
+   "Charging warning or message on the dash"
+  ],
+  "causes": [
+   {
+    "name": "Weak or overloaded home outlet or circuit",
+    "how": "common"
+   },
+   {
+    "name": "Faulty charging cable or charging station",
+    "how": "common"
+   },
+   {
+    "name": "Damaged or dirty charge port pins",
+    "how": "possible"
+   },
+   {
+    "name": "Onboard charger fault",
+    "how": "possible"
+   }
+  ],
+  "checks": [
+   "Try a different outlet or public charging station",
+   "Don't use extension cords unless the owner's manual allows them",
+   "Look for damage or burn marks on the charge port and plug; stop using them if you find any"
+  ],
+  "fix": "Often a home outlet, wiring or charging cable fix; sometimes an onboard charger repair.",
+  "guide": "check-hybrid-system-warning",
+  "src": [
+   "https://bmwtechinfo.bmwgroup.com/sib_attachments/B123214_SAE_P-Code_List.pdf"
+  ],
+  "drive": "It usually drives normally, but you may not be able to charge. Get it checked if it keeps happening. If a plug, cord or outlet feels hot or smells like burning, unplug it if it's safe and stop using it.",
+  "test_first": "Hybrid and EV systems use dangerous high voltage. Only a trained technician should test the battery pack, orange cables or inverter. A shop should read all hybrid codes and battery data before replacing the battery, since a fan, sensor, connection or software update can set the same code.",
+  "related": [
+   "P0D52"
+  ]
+ },
+ {
+  "code": "P0D52",
+  "title": "Battery Charger Hybrid/EV Battery Output Current Sensor Circuit Range/Performance",
+  "plain": "On a plug-in hybrid or EV, the onboard charger measures how much current it sends to the high-voltage battery. That reading doesn't make sense to the computer.",
+  "sys": "Hybrid and EV",
+  "sev": "check",
+  "common": false,
+  "symptoms": [
+   "Car charges slowly or won't charge",
+   "Charging warning or message on the dash"
+  ],
+  "causes": [
+   {
+    "name": "Onboard charger fault",
+    "how": "common"
+   },
+   {
+    "name": "Current sensor wiring or connector problem",
+    "how": "possible"
+   },
+   {
+    "name": "Software that an update may fix",
+    "how": "possible"
+   }
+  ],
+  "checks": [
+   "Try a different charging station to rule out the charger outside the car",
+   "Ask the dealer about software updates and bulletins for charging problems (the Bulletins page explains what a bulletin is)"
+  ],
+  "fix": "Often a software update or onboard charger repair.",
+  "guide": "check-hybrid-system-warning",
+  "src": [
+   "https://bmwtechinfo.bmwgroup.com/sib_attachments/B123214_SAE_P-Code_List.pdf"
+  ],
+  "drive": "It usually drives normally, but charging may not work right. Book a check, and ask about software updates.",
+  "test_first": "Hybrid and EV systems use dangerous high voltage. Only a trained technician should test the battery pack, orange cables or inverter. A shop should read all hybrid codes and battery data before replacing the battery, since a fan, sensor, connection or software update can set the same code.",
+  "related": [
+   "P0D27"
+  ]
+ },
+ {
+  "code": "P20E8",
+  "title": "Reductant Pressure Too Low",
+  "plain": "Diesels with DEF (diesel exhaust fluid) pump the fluid under pressure to an injector in the exhaust. The computer sees DEF pressure lower than it should be, so the system can't clean the exhaust properly.",
+  "sys": "Emissions",
+  "sev": "soon",
+  "common": false,
+  "symptoms": [
+   "Check engine light and a DEF or emissions warning",
+   "Countdown message about a speed limit or no-restart",
+   "Speed limited or limp mode if not fixed"
+  ],
+  "causes": [
+   {
+    "name": "Low DEF level",
+    "how": "common"
+   },
+   {
+    "name": "Failed DEF pump",
+    "how": "common"
+   },
+   {
+    "name": "Frozen, crystallized or contaminated DEF",
+    "how": "common"
+   },
+   {
+    "name": "Leak or blockage in a DEF line, filter or the injector",
+    "how": "possible"
+   },
+   {
+    "name": "DEF heater, wiring or control module problem",
+    "how": "possible"
+   }
+  ],
+  "checks": [
+   "Check the DEF level and top up with fresh DEF from a sealed container",
+   "Look for white crystals around the DEF lines and injector",
+   "Check DEF quality and pump pressure with a scan tool"
+  ],
+  "fix": "Often a DEF pump or filter, line or injector repair, or replacing bad DEF.",
+  "src": [
+   "https://bmwtechinfo.bmwgroup.com/sib_attachments/B123214_SAE_P-Code_List.pdf",
+   "https://www.kbb.com/obd-ii/p20e8/",
+   "https://www.epa.gov/system/files/documents/2025-08/420f25011.pdf"
+  ],
+  "drive": "It usually drives normally at first, but watch the dash for a DEF or emissions message. Many diesels start a countdown and then limit your speed, sometimes to a crawl (limp mode), or won't restart once the countdown runs out. Get it fixed before the countdown ends, and don't start a long highway trip until it's checked.",
+  "test_first": "Read all DEF and emissions codes and test the DEF system with a scan tool before replacing parts. A shop should check DEF quality with a tester first.",
+  "related": [
+   "P208A",
+   "P205B"
+  ]
+ },
+ {
+  "code": "P208A",
+  "title": "Reductant Pump \"A\" Control Circuit/Open",
+  "plain": "The computer controls the DEF (diesel exhaust fluid) pump through a circuit. It sees that circuit open or broken, so the pump may not run.",
+  "sys": "Emissions",
+  "sev": "soon",
+  "common": false,
+  "symptoms": [
+   "Check engine light and a DEF or emissions warning",
+   "Countdown message about a speed limit or no-restart",
+   "Speed limited if not fixed"
+  ],
+  "causes": [
+   {
+    "name": "Wiring or connector problem at the DEF pump (often on the tank)",
+    "how": "common"
+   },
+   {
+    "name": "Failed DEF pump",
+    "how": "common"
+   },
+   {
+    "name": "Blown fuse or bad relay",
+    "how": "possible"
+   }
+  ],
+  "checks": [
+   "Check the DEF pump fuse and relay",
+   "Look for corrosion or damage at the DEF tank connector",
+   "Check the pump circuit and command the pump with a scan tool"
+  ],
+  "fix": "Usually a wiring repair or a new DEF pump (often part of the tank unit).",
+  "src": [
+   "https://bmwtechinfo.bmwgroup.com/sib_attachments/B123214_SAE_P-Code_List.pdf",
+   "https://www.epa.gov/system/files/documents/2025-08/420f25011.pdf"
+  ],
+  "drive": "It usually drives normally at first, but watch the dash for a DEF or emissions message. Many diesels start a countdown and then limit your speed, sometimes to a crawl (limp mode), or won't restart once the countdown runs out. Get it fixed before the countdown ends, and don't start a long highway trip until it's checked.",
+  "test_first": "Read all DEF and emissions codes and test the DEF system with a scan tool before replacing parts. A shop should check DEF quality with a tester first.",
+  "related": [
+   "P20E8"
+  ]
+ },
+ {
+  "code": "P20A0",
+  "title": "Reductant Purge Control Valve \"A\" Circuit/Open",
+  "plain": "Some DEF (diesel exhaust fluid) systems use a valve to purge fluid from the lines after shutdown so it doesn't freeze or crystallize. The computer sees that valve's circuit open or broken.",
+  "sys": "Emissions",
+  "sev": "soon",
+  "common": false,
+  "symptoms": [
+   "Check engine light and a DEF or emissions warning",
+   "Countdown message about a speed limit or no-restart"
+  ],
+  "causes": [
+   {
+    "name": "Wiring or connector problem at the valve",
+    "how": "common"
+   },
+   {
+    "name": "Failed purge valve (often part of the pump or tank unit)",
+    "how": "common"
+   },
+   {
+    "name": "Blown fuse",
+    "how": "possible"
+   }
+  ],
+  "checks": [
+   "Look for corrosion or damage at the DEF tank and pump connectors",
+   "Check the valve circuit with a meter",
+   "Command the valve with a scan tool"
+  ],
+  "fix": "Usually a wiring repair or a new valve, pump or tank unit.",
+  "src": [
+   "https://bmwtechinfo.bmwgroup.com/sib_attachments/B123214_SAE_P-Code_List.pdf",
+   "https://www.epa.gov/system/files/documents/2025-08/420f25011.pdf"
+  ],
+  "drive": "It usually drives normally at first, but watch the dash for a DEF or emissions message. Many diesels start a countdown and then limit your speed, sometimes to a crawl (limp mode), or won't restart once the countdown runs out. Get it fixed before the countdown ends, and don't start a long highway trip until it's checked.",
+  "test_first": "Read all DEF and emissions codes and test the DEF system with a scan tool before replacing parts. A shop should check DEF quality with a tester first.",
+  "related": [
+   "P20A2"
+  ]
+ },
+ {
+  "code": "P20A2",
+  "title": "Reductant Purge Control Valve \"A\" Circuit Low",
+  "plain": "Some DEF (diesel exhaust fluid) systems use a valve to purge fluid from the lines after shutdown. The computer sees that valve's circuit voltage lower than it should be, often from a short to ground.",
+  "sys": "Emissions",
+  "sev": "soon",
+  "common": false,
+  "symptoms": [
+   "Check engine light and a DEF or emissions warning",
+   "Countdown message about a speed limit or no-restart"
+  ],
+  "causes": [
+   {
+    "name": "Wire shorted to ground or a corroded connector",
+    "how": "common"
+   },
+   {
+    "name": "Failed purge valve (often part of the pump or tank unit)",
+    "how": "common"
+   }
+  ],
+  "checks": [
+   "Look for chafed wiring and corrosion at the DEF tank and pump connectors",
+   "Check the valve circuit with a meter"
+  ],
+  "fix": "Usually a wiring repair or a new valve, pump or tank unit.",
+  "src": [
+   "https://bmwtechinfo.bmwgroup.com/sib_attachments/B123214_SAE_P-Code_List.pdf",
+   "https://www.epa.gov/system/files/documents/2025-08/420f25011.pdf"
+  ],
+  "drive": "It usually drives normally at first, but watch the dash for a DEF or emissions message. Many diesels start a countdown and then limit your speed, sometimes to a crawl (limp mode), or won't restart once the countdown runs out. Get it fixed before the countdown ends, and don't start a long highway trip until it's checked.",
+  "test_first": "Read all DEF and emissions codes and test the DEF system with a scan tool before replacing parts. A shop should check DEF quality with a tester first.",
+  "related": [
+   "P20A0"
+  ]
+ },
+ {
+  "code": "P205B",
+  "title": "Reductant Tank Temperature Sensor \"A\" Circuit Range/Performance",
+  "plain": "A sensor in the DEF (diesel exhaust fluid) tank tells the computer how warm the fluid is, so it knows when to heat it. The reading doesn't make sense compared with other temperatures.",
+  "sys": "Emissions",
+  "sev": "soon",
+  "common": false,
+  "symptoms": [
+   "Check engine light and a DEF or emissions warning",
+   "Countdown message about a speed limit or no-restart"
+  ],
+  "causes": [
+   {
+    "name": "Failed sensor (usually part of the tank sensor or heater unit)",
+    "how": "common"
+   },
+   {
+    "name": "Wiring or connector problem",
+    "how": "possible"
+   }
+  ],
+  "checks": [
+   "Compare the DEF temperature reading with outside air temperature after the truck has sat overnight",
+   "Check the connector at the DEF tank for corrosion"
+  ],
+  "fix": "Usually a new DEF tank sensor or heater unit, or a wiring repair.",
+  "src": [
+   "https://bmwtechinfo.bmwgroup.com/sib_attachments/B123214_SAE_P-Code_List.pdf",
+   "https://www.epa.gov/system/files/documents/2025-08/420f25011.pdf"
+  ],
+  "drive": "It usually drives normally at first, but watch the dash for a DEF or emissions message. Many diesels start a countdown and then limit your speed, sometimes to a crawl (limp mode), or won't restart once the countdown runs out. Get it fixed before the countdown ends, and don't start a long highway trip until it's checked.",
+  "test_first": "Read all DEF and emissions codes and test the DEF system with a scan tool before replacing parts. A shop should check DEF quality with a tester first.",
+  "related": [
+   "P20E8"
+  ]
+ },
+ {
+  "code": "P2BA7",
+  "title": "NOx Exceedence - Empty Reductant Tank",
+  "plain": "The DEF (diesel exhaust fluid) tank is empty or too low, so the system can't clean NOx (a pollutant) from the exhaust. This is what starts the countdown to a speed limit on most diesels.",
+  "sys": "Emissions",
+  "sev": "soon",
+  "common": false,
+  "symptoms": [
+   "DEF level warning and countdown on the dash",
+   "Check engine light",
+   "Speed limited, or the engine won't restart, once the countdown ends"
+  ],
+  "causes": [
+   {
+    "name": "DEF tank empty or low",
+    "how": "common"
+   },
+   {
+    "name": "DEF level sensor fault, if the tank is actually full",
+    "how": "possible"
+   }
+  ],
+  "checks": [
+   "Fill the DEF tank with fresh DEF from a sealed container",
+   "Never put DEF in the fuel tank, or fuel or water in the DEF tank",
+   "If the warning stays after filling, have the DEF level sensor checked"
+  ],
+  "fix": "Usually just filling the DEF tank. The warning often clears after filling and some driving; if not, the level sensor is checked.",
+  "src": [
+   "https://www.mycarly.com/obd-codes/p2ba7-nox-exceedence-empty-reductant-tank/",
+   "https://www.epa.gov/system/files/documents/2025-08/420f25011.pdf"
+  ],
+  "drive": "Fill the DEF tank as soon as you can; most truck stops and parts stores sell it. If you don't, many diesels limit speed, sometimes to a crawl (limp mode), or won't restart once the countdown runs out. Don't start a long highway trip with the tank empty.",
+  "test_first": "Read all DEF and emissions codes and test the DEF system with a scan tool before replacing parts. A shop should check DEF quality with a tester first.",
+  "related": [
+   "P2BA9",
+   "P2BAD"
+  ]
+ },
+ {
+  "code": "P2BA9",
+  "title": "NOx Exceedence - Insufficient Reductant Quality",
+  "plain": "The computer thinks the DEF (diesel exhaust fluid) in the tank is too weak or the wrong fluid, because NOx (a pollutant) in the exhaust is too high. This can start a countdown to a speed limit.",
+  "sys": "Emissions",
+  "sev": "soon",
+  "common": false,
+  "symptoms": [
+   "DEF quality warning and countdown on the dash",
+   "Check engine light",
+   "Speed limited if not fixed"
+  ],
+  "causes": [
+   {
+    "name": "Old, diluted or contaminated DEF (water, coolant or the wrong fluid added)",
+    "how": "common"
+   },
+   {
+    "name": "DEF quality sensor fault",
+    "how": "possible"
+   },
+   {
+    "name": "DEF dosing problem or worn SCR catalyst",
+    "how": "possible"
+   },
+   {
+    "name": "Faulty NOx sensor",
+    "how": "possible"
+   }
+  ],
+  "checks": [
+   "Have the DEF quality checked with a refractometer",
+   "If it is bad, drain and refill with fresh DEF from a sealed container",
+   "Check the DEF quality and NOx sensor readings with a scan tool"
+  ],
+  "fix": "Often draining and refilling the DEF tank; sometimes a quality sensor, NOx sensor or dosing repair.",
+  "src": [
+   "https://www.mycarly.com/obd-codes/p2ba9-nox-exceedence-insufficient-reductant-quality/",
+   "https://www.epa.gov/system/files/documents/2025-08/420f25011.pdf"
+  ],
+  "drive": "It usually drives normally at first, but watch the dash for a DEF or emissions message. Many diesels start a countdown and then limit your speed, sometimes to a crawl (limp mode), or won't restart once the countdown runs out. Get it fixed before the countdown ends, and don't start a long highway trip until it's checked.",
+  "test_first": "Read all DEF and emissions codes and test the DEF system with a scan tool before replacing parts. A shop should check DEF quality with a tester first.",
+  "related": [
+   "P2BA7",
+   "P2BAD",
+   "P207F"
+  ]
+ },
+ {
+  "code": "P2BAC",
+  "title": "NOx Exceedence - Deactivation of EGR",
+  "plain": "NOx (a pollutant) in the exhaust is too high, and the computer links it to the EGR system (which sends some exhaust back into the engine to cut NOx) being turned off or not working. This can start a countdown to a speed limit.",
+  "sys": "Emissions",
+  "sev": "soon",
+  "common": false,
+  "symptoms": [
+   "Check engine light and an emissions warning",
+   "Countdown message about a speed limit",
+   "Other EGR codes at the same time"
+  ],
+  "causes": [
+   {
+    "name": "EGR valve stuck or clogged with soot",
+    "how": "common"
+   },
+   {
+    "name": "EGR cooler or EGR wiring problem",
+    "how": "possible"
+   },
+   {
+    "name": "EGR system disabled or modified",
+    "how": "possible"
+   },
+   {
+    "name": "Faulty NOx sensor",
+    "how": "possible"
+   }
+  ],
+  "checks": [
+   "Read all EGR and emissions codes and fix those first",
+   "Check the EGR valve opens and closes when commanded with a scan tool",
+   "Check the NOx sensor readings"
+  ],
+  "fix": "Usually an EGR valve, cooler or wiring repair, then clearing the codes the way the service manual says.",
+  "src": [
+   "https://www.mycarly.com/obd-codes/p2bac-nox-exceedence-deactivation-of-egr/",
+   "https://repairpal.com/obd-ii-code-p2bac-nox-exceedence---deactivation-of-egr",
+   "https://www.epa.gov/system/files/documents/2025-08/420f25011.pdf"
+  ],
+  "drive": "It usually drives normally at first, but watch the dash for a DEF or emissions message. Many diesels start a countdown and then limit your speed, sometimes to a crawl (limp mode), or won't restart once the countdown runs out. Get it fixed before the countdown ends, and don't start a long highway trip until it's checked.",
+  "test_first": "Read all DEF and emissions codes and test the DEF system with a scan tool before replacing parts. A shop should check DEF quality with a tester first.",
+  "related": [
+   "P2BAD"
+  ]
+ },
+ {
+  "code": "P026A",
+  "title": "Charge Air Cooler Efficiency Below Threshold",
+  "plain": "The charge air cooler (intercooler) cools the air coming from the turbo or supercharger. The computer compares temperatures before and after it, and says it isn't cooling the air as well as it should.",
+  "sys": "Fuel and air",
+  "sev": "soon",
+  "common": true,
+  "symptoms": [
+   "Check engine light on",
+   "Less power, especially in hot weather or when towing",
+   "On some turbo engines, a stumble or misfire when accelerating hard on humid days"
+  ],
+  "causes": [
+   {
+    "name": "Charge air cooler blocked by bugs, leaves or dirt, or damaged",
+    "how": "common"
+   },
+   {
+    "name": "Faulty intake or charge air temperature sensor",
+    "how": "common"
+   },
+   {
+    "name": "Boost leak from a loose or cracked hose",
+    "how": "possible"
+   },
+   {
+    "name": "Grille shutter or cooling fan problem",
+    "how": "possible"
+   },
+   {
+    "name": "Engine computer software that an update may fix",
+    "how": "possible"
+   }
+  ],
+  "checks": [
+   "Look at the front of the cooler for debris or damage",
+   "Compare the air temperature sensor readings with a scan tool after the car has sat overnight",
+   "Check the boost hoses and clamps for leaks",
+   "Ask the dealer about software updates and bulletins (the Bulletins page explains what a bulletin is)"
+  ],
+  "fix": "Often cleaning or replacing the charge air cooler, or a new temperature sensor; sometimes a software update.",
+  "guide": "loss-of-power-when-accelerating",
+  "src": [
+   "https://bmwtechinfo.bmwgroup.com/sib_attachments/B123214_SAE_P-Code_List.pdf",
+   "https://wiki.ross-tech.com/wiki/index.php/P026A/000618",
+   "https://www.kbb.com/obd-ii/p026a/"
+  ],
+  "drive": "It usually still drives, sometimes with a little less power. Avoid towing and long hard climbs, and get it checked in the next few days.",
+  "test_first": "Compare the temperature sensor readings and check for debris and boost leaks before replacing the cooler. A sensor reading wrong can set this code on a good cooler.",
+  "urgent_if": "If the check engine light is flashing or the engine is shaking hard, pull over when it's safe and turn the engine off. Don't keep driving; a heavy misfire can overheat and ruin the catalytic converter and leave you without power in traffic. Have it towed or checked right away.",
+  "urgent_group": "misfire-flashing-cel",
+  "related": [
+   "P0236",
+   "P0299"
+  ]
+ },
+ {
+  "code": "P00C6",
+  "title": "Fuel Rail Pressure Too Low - Engine Cranking (Bank 1)",
+  "plain": "While the engine is cranking, the computer sees fuel pressure in the fuel rail lower than it needs to start. This is common on direct-injection engines.",
+  "sys": "Fuel and air",
+  "sev": "soon",
+  "common": false,
+  "symptoms": [
+   "Long crank before it starts, or no start",
+   "Check engine light on",
+   "May stumble right after starting"
+  ],
+  "causes": [
+   {
+    "name": "Weak low-pressure fuel pump in the tank",
+    "how": "common"
+   },
+   {
+    "name": "Worn high-pressure fuel pump on the engine",
+    "how": "common"
+   },
+   {
+    "name": "Clogged fuel filter",
+    "how": "possible"
+   },
+   {
+    "name": "Faulty fuel rail pressure sensor",
+    "how": "possible"
+   },
+   {
+    "name": "Low fuel level",
+    "how": "possible"
+   }
+  ],
+  "checks": [
+   "Make sure there is plenty of fuel in the tank",
+   "Check low-side and high-side fuel pressure while cranking with a scan tool or gauge",
+   "Check the fuel pressure sensor reading with the key on and engine off"
+  ],
+  "fix": "Often a fuel pump (in-tank or high-pressure) or a fuel pressure sensor, once tests confirm it.",
+  "guide": "car-wont-start",
+  "src": [
+   "https://bmwtechinfo.bmwgroup.com/sib_attachments/B123214_SAE_P-Code_List.pdf"
+  ],
+  "drive": "If it starts and runs normally, get it checked in the next few days and keep the tank above a quarter full. If it won't start, don't keep cranking it for a long time; have it towed. If you smell fuel, don't start it.",
+  "related": [
+   "P0087",
+   "P0191"
+  ]
+ },
+ {
+  "code": "P00D2",
+  "title": "HO2S Heater Control Circuit Range/Performance (Bank 1 Sensor 2)",
+  "plain": "The rear oxygen sensor on bank 1 (after the catalytic converter) has a small heater that helps it warm up quickly. The computer says the heater circuit isn't working the way it should.",
+  "sys": "Emissions",
+  "sev": "check",
+  "common": false,
+  "symptoms": [
+   "Check engine light on",
+   "Usually no change in how the car drives",
+   "May fail an emissions test"
+  ],
+  "causes": [
+   {
+    "name": "Failing heater inside the oxygen sensor",
+    "how": "common"
+   },
+   {
+    "name": "Damaged wiring or connector under the car",
+    "how": "common"
+   },
+   {
+    "name": "Blown heater fuse",
+    "how": "possible"
+   },
+   {
+    "name": "Heater control in the engine computer",
+    "how": "possible"
+   }
+  ],
+  "checks": [
+   "Check the oxygen sensor heater fuse",
+   "Measure the heater resistance at the sensor connector",
+   "Inspect the wiring under the car for damage or corrosion"
+  ],
+  "fix": "Usually a new downstream oxygen sensor or a wiring repair.",
+  "guide": "check-engine-light-on",
+  "src": [
+   "https://bmwtechinfo.bmwgroup.com/sib_attachments/B123214_SAE_P-Code_List.pdf"
+  ],
+  "drive": "It usually doesn't change how the car drives, so book a repair. Get it checked sooner if the engine starts running rough or other codes come on.",
+  "related": [
+   "P0141",
+   "P0420"
+  ]
+ },
+ {
+  "code": "P016A",
+  "title": "Excessive Time To Enter Closed Loop Air/Fuel Ratio Control",
+  "plain": "After a cold start, the computer should start using the oxygen sensors to fine-tune the fuel mix within a set time. It took too long, often because the engine or an oxygen sensor warms up slowly.",
+  "sys": "Fuel and air",
+  "sev": "check",
+  "common": false,
+  "symptoms": [
+   "Check engine light on",
+   "Usually no change in how the car drives",
+   "Possibly worse fuel economy"
+  ],
+  "causes": [
+   {
+    "name": "Thermostat stuck open, so the engine warms up slowly",
+    "how": "common"
+   },
+   {
+    "name": "Slow or failing upstream oxygen or air-fuel ratio sensor",
+    "how": "common"
+   },
+   {
+    "name": "Oxygen sensor heater problem",
+    "how": "possible"
+   },
+   {
+    "name": "Coolant temperature sensor reading wrong",
+    "how": "possible"
+   }
+  ],
+  "checks": [
+   "Watch whether the temperature gauge reaches normal within about 10 to 15 minutes of driving",
+   "Check coolant temperature and oxygen sensor readings with a scan tool",
+   "Read any other codes, especially heater or thermostat codes"
+  ],
+  "fix": "Often a thermostat or upstream oxygen sensor, once tests confirm it.",
+  "guide": "check-engine-light-on",
+  "src": [
+   "https://bmwtechinfo.bmwgroup.com/sib_attachments/B123214_SAE_P-Code_List.pdf"
+  ],
+  "drive": "It usually doesn't change how the car drives. Book a check, and get it looked at sooner if the heater blows cold or the temperature gauge acts odd.",
+  "related": [
+   "P0125",
+   "P0128"
+  ]
+ },
+ {
+  "code": "P01AA",
+  "title": "Alternative Fuel Tank Temperature Sensor Circuit",
+  "plain": "On vehicles that can run on propane or natural gas, a sensor reports the temperature of that fuel tank. The computer sees a problem in the sensor's circuit.",
+  "sys": "Fuel and air",
+  "sev": "check",
+  "common": false,
+  "symptoms": [
+   "Check engine light on",
+   "May not switch to the alternative fuel"
+  ],
+  "causes": [
+   {
+    "name": "Wiring or connector problem at the tank",
+    "how": "common"
+   },
+   {
+    "name": "Failed temperature sensor",
+    "how": "possible"
+   }
+  ],
+  "checks": [
+   "Inspect the sensor wiring and connector at the alternative fuel tank",
+   "Check the sensor reading with a scan tool"
+  ],
+  "fix": "Usually a wiring repair or a new sensor, done by a shop that works on gas-fuel systems.",
+  "guide": "check-engine-light-on",
+  "src": [
+   "https://bmwtechinfo.bmwgroup.com/sib_attachments/B123214_SAE_P-Code_List.pdf"
+  ],
+  "drive": "It usually still runs on gasoline. Book a check with a shop that works on propane or natural gas systems. If you smell gas, don't drive it: turn the engine off, keep sparks away and move away from the vehicle."
+ },
+ {
+  "code": "P026C",
+  "title": "Fuel Injection Quantity Lower Than Expected",
+  "plain": "Mostly on diesels: the computer thinks the injectors are delivering less fuel than it commanded.",
+  "sys": "Fuel and air",
+  "sev": "soon",
+  "common": false,
+  "symptoms": [
+   "Check engine light on",
+   "Less power or limp mode",
+   "Hard starting or rough running"
+  ],
+  "causes": [
+   {
+    "name": "Worn or sticking fuel injectors",
+    "how": "common"
+   },
+   {
+    "name": "Low fuel pressure from a clogged filter or weak pump",
+    "how": "common"
+   },
+   {
+    "name": "Air in the fuel or water-contaminated fuel",
+    "how": "possible"
+   },
+   {
+    "name": "Injector wiring or sensor problem",
+    "how": "possible"
+   }
+  ],
+  "checks": [
+   "Replace or drain the fuel filter and water separator if due",
+   "Check fuel pressure with a scan tool",
+   "Run injector balance or contribution tests with a scan tool"
+  ],
+  "fix": "Often a fuel filter, then injector repair or replacement if tests point there.",
+  "guide": "loss-of-power-when-accelerating",
+  "src": [
+   "https://bmwtechinfo.bmwgroup.com/sib_attachments/B123214_SAE_P-Code_List.pdf"
+  ],
+  "drive": "If it runs normally, get it checked in the next few days. If it loses power or goes into limp mode, drive gently and only as far as a safe place.",
+  "related": [
+   "P0087"
+  ]
+ },
+ {
+  "code": "P034A",
+  "title": "Crankshaft Position Sensor - Crankshaft Start Position Incorrect",
+  "plain": "The engine computer remembers where the crankshaft stopped so it can start faster. When the engine started, the crank wasn't where the computer expected.",
+  "sys": "Engine",
+  "sev": "soon",
+  "common": false,
+  "symptoms": [
+   "Check engine light on",
+   "Long crank before starting, or stalling right after starting",
+   "Rough start after an auto stop-start"
+  ],
+  "causes": [
+   {
+    "name": "Weak 12-volt battery or poor connections",
+    "how": "common"
+   },
+   {
+    "name": "Failing crankshaft position sensor or wiring",
+    "how": "common"
+   },
+   {
+    "name": "Engine computer software that an update may fix",
+    "how": "possible"
+   },
+   {
+    "name": "Timing chain or tone ring problem",
+    "how": "possible"
+   }
+  ],
+  "checks": [
+   "Test the 12-volt battery and its connections",
+   "Inspect the crank sensor wiring and connector",
+   "Ask the dealer about software updates and bulletins (the Bulletins page explains what a bulletin is)"
+  ],
+  "fix": "Often a battery, sensor or software fix, once tests confirm it.",
+  "guide": "car-wont-start",
+  "src": [
+   "https://bmwtechinfo.bmwgroup.com/sib_attachments/B123214_SAE_P-Code_List.pdf"
+  ],
+  "drive": "If it starts and runs normally, keep trips short and get it checked in the next few days. If it stalls or won't start, have it towed.",
+  "test_first": "Check the battery and crank sensor signal, and look for other crank or cam codes, before replacing parts.",
+  "urgent_if": "If the engine stalls or cuts out while you're driving, steering and braking will feel much heavier. Hold the wheel firmly, brake steadily, turn on your hazards and get to the side of the road. Don't restart it and drive on; have it towed. If the check engine light is flashing or the engine is shaking hard, pull over when it's safe and turn the engine off.",
+  "urgent_group": "stall-crank-cam",
+  "related": [
+   "P034B",
+   "P0335"
+  ]
+ },
+ {
+  "code": "P034B",
+  "title": "Crankshaft Position Sensor - Crankshaft Direction Incorrect",
+  "plain": "The crankshaft position sensor can tell which way the engine is turning. The computer saw the crank turn backward, which can happen when an engine rocks back as it stops, or when the sensor or its signal is faulty.",
+  "sys": "Engine",
+  "sev": "soon",
+  "common": false,
+  "symptoms": [
+   "Check engine light on",
+   "Long crank before starting, or stalling",
+   "Rough start after an auto stop-start"
+  ],
+  "causes": [
+   {
+    "name": "Failing crankshaft position sensor or wiring",
+    "how": "common"
+   },
+   {
+    "name": "Weak 12-volt battery",
+    "how": "possible"
+   },
+   {
+    "name": "Engine computer software that an update may fix",
+    "how": "possible"
+   },
+   {
+    "name": "Tone ring problem",
+    "how": "possible"
+   }
+  ],
+  "checks": [
+   "Test the 12-volt battery and its connections",
+   "Inspect the crank sensor wiring and connector",
+   "Ask the dealer about software updates and bulletins (the Bulletins page explains what a bulletin is)"
+  ],
+  "fix": "Often a crank sensor, wiring or software fix, once tests confirm it.",
+  "guide": "car-wont-start",
+  "src": [
+   "https://bmwtechinfo.bmwgroup.com/sib_attachments/B123214_SAE_P-Code_List.pdf"
+  ],
+  "drive": "If it starts and runs normally, keep trips short and get it checked in the next few days. If it stalls or won't start, have it towed.",
+  "test_first": "Check the battery and crank sensor signal, and look for other crank or cam codes, before replacing parts.",
+  "urgent_if": "If the engine stalls or cuts out while you're driving, steering and braking will feel much heavier. Hold the wheel firmly, brake steadily, turn on your hazards and get to the side of the road. Don't restart it and drive on; have it towed. If the check engine light is flashing or the engine is shaking hard, pull over when it's safe and turn the engine off.",
+  "urgent_group": "stall-crank-cam",
+  "related": [
+   "P034A",
+   "P0335"
+  ]
+ },
+ {
+  "code": "P04F0",
+  "title": "EVAP System High Pressure Purge Line Performance",
+  "plain": "Many turbo engines have a second purge line that pulls fuel vapor into the intake when the turbo is boosting. The computer says that line isn't working the way it should, often from a leak, crack or stuck valve.",
+  "sys": "Emissions",
+  "sev": "check",
+  "common": false,
+  "symptoms": [
+   "Check engine light on",
+   "Usually no change in how the car drives",
+   "Possibly a fuel smell"
+  ],
+  "causes": [
+   {
+    "name": "Cracked or disconnected purge hose",
+    "how": "common"
+   },
+   {
+    "name": "Stuck check valve in the purge line",
+    "how": "common"
+   },
+   {
+    "name": "Purge valve problem",
+    "how": "possible"
+   }
+  ],
+  "checks": [
+   "Inspect the purge hoses near the turbo intake for cracks or loose ends",
+   "Have a smoke test done on the EVAP system",
+   "Check the purge valve operation with a scan tool"
+  ],
+  "fix": "Usually a purge hose or check valve; sometimes the purge valve.",
+  "guide": "check-engine-light-on",
+  "src": [
+   "https://bmwtechinfo.bmwgroup.com/sib_attachments/B123214_SAE_P-Code_List.pdf"
+  ],
+  "drive": "It usually doesn't change how the car drives. Book a check. If you smell strong fuel, don't drive it until it's checked.",
+  "related": [
+   "P0455",
+   "P0456"
+  ]
+ },
+ {
+  "code": "P055A",
+  "title": "Engine Oil Pressure Sensor/Switch \"B\" Circuit",
+  "plain": "Some engines have two oil pressure sensors. The computer sees a problem in the circuit for sensor B, so it can't trust that oil pressure reading.",
+  "sys": "Engine",
+  "sev": "soon",
+  "common": false,
+  "symptoms": [
+   "Oil pressure light on or flickering",
+   "Oil pressure gauge reads zero, maxed out or jumps around",
+   "Check engine light on"
+  ],
+  "causes": [
+   {
+    "name": "Faulty oil pressure sensor or switch \"B\"",
+    "how": "common"
+   },
+   {
+    "name": "Oil-soaked, loose or corroded connector, or damaged wiring",
+    "how": "common"
+   },
+   {
+    "name": "Low oil level or real low oil pressure",
+    "how": "possible"
+   }
+  ],
+  "checks": [
+   "Check the oil level first",
+   "Confirm real oil pressure with a mechanical gauge",
+   "Inspect the sensor connector and wiring for oil, corrosion or damage"
+  ],
+  "fix": "Usually a new oil pressure sensor or a connector repair, once real oil pressure is confirmed good.",
+  "guide": "oil-pressure-light-on",
+  "src": [
+   "https://bmwtechinfo.bmwgroup.com/sib_attachments/B123214_SAE_P-Code_List.pdf"
+  ],
+  "drive": "Check the oil level as soon as you can safely stop. If the oil pressure light is on, the oil is low or you hear ticking or knocking, shut the engine off and don't drive; low oil pressure can wreck an engine in minutes. If the oil is full and the engine sounds normal, get it checked soon.",
+  "test_first": "Check the oil level, then confirm real oil pressure with a mechanical gauge before replacing the sensor. Inspect the connector and wiring for oil soaking or damage.",
+  "related": [
+   "P0520",
+   "P06DD"
+  ]
+ },
+ {
+  "code": "P059F",
+  "title": "Active Grill Air Shutter \"A\" Performance/Stuck Off",
+  "plain": "Many newer cars have shutters behind the front grille that open and close to help fuel economy and engine warm-up. The computer told shutter A to move, but it didn't move the way it should.",
+  "sys": "Cooling",
+  "sev": "check",
+  "common": false,
+  "symptoms": [
+   "Check engine light",
+   "Grille shutters may stay open or closed"
+  ],
+  "causes": [
+   {
+    "name": "Shutters blocked by ice, snow or road debris",
+    "how": "common"
+   },
+   {
+    "name": "Failed shutter motor",
+    "how": "common"
+   },
+   {
+    "name": "Broken shutter blades or linkage",
+    "how": "possible"
+   },
+   {
+    "name": "Wiring or connector problem behind the bumper",
+    "how": "possible"
+   }
+  ],
+  "checks": [
+   "Look for ice, debris or damage in the grille shutters",
+   "Check the shutter connector and wiring",
+   "Command the shutters open and closed with a scan tool"
+  ],
+  "fix": "Usually clearing ice or debris, or a new shutter assembly or motor.",
+  "guide": "check-engine-light-on",
+  "src": [
+   "https://bmwtechinfo.bmwgroup.com/sib_attachments/B123214_SAE_P-Code_List.pdf"
+  ],
+  "drive": "It usually doesn't change how the car drives. If the shutters are stuck closed, the engine can run warm in heat or when towing, so watch the temperature gauge; if it climbs toward H or you see steam, pull over and turn the engine off.",
+  "related": [
+   "P059A"
+  ]
+ },
+ {
+  "code": "P05EA",
+  "title": "Engine Oil Bypass Valve Control Circuit High",
+  "plain": "Some engines use a valve to control how oil flows to the oil cooler or other parts. The computer sees that valve's control circuit voltage higher than it should be, often from an open or a short to power.",
+  "sys": "Engine",
+  "sev": "soon",
+  "common": false,
+  "symptoms": [
+   "Check engine light on",
+   "Oil temperature or pressure warning on some vehicles"
+  ],
+  "causes": [
+   {
+    "name": "Wiring or connector problem at the valve",
+    "how": "common"
+   },
+   {
+    "name": "Failed valve solenoid",
+    "how": "common"
+   },
+   {
+    "name": "Engine computer fault (rare)",
+    "how": "possible"
+   }
+  ],
+  "checks": [
+   "Check the oil level",
+   "Inspect the valve connector and wiring",
+   "Measure the valve's resistance and check its circuit"
+  ],
+  "fix": "Usually a wiring repair or a new valve.",
+  "guide": "check-engine-light-on",
+  "src": [
+   "https://bmwtechinfo.bmwgroup.com/sib_attachments/B123214_SAE_P-Code_List.pdf"
+  ],
+  "drive": "Check the oil level as soon as you can safely stop. If the oil pressure light comes on or you hear ticking or knocking, turn the engine off and don't drive it. If the oil is full and the engine sounds normal, get it checked soon."
+ },
+ {
+  "code": "P06DE",
+  "title": "Engine Oil Pressure Control Circuit Stuck On",
+  "plain": "The engine computer controls a variable oil pump that can raise or lower oil pressure. It sees the control stuck on, so oil pressure may stay at one level instead of changing as needed.",
+  "sys": "Engine",
+  "sev": "soon",
+  "common": false,
+  "symptoms": [
+   "Check engine light",
+   "Oil pressure warning on some vehicles",
+   "Engine may tick or sound louder on some engines"
+  ],
+  "causes": [
+   {
+    "name": "Sticking or failed oil pressure control solenoid",
+    "how": "common"
+   },
+   {
+    "name": "Wiring short in the solenoid circuit",
+    "how": "common"
+   },
+   {
+    "name": "Low oil level, wrong oil or sludge",
+    "how": "possible"
+   },
+   {
+    "name": "Faulty oil pressure sensor",
+    "how": "possible"
+   }
+  ],
+  "checks": [
+   "Check the oil level and that the right oil grade is in the engine",
+   "Confirm real oil pressure with a mechanical gauge",
+   "Command the solenoid with a scan tool and watch the oil pressure change"
+  ],
+  "fix": "Depends on the test: an oil change, a new solenoid or sensor, or a wiring repair.",
+  "guide": "oil-pressure-light-on",
+  "src": [
+   "https://bmwtechinfo.bmwgroup.com/sib_attachments/B123214_SAE_P-Code_List.pdf"
+  ],
+  "drive": "Check the oil level as soon as you can safely stop. If the oil is low or you hear ticking or knocking, turn the engine off and don't drive it. If the oil is full and the engine sounds normal, get it checked soon.",
+  "test_first": "Check the oil level and confirm real oil pressure with a mechanical gauge before replacing parts.",
+  "related": [
+   "P06DD",
+   "P06DA"
+  ]
+ },
+ {
+  "code": "P06E4",
+  "title": "Control Module Wake-up Circuit Performance",
+  "plain": "A wire wakes the engine computer up when you unlock or start the car, and lets it go to sleep after you turn it off. The computer says that wake-up signal isn't acting the way it should.",
+  "sys": "Computer",
+  "sev": "soon",
+  "common": false,
+  "symptoms": [
+   "Check engine light on",
+   "Car may not start, or starts only sometimes",
+   "12-volt battery may run down overnight"
+  ],
+  "causes": [
+   {
+    "name": "Weak 12-volt battery or poor battery connections",
+    "how": "common"
+   },
+   {
+    "name": "Wiring, fuse or relay problem in the wake-up circuit",
+    "how": "common"
+   },
+   {
+    "name": "Another module keeping the network awake",
+    "how": "possible"
+   },
+   {
+    "name": "Engine computer fault",
+    "how": "possible"
+   }
+  ],
+  "checks": [
+   "Test the 12-volt battery and clean its connections",
+   "Check the fuses and relays for the engine computer",
+   "Have a shop check for a battery drain and for other module codes"
+  ],
+  "fix": "Often a battery, fuse, relay or wiring fix; sometimes a software update or module repair.",
+  "guide": "car-wont-start",
+  "src": [
+   "https://bmwtechinfo.bmwgroup.com/sib_attachments/B123214_SAE_P-Code_List.pdf"
+  ],
+  "drive": "If it starts and runs normally, get it checked in the next few days and keep a jump starter handy. If it stalls or the dash goes dark while driving, pull over when it's safe and have it towed."
+ },
+ {
+  "code": "P07A3",
+  "title": "Transmission Friction Element \"A\" Stuck On",
+  "plain": "Automatic transmissions use clutches and bands (friction elements) to pick each gear. The computer thinks friction element A is staying applied when it should let go.",
+  "sys": "Transmission",
+  "sev": "soon",
+  "common": false,
+  "symptoms": [
+   "Transmission warning or check engine light",
+   "Harsh or jerky shifts, or a shudder",
+   "Transmission may go into limp mode (stuck in one gear)"
+  ],
+  "causes": [
+   {
+    "name": "Sticking shift or pressure control solenoid",
+    "how": "common"
+   },
+   {
+    "name": "Low, old or burnt transmission fluid",
+    "how": "common"
+   },
+   {
+    "name": "Valve body problem",
+    "how": "possible"
+   },
+   {
+    "name": "Internal clutch damage",
+    "how": "possible"
+   },
+   {
+    "name": "Transmission software that an update may fix",
+    "how": "possible"
+   }
+  ],
+  "checks": [
+   "Check the transmission fluid level and condition",
+   "Read all transmission codes and live data with a scan tool",
+   "Ask the dealer about software updates and bulletins (the Bulletins page explains what a bulletin is)"
+  ],
+  "fix": "Depends on the test: a fluid service, solenoid or valve body repair, software update, or internal repair.",
+  "guide": "transmission-warning-light",
+  "src": [
+   "https://bmwtechinfo.bmwgroup.com/sib_attachments/B123214_SAE_P-Code_List.pdf"
+  ],
+  "test_first": "Read all transmission codes, check fluid level and condition, and test shift solenoids and valve body operation before deciding on internal repair.",
+  "urgent_if": "If the car jerks hard, shudders, feels like it's braking itself, slips, or won't move, pull over when it's safe and have it towed. A clutch that stays applied can lock up the transmission.",
+  "urgent_group": "trans-tieup",
+  "related": [
+   "P0893",
+   "P0700"
+  ],
+  "meta": "P07A3 means a transmission clutch (friction element A) may be staying applied. Hard jerks, shudder, slipping or no movement mean pull over and get a tow."
+ },
+ {
+  "code": "P087A",
+  "title": "Clutch Position Sensor \"B\" Circuit",
+  "plain": "On manual and some dual-clutch transmissions, a sensor tells the computer how far the clutch is pressed or engaged. The computer sees a problem in the circuit for sensor B.",
+  "sys": "Transmission",
+  "sev": "soon",
+  "common": false,
+  "symptoms": [
+   "Check engine light on",
+   "Car may not start (clutch not seen as pressed)",
+   "Cruise control or auto stop-start may not work",
+   "Rough shifts on dual-clutch transmissions"
+  ],
+  "causes": [
+   {
+    "name": "Faulty clutch position sensor",
+    "how": "common"
+   },
+   {
+    "name": "Wiring or connector problem at the clutch pedal or transmission",
+    "how": "common"
+   },
+   {
+    "name": "Sensor out of adjustment",
+    "how": "possible"
+   }
+  ],
+  "checks": [
+   "Inspect the sensor connector and wiring",
+   "Watch the clutch position reading in live data while pressing the pedal",
+   "Check the sensor mounting and adjustment"
+  ],
+  "fix": "Usually a new clutch position sensor or a wiring repair.",
+  "guide": "car-wont-start",
+  "src": [
+   "https://bmwtechinfo.bmwgroup.com/sib_attachments/B123214_SAE_P-Code_List.pdf"
+  ],
+  "drive": "If it starts and drives normally, get it checked in the next few days. If it won't go into gear, slips, or the clutch feels wrong, don't keep driving; have it towed."
+ },
+ {
+  "code": "U0293",
+  "title": "Lost Communication With Hybrid/EV Powertrain Control Module",
+  "plain": "Other computers in the car stopped hearing from the hybrid control module, which runs the hybrid or EV drive system. Without it, the car may not go into Ready mode or may lose power.",
+  "sys": "Network",
+  "sev": "soon",
+  "common": false,
+  "symptoms": [
+   "Hybrid or EV system warning and several other warning lights",
+   "Car may not go into Ready mode or start",
+   "Loss of power"
+  ],
+  "causes": [
+   {
+    "name": "Weak 12-volt battery or poor battery connections",
+    "how": "common"
+   },
+   {
+    "name": "Blown fuse or bad power or ground to the hybrid module",
+    "how": "common"
+   },
+   {
+    "name": "Network wiring or connector problem",
+    "how": "possible"
+   },
+   {
+    "name": "Failed hybrid control module",
+    "how": "possible"
+   }
+  ],
+  "checks": [
+   "Test the 12-volt battery and its connections first",
+   "Check the hybrid control module fuses",
+   "Check network resistance at the diagnostic port",
+   "Read codes from every module"
+  ],
+  "fix": "Often a 12-volt battery, fuse, ground or wiring fix; sometimes a new or reprogrammed module.",
+  "guide": "check-hybrid-system-warning",
+  "src": [
+   "https://ricksfreeautorepairadvice.com/obdii-u-code-list-communications-network-fault-code/",
+   "https://github.com/brendan-w/python-OBD/blob/master/obd/codes.py"
+  ],
+  "drive": "While the car's computers can't talk to the hybrid system, it may cut power or shut down. Get it checked in the next few days, and don't take long trips until then. If warning lights and gauges act up, don't rely on them.",
+  "test_first": "Hybrid and EV systems use dangerous high voltage. Only a trained technician should test the battery pack, orange cables or inverter. A shop should read all hybrid codes and battery data before replacing the battery, since a fan, sensor, connection or software update can set the same code.",
+  "urgent_if": "If the car suddenly loses power, won't speed up, or a red hybrid or EV system warning tells you to stop, turn on your hazards, move right and get off the road when it's safe. Put it in Park and turn it off. Don't keep driving in traffic; have it towed.",
+  "urgent_group": "hybrid-power-loss",
+  "related": [
+   "P0A1D"
+  ]
+ },
+ {
+  "code": "U0447",
+  "title": "Invalid Data Received From Serial Data Gateway Module \"A\"",
+  "plain": "The gateway module passes messages between the car's computer networks. Another module received data from it that didn't make sense.",
+  "sys": "Network",
+  "sev": "soon",
+  "common": false,
+  "symptoms": [
+   "Warning lights on",
+   "Some gauges or features may stop working",
+   "Other network codes at the same time"
+  ],
+  "causes": [
+   {
+    "name": "Low battery voltage or a recent jump start",
+    "how": "common"
+   },
+   {
+    "name": "Software mismatch after a repair or update",
+    "how": "possible"
+   },
+   {
+    "name": "Network wiring or connector problem",
+    "how": "possible"
+   },
+   {
+    "name": "Gateway module fault",
+    "how": "possible"
+   }
+  ],
+  "checks": [
+   "Test the battery and charging voltage",
+   "Read codes from every module",
+   "Ask the dealer about software updates and bulletins (the Bulletins page explains what a bulletin is)"
+  ],
+  "fix": "Often a battery fix or software update; sometimes wiring or the gateway module.",
+  "guide": "dashboard-lights-all-on",
+  "src": [
+   "https://ricksfreeautorepairadvice.com/obdii-u-code-list-communications-network-fault-code/",
+   "https://github.com/brendan-w/python-OBD/blob/master/obd/codes.py"
+  ]
+ },
+ {
+  "code": "U3000",
+  "title": "Control Module",
+  "plain": "A control module (one of the car's computers) found a problem inside itself. The scan tool shows which module set it; the meaning depends on which one.",
+  "sys": "Computer",
+  "sev": "soon",
+  "common": false,
+  "symptoms": [
+   "Warning light for the system that module runs",
+   "That system may not work right",
+   "Often comes with other codes"
+  ],
+  "causes": [
+   {
+    "name": "Low or unstable battery voltage",
+    "how": "common"
+   },
+   {
+    "name": "Module needs a software update or reprogramming",
+    "how": "common"
+   },
+   {
+    "name": "Water damage or poor ground at the module",
+    "how": "possible"
+   },
+   {
+    "name": "Failed module",
+    "how": "possible"
+   }
+  ],
+  "checks": [
+   "Note which module set the code",
+   "Test the battery and charging voltage",
+   "Ask the dealer about software updates and bulletins (the Bulletins page explains what a bulletin is)"
+  ],
+  "fix": "Often a battery or software fix; sometimes a new or reprogrammed module.",
+  "guide": "dashboard-lights-all-on",
+  "src": [
+   "https://ricksfreeautorepairadvice.com/obdii-u-code-list-communications-network-fault-code/",
+   "https://themustangsource.com/forums/attachments/f884/217078d1695513985-2024-ford-mustang-all-modules-dtc-code-list-pdfs-also-2020-2023-obd-gas-eng-manual-2024-mustangrcmdtc.pdf",
+   "https://www.lrman.ru/en/freelander/2/main/codes/restraints_control_module"
+  ],
+  "drive": "How serious it is depends on which module set it. If it's the airbag, brake (ABS), steering or engine module, or the car drives differently, get it checked right away. If the brakes or steering feel wrong, pull over when it's safe and have it towed.",
+  "related": [
+   "U3003",
+   "U3006"
+  ]
+ },
+ {
+  "code": "U3003",
+  "title": "Battery Voltage",
+  "plain": "A control module saw battery voltage too low or too high. The scan tool shows which module set it. A weak battery, bad connections or a charging problem is the usual cause.",
+  "sys": "Electrical",
+  "sev": "soon",
+  "common": false,
+  "symptoms": [
+   "Several warning lights on at once",
+   "Slow cranking or no start",
+   "Battery or charging light on some vehicles"
+  ],
+  "causes": [
+   {
+    "name": "Weak or failing 12-volt battery",
+    "how": "common"
+   },
+   {
+    "name": "Loose or corroded battery terminals or grounds",
+    "how": "common"
+   },
+   {
+    "name": "Charging system problem (alternator or DC/DC converter)",
+    "how": "possible"
+   },
+   {
+    "name": "Recent jump start or battery charger use",
+    "how": "possible"
+   }
+  ],
+  "checks": [
+   "Test the battery and charging voltage",
+   "Clean and tighten the battery terminals and main grounds",
+   "Check for a battery drain if the battery keeps going flat"
+  ],
+  "fix": "Often a new battery or a terminal or ground repair; sometimes an alternator.",
+  "guide": "battery-light-on",
+  "src": [
+   "https://ricksfreeautorepairadvice.com/obdii-u-code-list-communications-network-fault-code/",
+   "https://themustangsource.com/forums/attachments/f884/217078d1695513985-2024-ford-mustang-all-modules-dtc-code-list-pdfs-also-2020-2023-obd-gas-eng-manual-2024-mustangrcmdtc.pdf",
+   "https://www.lrman.ru/en/freelander/2/main/codes/restraints_control_module"
+  ],
+  "drive": "If the battery or charging light is on, turn off what you don't need and drive only to a safe place or a shop; the car may stall or not restart. Otherwise get the battery and charging system tested in the next few days.",
+  "related": [
+   "U3006",
+   "P0562"
+  ]
+ },
+ {
+  "code": "U3006",
+  "title": "Control Module Input Power \"A\" Circuit/Open",
+  "plain": "A control module isn't getting the power it should on its main power wire. The scan tool shows which module set it.",
+  "sys": "Electrical",
+  "sev": "soon",
+  "common": false,
+  "symptoms": [
+   "Warning light for the system that module runs",
+   "That system may stop working",
+   "Other codes at the same time"
+  ],
+  "causes": [
+   {
+    "name": "Blown fuse",
+    "how": "common"
+   },
+   {
+    "name": "Loose, corroded or damaged power wire or connector",
+    "how": "common"
+   },
+   {
+    "name": "Weak battery or poor grounds",
+    "how": "possible"
+   }
+  ],
+  "checks": [
+   "Note which module set the code",
+   "Check that module's fuses",
+   "Check power and ground at the module connector"
+  ],
+  "fix": "Usually a fuse, wiring or connector repair.",
+  "guide": "electrical-accessories-not-working",
+  "src": [
+   "https://ricksfreeautorepairadvice.com/obdii-u-code-list-communications-network-fault-code/",
+   "https://www.lrman.ru/en/freelander/2/main/codes/restraints_control_module"
+  ],
+  "drive": "How serious it is depends on which module set it. If it's the airbag, brake (ABS), steering or engine module, or the car drives differently, get it checked right away. If the brakes or steering feel wrong, pull over when it's safe and have it towed.",
+  "related": [
+   "U3003",
+   "U3000"
+  ]
+ },
+ {
+  "code": "B00B5",
+  "title": "Driver Seat Track Position Sensor",
+  "plain": "The airbag computer uses a sensor under the driver's seat to know how far forward the seat is, so it can set how hard the airbag fires. It sees a problem with that sensor or its wiring.",
+  "sys": "Airbags and seat belts",
+  "sev": "soon",
+  "common": false,
+  "symptoms": [
+   "Airbag (SRS) warning light stays on",
+   "The car drives normally"
+  ],
+  "causes": [
+   {
+    "name": "Wiring under the seat pulled or damaged when the seat moves",
+    "how": "common"
+   },
+   {
+    "name": "Loose connector under the seat",
+    "how": "common"
+   },
+   {
+    "name": "Failed seat position sensor",
+    "how": "possible"
+   },
+   {
+    "name": "Something under the seat hitting the sensor",
+    "how": "possible"
+   }
+  ],
+  "checks": [
+   "Check your VIN for open airbag recalls at NHTSA.gov",
+   "Have an airbag-capable scan tool read all airbag codes",
+   "Make sure nothing under the driver's seat is pulling on the wiring (don't unplug the yellow connectors)"
+  ],
+  "fix": "A trained technician repairs the wiring or connector, or replaces the sensor, then clears the code and checks the light goes out.",
+  "guide": "airbag-light-on",
+  "src": [
+   "https://themustangsource.com/forums/attachments/f884/217078d1695513985-2024-ford-mustang-all-modules-dtc-code-list-pdfs-also-2020-2023-obd-gas-eng-manual-2024-mustangrcmdtc.pdf",
+   "https://www.lrman.ru/en/freelander/2/main/codes/restraints_control_module"
+  ],
+  "drive": "The car drives normally, but the airbags may not deploy in a crash. Have it checked right away by a shop with an airbag scanner, and check your VIN for open recalls.",
+  "test_first": "Don't unplug, probe or remove airbag parts or the yellow connectors yourself; an airbag can deploy and cause serious injury. A trained technician should power the system down the way the service manual says and read every airbag code with an airbag-capable scan tool before replacing anything."
+ }
+]
