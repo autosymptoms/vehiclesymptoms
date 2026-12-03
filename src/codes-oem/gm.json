@@ -387,7 +387,7 @@
  {
   "code": "P1134",
   "title": "HO2S Transition Time Ratio, Bank 1 Sensor 1 (GM)",
-  "plain": "On GM vehicles, the front oxygen sensor on bank 1 changes between rich and lean too slowly, or switches one way faster than the other. That usually means a tired sensor or an exhaust or vacuum leak.",
+  "plain": "On GM vehicles, the front oxygen sensor on bank 1 changes between rich and lean too slowly, or switches one way faster than the other. That usually means a tired sensor or an exhaust or vacuum leak. (A few GM models use P1134 for a low 5-volt sensor supply instead; a scan tool with GM definitions shows which.)",
   "sys": "Emissions",
   "sev": "check",
   "common": false,
@@ -440,7 +440,7 @@
  {
   "code": "P1153",
   "title": "HO2S Insufficient Switching, Bank 2 Sensor 1 (GM)",
-  "plain": "On GM V6 and V8 engines, the front oxygen sensor on bank 2 isn't switching between rich and lean as often as it should. A slow sensor, an exhaust leak or a vacuum leak are the usual reasons.",
+  "plain": "On GM V6 and V8 engines, the front oxygen sensor on bank 2 isn't switching between rich and lean as often as it should. A slow sensor, an exhaust leak or a vacuum leak are the usual reasons. (A few GM models use P1153 for an A/C pressure sensor instead.)",
   "sys": "Emissions",
   "sev": "check",
   "common": false,
@@ -1230,7 +1230,7 @@
  {
   "code": "P1631",
   "title": "Theft Deterrent Start Enable Signal Not Correct (GM)",
-  "plain": "On GM vehicles, the engine computer got a start signal from the anti-theft system but the password didn't match. The engine may not start or may die right after starting.",
+  "plain": "On GM vehicles, the engine computer got a start signal from the anti-theft system but the password didn't match. The engine may not start or may die right after starting. (A few GM models use P1631 for a slow oxygen sensor instead.)",
   "sys": "Computer",
   "sev": "soon",
   "common": false,
@@ -1434,7 +1434,7 @@
  {
   "code": "P1682",
   "title": "Ignition 1 Switch Circuit 2 (GM)",
-  "plain": "On GM vehicles, the engine computer sees a problem with one of its two ignition power feeds, the wires that tell it the key is on. Weak connections in the power and fuse wiring are common causes. (Older GM code lists call P1682 a computer fault, so the exact meaning can vary by year.)",
+  "plain": "On newer GM vehicles, the engine computer sees a problem with one of its two ignition power feeds, the wires that tell it the key is on. A GM bulletin for 2019-2021 Silverado and Sierra 1500 trucks traces it to a weak wire connection in the underhood fuse and relay box. (Older GM code lists call P1682 a computer fault, so the exact meaning can vary by year.)",
   "sys": "Electrical",
   "sev": "soon",
   "common": true,
@@ -1491,7 +1491,7 @@
  {
   "code": "P1575",
   "title": "Extended Travel Brake Switch Circuit (GM)",
-  "plain": "On GM vehicles, the computer sees a problem with the extended travel brake switch, a second switch that senses a hard brake press. It's often tied to the brake light and cruise control circuits.",
+  "plain": "On GM vehicles, the computer sees a problem with the extended travel brake switch, a second switch that senses a hard brake press. It's often tied to the brake light and cruise control circuits. (On 1997-1998 Corvettes, P1575 means a stop lamp control circuit problem.)",
   "sys": "Brakes",
   "sev": "soon",
   "common": false,
@@ -2720,7 +2720,7 @@
    "https://gmtnation.com/forums/threads/code-c0267.12378/",
    "https://websites.umich.edu/~mattbai/CTS/DiagnosticTroubleCodeList-CTS.htm"
   ],
-  "drive": "Normal brakes usually still work, but ABS is off. Check the brake fluid. Leave extra room and brake gently. If the red brake light comes on or the pedal feels different, stop driving and have it towed.",
+  "drive": "Check the brake fluid level first. If it's low, don't drive: low fluid can mean a leak and brakes that may not stop the car, so have it towed. If the fluid is full, normal brakes usually still work but ABS is off; leave extra room and brake gently. If the red brake light comes on or the pedal feels different, stop driving and have it towed.",
   "urgent_if": "If the brake pedal goes hard or sinks, the car takes longer to stop, or the red brake light comes on, slow down, pull off the road when it's safe and have it towed. Don't keep driving.",
   "urgent_group": "brake-warning",
   "makes": [
@@ -2738,7 +2738,7 @@
  {
   "code": "B0081",
   "title": "Passenger Presence System (GM)",
-  "plain": "On GM vehicles, B0081 is a fault in the Passenger Presence System, which decides if the front passenger airbag should be on or off. When this code sets, the airbag computer may switch the passenger airbag off. (Under the general code standard, B0081 means a seat belt load limiter circuit; this meaning applies to GM.)",
+  "plain": "On GM trucks and SUVs, B0081 is a fault in the Passenger Presence System, which decides if the front passenger airbag should be on or off. When this code sets, the airbag computer may switch the passenger airbag off. (Under the general code standard, B0081 means a seat belt load limiter circuit; this meaning applies to GM.)",
   "sys": "Airbags and seat belts",
   "sev": "soon",
   "common": true,
@@ -2777,7 +2777,6 @@
   "fix": "A trained technician repairs the connector or wiring, recalibrates the sensor, or replaces the passenger presence sensor kit, then clears the code and checks the light goes out.",
   "guide": "airbag-light-on",
   "src": [
-   "https://repairpal.com/OBD-II-Code-B0081-first-row-center-seatbelt-load-limiter-deployment-control-subfault",
    "https://static.nhtsa.gov/odi/tsbs/2019/MC-10160660-9999.pdf",
    "https://www.carcomplaints.com/GMC/Yukon/2009/tsb/tsb-pit4874b.shtml"
   ],
@@ -2786,12 +2785,10 @@
   "makes": [
    "Chevrolet",
    "GMC",
-   "Buick",
-   "Cadillac",
-   "Pontiac",
-   "Oldsmobile",
-   "Saturn",
-   "Hummer"
+   "Cadillac"
+  ],
+  "examples": [
+   "A GM bulletin covers it on 2007-2014 Chevrolet Tahoe and Suburban, GMC Yukon and Cadillac Escalade, and 2007-2013 Chevrolet Silverado 1500 and Avalanche and GMC Sierra 1500"
   ],
   "group": "gm"
  },
