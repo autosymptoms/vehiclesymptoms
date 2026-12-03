@@ -22,7 +22,7 @@
  ],
  "intro": "Steam or smoke from under the hood can be anything from harmless water burning off to an engine that's badly overheating or a fire starting. The color, the smell and your temperature gauge tell you which. Answer the questions below to find out how serious it is and what to do right now.",
  "safety": [
-  "If you see flames or the smoke keeps getting thicker, get everyone out, move well away from the car and call 911. Don't open the hood.",
+  "If you see flames, the smoke keeps getting thicker, or you can't tell whether it's steam or smoke, get everyone out, move at least 100 feet from the car and call 911. Don't open the hood.",
   "Never open the radiator cap or coolant tank cap on a hot engine. The coolant is under pressure and can spray out and burn you.",
   "If the temperature gauge is in the red, pull over and turn off the engine as soon as it's safe.",
   "Wait until steam has stopped before opening the hood, and keep your face and hands back when you do."
@@ -44,6 +44,10 @@
     {
      "a": "Neither of these: the gauge looks normal",
      "go": "q_smell"
+    },
+    {
+     "a": "I can't tell whether it's steam or smoke",
+     "go": "r_fire"
     },
     {
      "a": "I'm not sure",
@@ -296,7 +300,7 @@
    "result": {
     "title": "Coolant may be leaking onto hot engine parts",
     "urgency": "soon",
-    "now": "Don't drive until you've checked the coolant level with the engine fully cool. If it's between MIN and MAX, top it up with the type listed in your owner's manual and get the leak checked within a few days. If the tank is empty or well below MIN, have it inspected before driving.",
+    "now": "Don't drive until you've checked the coolant level with the engine fully cool. If it's below MAX but above MIN, top it up to MAX with the type listed in your owner's manual and get the leak checked within a few days. If the tank is empty or well below MIN, have it inspected before driving.",
     "if": [
      "If the level drops noticeably between checks, or the temperature gauge rises above its usual spot, stop driving and have it towed.",
      "If the gauge reaches the red, a temperature warning light comes on, or the heater suddenly blows cold, pull over and turn off the engine.",
@@ -346,7 +350,7 @@
     "urgency": "stop",
     "now": "Pull over when it's safe, turn the engine off and let it cool. Oil on a hot exhaust can catch fire. Once it's cool, check the oil level. Don't drive it again until the source of the oil has been found. Have it towed, or have a mechanic look at it where it's parked.",
     "if": [
-     "If it started right after an oil change, a little spilled oil can smoke for a drive or two. If it continues, ask the shop that did the work to check the oil filter, drain plug and filler cap.",
+     "If it started right after an oil change or other engine work, spilled oil or a loose filter, drain plug or filler cap is a common cause. Still don't drive it until it's checked: ask the shop that did the work to look at it where it's parked.",
      "If the oil level is below the minimum mark, or you see oil dripping steadily, don't drive until it's been checked.",
      "If the oil pressure warning light comes on or the engine starts knocking, pull over and turn it off right away.",
      "If the smoke gets thick or you see flames, get out, move away and call 911."
@@ -496,11 +500,11 @@
   },
   "r_unsure": {
    "result": {
-    "title": "Treat it as overheating until you know it isn't",
+    "title": "Treat it as serious until you know what it is",
     "urgency": "stop",
-    "now": "Pull over when it's safe, turn off the engine and wait at least 30 minutes before opening the hood. Don't open the radiator cap.",
+    "now": "Pull over when it's safe and turn off the engine. If you can't tell whether it's steam or smoke, treat it as smoke: get everyone out, move at least 100 feet away and call 911. If you're sure it's only steam, stay back, wait at least 30 minutes before opening the hood, and don't open the radiator cap.",
     "if": [
-     "If you see flames or the smoke grows, get everyone away and call 911.",
+     "If you see flames or the smoke grows, get everyone at least 100 feet away and call 911. Don't open the hood.",
      "If, once cool, the coolant and oil levels are full, there are no leaks and nothing smells burnt, it may have been water steaming off. Have a mechanic confirm before you rely on the car."
     ],
     "why": "Without knowing the temperature reading or the smell, it's hard to rule out overheating, and driving an overheating engine can ruin it quickly. Stopping costs a few minutes; guessing wrong can cost the engine.",

@@ -13,7 +13,6 @@
   // ---------- offline support ----------
   if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) {
     var hadController = !!navigator.serviceWorker.controller;
-    var reloaded = false;
     window.addEventListener('load', function () {
       navigator.serviceWorker.register('/sw.js').then(function (reg) {
         // Home-screen apps on iPhone often resume without reloading, so check for a new
@@ -23,12 +22,35 @@
         });
       }).catch(function () {});
     });
-    // When a new version takes over, reload once so the page and its styles match it.
+    // When a new version takes over, never reload by itself: the driver may be partway through a guide or
+    // reading a "Stop — don't drive it" result. The next page they open uses the new version anyway.
+    // A small bar offers the update now; it covers nothing important and goes away when closed.
     navigator.serviceWorker.addEventListener('controllerchange', function () {
-      if (!hadController || reloaded) return;
-      reloaded = true;
-      location.reload();
+      if (!hadController) { hadController = true; return; } // first install: nothing on screen changed
+      showUpdateBar();
     });
+  }
+
+  function showUpdateBar() {
+    if (document.querySelector('[data-vs-update]')) return;
+    if (!document.getElementById('vs-update-style')) {
+      var css = document.createElement('style');
+      css.id = 'vs-update-style';
+      css.textContent = '.vs-update{position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:59;display:flex;align-items:center;gap:6px;max-width:520px;margin:0 auto;padding:4px 4px 4px 6px;background:#0A1B2E;color:#fff;border-radius:12px;box-shadow:0 8px 24px rgba(0,0,0,.25);font-size:14px;line-height:1.35}' +
+        '.vs-update .vu-go{flex:1;min-height:44px;background:transparent;color:#fff;border:0;text-align:left;font:inherit;font-weight:700;padding:6px 8px;cursor:pointer;text-decoration:underline}' +
+        '.vs-update .vu-x{flex:0 0 44px;width:44px;height:44px;background:transparent;color:#B7C2CE;border:0;font-size:24px;line-height:1;padding:0;cursor:pointer}' +
+        '@media print{.vs-update{display:none!important}}';
+      document.head.appendChild(css);
+    }
+    var bar = document.createElement('div');
+    bar.className = 'vs-update';
+    bar.setAttribute('data-vs-update', '');
+    bar.setAttribute('role', 'status');
+    bar.innerHTML = '<button type="button" class="vu-go">Updated version ready — tap to refresh</button>' +
+      '<button type="button" class="vu-x" aria-label="Close. The update applies on the next page you open.">×</button>';
+    document.body.appendChild(bar);
+    bar.querySelector('.vu-go').addEventListener('click', function () { location.reload(); });
+    bar.querySelector('.vu-x').addEventListener('click', function () { if (bar.parentNode) bar.parentNode.removeChild(bar); });
   }
 
   // ---------- one-time install hint ----------

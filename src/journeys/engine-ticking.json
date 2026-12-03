@@ -25,7 +25,7 @@
  "safety": [
   "If the oil pressure light comes on, pull over and shut the engine off as soon as it's safe.",
   "If the ticking turns into a deep, heavy knock, stop driving. That can mean serious internal engine damage.",
-  "If the check engine light is flashing, or the engine shakes, pull over when it's safe and turn the engine off."
+  "If the check engine light is flashing, or the engine shakes hard, pull over as soon as it's safe and turn the engine off."
  ],
  "start": "q_warning",
  "nodes": {
@@ -133,9 +133,8 @@
     "urgency": "stop",
     "now": "Pull over as soon as it's safe and shut the engine off. Check the oil level, but don't drive on: a full dipstick doesn't prove the engine has oil pressure. Have it towed or have a mechanic check it where it's parked.",
     "if": [
-     "If the oil was very low and adding oil turns the light off, have it checked before relying on the car again. Running low on oil can damage the engine, and the oil went somewhere.",
+     "If the oil was low, adding oil doesn't prove the engine is OK, even if the light goes off. Have the oil pressure tested before driving it. Running low can damage the engine, and the oil went somewhere.",
      "If the ticking turns into a knock, don't restart the engine at all.",
-     "If the oil was low, adding oil doesn't prove the engine is OK. Have the oil pressure tested before driving it.",
      "If you see smoke or smell burning oil from under the hood, keep away from the engine and let it cool."
     ],
     "why": "The oil pressure light means oil isn't being pushed through the engine with enough force. Ticking along with it can mean the top of the engine is running short of oil. Running the engine like this can damage it within minutes.",
@@ -214,11 +213,11 @@
    "result": {
     "title": "A severe misfire is possible. A flashing light is a serious warning",
     "urgency": "stop",
-    "now": "Slow down and pull over when it's safe. Have the car towed or call roadside assistance (your insurer, a motor club, or the number in your owner's manual) rather than driving on.",
+    "now": "Slow down, pull over as soon as it's safe and turn the engine off. Have the car towed or call roadside assistance (your insurer, a motor club, or the number in your owner's manual) rather than driving on.",
     "if": [
-     "If the light stops flashing and stays steady, the misfire may have eased, but have it checked before driving any distance. If it starts flashing again, stop.",
+     "Don't restart the engine to see whether the light has stopped flashing. The misfire can come back, so have it checked first.",
      "If you smell fuel or see smoke, pull over as soon as it's safe, turn the engine off and step away from the car.",
-     "If the temperature gauge climbs toward red, pull over when it's safe and turn the engine off."
+     "If the temperature gauge climbs toward red, don't restart the engine. Mention it to the tow driver and the shop."
     ],
     "why": "A flashing check engine light usually means the engine is misfiring badly enough to send unburned fuel into the exhaust. That can overheat and ruin the catalytic converter. A loose spark plug or ignition problem can also make a ticking or puffing sound.",
     "causes": [
@@ -257,11 +256,9 @@
     "urgency": "soon",
     "now": "Add the oil type listed in your owner's manual until the dipstick reads full, then listen again with the engine warm. Get the car checked within a few days to find out where the oil is going.",
     "if": [
-     "If the oil pressure light comes on at any point, pull over as soon as it's safe, shut the engine off and don't drive it.",
-     "If the ticking turns into a deeper knock, stop driving and shut the engine off.",
+     "If the oil pressure light comes on at any point, or the ticking turns into a deeper knock, pull over as soon as it's safe, shut the engine off and don't drive it.",
      "If the ticking doesn't fade after topping up, limit driving and get it checked soon. Running low may have worn something.",
-     "If you need to add more than a quart between oil changes, the engine is leaking or burning oil.",
-     "If the level drops noticeably within a day, or you see smoke or smell burning oil, don't keep driving it. Have it checked first."
+     "If the level drops noticeably within a day, or you see smoke or smell burning oil, don't keep driving it. Have it checked first. Needing more than a quart between oil changes also means the engine is leaking or burning oil."
     ],
     "why": "The top of the engine is the last place oil reaches. When the level is low, parts like lifters and rocker arms don't get enough oil and start to tick. Topping up often quiets it, but low oil usually means it's leaking or burning somewhere.",
     "causes": [
@@ -304,7 +301,7 @@
      "If the oil was low and the ticking goes away after topping up, find out where the oil is going within a few days.",
      "If the oil is full and the ticking continues, book a check so a technician can pinpoint the source.",
      "If the oil pressure light comes on, pull over as soon as it's safe, shut the engine off and don't drive it.",
-     "If the ticking turns into a deep knock, or the check engine light flashes, stop driving and shut the engine off."
+     "If the ticking turns into a deep knock, or the check engine light flashes, pull over as soon as it's safe and turn the engine off."
     ],
     "why": "Low oil is one of the most common causes of engine ticking, and also the one that can do the most damage if ignored. It takes two minutes to check and tells you whether this is urgent.",
     "causes": [
@@ -381,7 +378,7 @@
    "result": {
     "title": "This may be normal fuel injector or fuel pump ticking",
     "urgency": "diy",
-    "now": "Check that the oil is full, then listen with the hood open. A steady, light, fast tick that hasn't changed over time is often the normal sound of the fuel injectors. A technician can confirm this by listening at your next service.",
+    "now": "Check that the oil is full, then listen with the hood open, the car in Park and the parking brake on. Keep hands, hair, loose clothing and jewelry away from the belts and fan. Electric fans can start on their own. A steady, light, fast tick that hasn't changed over time is often the normal sound of the fuel injectors. A technician can confirm this by listening at your next service.",
     "if": [
      "If the tick gets louder, changes in sound, or comes with a check engine light or rough running, book a check.",
      "If you're not sure what's normal for your car, ask a shop to listen to it at your next service.",
@@ -464,7 +461,7 @@
     "urgency": "soon",
     "now": "Get the codes read and the engine checked within a few days. Avoid hard acceleration and long trips until then.",
     "if": [
-     "If the check engine light starts flashing, slow down and stop driving as soon as it's safe.",
+     "If the check engine light starts flashing, pull over as soon as it's safe and turn the engine off. Have it towed rather than driving on.",
      "If you smell fuel, stop driving and have it towed.",
      "If the engine shakes hard or loses power, pull over when it's safe and have it checked before driving further."
     ],
@@ -507,7 +504,7 @@
     "if": [
      "If the ticking gets louder quickly or turns into a knock, stop driving and have it checked right away.",
      "If the oil pressure light comes on, pull over as soon as it's safe, shut the engine off and don't drive it.",
-     "If the check engine light is flashing, pull over when it's safe and turn the engine off."
+     "If the check engine light is flashing, pull over as soon as it's safe and turn the engine off."
     ],
     "why": "A steady tick from the top of the engine that follows engine speed often comes from the valvetrain, the parts that open and close the valves. A worn or sticky lifter, or valves that are out of adjustment, tap with every turn of the engine.",
     "causes": [

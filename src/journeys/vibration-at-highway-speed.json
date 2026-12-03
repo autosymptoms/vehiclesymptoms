@@ -42,7 +42,11 @@
      "go": "r_after_service"
     },
     {
-     "a": "It comes with a humming or growling noise, or clunks, or the car wanders",
+     "a": "It comes with a humming or growling noise that rises with speed",
+     "go": "r_wheel_bearing"
+    },
+    {
+     "a": "It comes with clunks, or the car wanders or the steering feels loose",
      "go": "r_bearing_suspension"
     },
     {
@@ -79,7 +83,7 @@
   },
   "q_throttle": {
    "q": "At the speed where it vibrates, does it change when you ease off the gas and coast?",
-   "help": "Don't test this yourself while driving. Have a passenger notice it, or have a mechanic check it on a test drive. If you're not sure, choose \"I'm not sure\". Tire and wheel vibrations stay the same at a given speed whether you're on the gas or not. Vibrations that change with the gas pedal point to the axles, driveshaft or engine mounts.",
+   "help": "Only answer from what you've already noticed in normal driving. Don't experiment at highway speed. If you haven't noticed, choose \"I'm not sure\". Tire and wheel vibrations stay the same at a given speed whether you're on the gas or not. Vibrations that change with the gas pedal point to the axles, driveshaft or engine mounts.",
    "opts": [
     {
      "a": "No, it feels the same at that speed either way",
@@ -178,14 +182,14 @@
   },
   "r_bearing_suspension": {
    "result": {
-    "title": "A worn wheel bearing or suspension part may be causing it",
+    "title": "A worn suspension or steering part, or a badly worn wheel bearing, may be causing it",
     "urgency": "stop",
-    "now": "Avoid driving it, especially at highway speed, until the wheel bearings, steering and suspension are inspected. Have it towed, or call roadside assistance (your insurer, a motor club, or the number in your owner's manual). A mechanic may also be able to check it where it's parked.",
+    "now": "Don't drive it until the steering, suspension and wheel bearings are inspected. Have it towed, or call roadside assistance (your insurer, a motor club, or the number in your owner's manual). A mechanic may also be able to check it where it's parked.",
     "if": [
-     "If a wheel feels like it's wobbling, the steering feels loose, or you smell burning from a wheel, don't drive it. Have it towed.",
+     "If a wheel feels like it's wobbling or you smell burning from a wheel, tell the tow driver or mechanic. Don't try to drive it to a shop.",
      "If you noticed the growl change when turning left or right, mention it. That can point a shop toward a wheel bearing."
     ],
-    "why": "A vibration that comes with a hum, growl or clunk suggests a worn part rather than simple balance. A wheel bearing that wears too far can overheat and fail, and worn steering joints can lead to loss of control.",
+    "why": "A vibration that comes with clunks, loose steering or wandering suggests a worn part rather than simple balance. Worn steering joints can lead to loss of control, and a wheel bearing that wears too far can overheat and fail.",
     "causes": [
      {
       "name": "Worn wheel bearing",
@@ -372,6 +376,46 @@
      "shop": [
       "Rotor runout and thickness measurement",
       "Brake pad and caliper inspection"
+     ]
+    }
+   }
+  },
+  "r_wheel_bearing": {
+   "result": {
+    "title": "A worn bearing in a wheel hub may be causing it (wheel bearing)",
+    "urgency": "soon",
+    "now": "Have the wheel bearings and tires checked within a few days. Until then, keep speeds moderate and avoid long highway trips.",
+    "if": [
+     "If the hum turns into grinding, a wheel feels wobbly, or the steering feels loose, pull over when it's safe and have it towed.",
+     "If you smell burning or a wheel is much hotter than the others, pull over when it's safe, turn the engine off and have it towed.",
+     "If the ABS light comes on, mention it. Some wheel bearings carry the ABS sensor ring."
+    ],
+    "why": "A hum or growl that rises with road speed, along with a vibration, often points to a worn wheel bearing or unevenly worn tires. Bearings usually get worse over time, and one that wears too far can overheat and fail, so it's worth checking soon.",
+    "causes": [
+     {
+      "name": "Worn wheel bearing",
+      "clues": "A hum or growl that rises with speed and changes on curves one way or the other.",
+      "against": ""
+     },
+     {
+      "name": "Unevenly worn or cupped tires",
+      "clues": "A rhythmic humming and a scalloped feel when you run a hand over the tread.",
+      "against": "Tire noise usually changes more with the road surface than on curves."
+     },
+     {
+      "name": "Tire out of balance",
+      "clues": "The vibration is strongest at one speed range and eases above it.",
+      "against": ""
+     }
+    ],
+    "confirm": {
+     "you": [
+      "Run your hand over the tread (car parked) and feel for uneven, wavy wear."
+     ],
+     "shop": [
+      "Road test with a technician",
+      "Wheel bearing play and roughness check with the car lifted",
+      "Tire wear and balance check"
      ]
     }
    }

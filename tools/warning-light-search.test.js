@@ -85,6 +85,18 @@ for (const [q, id, word] of [['yellow oil can', 'oil-level-light', 'can'], ['oil
   assert.equal(firstShown()[0], id, `"${q}" should show ${id} first`);
 }
 
+// Search audit Dec 2 (warning-lights H1, H5): names and shapes drivers type, from the keywords in src/lights.js.
+for (const [q, id] of [['stabilitrak', 'traction-control-light'], ['service stabilitrak', 'traction-control-light'], ['wait to start', 'glow-plug-light'],
+  ['e brake', 'parking-brake-light'], ['ebrake', 'parking-brake-light'], ['passenger airbag off', 'airbag-light'], ['lightning bolt', 'epc-light'],
+  ['service vehicle soon', 'master-warning-light'], ['aladdin lamp', 'oil-pressure-light'], ['teapot', 'oil-pressure-light'], ['genie lamp', 'oil-pressure-light'],
+  ['at oil temp', 'transmission-warning-light'], ['low battery', 'battery-light']]) {
+  const r = search(q);
+  assert.ok(r.shown.includes(id), `"${q}" should show ${id}, showed ${r.shown.join(', ') || 'nothing'}`);
+}
+// "Low battery" puts the red charging light ahead of the key fob light.
+search('low battery light');
+assert.equal(firstShown()[0], 'battery-light', 'low battery light: the red battery light first');
+
 // Nothing matched: a next step is always shown, with the red-light rule and the color filters.
 for (const q of ['purple unicorn', 'weird light', 'blinking thing near speedometer']) {
   const r = search(q);

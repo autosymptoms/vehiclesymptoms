@@ -81,7 +81,7 @@
     },
     {
      "a": "It sounds electrical, or the headlights pulse along with it",
-     "go": "r_alternator"
+     "go": "r_alternator_whine"
     },
     {
      "a": "A whistle or siren that rises sharply when I accelerate hard (turbocharged engine)",
@@ -203,15 +203,15 @@
   },
   "r_alternator": {
    "result": {
-    "title": "The alternator or charging system may be the source",
+    "title": "The charging system may be failing. Don't try to finish your trip",
     "urgency": "stop",
-    "now": "Turn off everything you don't need (A/C, radio, seat heaters). Drive only as far as a safe place off the road, not a long trip. If the temperature gauge climbs or the steering gets heavy, stop and turn the engine off. Your owner's manual may say what your car needs; follow it. Then have the battery and charging system tested; many auto parts stores can run this test.",
+    "now": "Turn off everything you don't need (A/C, radio, seat heaters) and pull over at the first safe place off the road. Don't try to finish your trip. If the steering gets heavy or the temperature gauge climbs, pull over right away when it's safe and turn the engine off. Once you're stopped, turn the engine off and have it towed, or have a mobile mechanic test the battery and charging system where the car is.",
     "if": [
-     "If the battery light comes on and stays on: turn off everything you don't need (A/C, radio, seat heaters) and drive only as far as a safe place off the road, not a long trip. If the temperature gauge climbs or the steering gets heavy, stop and turn the engine off. Your owner's manual may say what your car needs; follow it. The car may stall once the battery runs down, and steering and braking can then take much more effort.",
-     "If you smell burning or the engine bay smells hot, pull over and shut the engine off.",
+     "The car may stall once the battery runs down, and steering and braking can then take much more effort. Hold the wheel firmly and press the brake hard and steady if that happens.",
+     "If you smell burning or the engine bay smells hot, pull over as soon as it's safe and turn the engine off.",
      "If the temperature gauge rises or the steering suddenly gets heavy, the drive belt may have come off. Pull over and turn the engine off."
     ],
-    "why": "The alternator spins fast and makes electricity as you drive. A worn bearing whines, and a failing internal part can make an electrical whine that rises with engine speed. If it stops charging, the car runs on the battery until it goes flat.",
+    "why": "The alternator spins fast and makes electricity as you drive. With the battery light on or the lights dimming, it may have stopped charging, so the car is running on the battery until it goes flat. A worn alternator bearing or failing internal part can also make a whine that rises with engine speed.",
     "causes": [
      {
       "name": "Worn alternator bearing",
@@ -231,8 +231,7 @@
     ],
     "confirm": {
      "you": [
-      "Watch for the battery light while driving.",
-      "Note whether the lights pulse or dim with engine speed."
+      "Once stopped with the engine off, look to see if the belt is still on the pulleys."
      ],
      "shop": [
       "Charging system and alternator output test",
@@ -332,7 +331,7 @@
     "urgency": "check",
     "now": "Book a check within the next week or two. With the engine off, look at the belt for cracks or glazing.",
     "if": [
-     "If the noise gets much louder or turns into a grind, get it checked within a few days. If the battery light comes on while you're driving, turn off everything you don't need (A/C, radio, seat heaters) and drive only as far as a safe place off the road, not a long trip. If the temperature gauge climbs or the steering gets heavy, stop and turn the engine off. Your owner's manual may say what your car needs; follow it.",
+     "If the noise gets much louder or turns into a grind, get it checked within a few days. If the battery light comes on while you're driving, turn off everything you don't need (A/C, radio, seat heaters) and pull over at the first safe place off the road. Don't try to finish your trip. If the steering gets heavy or the temperature gauge climbs, pull over right away when it's safe and turn the engine off. Once you're stopped, have it towed or have a mobile mechanic come to you.",
      "If the belt breaks, the engine can overheat and the steering can go heavy. Pull over right away if that happens.",
      "If you smell burning rubber or see smoke from the engine bay, pull over and turn the engine off."
     ],
@@ -525,6 +524,47 @@
       "Road test",
       "Transmission and differential fluid check",
       "Chassis microphone test"
+     ]
+    }
+   }
+  },
+  "r_alternator_whine": {
+   "result": {
+    "title": "The alternator may be wearing out (whine or pulsing lights, no battery light)",
+    "urgency": "soon",
+    "now": "Get the battery and charging system tested within the next few days. Keep trips short and avoid night driving until then.",
+    "if": [
+     "If the battery light comes on or the lights start getting dimmer while you're driving, turn off everything you don't need (A/C, radio, seat heaters) and pull over at the first safe place off the road. Don't try to finish your trip. Once you're stopped, have it towed or have a mobile mechanic come to you.",
+     "If the whine turns into a grind or a squeal, or you smell burning, pull over when it's safe, turn the engine off and have it checked before driving again.",
+     "If the temperature gauge rises or the steering suddenly gets heavy, the drive belt may have come off. Pull over and turn the engine off."
+    ],
+    "why": "An alternator should make a steady voltage and run quietly. A worn bearing whines, and a failing internal part can make the voltage pulse, which you see as lights that pulse with engine speed. It often gets worse until it stops charging, so it's worth testing before it leaves you stuck.",
+    "causes": [
+     {
+      "name": "Worn alternator bearing",
+      "clues": "A whine from the alternator that rises with engine speed, even in Park.",
+      "against": ""
+     },
+     {
+      "name": "Failing alternator diode or regulator",
+      "clues": "A whine through the radio speakers, or lights that pulse with engine speed.",
+      "against": ""
+     },
+     {
+      "name": "Worn idler or tensioner pulley",
+      "clues": "The whine is from the belt area but not directly at the alternator. A shop will usually listen with a stethoscope or spin the pulleys by hand before replacing the alternator.",
+      "against": ""
+     }
+    ],
+    "confirm": {
+     "you": [
+      "Watch for the battery light while driving.",
+      "Note whether the lights pulse or dim with engine speed."
+     ],
+     "shop": [
+      "Charging system and alternator output test",
+      "Alternator ripple (diode) test",
+      "Belt and pulley bearing check"
      ]
     }
    }

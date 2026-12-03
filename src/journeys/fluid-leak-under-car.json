@@ -61,7 +61,7 @@
   },
   "q_color": {
    "q": "What color is the fluid?",
-   "help": "Dab some onto a white paper towel or slide white cardboard under the drip. Colors are much easier to see on white. Also rub a drop between your fingers to feel whether it's watery or slick.",
+   "help": "Dab some onto a white paper towel or slide white cardboard under the drip. Colors are much easier to see on white. Also rub a drop between your fingers to feel whether it's watery or slick, then wipe and wash your hands; some car fluids are toxic.",
    "opts": [
     {
      "a": "Clear and watery, with no smell",
@@ -107,7 +107,7 @@
     },
     {
      "a": "Under the middle of the car",
-     "go": "r_red"
+     "go": "r_middle"
     },
     {
      "a": "Right next to one of the wheels",
@@ -403,6 +403,46 @@
       "Transmission and power steering leak inspection",
       "Fluid level and condition checks",
       "Cooler line and hose inspection"
+     ]
+    }
+   }
+  },
+  "r_middle": {
+   "result": {
+    "title": "A drip under the middle of the car is often transmission fluid, but check its color first",
+    "urgency": "soon",
+    "now": "Slide white cardboard under the middle of the car overnight and look at the color in the morning. Then book a check within the next few days and bring a photo of the spot.",
+    "if": [
+     "If it's red or pink and oily, it's likely transmission fluid. If the transmission slips, shifts hard or is slow to go into gear, stop driving it and have it towed.",
+     "If it's thin, clear to yellowish and slick, or the brake pedal feels different, it may be brake fluid from a brake line. Don't drive the car until it's checked.",
+     "If it smells like gasoline, don't start the car. Keep sparks and flames away and have it towed."
+    ],
+    "why": "The transmission, the brake and fuel lines that run to the back, and part of the exhaust all sit under the middle of most cars. Transmission fluid is the most common drip there, but the color and smell are what tell these apart.",
+    "causes": [
+     {
+      "name": "Transmission fluid leak",
+      "clues": "Red or pink, oily fluid, sometimes with slow or harsh shifts.",
+      "against": "The fluid is clear and watery, or smells like gasoline."
+     },
+     {
+      "name": "Brake or fuel line leak",
+      "clues": "Thin, slick fluid (brake) or a gasoline smell (fuel).",
+      "against": "No smell, and the brake pedal feels normal."
+     },
+     {
+      "name": "Water from the A/C or exhaust",
+      "clues": "Clear, watery and odorless, often after using the A/C or on a cold start.",
+      "against": "The fluid is oily, colored or has a smell."
+     }
+    ],
+    "confirm": {
+     "you": [
+      "Slide white cardboard under the car overnight and note the color.",
+      "Smell the fluid from a safe distance."
+     ],
+     "shop": [
+      "Lift inspection of the transmission, brake lines and fuel lines",
+      "Fluid identification and level checks"
      ]
     }
    }

@@ -31,7 +31,7 @@
 <link rel="stylesheet" href="/site.css">
 <script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};
 // Don't count automated test browsers, or anyone who sets localStorage va-disable (the site owner's own checks).
-window.va('beforeSend',function(e){try{if(navigator.webdriver||localStorage.getItem('va-disable'))return null}catch(x){}return e});
+window.va('beforeSend',function(e){try{if(navigator.webdriver||localStorage.getItem('va-disable'))return null;if(e&&e.url)e.url=e.url.replace(/([?&])q=[^&#]*&?/,'$1').replace(/[?&](?=#|$)/,'')}catch(x){}return e});
 // Taps on marked links (roadside button, NHTSA links) are counted by name only; nothing typed is ever sent.
 document.addEventListener('click',function(e){var a=e.target&&e.target.closest&&e.target.closest('[data-va]');if(a)window.va('event',{name:a.getAttribute('data-va')})},true);</script>
 <script defer src="/_vercel/insights/script.js"></script>
@@ -65,10 +65,10 @@ document.addEventListener('click',function(e){var a=e.target&&e.target.closest&&
       <p class="sub">Describe what you notice to find out how urgent it may be, what to check and what to ask a mechanic. Free, no sign-up.</p>
       <div class="search">
         <label class="search-label" for="helpInput">Describe a symptom</label>
-        <form id="helpForm" autocomplete="off">
+        <form id="helpForm" autocomplete="off" action="/" method="get">
           <span class="search-field">
             <svg class="search-ic" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.6-3.6"/></svg>
-            <input id="helpInput" type="search" aria-controls="helpResults" placeholder="e.g. shakes when I brake">
+            <input id="helpInput" name="q" type="search" aria-controls="helpResults" placeholder="e.g. shakes when I brake">
           </span>
           <button class="btn" type="submit">Find a guide</button>
         </form>

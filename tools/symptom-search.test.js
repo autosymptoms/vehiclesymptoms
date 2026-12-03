@@ -56,7 +56,8 @@ const clarifications=[
 for(const [query,question,href] of clarifications){
   const result=submit(query);
   assert.equal(location.href,'',query);
-  assert.equal(result.querySelector('b').textContent,question);
+  // A red light gets its safety step first (audit Dec 2); the question is the first heading after it.
+  assert.equal([...result.querySelectorAll('p > b')].find(b=>/\?$/.test(b.textContent)).textContent,question);
   assert.ok([...result.querySelectorAll('a')].some(a=>a.getAttribute('href')===href),href);
   assert.ok(document.getElementById('helpStatus').textContent.includes(question));
 }
@@ -269,5 +270,162 @@ assert.ok(!window.VS_GUIDES.emergency('the oil light is off but the engine is ov
 for(const [query,id] of [['bucks','car-jerks-when-accelerating'],['my car bucks when I accelerate','car-jerks-when-accelerating'],['truck bucked','car-jerks-when-accelerating'],['jerked','car-jerks-when-accelerating'],['lurching','car-jerks-when-accelerating'],['engine surges','engine-revs-high-at-idle'],['rpm surging','engine-revs-high-at-idle']]){
   submit(query);assert.equal(location.href,'/symptoms/'+id+'/',query);
 }
+// ---- Search audit Dec 2: every query that failed or ranked the right page second now passes. ----
+// Expectation: "U" or "U:rule|rule" = the safety step first (with that rule); "!U" or "!U:rule" = no such alarm;
+// ">any" = not the no-match screen; ">dest|dest" = that page first (s:<guide>, w:<light>, w:* any light, c:<code>); with "U" the page only has to be listed.
+const audit1202=[
+  ["starts then dies right away", ">s:starts-then-dies"],
+  ["hard to start when engine is hot", ">s:hard-to-start-when-hot"],
+  ["push to start button not working", ">s:push-button-start-not-working"],
+  ["my car wont start but the lights work", ">s:car-wont-start"],
+  ["car takes forever to start", ">s:car-cranks-slowly|s:hard-to-start-when-cold|s:car-wont-start|s:hard-to-start-when-hot"],
+  ["car wont strt", ">s:car-wont-start"],
+  ["carro no prende", ">s:car-wont-start"],
+  ["mi carro no arranca", ">s:car-wont-start"],
+  ["teapot light on dash", ">s:oil-pressure-light-on|w:oil-pressure-light"],
+  ["aladdin lamp light", ">s:oil-pressure-light-on|w:oil-pressure-light"],
+  ["(!) light on", ">s:brake-warning-light-on|w:brake-warning-light|w:tire-pressure-light"],
+  ["at oil temp light", ">s:transmission-warning-light|w:transmission-warning-light"],
+  ["blue light on dash", ">w:high-beam-light"],
+  ["ready light wont come on prius", ">w:ready-light|s:check-hybrid-system-warning|s:car-wont-start"],
+  ["batery light on", ">s:battery-light-on|w:battery-light"],
+  ["tire presure light", ">s:tire-pressure-light-on|w:tire-pressure-light"],
+  ["luz de check engine", ">s:check-engine-light-on|w:check-engine-light"],
+  ["wub wub noise that gets louder as i go faster", ">s:humming-noise-at-speed"],
+  ["sounds like a plane taking off", ">s:humming-noise-at-speed"],
+  ["roaring noise from front wheel", ">s:humming-noise-at-speed"],
+  ["f150 ticking noise 5.4", ">s:engine-ticking"],
+  ["ram 1500 hemi tick", ">s:engine-ticking"],
+  ["prius makes weird noise when off", ">s:hybrid-ev-noises"],
+  ["grindin noise wen braking", ">s:grinding-brakes"],
+  ["whats that noise when i brake", ">s:grinding-brakes|s:squealing-brakes"],
+  ["nissan altima cvt whining", ">s:whining-noise-when-accelerating|s:transmission-slipping"],
+  ["clunk when turning", ">s:clicking-when-turning|s:creaking-when-turning-steering|s:clunk-over-bumps"],
+  ["squeak when turning the wheel", ">s:creaking-when-turning-steering|s:whining-when-turning-steering"],
+  ["silverado shakes at 70mph", ">s:vibration-at-highway-speed"],
+  ["death wobble jeep", ">s:steering-wheel-shaking|s:loose-or-wandering-steering"],
+  ["shaking at a stop light", ">s:rough-idle-shaking"],
+  ["my car is shakin", ">any"],
+  ["clear water dripping from under car", ">s:water-dripping-under-car"],
+  ["antifreez leak", ">s:fluid-leak-under-car|s:losing-coolant-no-visible-leak"],
+  ["ac smells like feet", ">s:musty-smell-from-vents"],
+  ["co smell in car", "U:exhaust >s:exhaust-smell-in-cabin"],
+  ["co detector going off in my car", "U:exhaust >s:exhaust-smell-in-cabin"],
+  ["fumes making me sick", "U:exhaust >s:exhaust-smell-in-cabin"],
+  ["electrical burning smell", "U:fire >s:burning-smell"],
+  ["mi carro esta tirando humo", "U"],
+  ["temp gauge maxed out", "U:overheat"],
+  ["carro se calienta", "U:overheat"],
+  ["my brakes are not stopping the car", "U:brakes"],
+  ["car wont brake", "U:brakes"],
+  ["my brakes aint working", "U:brakes"],
+  ["brakes fading going down a hill", "U:brakes"],
+  ["frenos no funcionan", "U:brakes"],
+  ["brakes locked up while driving", "U"],
+  ["abs kicking in at low speed", ">s:abs-light-on"],
+  ["tie rod broke", "U:steering"],
+  ["steering wheel off center", ">s:car-pulls-to-one-side|s:uneven-tire-wear|s:loose-or-wandering-steering"],
+  ["jeep wrangler death wobble", ">s:steering-wheel-shaking|s:loose-or-wandering-steering"],
+  ["tranny slipping", ">s:transmission-slipping"],
+  ["4x4 wont engage", ">s:four-wheel-drive-not-engaging"],
+  ["2003 ford explorer transmission wont shift", ">s:harsh-or-hard-shifting|s:car-wont-go-into-gear|s:transmission-slipping"],
+  ["tail light out", ">s:light-out"],
+  ["dinging noise wont stop", ">s:car-keeps-beeping"],
+  ["car alarm keeps going off", ">s:car-keeps-beeping|s:security-light-flashing-wont-start|s:electrical-accessories-not-working"],
+  ["a/c not working", ">s:ac-blowing-warm-air"],
+  ["a c not blowing cold", ">s:ac-blowing-warm-air"],
+  ["blower fan only works on high", ">s:heater-blowing-cold-air|s:ac-blowing-warm-air|s:electrical-accessories-not-working"],
+  ["2016 chevy volt wont charge", ">s:ev-wont-charge"],
+  ["ev range dropped a lot", ">s:ev-wont-charge|s:poor-gas-mileage"],
+  ["inside of tire wearing out", ">s:uneven-tire-wear"],
+  ["lug nuts loose", "U:wheel-off"],
+  ["engine cut off on the freeway", "U:stall"],
+  ["engine seized while driving", "U:stall"],
+  ["sparks under my car", "U"],
+  ["steering wheel stopped working", "U:steering"],
+  ["wheel folded under the car", "U:wheel-off|steering"],
+  ["brakes and steering both gone", "U:brakes|steering"],
+  ["not overheating", "!U"],
+  ["car is not overheating but ac blows warm", "!U >s:ac-blowing-warm-air"],
+  ["no smoke but burning smell", "!U:fire >s:burning-smell"],
+  ["no gas smell but the engine sputters", "!U:gas >s:engine-sputtering-misfire"],
+  ["temp gauge normal but coolant light on", "!U:overheat >w:coolant-level-light|s:engine-overheating|s:losing-coolant-no-visible-leak"],
+  ["doesnt smell like gas", "!U:gas"],
+  ["no flames just a burning smell", "!U:fire >s:burning-smell"],
+  ["the car isnt shaking but the check engine light is on", "!U >s:check-engine-light-on|w:check-engine-light"],
+  ["no smoke just a rattle", "!U >s:rattle-under-car"],
+  ["never overheats but loses coolant", "!U:overheat >s:losing-coolant-no-visible-leak"],
+  ["code 420", ">c:P0420"],
+  ["po300", ">c:P0300"],
+  ["p 0171", ">c:P0171"],
+  ["code b-1318", ">c:B1318"],
+  ["code 300", ">c:P0300"],
+  ["p171", ">c:P0171"],
+  ["pre collision system malfunction", "!U:crash >s:driver-assist-warning"]
+];
+{const dest=d=>{const [k,id]=d.split(':');return k==='s'?'/symptoms/'+id+'/':k==='w'?'/warning-lights/'+(id==='*'?'':id+'/'):k==='c'?'/codes/?q='+id:d};
+ const is=(h,d)=>{const p=dest(d);return p==='/warning-lights/'?h.startsWith(p)||/light-on\/$/.test(h):h===p};
+ for(const [q,expect] of audit1202){
+  document.getElementById('helpResults').innerHTML='';
+  const r=submit(q),e=window.VS_GUIDES.emergency(q),to=location.href;location.href='';
+  const shown=to?[to.split('#')[0]]:r.querySelector('.nomatch')?[]:hrefs(r).filter(h=>h&&h.startsWith('/')&&!/^\/(?:roadside|codes)\/$|^\/roadside\/|^\/symptoms\/#/.test(h)).map(h=>h.split('#')[0]);
+  for(const t of expect.split(' ')){
+   if(/^U/.test(t)){assert.equal(to,'',q+': no redirect past the safety step');assert.ok(r.firstElementChild&&r.firstElementChild.classList.contains('urgentnow'),q+': safety step first');
+    const rules=t.slice(2).split('|').filter(Boolean);if(rules.length)assert.ok(e&&rules.includes(e.rule),q+': rule '+(e&&e.rule)+', want '+rules.join('/'))}
+   else if(/^!U/.test(t)){const rules=t.slice(3).split('|').filter(Boolean);assert.ok(!e||(rules.length&&!rules.includes(e.rule)),q+': false alarm '+(e&&e.rule))}
+   else if(t==='>any')assert.ok(shown.length,q+': some page, not the no-match screen');
+   else if(t.startsWith('>')){const ds=t.slice(1).split('|');
+    if(/(^| )U/.test(expect))assert.ok(shown.some(h=>ds.some(d=>is(h,d))),q+': '+t+' listed, got '+shown.join(' '));
+    else assert.ok(shown.length&&ds.some(d=>is(shown[0],d)),q+': '+t+' first, got '+(shown.join(' ')||'no match'))}
+  }
+ }}
+// Vague light searches: the one-line red/flashing rule first, then a symbol question that includes the red BRAKE and temperature lights.
+{const rule=/Red light: pull over when it’s safe and check which one\. Flashing check engine: pull over and turn the engine off\./;
+ for(const q of ['a light came on','light flashing','warning light came on','yellow light on dashboard']){const r=submit(q);assert.equal(location.href,'',q);
+  assert.match(first(r).textContent,rule,q+': rule line first');assert.match(r.textContent,/Which dashboard symbol do you see\?/,q);
+  for(const id of ['brake-warning-light-on','engine-overheating','battery-light-on','oil-pressure-light-on','check-engine-light-on'])assert.ok(hrefs(r).includes('/symptoms/'+id+'/'),q+' offers '+id);
+  assert.match(document.getElementById('helpStatus').textContent,rule,q+': screen readers hear the rule')}
+ // "Red light" wording: the red-light safety step and its roadside page, then the same question (without repeating the rule).
+ for(const q of ['red light on dash','red light','a red warning light came on','my dash has a red light']){const r=submit(q);assert.equal(location.href,'',q);
+  assert.ok(first(r).classList.contains('urgentnow'),q+': safety step first');assert.equal(window.VS_GUIDES.emergency(q).rule,'red-light',q);
+  assert.ok(hrefs(r).includes('/roadside/red-light-on/'),q+' links /roadside/red-light-on/');assert.ok(hrefs(r).includes('/symptoms/brake-warning-light-on/'),q+' offers the brake light');
+  assert.doesNotMatch(r.textContent,rule,q+': the rule line is not repeated under the safety step')}
+ // A traffic light or a named red light is not this step.
+ for(const q of ['shakes at red light','car shuts off at red light','red battery light','red oil light','ran a red light camera'])assert.notEqual((window.VS_GUIDES.emergency(q)||{}).rule,'red-light',q);
+ // "(!)" names the symbol: the lights with an exclamation mark, red brake first.
+ {const r=submit('(!) light on');assert.equal(location.href,'');assert.equal(r.querySelector('.glist a').getAttribute('href'),'/warning-lights/brake-warning-light/');}}
+// The battery light while driving: the charging step first (pull over, don't finish the trip), then the battery guide.
+for(const q of ['battery light on while driving','battery light came on driving','alternator light came on on the highway']){const t=urgentText(q);
+ assert.equal(window.VS_GUIDES.emergency(q).rule,'charging',q);assert.match(t,/Pull over when it’s safe/,q);assert.match(t,/Don’t try to finish your trip/,q);
+ assert.ok(hrefs(submit(q)).includes('/symptoms/battery-light-on/'),q+' lists the battery guide');location.href=''}
+// "Low battery light" is the red charging light; the key fob page only when a key, fob or remote is named.
+{const land=q=>{const r=submit(q);const to=location.href||hrefs(r).find(h=>/^\/(?:symptoms|warning-lights)\/./.test(h));location.href='';return to};
+ for(const q of ['low battery light','battery light'])assert.match(land(q),/\/(?:battery-light-on|battery-light)\//,q);
+ for(const q of ['key fob battery','key battery light','remote battery low','key fob battery low light'])assert.equal(land(q),'/warning-lights/key-battery-light/',q);
+ // Light names people type (warning-lights audit H5).
+ for(const [q,to] of [['stabilitrak','/warning-lights/traction-control-light/'],['service stabilitrak','/warning-lights/traction-control-light/'],
+   ['wait to start','/warning-lights/glow-plug-light/'],['wait to start light','/warning-lights/glow-plug-light/'],['e brake light','/warning-lights/parking-brake-light/'],
+   ['ebrake light','/warning-lights/parking-brake-light/'],['lightning bolt','/warning-lights/epc-light/'],['car with lightning bolt light','/warning-lights/epc-light/'],
+   ['service vehicle soon','/warning-lights/master-warning-light/'],['service vehicle soon light','/warning-lights/master-warning-light/'],
+   ['passenger airbag off','/symptoms/airbag-light-on/'],['blue light on dash','/warning-lights/high-beam-light/']])assert.equal(land(q),to,q);
+ for(const q of ['aladdin lamp light','genie lamp','teapot light']){assert.equal(window.VS_GUIDES.emergency(q).rule,'oil',q);assert.match(urgentText(q),/red oil light/,q)}
+ // False alarms the audit found.
+ for(const [q,to] of [['pre collision system malfunction','/symptoms/driver-assist-warning/'],['hard to start when engine is hot','/symptoms/hard-to-start-when-hot/']]){
+  assert.equal(window.VS_GUIDES.emergency(q),null,q);assert.equal(land(q),to,q)}
+ assert.equal(window.VS_GUIDES.emergency('at oil temp light'),null,'AT OIL TEMP is the transmission light');}
+// Trouble codes as people type them.
+for(const [q,code] of [['code 420','P0420'],['420 code','P0420'],['code 300','P0300'],['po300','P0300'],['p 0300','P0300'],['p-0300','P0300'],['p 0171','P0171'],['p171','P0171'],['code b-1318','B1318'],['u0100','U0100']]){
+ submit(q);assert.equal(location.href,'/codes/?q='+code,q);location.href=''}
+for(const q of ['mercedes c300 shakes','c 300 shaking','my 2012 honda civic has 300 miles'])assert.doesNotMatch(submit(q)&&location.href,/^\/codes\//,q),location.href='';
+// The homepage form works before the scripts load: action="/" with name="q", then the search runs from ?q= once they load.
+{const form=document.getElementById('helpForm');assert.equal(form.getAttribute('action'),'/');assert.equal((form.getAttribute('method')||'').toLowerCase(),'get');
+ assert.equal(document.getElementById('helpInput').getAttribute('name'),'q');
+ const d2=new JSDOM(fs.readFileSync(path.join(src,'template.html'),'utf8'),{url:'https://www.vehiclesymptoms.com/?q=car+wont+brake'});
+ const l2={pathname:'/',hash:'',search:'?q=car+wont+brake',href:''};d2.window.GUIDE_INDEX=window.GUIDE_INDEX;d2.window.VEHICLES=window.VEHICLES;
+ const c2=vm.createContext({window:d2.window,document:d2.window.document,Option:d2.window.Option,localStorage:d2.window.localStorage,location:l2,URLSearchParams});
+ for(const name of ['guide','app'])vm.runInContext(fs.readFileSync(path.join(src,name+'.js'),'utf8'),c2);
+ assert.equal(d2.window.document.getElementById('helpInput').value,'car wont brake','the typed words are kept');
+ assert.ok(d2.window.document.getElementById('helpResults').firstElementChild.classList.contains('urgentnow'),'and the search runs: brake step first');
+ d2.window.close();}
 dom.window.close();
 console.log('PASS raw homepage submissions, vehicle and code routing, clarifications and '+aliases+' published guide aliases.');

@@ -74,8 +74,27 @@ function safeAsk(text){
   if(!m)return{text:String(text),asked:false};
   return{text:lit.replace(m[0],' ').replace(/\s+/g,' ').trim(),asked:true};
 }
+// Typos, slang, texting shortcuts and a few Spanish words, shared by plain search and the danger check (search audit Dec 2):
+// "a/c" (typed "a c") is ac, "tranny" is transmission, "batery" is battery, "grindin wen" is "grinding when", "70mph" is "70 mph".
+const searchSpelling=[[/\ba c\b/g,'ac'],[/\b(?:tranny|trannie|trans|tranmission|transmision|transmisson|cvt)\b/g,'transmission'],[/\baint\b/g,'arent'],
+  [/\bwen\b/g,'when'],[/\b(?:batery|battary|battry|bettery|batt)\b/g,'battery'],[/\b(?:presure|pressur|preasure|pressue)\b/g,'pressure'],
+  [/\b(?:strt|statr|strart)\b/g,'start'],[/\b(?:antifreez|antifeeze|anti freeze)\b/g,'antifreeze'],[/\bebrake\b/g,'e brake'],
+  [/\b(grind|shak|smok|squeal|squeak|knock|leak|blink|flash|tick|rattl|whin|slipp|idl|runn|driv|turn|brak|overheat|mak|click|vibrat|jerk|stall|burn|smell|work|charg|humm|clunk|thump|buzz|hiss|popp|growl|roar|misfir|sputter|steam|dripp|wobbl|shudder|pull)in\b/g,'$1ing'],
+  [/\b(\d+) ?(mph|kph|kmh|rpms?|psi)\b/g,'$1 $2'],
+  // "co detector", "co smell": carbon monoxide.
+  [/\bco (?=(?:smell|smells|detector|alarm|poisoning|leak|monitor|sensor|levels?|warning|fumes?)\b)/g,'carbon monoxide '],
+  // Basic Spanish, so the danger steps still come first.
+  [/\b(?:carro|coche|camioneta)\b/g,'car'],[/\bfrenos\b/g,'brakes'],[/\bfreno\b/g,'brake'],[/\bno (?:funcionan|funciona|sirven|sirve)\b/g,'not working'],
+  [/\b(?:(?:esta|se esta) )?(?:(?:tirando|echando|sacando|saliendo|sale) )?humo\b/g,'smoking'],[/\bfuego\b/g,'fire'],
+  [/\b(?:se (?:esta )?(?:calienta|calentando|sobrecalienta|sobrecalentando)|sobrecalentando|recalienta)\b/g,'overheating'],
+  [/\bno (?:prende|arranca|enciende)\b/g,'wont start'],[/\bluz(?: de| del)?\b/g,'light'],[/\baceite\b/g,'oil']];
+const spell=t=>[...searchSpelling,...emergencySpelling].reduce((s,[rx,to])=>s.replace(rx,to),t);
+// "not overheating", "doesnt smell like gas", "isnt shaking", "no gas smell": that sign is absent, so it must not raise
+// an alarm or pull the search toward its guide (audit Dec 2, P2). Only the query is stripped, never the guide phrases.
+const negatedSign=/\b(?:no|not|isnt|is not|wasnt|was not|never|doesnt|does not|dont|didnt|without|arent|no longer)\s+(?:(?:a|any|even|really|actually)\s+)?(?:(?:gas|fuel|burning|exhaust|engine|car|it|its|the)\s+)?(?:overheat\w*|over heat\w*|running hot|shak\w*|vibrat\w*|smok\w*|steam\w*|smell\w*(?:\s+(?:like|of)\s+\w+)?|leak\w*|fire|flames?|fumes?)\b/g;
+const unNegate=t=>{const u=t.replace(negatedSign,' ');return u===t?t:u.replace(/\s+/g,' ').trim().replace(/^(?:(?:but|just|only|and|so|a|an|the)\s+)+/,'')};
 function symptomWords(text){
-  const words = safeAsk(text).text.toLowerCase().replace(/['’]/g,'').replace(/[^a-z0-9]+/g,' ').trim()
+  const words = spell(safeAsk(text).text.toLowerCase().replace(/['’]/g,'').replace(/[^a-z0-9]+/g,' ').trim())
     .replace(/\b(?:isnt|not|never) (?:flashing|blinking)\b|\b(?:doesnt|does not) (?:flash|blink)\b/g,'steady')
     .replace(/\b(?:will not)\b/g,'wont')
     .replace(/\b(?:came|comes|coming|turned) on\b/g,' ')
@@ -113,6 +132,34 @@ everydayPhrases['tire-blowout-or-flat']=['Thumping while driving','Thumping nois
 everydayPhrases['horn-not-working']=['Horn not working','Horn doesnt work','Horn stopped working','Horn wont honk'];
 // A "check gas cap" or "check fuel cap" message: a loose cap is a common reason for the steady check engine light.
 everydayPhrases['check-engine-light-on']=['Check gas cap','Check fuel cap message','Gas cap light'];
+// Search audit Dec 2 (P7, P8, P11): everyday wording that matched nothing or the wrong guide.
+for(const [id,list] of Object.entries({
+  'steering-wheel-shaking':['Death wobble','Death wobble on the highway','Front end death wobble'],
+  'humming-noise-at-speed':['Roaring noise from front wheel','Roaring noise from wheel','Noise from front wheel','Sounds like a plane taking off','Airplane noise while driving','Jet engine noise when driving','Wub wub noise that gets louder with speed'],
+  'clicking-when-turning':['Clunk when turning','Clunking when turning','Clunk noise when I turn'],
+  'creaking-when-turning-steering':['Squeak when turning the wheel','Squeaking when I turn the wheel','Squeaky noise when turning steering wheel'],
+  'car-cranks-slowly':['Takes forever to start','Takes a long time to start','Car takes long to start'],
+  'uneven-tire-wear':['Inside of tire wearing out','Tire wearing on the inside','Tires wearing out on the inside','Outside of tire wearing out'],
+  'four-wheel-drive-not-engaging':['4x4 wont engage','4wd wont engage','4x4 not working','Four wheel drive not working'],
+  'harsh-or-hard-shifting':['Transmission wont shift','Transmission not shifting','Wont shift gears','Wont shift out of first gear'],
+  'car-keeps-beeping':['Dinging noise wont stop','Car keeps dinging','Dinging noise in car','Car alarm keeps going off','Car alarm goes off by itself'],
+  'rough-idle-shaking':['Shaking at a stop light','Shakes at red light','Shaking at stop sign'],
+  'musty-smell-from-vents':['AC smells like feet','Smells like dirty socks','Car smells like feet'],
+  'abs-light-on':['ABS kicking in at low speed','ABS activates at low speed','ABS kicks in when stopping'],
+  'car-pulls-to-one-side':['Steering wheel off center','Steering wheel crooked','Steering wheel not straight'],
+  'check-hybrid-system-warning':['Ready light wont come on','Car wont go into ready mode','Hybrid not ready'],
+  'hybrid-ev-noises':['Makes noise when off','Noise when car is off','Weird noise when car is turned off'],
+  'engine-ticking':['Hemi tick','Engine tick'],
+  'whining-noise-when-accelerating':['Transmission whining','CVT whining','Transmission whine when accelerating'],
+  'starts-then-dies':['Starts then dies right away','Starts and dies right away'],
+  'push-button-start-not-working':['Push to start button not working','Push start not working'],
+  'car-wont-start':['Wont start but the lights work','Wont start but lights come on'],
+  'water-dripping-under-car':['Clear water dripping from under car','Water dripping under car'],
+  'electrical-accessories-not-working':['Blower fan only works on high','Fan only works on high','Heater fan only works on high'],
+  'poor-gas-mileage':['EV range dropped','Range dropped a lot','Electric range getting worse'],
+  'losing-coolant-no-visible-leak':['Loses coolant','Keeps losing coolant','Coolant light on but no leak','Coolant light on but temp gauge is normal'],
+  'light-out':['Tail light out','Taillight out','Tail light not working']
+}))everydayPhrases[id]=(everydayPhrases[id]||[]).concat(list);
 // Fallbacks while a newer guide doesn't exist yet: the nearest existing guide keeps the phrase from matching nothing.
 const phraseFallback={'tire-blowout-or-flat':'tire-keeps-losing-air','horn-not-working':'electrical-accessories-not-working','wipers-not-working':'electrical-accessories-not-working'};
 let searchIndex;
@@ -129,7 +176,7 @@ function getSearchIndex(){
   });
   // Common terms such as "light" carry less evidence than a word like "battery".
   const weight=word=>1+Math.log((G.length+1)/((frequencies.get(word)||0)+1));
-  searchIndex={weight,guides:guides.map(({guide,phrases})=>({guide,
+  searchIndex={weight,known:frequencies,guides:guides.map(({guide,phrases})=>({guide,
     phrases:phrases.map(({literal,words})=>({literal,words,weight:words.reduce((sum,word)=>sum+weight(word),0)}))}))};
   return searchIndex;
 }
@@ -161,6 +208,11 @@ const emergencyRules=[
     now:'If the brake pedal is suddenly very hard: push it with steady, heavy force and keep pushing. The car will take longer to stop. Turn on your hazard lights, steer to a safe spot, and don’t drive it again until it’s checked.'},
   {id:'brakes',topic:/brak/i,page:'brakes-steering-pedal',
     rx:new RegExp('\\bbrakes? (?:are |is |have |has |just |completely |totally )*(?:stopped|stop|quit|quits|failed|fail|failing|gave out|went out|gone|out|not working|dont work|do not work|doesnt work|does not work|arent working|wont work|isnt working|wont stop)\\b'+
+      // Audit Dec 2: "brakes are not stopping the car", "car wont brake", "brakes fading", "brakes and steering both gone".
+      '|\\bbrakes? (?:are |is )?(?:not|arent|isnt) (?:stopping|slowing|grabbing)\\b|\\bnot (?:stopping|slowing) (?:the |my )?(?:car|truck|vehicle)\\b'+
+      '|\\b(?:car|it|truck|vehicle|suv|van) (?:wont|doesnt|cant|isnt|will not|does not) brak(?:e|ing)\\b'+
+      '|\\bbrakes? (?:are |is |keep |kept |started |start |seem |seems )?(?:fading|fade|faded|getting weak|getting soft|going soft)\\b|\\bbrake fade\\b'+
+      '|\\bbrakes? and (?:the |my )?\\w+ (?:are |both |both are |are both )?(?:gone|out|failed|went out|stopped working|not working)\\b'+
       '|\\b(?:no|lost|losing|lose|without) (?:my |the |any )?brakes?\\b(?! lights?\\b)|\\bbrake failure\\b'+
       '|(?:^|\\b(?:car|it|truck|vehicle|suv|van|brakes?|i|we)\\s+)(?:wont|cant|will not|cannot|can not|couldnt|doesnt|does not|isnt) (?:stop|slow down|slow)\\b'+notStopping+
       '|\\b(?:pedal|brakes?) (?:goes |go |went |going |gone |sinks |sank |sink |dropped |drops |fell |falls |is |was |sits |stays )?(?:straight |right )?(?:all the way )?(?:to|on|into) (?:the )?(?:floor|carpet|mat|floorboard)\\b'+
@@ -192,6 +244,12 @@ const emergencyRules=[
     skip:/\bbrake lights? (?:are |is )?(?:out|not working|dont work|doesnt work|burnt out|burned out)\b|\b(?:rear|third|tail) brake lights?\b/,
     guides:['brake-warning-light-on','soft-or-spongy-brake-pedal'],
     now:'Release the parking brake first. If the red brake light stays on, don’t drive until it’s checked, even if the pedal feels normal. Low brake fluid can mean a leak and brakes that may not stop the car. If the pedal feels soft or sinks, don’t drive: have it towed.'},
+  // Audit Dec 2: brakes that lock up or grab while moving. Not sourced yet beyond general skid advice: listed for the technician's review.
+  {id:'brake-lockup',topic:/brak/i,page:'brakes-steering-pedal',
+    rx:/\bbrakes? (?:\w+ )?(?:locked|locking|lock|locks|seized|grabbed|grabbing) up\b|\bbrakes? (?:are |keep |kept )?(?:locking|seizing|grabbing)\b(?: \w+){0,3} (?:while|when) (?:driving|moving)\b|\bwheels? (?:locked|locking|locks) up\b.*\bbrak|\bbrak\w*\b.*\bwheels? (?:locked|locking|locks) up\b/,
+    skip:/\b(?:parking|emergency|hand|e) brakes?\b|\bparked\b/,
+    guides:['brakes-dragging','car-pulls-when-braking'],
+    now:'If the brakes lock up or grab while you’re moving: hold the steering wheel firmly and keep the car straight. If the wheels are skidding while you press the brake, ease off the pedal a little, then brake more gently. Turn on your hazard lights and pull off the road when it’s safe. Once stopped, don’t drive it again until it’s checked: have it towed.'},
   // RS-21: the rear brake lamps (not the red dash light). "No brake lights" with another symptom stays a plain search.
   {id:'brake-lamps',topic:/brake lights?|stop lights?|tail ?lights?/i,
     rx:/\b(?:brake|stop) ?lights? (?:are |is )?(?:all |both |still )?(?:out|burnt out|burned out|not working|dont work|doesnt work|arent working|isnt working|wont work|wont come on|dont come on|dont turn on|wont turn on|not coming on|not turning on|stopped working)\b|\b(?:rear|third|center|high mount|back) brake lights?\b(?: \w+){0,2} (?:out|not working|dont work|doesnt work|wont come on)\b/,
@@ -206,13 +264,18 @@ const emergencyRules=[
     guides:[['car-speeds-up-by-itself','engine-revs-high-at-idle'],'engine-revs-high-at-idle'],
     now:'If the car speeds up on its own or the gas pedal sticks: press the brake firmly and hold it, shift to neutral, and steer to a safe spot. Once stopped, turn the engine off. With a push-button start you may need to hold the button for a few seconds. Check that a floor mat isn’t trapping the pedal, and don’t drive it again until it’s checked.'},
   {id:'fire',topic:/burn|smoke|steam|fire/i,page:'smoke-or-fire',
-    rx:/\b(?:on fire|fire|flames?|flaming|caught fire|catching fire|burning up)\b|\bsmok(?:e|es|ing|ey|y)\b/,
+    rx:/\b(?:on fire|fire|flames?|flaming|caught fire|catching fire|burning up)\b|\bsmok(?:e|es|ing|ey|y)\b|\b(?:electrical|electric|wiring|wires?) (?:burning|burn|melting|melted)\b|\bburning (?:electrical|wires?|wiring)\b|\bmelt(?:ing|ed) (?:wires?|wiring)\b/,
     // Tailpipe smoke ("white smoke from exhaust") is not a fire emergency unless flames are mentioned.
     skip:/^(?!.*\b(?:fire|flames?|flaming|hood|bonnet|engine bay|engine compartment|front|front end|grille|wheel well|dash|dashboard|vents?|cabin|steering column|under the car)\b).*\b(?:exhaust|tailpipe|tail pipe|muffler|white|blue|black|gray|grey|idle|idling|startup|start up|starting|cold start|turbo|puff|burning oil|oil change)\b/,
     guides:['burning-smell','steam-from-under-hood'],
     now:'If you see smoke and think your car may be on fire, pull over as soon as it’s safe and turn off the engine. Get everyone out. Leave the hood closed. Move at least 100 feet from the car and stay away from traffic. Call 911 from a safe spot, even if you can’t see flames.'},
+  // Audit Dec 2: sparks from under the car usually mean something is dragging. Listed for the technician's review.
+  {id:'sparks',topic:/rattl|drag|scrap|burn/i,
+    rx:/\bsparks?\b|\bsparking\b/,skip:/\bspark ?plugs?\b|\bspark (?:arrestor|test)\b/,
+    guides:['rattle-under-car','burning-smell'],
+    now:'If you see sparks from under the car, something may be dragging on the road. Turn on your hazard lights, slow down and pull over when it’s safe, away from dry grass. Turn the engine off. If you see smoke or flames, get everyone out, move well away and call 911. Don’t drive on until it’s checked.'},
   {id:'exhaust',topic:/exhaust|fume|smell/i,
-    rx:/\b(?:carbon monoxide|exhaust (?:smell|fumes?|inside|in the car|in the cabin|getting in)|exhaust (?:\w+ ){0,2}(?:into|inside|in) (?:the |my )?(?:car|cabin|truck|van|suv)|fumes? (?:inside|in the car|in the cabin)|smell(?:s|ing)? (?:like )?exhaust)\b|\b(?:headache|dizzy|dizziness|nausea|nauseous|sleepy|drowsy|lightheaded)\b.*\b(?:exhaust|fumes?|smell)\b|\b(?:exhaust|fumes?)\b.*\b(?:headache|dizzy|dizziness|nausea|nauseous|sleepy|drowsy|lightheaded)\b|\b(?:headaches?|dizzy|dizziness|nausea|nauseous|lightheaded|light headed|sleepy|drowsy)\b.*\b(?:driving|in (?:the |my )?car|in (?:the |my )?truck|inside the car|while i drive|when i drive)\b|\b(?:passengers?|everyone|everybody|kids|children|we all|all of us|we both|we)\b(?: \w+){0,3} (?:have|has|had|got|get|getting|feel|feels|felt|are|were)(?: \w+){0,2} (?:headaches?|dizzy|nauseous|sick|sleepy|drowsy|lightheaded|light headed)\b/,
+    rx:/\b(?:carbon monoxide|exhaust (?:smell|fumes?|inside|in the car|in the cabin|getting in)|exhaust (?:\w+ ){0,2}(?:into|inside|in) (?:the |my )?(?:car|cabin|truck|van|suv)|fumes? (?:inside|in the car|in the cabin)|smell(?:s|ing)? (?:like )?exhaust)\b|\b(?:headache|dizzy|dizziness|nausea|nauseous|sleepy|drowsy|lightheaded)\b.*\b(?:exhaust|fumes?|smell)\b|\b(?:exhaust|fumes?)\b.*\b(?:headache|dizzy|dizziness|nausea|nauseous|sleepy|drowsy|lightheaded|sick)\b|\bcarbon monoxide\b|\b(?:headaches?|dizzy|dizziness|nausea|nauseous|lightheaded|light headed|sleepy|drowsy)\b.*\b(?:driving|in (?:the |my )?car|in (?:the |my )?truck|inside the car|while i drive|when i drive)\b|\b(?:passengers?|everyone|everybody|kids|children|we all|all of us|we both|we)\b(?: \w+){0,3} (?:have|has|had|got|get|getting|feel|feels|felt|are|were)(?: \w+){0,2} (?:headaches?|dizzy|nauseous|sick|sleepy|drowsy|lightheaded|light headed)\b/,
     guides:['exhaust-smell-in-cabin'],
     now:'If anyone has a headache, dizziness, nausea, confusion or feels sleepy, this may be carbon monoxide poisoning. Get everyone into fresh air right away and call 911 from outside the car.'},
   {id:'gas',topic:/gas|fuel/i,
@@ -220,7 +283,7 @@ const emergencyRules=[
     guides:['gas-smell'],
     now:'If you smell strong fuel or see it dripping: if you’re driving, pull over when it’s safe and turn the engine off; if you’re parked, don’t start it. Keep sparks and cigarettes away and move away from the car. Call 911 if the smell is strong or fuel is pooling.'},
   {id:'stall',topic:/stall|dies|shut|power|start/i,
-    rx:/\b(?:died|dies|dying|stalled|stalls|stalling|stopped|shut off|shuts off|shut down|shuts down|cut out|cuts out|turned off|turns off|quit|quits|lost power(?! steering)|loses power(?! steering))\b.*\b(?:highway|freeway|interstate|driving|road|traffic|moving|at speed)\b|\b(?:highway|freeway|interstate|driving)\b.*\b(?:died|stalled|stopped|shut off|shut down|cut out|turned off|quit)\b/,
+    rx:/\b(?:died|dies|dying|stalled|stalls|stalling|stopped|shut off|shuts off|shut down|shuts down|cut out|cuts out|turned off|turns off|quit|quits|lost power(?! steering)|loses power(?! steering))\b.*\b(?:highway|freeway|interstate|driving|road|traffic|moving|at speed)\b|\b(?:engine|motor|car|truck|it) (?:just |suddenly |completely )?(?:cut off|cuts off|cutting off|seized|seizes|seized up|locked up)\b.*\b(?:highway|freeway|interstate|driving|road|traffic|moving|at speed)\b|\b(?:highway|freeway|interstate|driving)\b.*\b(?:died|stalled|stopped|shut off|shut down|cut out|turned off|quit)\b/,
     skip:/^(?=.*\bsteering\b|.*\bwheel\b(?: \w+){0,2} (?:stopped|quit|wont|wouldnt) (?:turning|turn|working|moving|responding)\b)(?!.*\b(?:engine|motor)\b)(?!.*\b(?:stalled|stalls|stalling|died|dies|dying|shut off|shuts off|cut out|cuts out)\b)/,
     guides:['engine-stalls-while-driving'],drops:['broke-down'],page:'broke-down',src:[SRC.aaaStay,SRC.riDmv],
     now:'If the engine dies while you’re moving: turn on your hazard lights, shift to neutral, hold the wheel firmly (steering and brakes get much heavier) and steer as far onto the shoulder as you can. Once stopped, stay inside with your seat belt on and call for help. If you’re stuck in a traffic lane, keep your hazard lights on, stay buckled in and call 911. Get out only if you see smoke or fire: use the side away from traffic and wait well back from the road, behind a guardrail if there is one.'},
@@ -230,11 +293,11 @@ const emergencyRules=[
     skip:/^(?!.*\bdiesel\b).*\b(?:regular|premium|octane|mid ?grade|plus|87|89|91|93|e15|e85)\b/,
     guides:['wrong-fuel','engine-sputtering-misfire'],
     now:'If the wrong type of fuel went in (diesel in a gas car, or gas in a diesel): don’t start the engine. If it’s running, pull over when it’s safe and turn it off. Don’t restart it. Have it towed: the tank will need to be drained.'},
-  {id:'cel-flashing',topic:/engine|misfire|shak/i,page:'red-light-on',
+  {id:'cel-flashing',topic:/engine|misfire|shak/i,
     rx:/\b(?:check engine|engine light|engine warning|cel|service engine)\b.*\b(?:flash|flashing|blinking|blink|blinks|flashes)\b|\b(?:flash|flashing|blinking|blink|blinks|flashes)\b.*\b(?:check engine|engine light|engine warning|cel|service engine)\b/,
     guides:['check-engine-light-flashing'],
     now:'A flashing check engine light means a severe misfire that can overheat the exhaust and start a fire. Ease off the gas, pull over when it’s safe and turn the engine off. Don’t keep driving.'},
-  {id:'cel-shake',topic:/engine|misfire|shak/i,page:'red-light-on',
+  {id:'cel-shake',topic:/engine|misfire|shak/i,
     rx:/\b(?:check engine|engine light|engine warning|cel)\b.*\b(?:shak\w*|shudder\w*|jerk\w*|rough)\b|\b(?:shak\w*|shudder\w*|jerk\w*|rough)\b.*\b(?:check engine|engine light|engine warning|cel)\b/,
     guides:['check-engine-light-flashing','engine-sputtering-misfire'],
     now:'If the check engine light is flashing, or the car shakes badly or loses power, ease off the gas, pull over when it’s safe and turn the engine off. If the light is steady and the car drives normally, get it checked soon.'},
@@ -243,11 +306,11 @@ const emergencyRules=[
     guides:['reduced-engine-power-warning','loss-of-power-when-accelerating'],
     now:'If the car suddenly won’t speed up or drops to idle, turn on your hazard lights, move right and get off the road when it’s safe. Don’t drive in traffic or on the highway until it’s checked.'},
   {id:'oil',topic:/oil/i,page:'red-light-on',
-    rx:/\boil pressure\b(?! (?:sensor|switch|sending unit) (?:code|replacement))|\bred oil (?:light|can|lamp|symbol|icon|warning)\b|\b(?:low )?oil (?:light|warning|can|lamp|symbol|icon)\b(?!.*\b(?:change|life|service|maintenance|reset|due)\b)/,
+    rx:/\b(?:genie|aladdin|aladdins|magic) lamp\b|\b(?:teapot|tea pot|tea kettle)\b|\b(?:genie|aladdin)\b(?: \w+){0,2} (?:light|symbol|icon)\b|\boil pressure\b(?! (?:sensor|switch|sending unit) (?:code|replacement))|\bred oil (?:light|can|lamp|symbol|icon|warning)\b|\b(?:low )?oil (?:light|warning|can|lamp|symbol|icon)\b(?!.*\b(?:change|life|service|maintenance|reset|due)\b)/,
     guides:['oil-pressure-light-on'],
     now:'A red oil light while the engine is running means low oil pressure. Pull over as soon as it’s safe and turn the engine off. Driving on can wreck the engine within minutes.'},
-  {id:'overheat',drops:['engine-hot'],skip:/\btransmission\b|\btrans temp\b/,topic:/overheat|temperature|coolant|steam/i,
-    rx:/\b(?:overheat|overheating|overheated|temp(?:erature)? (?:light|warning|gauge)(?: is)? (?:red|high|on|hot|up|flashing|blinking)|(?:steam|smoke) (?:from|under|out of|coming out of) (?:the )?hood|running (?:very |really )?hot)\b|\b(?:temp|temperature) (?:gauge|needle|light)\b(?: \w+){0,5} (?:red|high|hot|max)\b|\b(?:temp|temperature|gauge|needle)\b.*\b(?:in|into|to|on|at|hit|hits|hitting) the red\b|\b(?:engine )?temp(?:erature)? (?:warning|light)\b|\bsteam\w*\b.*\b(?:hood|bonnet|radiator|engine bay)\b|\b(?:temp|temperature|gauge|needle)\b(?: \w+){0,4} (?:to|on|at|hit|hits|hitting|reads|reading|past|near|by) (?:the )?(?:h|hot)\b|\bboil(?:ing|ed|s)? over\b|\b(?:coolant|radiator|antifreeze)\b.*\bboil\w*|\bboil\w*\b.*\b(?:coolant|radiator|antifreeze)\b|\b(?:temp|temperature)\b(?: \w+){0,2} (?:high|hot|too high|too hot|way up)\b|\bsteam\w*\b.*\b(?:engine|motor|front)\b|^(?:my )?(?:car|engine|hood|radiator|truck) (?:is )?steaming$|\b(?:temp|temperature) (?:gauge|needle)\b(?: \w+){0,2} (?:rising|climbing|going up|keeps going up)\b(?! and down)|^(?:(?:there is|theres|i see|im seeing|seeing|lots of|white) )?steam(?:ing)?(?: (?:coming out|coming from (?:the |my )?car|from (?:the |my )?car|everywhere))?$/,
+  {id:'overheat',drops:['engine-hot'],skip:/\btransmission\b|\btrans temp\b|\bat oil temp\w*\b/,topic:/overheat|temperature|coolant|steam/i,
+    rx:/\b(?:overheat|overheating|overheated|temp(?:erature)? (?:light|warning|gauge)(?: is)? (?:red|high|on|hot|up|flashing|blinking)|(?:steam|smoke) (?:from|under|out of|coming out of) (?:the )?hood|running (?:very |really )?hot)\b|\b(?:temp|temperature) (?:gauge|needle|light)\b(?: \w+){0,5} (?:red|high|hot|max)\b|\b(?:temp|temperature|gauge|needle)\b.*\b(?:in|into|to|on|at|hit|hits|hitting) the red\b|\b(?:engine )?temp(?:erature)? (?:warning|light)\b|\bsteam\w*\b.*\b(?:hood|bonnet|radiator|engine bay)\b|\b(?:temp|temperature|gauge|needle)\b(?: \w+){0,4} (?:to|on|at|hit|hits|hitting|reads|reading|past|near|by) (?:the )?(?:h|hot)\b|\bboil(?:ing|ed|s)? over\b|\b(?:temp|temperature|gauge|needle)\b(?: \w+){0,3} (?:maxed|maxing|pegged|buried|all the way up|at max|at the top)\b|\b(?:coolant|radiator|antifreeze)\b.*\bboil\w*|\bboil\w*\b.*\b(?:coolant|radiator|antifreeze)\b|\b(?:temp|temperature)\b(?: \w+){0,2} (?:high|hot|too high|too hot|way up)\b|\bsteam\w*\b.*\b(?:engine|motor|front)\b|^(?:my )?(?:car|engine|hood|radiator|truck) (?:is )?steaming$|\b(?:temp|temperature) (?:gauge|needle)\b(?: \w+){0,2} (?:rising|climbing|going up|keeps going up)\b(?! and down)|^(?:(?:there is|theres|i see|im seeing|seeing|lots of|white) )?steam(?:ing)?(?: (?:coming out|coming from (?:the |my )?car|from (?:the |my )?car|everywhere))?$/,
     guides:['engine-overheating','steam-from-under-hood'],
     now:'If the engine is overheating: turn on your hazard lights, pull over when it’s safe and turn the engine off. Don’t open the radiator or coolant cap, and don’t restart it to test it. If the steam turns to smoke, or you’re not sure which it is, treat it as a fire: get everyone out, move at least 100 feet away and call 911.'},
   {id:'blowout',topic:/tire|flat/i,
@@ -262,20 +325,26 @@ const emergencyRules=[
     now:'If you see a bulge, bubble, deep cut or cords showing on a tire, don’t drive on it. Put on the spare or call roadside help.'},
   // A wheel or tire coming off at speed. Same first action as a blowout, then don't drive it.
   {id:'wheel-off',topic:/tire|wheel|flat/i,
-    rx:/\b(?:tire|wheel|tyre)\b(?: \w+){0,2} (?:came|come|coming|fell|falls|flew|flying|is coming) off\b|\b(?:lost|losing) (?:a |the |my )?(?:front |rear |back )?(?:wheel|tire)\b|\bwheel (?:is )?(?:wobbling|loose)\b.*\b(?:driving|highway|moving|road)\b/,
-    skip:/\b(?:cover|covers|hubcap|hub cap|center cap|trim|rim at|at the shop|tire shop|bead|valve)\b|^(?!.*\b(?:driving|drive|highway|freeway|moving|road|speed|while|lost|losing|wobbling|fell|falls|flew|came|come|coming)\b)/,
+    rx:/\b(?:tire|wheel|tyre)\b(?: \w+){0,2} (?:came|come|coming|fell|falls|flew|flying|is coming) off\b|\b(?:lost|losing) (?:a |the |my )?(?:front |rear |back )?(?:wheel|tire)\b|\bwheel (?:is )?(?:wobbling|loose)\b.*\b(?:driving|highway|moving|road)\b|\blug (?:nuts?|bolts?)\b(?: \w+){0,2} (?:loose|missing|came off|fell off|falling off|sheared|broke|broken|backing out|coming off)\b|\b(?:loose|missing|broken) lug (?:nuts?|bolts?)\b|\b(?:wheel|tire)\b(?: \w+){0,2} (?:folded|collapsed|tucked|caved|bent) (?:under|in|inward|sideways)\b/,
+    skip:/\b(?:cover|covers|hubcap|hub cap|center cap|trim|rim at|at the shop|tire shop|bead|valve)\b|^(?!.*\b(?:driving|drive|highway|freeway|moving|road|speed|while|lost|losing|wobbling|fell|falls|flew|came|come|coming|lug|folded|collapsed|tucked|caved|bent)\b)/,
     guides:[['tire-blowout-or-flat','tire-keeps-losing-air']],drops:['flat'],
     now:'If you’re still moving: hold the steering wheel firmly, ease off the gas and don’t slam the brakes. Brake gently once you’ve slowed down, turn on your hazard lights and pull fully off the road. Once stopped, or if you found the wheel off or loose while parked, don’t drive the car at all: have it towed.'},
   {id:'steering',topic:/steer/i,page:'brakes-steering-pedal',
-    rx:/\b(?:(?:power )?steering (?:is |has |just |completely |totally )*(?:went out|failed|stopped working|gone|quit|not working|out|died)|(?:lost|losing|lose|no) (?:my |the |all )?(?:power )?steering|power steering (?:\w+ ){0,2}(?:while|when) (?:driving|moving)|lost control (?:of )?(?:the |my )?steering|cant steer|(?:cant|couldnt) turn (?:the |my )?(?:steering )?wheel\b.*\b(?:driving|moving|highway|road)|(?:car |it |truck )?(?:wont|doesnt) steer|steering (?:wheel )?(?:is )?(?:locked|locked up|wont turn|wont move|stopped responding|not responding|isnt responding|doesnt respond|wont respond)\b.*\b(?:driving|moving|highway|freeway|road|speed)|(?:driving|moving|highway|freeway)\b.*\bsteering (?:wheel )?(?:is )?(?:locked|locked up|stopped responding|not responding|wont turn))\b|\bwheel\b(?: \w+){0,2} (?:stopped|quit|wont|wouldnt|isnt|doesnt|locked|locked up|froze|froze up)(?: (?:turning|turn|moving|move|responding|respond))?\b.*\b(?:driving|moving|highway|freeway|road|speed)\b|\b(?:driving|moving|highway|freeway)\b.*\bwheel\b(?: \w+){0,2} (?:stopped|quit|wont|wouldnt|isnt|doesnt) (?:turning|turn|moving|move|responding|respond)\b/,
+    rx:/\b(?:(?:power )?steering (?:wheel )?(?:is |has |just |completely |totally )*(?:went out|failed|stopped working|gone|quit|not working|out(?! of)|died)|(?:tie rods?|ball joints?|steering linkage)(?: \w+){0,2} (?:broke|broken|snapped|came apart|came off|fell off|failed|separated|gave out|let go)|(?:broke|snapped|broken) (?:a |the |my )?(?:tie rod|ball joint)|(?:lost|losing|lose|no) (?:my |the |all )?(?:power )?steering|power steering (?:\w+ ){0,2}(?:while|when) (?:driving|moving)|lost control (?:of )?(?:the |my )?steering|cant steer|(?:cant|couldnt) turn (?:the |my )?(?:steering )?wheel\b.*\b(?:driving|moving|highway|road)|(?:car |it |truck )?(?:wont|doesnt) steer|steering (?:wheel )?(?:is )?(?:locked|locked up|wont turn|wont move|stopped responding|not responding|isnt responding|doesnt respond|wont respond)\b.*\b(?:driving|moving|highway|freeway|road|speed)|(?:driving|moving|highway|freeway)\b.*\bsteering (?:wheel )?(?:is )?(?:locked|locked up|stopped responding|not responding|wont turn))\b|\bwheel\b(?: \w+){0,2} (?:stopped|quit|wont|wouldnt|isnt|doesnt|locked|locked up|froze|froze up)(?: (?:turning|turn|moving|move|responding|respond))?\b.*\b(?:driving|moving|highway|freeway|road|speed)\b|\b(?:driving|moving|highway|freeway)\b.*\bwheel\b(?: \w+){0,2} (?:stopped|quit|wont|wouldnt|isnt|doesnt) (?:turning|turn|moving|move|responding|respond)\b/,
     // A road wheel that came off, or tire words, belong to the wheel-off and tire steps.
-    skip:/\b(?:came|come|coming|fell|falls|flew) off\b|\b(?:tire|tyre|hubcap|hub cap)\b/,
+    skip:/^(?!.*\b(?:tie rods?|ball joints?)\b).*(?:\b(?:came|come|coming|fell|falls|flew) off\b|\b(?:tire|tyre|hubcap|hub cap)\b)/,
     guides:['steering-hard-to-turn','loose-or-wandering-steering'],
     now:'If you lose steering control: grip the wheel firmly with both hands, ease off the gas, brake gently, turn on your hazard lights and steer to a safe stop. Don’t drive it again until it’s checked.'}
   ,{id:'steering-heavy',topic:/steer/i,page:'brakes-steering-pedal',
     rx:/\b(?:battery|charging|charge|alternator) (?:light|warning|lamp|symbol|icon)\b.*\b(?:steering|wheel)\b.*\b(?:hard|heavy|stiff|tight)\b|\b(?:steering|wheel)\b.*\b(?:hard|heavy|stiff|tight)\b.*\b(?:battery|charging|alternator) (?:light|warning|lamp|symbol|icon)\b|\bwheel (?:\w+ ){0,2}(?:got|gets|went|is|getting|became|feels) (?:really |very |super |so )?(?:hard|heavy|stiff|tight)\b.*\b(?:while|when) (?:driving|moving)\b|\b(?:while|when) (?:driving|moving)\b.*\bwheel (?:\w+ ){0,2}(?:got|gets|went|is|getting|became|feels) (?:really |very |super |so )?(?:hard|heavy|stiff|tight)\b|\bsteering\b(?: \w+){0,5} (?:hard|heavy|stiff|tight)\b.*\b(?:while|when) (?:driving|moving)\b|\b(?:while|when) (?:driving|moving)\b.*\bsteering\b(?: \w+){0,5} (?:hard|heavy|stiff|tight)\b|\b(?:suddenly|all of a sudden|out of nowhere)\b.*\bsteering\b.*\b(?:hard|heavy|stiff|tight)\b|\bsteering\b.*\b(?:suddenly|all of a sudden)\b.*\b(?:hard|heavy|stiff|tight)\b/,
     guides:['steering-hard-to-turn','power-steering-warning-light','battery-light-on'],
     now:'If the steering suddenly goes heavy while driving, grip the wheel firmly with both hands, slow down gradually, and pull over when it’s safe. Steering usually still works without assist, but it can take much more effort. If the battery light is on too, the car may be running on battery power and can stall: stop as soon as it’s safe and don’t drive it again until it’s checked.'}
+  // Audit Dec 2 (ux-home H2): the red battery light while driving. Wording from /roadside/red-light-on/ and the battery light page.
+  ,{id:'charging',topic:/battery|charg|alternator/i,page:'red-light-on',
+    rx:/\b(?:battery|charging|charge|alternator|charging system) (?:light|warning|lamp|symbol|icon|indicator)\b.*\b(?:driving|drive|highway|freeway|interstate|road|moving|at speed)\b|\b(?:driving|highway|freeway|interstate|moving)\b.*\b(?:battery|charging|alternator) (?:light|warning|lamp|symbol|icon|indicator)\b/,
+    skip:/\b(?:key ?fob|fob|remote|key battery)\b/,
+    guides:['battery-light-on'],
+    now:'With the battery light on, the car may be running on battery power and can stall without warning. Turn off everything you don’t need (A/C, radio, seat heaters). Pull over when it’s safe, somewhere off the road. Don’t try to finish your trip. If the temperature gauge climbs or the steering gets heavy, stop and turn the engine off.'}
   // Audit Nov 27: the car's own "stop safely now" style message gets a stop step, not ordinary results.
   ,{id:'stop-message',topic:/warning|light|message|dash/i,page:'red-light-on',
     rx:/\bstop (?:safely|safety|vehicle|the vehicle|the car|car)(?: now)?\b|\b(?:says|said|saying|shows|showed|showing|reads|displays?|displayed|message|popped up|came up)\b(?: \w+){0,3} (?:stop|pull over|shut (?:off|down) (?:the )?engine|engine shut ?down|turn (?:off|the) engine)\b|\bpull over (?:safely|now|immediately)\b(?=.*\b(?:dash|dashboard|screen|message|display|says|said|warning)\b)/,
@@ -285,13 +354,20 @@ const emergencyRules=[
   // "My engine is hot" can be normal or an emergency: say what decides it instead of guessing (audit Nov 27).
   ,{id:'engine-hot',topic:/overheat|temperature|coolant|steam|hot/i,
     rx:/\b(?:engine|motor|car|truck|hood|it) (?:is |was |got |gets |getting |feels |seems |running |runs )?(?:really |very |super |too |extremely |so )?hot\b(?! (?:air|water|weather|day|outside))/,
-    skip:/\b(?:a ?c|air conditioning|heater|seat|steering wheel|weather|outside|inside the car|cabin)\b/,
+    skip:/\b(?:a ?c|air conditioning|heater|seat|steering wheel|weather|outside|inside the car|cabin)\b|\b(?:start|starts|starting|restart|crank|cranks|cranking)\b/,
     guides:['engine-overheating','temperature-gauge-fluctuating'],
     now:'Look at the temperature gauge. If it’s in the red or climbing toward it, a red temperature light is on, or you see steam: pull over when it’s safe and turn the engine off. Don’t open the radiator cap. An engine that’s hot to touch after driving, with the gauge in its usual spot, is normal.'}
+  // Audit Dec 2 (ux-home H1): a red light the driver can't name yet. Wording from /roadside/red-light-on/. The symbol question follows.
+  ,{id:'red-light',topic:/light|warning|dash/i,page:'red-light-on',
+    rx:/\bred (?:\w+ ){0,2}(?:light|lamp|symbol|icon|indicator|warning)s?\b|\b(?:light|lamp|symbol|icon|indicator)s?\b(?: \w+){0,3} (?:is |turned |went |turns |glowing )?red\b/,
+    // A named symbol has its own step or guide; "at a red light" is a traffic light.
+    skip:/\b(?:at|ran|run|running|through|stopped at|sitting at|waiting at|stopping at) (?:a |the )?red lights?\b|\bred light camera\b|\b(?:brake|oil|temp|temperature|thermometer|battery|charging|alternator|coolant|engine|airbag|air bag|srs|seat ?belt|seatbelt|door|steering|abs|tire|tpms|parking|key|exclamation|triangle|tail|taillight|brake lights?)\b/,
+    guides:[],
+    now:'Red means act now: turn on your hazard lights and pull over when it’s safe, then check which light it is below. A flashing check engine light is just as serious: pull over and turn the engine off.'}
   // ---- On the road, not a car fault: each one points to a /roadside/ page with the full steps. ----
   ,{id:'crash',topic:/airbag|accident|crash/i,page:'after-a-crash',src:[SRC.nyDmv,SRC.riDmv],
     rx:/\b(?:accident|car accident|crash|crashed|wreck|wrecked|collision|fender ?bender|rear ?ended|t ?boned|sideswiped|totaled|totalled)\b|\b(?:hit|struck|ran into|crashed into|rammed|bumped into|backed into) (?:a |an |another |the |some |my |someones )?(?:parked )?(?:car|deer|pole|tree|guardrail|guard rail|animal|wall|truck|person|pedestrian|cyclist|bike|moose|vehicle|mailbox|fence|building)\b|\b(?:deer|car|truck|someone|somebody|another car|a car|a deer|other driver|guy|lady) (?:hit|ran into|crashed into|rear ended|backed into|sideswiped|bumped) (?:me|my|us|our)\b|\bairbags? (?:went off|deployed|deploy|blew|blew up|popped|popped out|go off|came out|opened|exploded)\b/,
-    skip:/\b(?:crash test|accident history|vehicle history|carfax|accident report)\b|\b(?:computer|app|screen|radio|infotainment|phone|software)\b.*\bcrash/,
+    skip:/\bpre ?collision\b|\bcollision (?:warning|system|avoidance|mitigation|alert|assist|sensor|light|detection)\b|\bforward collision\b|\b(?:crash test|accident history|vehicle history|carfax|accident report)\b|\b(?:computer|app|screen|radio|infotainment|phone|software)\b.*\bcrash/,
     guides:[],
     now:'If you’ve been in a crash: stop, turn on your hazard lights and check if anyone is hurt. Call 911 if anyone is hurt. If no one is hurt and the car can be driven, move it off the road, then call the police. If the airbags went off, don’t drive it.'}
   ,{id:'flood',topic:/water|flood/i,page:'flooded-road',src:[SRC.nws,SRC.nwsDuring],
@@ -351,8 +427,7 @@ const emergencySpelling=[[/\bbreaks?\b/g,m=>m==='breaks'?'brakes':'brake'],[/\bb
   // RS-07: common typos that skipped the safety step.
   [/\bsmok\b/g,'smoke'],[/\bsmokin\b/g,'smoking'],[/\bstrat\b/g,'start'],[/\bstarte\b/g,'start'],[/\bhydroplanned\b/g,'hydroplaned']];
 function emergency(q){
-  let text=literalSymptom(q);
-  for(const [rx,to] of emergencySpelling)text=text.replace(rx,to);
+  let text=unNegate(spell(literalSymptom(q)));
   text=text.replace(/\bwill not\b/g,'wont').replace(/\bcan not\b|\bcannot\b/g,'cant')
     .replace(/\b(?:isnt|is not|not|never|no longer|stopped) (?:flashing|blinking)\b|\b(?:doesnt|does not|didnt|did not) (?:flash|blink)\b/g,'steady')
     // "no smoke, just a rattle" or "there is no gas smell" is not a fire or fuel warning.
@@ -389,15 +464,22 @@ function search(q,n=5){
   return [...urgent.guides,...ordinary.filter((g,i)=>!urgent.guides.includes(g)&&(urgent.related(g)||(i===0&&urgent.sharesWord(g))))].slice(0,n);
 }
 function searchWords_(q,n=5){
+  // A sign the driver says is absent ("no gas smell but it sputters") is left out of the match (audit Dec 2, P2).
+  const shape=lightQuery(q);q=unNegate(spell(literalSymptom(q)));
   const words=symptomWords(q);
   if(!words.length)return [];
-  const {guides,weight}=getSearchIndex();
-  const query=new Set(words),literal=literalSymptom(q),total=words.reduce((sum,word)=>sum+weight(word),0);
+  const index=getSearchIndex(),{guides}=index;
+  // A word no guide uses ("hemi", "silverado", "5 4") counts as one plain word, so it can't sink a good match (P3).
+  // Not for symbol searches: "light shaped like a horseshoe" must stay with the warning-light pages.
+  const weight=word=>shape||index.known.has(word)?index.weight(word):1;
+  const query=new Set(words),literal=q,total=words.reduce((sum,word)=>sum+weight(word),0);
+  // Two words must match, unless only one word of the query is one the guides use ("hemi tick").
+  const need=shape?2:Math.min(2,words.filter(word=>index.known.has(word)).length);
   const ranked=guides.map(({guide,phrases})=>{
     let best=0;
     for(const phrase of phrases){
       const matched=phrase.words.filter(word=>query.has(word));
-      if(words.length>1 && matched.length<2)continue;
+      if(words.length>1 && matched.length<need)continue;
       if(!matched.some(word=>!searchGeneric.has(word)))continue;
       const overlap=matched.reduce((sum,word)=>sum+weight(word),0);
       const score=2*overlap/(total+phrase.weight);
@@ -412,9 +494,12 @@ function searchWords_(q,n=5){
 // Ask for a detail the driver can observe only when the wording leaves it open.
 const searchQuestions=[
   {signal:['light','warning'],allowed:['light','warning','dash','red','orange','yellow','amber','flashing','lit','appeared','showed','got'],
+    // Audit Dec 2 (ux-home H1): the red BRAKE and temperature lights are stop-now lights too; the rule line comes first.
+    note:'Red light: pull over when it’s safe and check which one. Flashing check engine: pull over and turn the engine off.',
     question:'Which dashboard symbol do you see?',choices:[
-      ['A battery with a plus and minus','battery-light-on'],['An oil can','oil-pressure-light-on'],
-      ['An engine outline or “check engine”','check-engine-light-on'],['See all dashboard symbols','/warning-lights/']]},
+      ['Red: BRAKE, or (!) in a circle','brake-warning-light-on'],['Red: a thermometer (engine temperature)','engine-overheating'],
+      ['Red: a battery with a plus and minus','battery-light-on'],['Red: an oil can','oil-pressure-light-on'],
+      ['An engine outline or “check engine” (flashing? pull over)','check-engine-light-on'],['See all dashboard symbols','/warning-lights/']]},
   {signal:['shake'],allowed:['shake','wheel','whole','feels','feel','driving','drive','bad','badly','so','really','violently','hard','lot','alot'],
     question:'When do you feel the shaking?',choices:[
       ['When I brake','car-shakes-when-braking'],['When I speed up','car-shakes-when-accelerating'],
@@ -469,8 +554,8 @@ const vagueWords=new Set(('my the a an i im its it is was are be been has have h
 function isVague(q){const w=literalSymptom(q).split(' ').filter(Boolean);return w.length>0&&w.every(x=>vagueWords.has(x))}
 function clarifySearch(q){
   if(isVague(q))return noticeFirst;
-  const words=symptomWords(q);
-  return searchQuestions.find(rule=>words.some(word=>rule.signal.includes(word)) &&
+  const words=symptomWords(q),bang=/!/.test(q);
+  return searchQuestions.find(rule=>!(bang&&rule.note)&&words.some(word=>rule.signal.includes(word)) &&
     (!rule.context || words.some(word=>rule.context.includes(word))) && words.every(word=>rule.allowed.includes(word))) || null;
 }
 // ---- dashboard lights from the homepage search (RS-09) ----
@@ -478,20 +563,20 @@ function clarifySearch(q){
 // when the build provides it (severity is stop|soon|check|info or a label). Until then this smaller copy
 // (names, nicknames and symbol shapes) keeps light searches working.
 const LIGHT_FALLBACK=[
- ['oil-pressure-light','Oil pressure warning light','red','stop','oil pressure can genie lamp dripping low oil pressure'],
+ ['oil-pressure-light','Oil pressure warning light','red','stop','oil pressure can genie lamp dripping low oil pressure aladdin magic teapot tea pot kettle'],
  ['engine-temperature-light','Engine temperature warning light','red','stop','engine temperature coolant thermometer temp hot overheating overheat water waves'],
- ['battery-light','Battery / charging system light','red','stop','battery charging alternator system check charging'],
+ ['battery-light','Battery / charging system light','red','stop','battery charging alternator system check charging low'],
  ['brake-warning-light','Brake system warning light','red','stop','brake system exclamation circle parentheses'],
- ['airbag-light','Airbag warning light','red','soon','airbag air bag srs supplemental restraint person seat ball'],
- ['parking-brake-light','Parking brake light','red','soon','parking brake handbrake hand emergency p'],
+ ['airbag-light','Airbag warning light','red','soon','airbag air bag srs supplemental restraint person seat ball passenger off pass'],
+ ['parking-brake-light','Parking brake light','red','soon','parking brake handbrake hand emergency p e ebrake'],
  ['seat-belt-light','Seat belt reminder light','red','info','seat belt seatbelt fasten person'],
  ['door-open-light','Door or hood open light','red','info','door hood open ajar trunk liftgate tailgate'],
  ['check-engine-light','Check engine light','amber','soon','check engine service soon malfunction mil cel motor submarine'],
  ['abs-light','ABS warning light','amber','soon','abs antilock brakes'],
  ['power-steering-light','Power steering warning light','amber','soon','power steering wheel eps exclamation'],
- ['transmission-warning-light','Transmission warning light','amber','soon','transmission gear cog temperature thermometer exclamation'],
+ ['transmission-warning-light','Transmission warning light','amber','soon','transmission gear cog temperature thermometer exclamation at oil temp'],
  ['coolant-level-light','Low coolant level light','amber','soon','low coolant level radiator'],
- ['master-warning-light','Master warning light','amber','soon','master general warning triangle exclamation'],
+ ['master-warning-light','Master warning light','amber','soon','master general warning triangle exclamation service vehicle soon svs'],
  ['hybrid-system-light','Check hybrid system / EV warning','amber','soon','hybrid ev system car exclamation'],
  ['oil-level-light','Low engine oil level light','amber','soon','low engine oil level add can wavy'],
  ['brake-pad-wear-light','Brake pad wear light','amber','soon','brake pad pads wear worn linings dashed dashes broken circle'],
@@ -501,15 +586,15 @@ const LIGHT_FALLBACK=[
  ['def-light','Low DEF / exhaust fluid light (diesel)','amber','soon','def adblue diesel exhaust fluid'],
  ['dpf-light','Diesel particulate filter light','amber','soon','dpf diesel particulate filter dots box'],
  ['water-in-fuel-light','Water in fuel light (diesel)','amber','soon','water in fuel wif filter separator'],
- ['epc-light','EPC light','amber','soon','epc electronic power control'],
+ ['epc-light','EPC light','amber','soon','epc electronic power control lightning bolt electronic throttle control etc'],
  ['esp-bas-light','ESP BAS warning light','amber','soon','esp bas stability brake assist'],
  ['exhaust-emission-light','Exhaust emission system light','amber','soon','exhaust emission eml'],
  ['tire-pressure-light','Tire pressure warning light (TPMS)','amber','check','tire tyre pressure tpms low horseshoe exclamation flat u jar cup bubble'],
- ['traction-control-light','Traction / stability control light','amber','check','traction stability control esc esp vsc tcs skid skidding squiggly squiggles squiggle wavy lines slip'],
+ ['traction-control-light','Traction / stability control light','amber','check','traction stability control esc esp vsc tcs skid skidding squiggly squiggles squiggle wavy lines slip stabilitrak stabilitrack stabiltrak service'],
  ['stability-control-off-light','Stability control off light (ESC OFF)','amber','check','stability traction control esc vsc tcs dsc off skid'],
  ['slip-indicator-light','SLIP and VDC OFF indicators','amber','check','slip vdc off vehicle dynamic control'],
  ['security-light','Security / immobilizer light','amber','check','security immobilizer key lock padlock antitheft theft car'],
- ['glow-plug-light','Glow plug light (diesel)','amber','check','glow plug coil spiral pigtail spring squiggle preheat diesel'],
+ ['glow-plug-light','Glow plug light (diesel)','amber','check','glow plug coil spiral pigtail spring squiggle preheat diesel wait to start'],
  ['service-light','Service due / maintenance light','amber','check','service due maintenance wrench spanner'],
  ['maintenance-required-light','Maintenance required light','amber','check','maintenance required maint reqd wrench reminder'],
  ['oil-change-light','Oil change due light','amber','check','oil change life due reminder'],
@@ -517,7 +602,7 @@ const LIGHT_FALLBACK=[
  ['blind-spot-light','Blind spot monitor warning light','amber','check','blind spot monitor bsm blis mirror'],
  ['low-fuel-light','Low fuel light','amber','info','low fuel gas pump station empty refuel'],
  ['washer-fluid-light','Low washer fluid light','amber','info','washer windshield wiper fluid'],
- ['key-battery-light','Key fob battery low','amber','info','key fob remote battery not detected'],
+ ['key-battery-light','Key fob battery low','amber','info','key fob remote battery not detected low'],
  ['high-beam-light','High beam indicator','blue','info','high beam headlight brights'],
  ['cruise-control-light','Cruise control indicator','green','info','cruise control speedometer arrow adaptive']];
 const LIGHT_SEV={stop:'Stop driving as soon as it’s safe',soon:'Get it checked soon',check:'Check it when you can',info:'Information only'};
@@ -526,7 +611,9 @@ const LIGHT_GUIDES={'check-engine-light':['check-engine-light-on','check-engine-
   'engine-temperature-light':['engine-overheating'],'battery-light':['battery-light-on'],'brake-warning-light':['brake-warning-light-on'],
   'parking-brake-light':['brake-warning-light-on'],'abs-light':['abs-light-on'],'airbag-light':['airbag-light-on'],'tire-pressure-light':['tire-pressure-light-on'],
   'traction-control-light':['traction-control-light-on'],'power-steering-light':['power-steering-warning-light'],'transmission-warning-light':['transmission-warning-light'],
-  'hybrid-system-light':['check-hybrid-system-warning'],'security-light':['security-light-flashing-wont-start'],'wrench-light':['reduced-engine-power-warning']};
+  'hybrid-system-light':['check-hybrid-system-warning'],'security-light':['security-light-flashing-wont-start'],'wrench-light':['reduced-engine-power-warning'],
+  // A lamp that's out ("tail light out") is the light-out guide, not only the dash's bulb warning.
+  'bulb-out-light':['light-out']};
 // Same idea as the hub search: every described word must match a keyword. Flashing, colors and "point"/"mark" are not shapes.
 const LIGHT_FILLER=new Set(('a an the my is it its on of in with and or that this like looks look shaped shape symbol symbols icon sign light lights lit lamp '+
   'dash dashboard warning came come comes coming just car cars little small flashing flash flashes blinking blink blinks steady solid stays stay keeps '+
@@ -540,20 +627,24 @@ function lightWords(q){
 }
 function lightKeyMatch(keys,w){return keys.some(x=>x===w||(w.length>=3&&x.startsWith(w))||(w.length>3&&w.endsWith('s')&&x===w.slice(0,-1)))}
 // The search mentions a light, a symbol or a color: check the dashboard lights before the symptom guides.
-function lightQuery(q){return /\b(?:light|lights|lamp|lamps|symbol|icon|indicator|dash|dashboard|exclamation|red|yellow|orange|amber|green|blue)\b|!/i.test(String(q))}
+// Light names people type without the word "light" ("stabilitrak", "wait to start", "service vehicle soon") count too (audit Dec 2).
+function lightQuery(q){return /\b(?:light|lights|lamp|lamps|symbol|icon|indicator|dash|dashboard|exclamation|red|yellow|orange|amber|green|blue|stabilitra?c?k|stabiltrak|wait to start|service vehicle soon|air ?bag off|lightning bolt|e ?brake|(?:key|fob|remote) battery)\b|!/i.test(String(q))}
 // "Gas light", "fuel light", "low fuel": straight to the low fuel light page.
 function fuelLight(q){const t=literalSymptom(q);
   return !/\b(?:cap|exhaust|smell|smells|leak|leaking|pressure|filter|water|economy|mileage|pump light)\b/.test(t)&&
     /\b(?:gas|fuel|petrol)\b(?: \w+){0,2} (?:light|lamp|symbol|icon|indicator|warning)\b|\blow (?:on )?(?:gas|fuel)\b|\b(?:gas|fuel) (?:is |getting )?low\b|\brefuel\b/.test(t)}
 // Lights whose keywords contain every described word: the color the driver named first, then red, amber, green/blue.
 function lightMatches(q){
-  const {words,colors}=lightWords(q);if(!words.length)return[];
+  const {words,colors}=lightWords(q);
   const rows=(Array.isArray(window.LIGHT_INDEX)&&window.LIGHT_INDEX.length?window.LIGHT_INDEX:LIGHT_FALLBACK)
     .map(r=>({id:r[0],n:r[1],c:r[2],s:LIGHT_SEV[r[3]]||r[3]||'',k:lightNorm(r[4]||'').split(' ')}));
   const grp=c=>c==='green'||c==='blue'?'info':c;
+  // Only "blue light" or "green light": the few blue or green indicators (a red or amber color alone gets the symbol question).
+  if(!words.length)return colors.length===1&&colors[0]==='info'?rows.filter(r=>/\bblue\b/.test(lightNorm(q))?r.c==='blue':r.c==='green'||r.c==='blue'):[];
   const rank=c=>colors.length&&!colors.includes(grp(c))?1:0;
   const order={red:0,amber:1,green:2,blue:2};
-  return rows.map((r,i)=>({r,i})).filter(({r})=>words.every(w=>lightKeyMatch(r.k,w)))
+  const keyWord=/\b(?:key|keys|fob|remote|keyless)\b/.test(lightNorm(q));
+  return rows.map((r,i)=>({r,i})).filter(({r})=>(r.id!=='key-battery-light'||keyWord)&&words.every(w=>lightKeyMatch(r.k,w)))
     .sort((a,b)=>rank(a.r.c)-rank(b.r.c)||(order[a.r.c]??3)-(order[b.r.c]??3)||a.i-b.i).map(x=>x.r);
 }
 // ---- known vehicle problem -> guide (strict) ----
@@ -633,6 +724,7 @@ if(J&&root){
   function vehicleSection(){
     if(!veh)return`<p class="muted">Add your year, make and model above to see documented problems for your vehicle.</p>`;
     const list=matches(),nm=vname(),link=`/vehicles/${veh.id}/${vyear?vyear+'/':''}`;
+    if(!list.length&&veh&&veh._loadFailed)return`<p class="muted">We couldn't load the details for the ${esc(nm)} just now, so this list may be incomplete. The general guidance above applies. <a href="${link}">Open the ${esc(nm)} page →</a></p>`;
     if(!list.length)return`<p class="muted">We haven't documented a problem on the ${esc(nm)} that matches this symptom. That doesn't rule anything out; the general guidance above applies. <a href="${link}">See what we've documented for the ${esc(nm)} →</a></p>`;
     return`<p class="muted">Documented problems on the ${esc(nm)} that can cause symptoms like this. They're known patterns to discuss with your shop, not a diagnosis of your car.</p>${list.slice(0,4).map(i=>`<div class="mini"><b>${esc(i.t)}</b> <span class="pill">${i.y[0]===i.y[1]?i.y[0]:i.y[0]+'–'+i.y[1]}</span><div>${esc(i.sym)}</div></div>`).join('')}<a href="${link}">Everything we've documented for the ${esc(nm)} →</a>`;
   }

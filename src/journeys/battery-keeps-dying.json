@@ -23,7 +23,7 @@
  "intro": "A battery that keeps going flat is either worn out, not getting recharged while you drive, or being drained while the car is parked. When it dies is the biggest clue. Answer the questions below to narrow it down before you buy a new battery you might not need.",
  "safety": [
   "If the battery is swollen, cracked, leaking or smells like rotten eggs, don't jump or charge it. Keep sparks and flames away.",
-  "If the battery light comes on and the lights or gauges start to dim while driving, find a safe place to pull over. The car may shut off soon."
+  "If the battery light comes on while driving, turn off extras like the A/C and radio and pull off the road at the first safe spot. The car may shut off soon. Have it towed or have a mechanic come to you rather than driving on."
  ],
  "start": "q_when",
  "nodes": {
@@ -32,8 +32,12 @@
    "help": "The battery warning light is usually red and shaped like a small battery.",
    "opts": [
     {
-     "a": "While driving or soon after, or the battery light came on while driving",
+     "a": "The battery light came on while driving, or the car died while I was driving",
      "go": "r_alternator"
+    },
+    {
+     "a": "It went dead soon after a drive, with no battery light while driving",
+     "go": "r_charging_soon"
     },
     {
      "a": "After sitting overnight or for a day or two",
@@ -98,15 +102,15 @@
   },
   "r_alternator": {
    "result": {
-    "title": "The alternator may not be recharging the battery",
-    "urgency": "soon",
-    "now": "Get the charging system tested within the next day or two. Most auto parts stores can test it in the parking lot. Avoid long trips and night driving until then.",
+    "title": "The alternator may have stopped recharging the battery",
+    "urgency": "stop",
+    "now": "If you're still driving, turn off the A/C, radio and seat heaters and pull off the road at the first safe spot. Don't drive on to a parts store or shop: the car can stall without warning. Have it towed, or have a mechanic test the charging system where the car is.",
     "if": [
-     "If the battery light comes on while you're driving, turn off everything you don't need (A/C, radio, seat heaters) and drive only as far as a safe place off the road, not a long trip. If the temperature gauge climbs or the steering gets heavy, stop and turn the engine off. Your owner's manual may say what your car needs; follow it. If the headlights, wipers or gauges start acting up, don't keep driving: the car is running on what's left in the battery and may shut off. Call for a tow.",
+     "If the car is already at home or at a parts store, a battery and charging test there is fine. Don't drive it anywhere just to get the test.",
      "If the temperature gauge rises or the steering suddenly gets heavy, the drive belt may have come off. Pull over, switch off the engine and have it towed.",
      "If you smell burning or hear a loud squeal from the engine, the drive belt may have slipped or broken. Stop and have it towed."
     ],
-    "why": "While the engine runs, the alternator powers the car and recharges the battery. If it stops charging, the car slowly drains the battery until it dies, often while you're driving. A new battery alone won't fix that and will go flat too, which is why a charging test comes first.",
+    "why": "While the engine runs, the alternator powers the car and recharges the battery. If it stops charging, the car runs on what's left in the battery until it dies, often while you're driving, and it may not restart. A new battery alone won't fix that, which is why a charging test comes first.",
     "causes": [
      {
       "name": "Alternator not charging",
@@ -126,7 +130,49 @@
     ],
     "confirm": {
      "you": [
-      "Watch whether the battery light comes on while driving.",
+      "Note whether the battery light came on and whether the lights or gauges dimmed before it died.",
+      "Look for the drive belt at the front of the engine with the engine off."
+     ],
+     "shop": [
+      "Alternator output test",
+      "Drive belt and tensioner inspection",
+      "Voltage-drop test on the charging cables",
+      "Battery load test"
+     ]
+    }
+   }
+  },
+  "r_charging_soon": {
+   "result": {
+    "title": "The battery may not be getting fully recharged while you drive",
+    "urgency": "soon",
+    "now": "Have the battery and charging system tested within the next day or two. Many auto parts stores and mobile mechanics offer this. Avoid long trips and night driving until then.",
+    "if": [
+     "If the battery light comes on while you're driving, turn off the A/C, radio and seat heaters and pull off the road at the first safe spot. Have it towed or have a mechanic come to you rather than driving on.",
+     "If the battery tests good, ask for a parasitic draw test too. Something may be draining it after you park.",
+     "If the temperature gauge rises or the steering suddenly gets heavy, the drive belt may have come off. Pull over, switch off the engine and have it towed."
+    ],
+    "why": "A battery that goes flat soon after a drive often isn't being fully recharged while the engine runs. A weak alternator, a slipping belt or a loose cable can all cause it, and so can a worn battery. A charging test tells you which before you buy parts.",
+    "causes": [
+     {
+      "name": "Alternator not charging",
+      "clues": "The battery light flickers or stays on, the headlights dim at idle, or there's a whining noise.",
+      "against": ""
+     },
+     {
+      "name": "Worn or broken drive belt",
+      "clues": "Squealing, a burning rubber smell, or the steering suddenly feels heavy.",
+      "against": "If the belt is visibly in place and quiet, it's less likely."
+     },
+     {
+      "name": "Loose or corroded charging cable",
+      "clues": "The problem comes and goes, or buildup on the battery terminals.",
+      "against": ""
+     }
+    ],
+    "confirm": {
+     "you": [
+      "Watch for the battery light while driving.",
       "Look for the drive belt at the front of the engine with the engine off."
      ],
      "shop": [
@@ -262,7 +308,7 @@
     "urgency": "diy",
     "now": "Find the light that stays on and make sure its door, lid or switch is closing it off. Then charge the battery or drive for at least 30 minutes.",
     "if": [
-     "If the light won't turn off even when the door or lid is closed, its switch or wiring may be at fault. Removing that bulb stops the drain until a shop can check the switch.",
+     "If the light won't turn off even when the door or lid is closed, its switch or wiring may be at fault. Removing that bulb once it has cooled stops the drain until a shop can check the switch.",
      "If you can't find anything left on, have a shop do a parasitic draw test."
     ],
     "why": "A small bulb left on can flatten a battery overnight. Trunk, glove box and under-hood lights are easy to miss because you can't see them with everything closed.",
@@ -379,6 +425,7 @@
     "urgency": "diy",
     "now": "With the engine off, clean the battery terminals with a battery terminal brush and a baking soda and water mix, then tighten the clamps so they don't move by hand.",
     "if": [
+     "If you take the clamps off to clean them, remove the negative (black, −) clamp first and put it back last. Don't let a metal tool touch the positive (+) post and any metal part of the car at the same time.",
      "If the buildup keeps coming back quickly, have the battery checked for a leak.",
      "If it still dies after cleaning, have the battery and alternator tested."
     ],

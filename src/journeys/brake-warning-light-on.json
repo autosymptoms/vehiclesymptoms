@@ -64,7 +64,25 @@
     },
     {
      "a": "I'm not sure",
+     "go": "q_release"
+    }
+   ]
+  },
+  "q_release": {
+   "q": "Release the parking brake all the way, then look at the dash. Did the red BRAKE light go out?",
+   "help": "Push a hand lever fully down, press a foot pedal to release it, or press the electric button with your foot on the brake. If the red BRAKE light stays on after a full release, don't drive the car until the brakes are checked. Have it towed or have a mechanic come to you.",
+   "opts": [
+    {
+     "a": "Yes, it went out once the parking brake was fully released",
      "go": "r_parking_brake"
+    },
+    {
+     "a": "No, it's still on with the parking brake fully released",
+     "go": "q_fluid"
+    },
+    {
+     "a": "I'm not sure, or I can't tell whether it's fully released",
+     "go": "r_brake_unknown"
     }
    ]
   },
@@ -165,7 +183,7 @@
     "urgency": "diy",
     "now": "Release the parking brake all the way. Push a lever fully down, press a foot pedal to release it, or press the electric button with your foot on the brake. Then check that the light goes out.",
     "if": [
-     "If the light stays on with the parking brake fully off, check the brake fluid level next.",
+     "If the red BRAKE light comes back on, or stays on with the parking brake fully off, don't drive the car. Have it towed or have a mechanic come to you to check the brakes.",
      "If you drove a long way with the parking brake on and smell burning or see smoke from a rear wheel, pull over, let the brakes cool, and have them checked before driving further.",
      "If the pedal feels soft or sinks, the car is slow to stop or pulls to one side, or you smell burning from a wheel, don't drive it until the brakes are checked."
     ],
@@ -357,7 +375,7 @@
   },
   "r_switch": {
    "result": {
-    "title": "The light may be a false alarm from a switch or sensor (fluid level sensor or parking brake switch)",
+    "title": "A red brake light with normal fluid can mean a switch, sensor or brake fault. Get it checked before driving",
     "urgency": "stop",
     "now": "Don't drive it until the brakes are checked. A red BRAKE light that stays on with the parking brake fully released can mean low brake fluid or a brake fault, even when the pedal feels normal. With the engine off, look at the brake fluid level, then have the car towed or have a mechanic check it where it's parked.",
     "if": [

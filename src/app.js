@@ -229,7 +229,7 @@ function renderVehicle(v,year){
   let yopts='<option value="">All years</option>';for(let y=v.years[1];y>=v.years[0];y--)if(soldY(v,y))yopts+=`<option ${y===year?'selected':''}>${y}</option>`;
   const name=(year?year+' '+v.make+' '+modelAt(v,year):v.make+' '+v.model);
   const general=state.q?searchGuides(state.q,3):[];
-  const SR={high:0,med:1,low:2};const sorted=shown.slice().sort((a,b)=>SR[a.sev]-SR[b.sev]);
+  const SR={high:0,med:1,low:2},SN=i=>sevLabel(i)==='Stop now'?0:1;const sorted=shown.slice().sort((a,b)=>SR[a.sev]-SR[b.sev]||SN(a)-SN(b));
   const mslug=v.make.toLowerCase().replace(/[^a-z0-9]+/g,'-');
   // Stable anchors for the summary links, and the manufacturer bulletins that fit this year and engine.
   const keyed=list.map((i,k)=>Object.assign({},i,{_k:k,_v:v.id,_y:year}));
@@ -268,10 +268,34 @@ function renderVehicle(v,year){
   refreshRecalls(v,year);
   el.querySelectorAll('.tab').forEach(b=>b.onclick=()=>{state.tab=b.dataset.tab;renderVehicle(v,year)});
 }
+// The vehicle's full data didn't load. The page's own list (written when the site was built) stays as it is,
+// with a short note and a Try again button. The recall check needs the full data, so it says plainly that it
+// hasn't run (never "0 recalls"). The year menu still works; other controls retry the load first.
+function keepServerVehicle(v,year,retry){
+  const el=document.getElementById('vehicleView');if(!el)return;
+  let n=document.getElementById('vLoadNote');
+  if(!n){n=document.createElement('div');n.id='vLoadNote';n.className='livebox';n.setAttribute('data-vs-load-note','');n.setAttribute('role','status');n.style.margin='0 0 14px';
+    const at=document.getElementById('vsum');if(at&&at.parentNode)at.parentNode.insertBefore(n,at);else el.insertBefore(n,el.firstChild)}
+  n.innerHTML='Couldn’t load the latest details — showing the saved list. <button type="button" class="btn ghost" id="vLoadRetry" style="margin-left:6px">Try again</button>';
+  const again=()=>{const b=document.getElementById('vLoadRetry');if(b){b.disabled=true;b.textContent='Loading…'}retry()};
+  n.querySelector('#vLoadRetry').onclick=again;
+  const name=year?year+' '+v.make+' '+modelAt(v,year):'';
+  const rs=document.getElementById('vsumRec');if(rs)rs.innerHTML='<strong>Safety recalls:</strong> count unavailable right now. · '+vinLink('summary');
+  const rt=document.getElementById('recTile');if(rt)rt.innerHTML='<span class="tl">Model-year safety recalls</span><span class="tv">—</span><span class="tn">Recall count unavailable.</span>';
+  const box=document.getElementById('nhtsa');if(box&&year)box.innerHTML=`<b>Safety recalls: lookup unavailable</b><p>We couldn’t load the details for the ${esc(name)}, so the recall check didn’t run. The recall count and the status of your individual VIN are unknown.</p><p>${vinLink('recall_box')} A dealer can also check it.</p>`;
+  const vy=el.querySelector('#vy');if(vy)vy.onchange=e=>{location.href=url(v,+e.target.value||null)};
+  el.querySelectorAll('.tab,[data-dl]').forEach(b=>b.onclick=again);
+  const sc=el.querySelector('#saveCar');if(sc)sc.onclick=()=>{addG(v.id,year);sc.textContent='✓ In my garage';sc.disabled=true;showMy()};
+  const ve=el.querySelector('#ve');if(ve)ve.onchange=e=>{try{localStorage.setItem('vs_eng_'+v.id,e.target.value)}catch(x){}again()};
+}
 function route(){
   const m=location.pathname.match(/^\/vehicles\/([a-z0-9-]+)\/(?:((?:19|20)\d{2})\/)?$/);
   const v=m&&V.find(x=>x.id===m[1]);
-  if(v&&document.getElementById('vehicleView')){state.q=new URLSearchParams(location.search).get('q')||'';const hv=document.getElementById('homeView');if(hv)hv.style.display='none';document.getElementById('vehicleView').style.display='';const go2=()=>renderVehicle(v,clampYear(v,m[2]?+m[2]:null));if(v._full||!window.VS_LOAD)go2();else window.VS_LOAD(v.id).then(go2);return}
+  if(v&&document.getElementById('vehicleView')){state.q=new URLSearchParams(location.search).get('q')||'';const hv=document.getElementById('homeView');if(hv)hv.style.display='none';document.getElementById('vehicleView').style.display='';const yr=clampYear(v,m[2]?+m[2]:null),go2=()=>renderVehicle(v,yr);
+    // Redraw only from data that really loaded. If it didn't (weak signal, a deploy in progress, a cleared cache),
+    // keep the problems already on the page; never redraw it as "No problems on file".
+    const load=()=>window.VS_LOAD(v.id).then(x=>{if(x&&x._full)go2();else keepServerVehicle(v,yr,load)});
+    if(v._full||!window.VS_LOAD)go2();else load();return}
   const h=location.hash.replace('#','');
   if(h&&document.getElementById(h))setTimeout(()=>document.getElementById(h).scrollIntoView(),50);
 }
@@ -425,7 +449,8 @@ if(document.getElementById('vinForm'))document.getElementById('vinForm').addEven
 // ---- homepage: "What is your car doing?" ----
 // A clarifying question as a row of easy choices; a target is a guide id or a site path.
 // A target starting with "?" opens a follow-up question in place (window.VS_GUIDES.askFollow).
-function askHtml(question,qs){return `<p><b>${esc(question.question)}</b></p><div class="nm-cats">${question.choices.map(([label,target])=>{
+// A question can carry a one-line safety rule (question.note), shown first unless a safety step is already above it.
+function askHtml(question,qs,noNote){return `${question.note&&!noNote?`<div class="safety safeline"><p>${esc(question.note)}</p></div>`:''}<p><b>${esc(question.question)}</b></p><div class="nm-cats">${question.choices.map(([label,target])=>{
   if(target.startsWith('?'))return `<a href="/symptoms/#drive" data-ask="${esc(target.slice(1))}" data-qs="${esc(qs||'')}">${esc(label)}</a>`;
   const href=target.startsWith('/')?target:gurl(target)+(qs||'');return `<a href="${esc(href)}">${esc(label)}</a>`}).join('')}</div>`}
 document.addEventListener('click',e=>{const a=e.target.closest&&e.target.closest('[data-ask]');if(!a)return;const f=window.VS_GUIDES.askFollow(a.dataset.ask);if(!f)return;
@@ -447,7 +472,10 @@ if(hf){
     e.preventDefault();
     const q=hi.value.trim();
     if(!q){out.innerHTML='';out.classList.remove('show');if(status)status.textContent='';return}
-    const cm=q.match(/\b([PBCU][0-3][0-9A-F]{3})\b/i);
+    // Trouble codes as people type them: "po300" (letter O), "p 0171", "b-1318", "p171", "code 420" or "420 code" (audit Dec 2, P5).
+    const qc=q.replace(/\b([pbcu])o(\d{3})\b/ig,(m,l,d)=>l+'0'+d).replace(/\b(?:([pu]) |([pbcu])-)([0-3][0-9a-f]{3})\b/ig,(m,a,b,r)=>(a||b)+r)
+      .replace(/\bp(\d{3})\b/ig,(m,d)=>'P0'+d).replace(/\bcode (\d{3})\b|\b(\d{3}) code\b/ig,(m,a,b)=>'P0'+(a||b));
+    const cm=qc.match(/\b([PBCU][0-3][0-9A-F]{3})\b/i);
     // A code alone goes to code lookup; a code plus a danger sign ("P0300 and the light is flashing") shows the safety step first.
     if(cm&&!VG.emergency(q)){go('/codes/?q='+cm[1].toUpperCase(),'guide','code');return}
     // An oil change or oil life reminder is routine, not the red oil pressure warning. A danger sign always wins:
@@ -471,7 +499,7 @@ if(hf){
       const ask=VG.clarifySearch(symptom.replace(cm?cm[0]:'',' '));
       const label=g=>urgent.labels&&urgent.labels[g.id];
       out.innerHTML=`<div class="safety urgentnow" role="alert"><b>Do this first</b><p>${esc(urgent.now)}</p>${urgent.also.map(t=>`<p>${esc(t)}</p>`).join('')}${srcLine(urgent.src)}</div>`+
-        pageCards(urgent.pages||[])+(ask?askHtml(ask,qs):gs.length||cm?
+        pageCards(urgent.pages||[])+(ask?askHtml(ask,qs,true):gs.length||cm?
         `<p><b>${urgent.pages&&urgent.pages.length?'Related guides:':'Then follow the guide:'}</b></p><div class="glist">${gs.map((g,i)=>`<a class="gcard${i===0&&!(urgent.pages||[]).length?' first':''}" href="${gurl(g.id)}${qs}"><b>${esc(label(g)?label(g)[0]:g.title)}</b><span>${esc(label(g)?label(g)[1]:g.h1)}</span></a>`).join('')}`+
         `${cm?`<a class="gcard" href="/codes/?q=${cm[1].toUpperCase()}"><b>Look up ${esc(cm[1].toUpperCase())}</b><span>What this trouble code means</span></a>`:''}</div>`:'');
       out.classList.add('show');outcome('urgent');
@@ -513,10 +541,14 @@ if(hf){
       outcome('nomatch');
     }
     out.classList.add('show');
-    if(status)status.textContent=(safe.asked?VG.SAFE_LINE+' ':'')+(question?question.question+' Choose an answer below.':
+    if(status)status.textContent=(safe.asked?VG.SAFE_LINE+' ':'')+(question?(question.note?question.note+' ':'')+question.question+' Choose an answer below.':
       gs.length?gs.length+' matching guides. Choose a guide below.':
       'If you’re on the road right now: '+VG.ROAD_LINE+' '+(v?'No matching guide. A link to known problems for your vehicle is available.':'What did you notice first? Choose an answer below.'));
   });
+  // Pressed search before the scripts loaded: the form's fallback (action="/", name="q") reloads as /?q=… with the
+  // words kept, so run that search now and take the words back out of the address bar.
+  const q0=location.pathname==='/'&&new URLSearchParams(location.search).get('q');
+  if(q0&&q0.trim()){hi.value=q0.trim();try{history.replaceState(null,'','/'+location.hash)}catch(_){}hf.dispatchEvent(new window.Event('submit',{cancelable:true}))}
   // "I'm not sure" chip: ask what they noticed first instead of making them name the problem.
   const ns=document.getElementById('notSure');
   if(ns)ns.addEventListener('click',e=>{e.preventDefault();out.innerHTML=askHtml(window.VS_GUIDES.noticeFirst(),'');out.classList.add('show');

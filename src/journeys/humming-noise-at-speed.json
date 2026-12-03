@@ -50,11 +50,11 @@
    ]
   },
   "q_weave": {
-   "q": "Has a passenger or mechanic noticed whether the hum changes when the car gently turns left or right at that speed?",
-   "help": "Don't test this yourself if you're a new driver. Only an experienced driver should try it, on an empty road with small, smooth movements, or have a mechanic road-test it. Otherwise choose \"I'm not sure\". When the car turns, its weight shifts onto the outside wheels, and a worn wheel bearing usually gets louder when it carries more weight.",
+   "q": "During normal curves and turns at that speed, have you noticed whether the hum changes?",
+   "help": "Don't weave or swerve to test this. Only answer from what you've already noticed on normal curves and turns. If you haven't noticed, choose \"I'm not sure\" and let a mechanic road-test it. When the car turns, its weight shifts onto the outside wheels, and a worn wheel bearing usually gets louder when it carries more weight.",
    "opts": [
     {
-     "a": "Yes: louder steering one way, quieter the other",
+     "a": "Yes: louder on curves one way, quieter the other way",
      "go": "r_wheel_bearing"
     },
     {
@@ -124,7 +124,7 @@
     "urgency": "stop",
     "now": "Pull over as soon as it's safe. Check that the lug nuts are tight if you can, then have the car towed, or call roadside assistance (your insurer, a motor club, or the number in your owner's manual).",
     "if": [
-     "If a lug nut is loose or missing, don't drive on it until all the nuts are tightened properly.",
+     "If a lug nut is loose or missing, don't drive on it. Tell the tow driver or mobile mechanic; the studs and wheel may be damaged.",
      "If you smell burning or a wheel is much hotter than the others, the brakes may be dragging or the bearing may be overheating. Don't touch it with bare hands."
     ],
     "why": "A hum that turns into grinding, or comes with a loose or wobbly feel, can mean a wheel bearing is badly worn or something holding the wheel on is loose. In the worst case the wheel can separate from the car, so it isn't worth driving further.",
