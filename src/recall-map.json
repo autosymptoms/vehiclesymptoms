@@ -31,7 +31,7 @@
    },
    {
     "from": 2023,
-    "to": 2024,
+    "to": 2025,
     "queries": [
      {
       "make": "ACURA",
@@ -40,7 +40,25 @@
      }
     ],
     "verified": true,
-    "evidence": "recallsByVehicle 2023 ACURA INTEGRA Count 2; recallsByVehicle 2024 ACURA INTEGRA Count 3; products/vehicle/models 2024 ACURA issueType=r lists INTEGRA; accessed 2026-11-21"
+    "evidence": "recallsByVehicle 2023 ACURA INTEGRA Count 2; recallsByVehicle 2024 ACURA INTEGRA Count 3; products/vehicle/models 2024 ACURA issueType=r lists INTEGRA; accessed 2026-11-21; recallsByVehicle 2025 ACURA INTEGRA Count 1 (24V-744), accessed 2026-12-03"
+   },
+   {
+    "from": 2026,
+    "to": 2026,
+    "queries": [
+     {
+      "make": "ACURA",
+      "model": "INTEGRA",
+      "label": "Integra"
+     },
+     {
+      "make": "ACURA",
+      "model": "INTEGRA ICE",
+      "label": "Integra"
+     }
+    ],
+    "verified": false,
+    "evidence": "products/vehicle/models 2026 ACURA issueType=r appeared to list INTEGRA ICE (also MDX ICE, RDX ICE); recallsByVehicle 2026 ACURA INTEGRA and INTEGRA ICE both returned errors to our fetch tool; accessed 2026-12-03. Needs a recheck."
    }
   ],
   "acura-rl-rlx": [
@@ -626,7 +644,7 @@
    },
    {
     "from": 2019,
-    "to": 2023,
+    "to": 2024,
     "queries": [
      {
       "make": "INFINITI",
@@ -635,7 +653,7 @@
      }
     ],
     "verified": true,
-    "evidence": "products/vehicle/models 2019 INFINITI issueType=r lists QX50; products/vehicle/models 2023 INFINITI issueType=r lists QX50; accessed 2026-11-21"
+    "evidence": "products/vehicle/models 2019 INFINITI issueType=r lists QX50; products/vehicle/models 2023 INFINITI issueType=r lists QX50; accessed 2026-11-21; products/vehicle/models 2024 INFINITI issueType=r lists QX50; recallsByVehicle infiniti qx50 2024 returns 24V154000; accessed 2026-12-03"
    }
   ],
   "infiniti-fx-qx70": [
@@ -1220,8 +1238,38 @@
   "mercedes-benz-gle": [
    {
     "from": 1998,
-    "to": 2015,
+    "to": 2005,
     "queries": [
+     {
+      "make": "MERCEDES BENZ",
+      "model": "ML320",
+      "label": "M-Class"
+     },
+     {
+      "make": "MERCEDES BENZ",
+      "model": "ML430",
+      "label": "M-Class"
+     },
+     {
+      "make": "MERCEDES BENZ",
+      "model": "ML55 AMG",
+      "label": "M-Class"
+     },
+     {
+      "make": "MERCEDES BENZ",
+      "model": "ML500",
+      "label": "M-Class"
+     },
+     {
+      "make": "MERCEDES BENZ",
+      "model": "ML350",
+      "label": "M-Class"
+     },
+     {
+      "make": "MERCEDES BENZ",
+      "model": "ML CLASS",
+      "label": "M-Class"
+     },
      {
       "make": "MERCEDES-BENZ",
       "model": "ML-CLASS",
@@ -1229,37 +1277,294 @@
      }
     ],
     "verified": false,
-    "evidence": "products/vehicle/models 1998 MERCEDES-BENZ issueType=r lists ML-CLASS; products/vehicle/models 2007 MERCEDES-BENZ issueType=r lists ML-CLASS; products/vehicle/models 2012 MERCEDES-BENZ issueType=r lists ML-CLASS; candidate name M-CLASS is wrong; accessed 2026-11-21",
-    "missing": "2015 not confirmed (products 2015 r/c lists looked truncated); MB recall queries all failed"
+    "evidence": "Mercedes recalls are filed under trim names (C-Class map shows MERCEDES BENZ make with trim names for 2001-2009); ML-CLASS appears in products lists 1998-2012 but recallsByVehicle under class names fails for MB; accessed 2026-12-03",
+    "missing": "no M-Class campaign checked for these years"
    },
    {
-    "from": 2016,
-    "to": 2024,
+    "from": 2006,
+    "to": 2011,
     "queries": [
      {
-      "make": "MERCEDES-BENZ",
-      "model": "GLE-CLASS",
-      "label": "GLE-Class"
+      "make": "MERCEDES BENZ",
+      "model": "ML350",
+      "label": "M-Class"
      },
      {
-      "make": "MERCEDES-BENZ",
-      "model": "GLE CLASS",
-      "label": "GLE-Class"
+      "make": "MERCEDES BENZ",
+      "model": "ML500",
+      "label": "M-Class"
      },
      {
-      "make": "MERCEDES-BENZ",
-      "model": "GLE-CLASS COUPE",
-      "label": "GLE Coupe"
+      "make": "MERCEDES BENZ",
+      "model": "ML550",
+      "label": "M-Class"
      },
      {
-      "make": "MERCEDES-BENZ",
-      "model": "GLE-CLASS HYBRID",
-      "label": "GLE Hybrid"
+      "make": "MERCEDES BENZ",
+      "model": "ML63 AMG",
+      "label": "M-Class"
+     },
+     {
+      "make": "MERCEDES BENZ",
+      "model": "ML320",
+      "label": "M-Class"
+     },
+     {
+      "make": "MERCEDES BENZ",
+      "model": "ML320 CDI",
+      "label": "M-Class"
+     },
+     {
+      "make": "MERCEDES BENZ",
+      "model": "ML350 BLUETEC",
+      "label": "M-Class"
+     },
+     {
+      "make": "MERCEDES BENZ",
+      "model": "ML450 HYBRID",
+      "label": "M-Class"
      }
     ],
     "verified": false,
-    "evidence": "products/vehicle/models 2016 MERCEDES-BENZ issueType=r lists GLE-CLASS, GLE-CLASS COUPE, GLE-CLASS HYBRID; products/vehicle/models 2020 MERCEDES-BENZ issueType=r lists GLE-CLASS; products/vehicle/models 2021 MERCEDES-BENZ issueType=r lists GLE CLASS (no hyphen), GLE-CLASS COUPE; accessed 2026-11-21",
-    "missing": "2024 not confirmed; MB recall queries all failed"
+    "evidence": "trim-name guesses following the C-Class pattern; accessed 2026-12-03",
+    "missing": "no M-Class campaign checked for these years"
+   },
+   {
+    "from": 2012,
+    "to": 2015,
+    "queries": [
+     {
+      "make": "MERCEDES-BENZ",
+      "model": "ML350",
+      "label": "M-Class"
+     },
+     {
+      "make": "MERCEDES-BENZ",
+      "model": "ML550",
+      "label": "M-Class"
+     },
+     {
+      "make": "MERCEDES-BENZ",
+      "model": "ML63 AMG",
+      "label": "M-Class"
+     },
+     {
+      "make": "MERCEDES-BENZ",
+      "model": "ML350 BLUETEC",
+      "label": "M-Class"
+     },
+     {
+      "make": "MERCEDES-BENZ",
+      "model": "ML250 BLUETEC",
+      "label": "M-Class"
+     },
+     {
+      "make": "MERCEDES-BENZ",
+      "model": "ML400",
+      "label": "M-Class"
+     },
+     {
+      "make": "MERCEDES BENZ",
+      "model": "ML350",
+      "label": "M-Class"
+     }
+    ],
+    "verified": false,
+    "evidence": "trim-name guesses; recallsByVehicle MERCEDES-BENZ ML350 2010 returned HTTP 400; accessed 2026-12-03",
+    "missing": "no M-Class campaign checked for these years"
+   },
+   {
+    "from": 2016,
+    "to": 2017,
+    "queries": [
+     {
+      "make": "MERCEDES-BENZ",
+      "model": "GLE350",
+      "label": "GLE"
+     },
+     {
+      "make": "MERCEDES-BENZ",
+      "model": "GLE400",
+      "label": "GLE"
+     },
+     {
+      "make": "MERCEDES-BENZ",
+      "model": "GLE550E",
+      "label": "GLE"
+     },
+     {
+      "make": "MERCEDES-BENZ",
+      "model": "GLE300D",
+      "label": "GLE"
+     },
+     {
+      "make": "MERCEDES-BENZ",
+      "model": "GLE350D",
+      "label": "GLE"
+     },
+     {
+      "make": "MERCEDES-BENZ",
+      "model": "GLE450",
+      "label": "GLE"
+     },
+     {
+      "make": "MERCEDES-BENZ",
+      "model": "AMG GLE43",
+      "label": "GLE"
+     },
+     {
+      "make": "MERCEDES-BENZ",
+      "model": "AMG GLE63",
+      "label": "GLE"
+     }
+    ],
+    "verified": true,
+    "evidence": "campaignNumber 17V241000 lists GLE350, GLE400, GLE550E, GLE300D, GLE350D, AMG GLE43, AMG GLE63 for 2016; 21V058000 lists GLE350, GLE400, GLE550E 2017 and AMG GLE43, AMG GLE63 2017; accessed 2026-12-03"
+   },
+   {
+    "from": 2018,
+    "to": 2019,
+    "queries": [
+     {
+      "make": "MERCEDES-BENZ",
+      "model": "GLE 350",
+      "label": "GLE"
+     },
+     {
+      "make": "MERCEDES-BENZ",
+      "model": "GLE 400",
+      "label": "GLE"
+     },
+     {
+      "make": "MERCEDES-BENZ",
+      "model": "GLE 550 E",
+      "label": "GLE"
+     },
+     {
+      "make": "MERCEDES-BENZ",
+      "model": "AMG GLE43",
+      "label": "GLE"
+     },
+     {
+      "make": "MERCEDES-BENZ",
+      "model": "AMG GLE63",
+      "label": "GLE"
+     },
+     {
+      "make": "MERCEDES-BENZ",
+      "model": "GLE350",
+      "label": "GLE"
+     },
+     {
+      "make": "MERCEDES-BENZ",
+      "model": "GLE400",
+      "label": "GLE"
+     }
+    ],
+    "verified": true,
+    "evidence": "campaignNumber 21V058000 lists GLE 350, GLE 400, GLE 550 E 2018, GLE 350 and GLE 400 2019, AMG GLE43 2018-2019, AMG GLE63 2018-2019; accessed 2026-12-03"
+   },
+   {
+    "from": 2020,
+    "to": 2023,
+    "queries": [
+     {
+      "make": "MERCEDES-BENZ",
+      "model": "GLE 350",
+      "label": "GLE"
+     },
+     {
+      "make": "MERCEDES-BENZ",
+      "model": "GLE 450",
+      "label": "GLE"
+     },
+     {
+      "make": "MERCEDES-BENZ",
+      "model": "GLE 580",
+      "label": "GLE"
+     },
+     {
+      "make": "MERCEDES-BENZ",
+      "model": "GLE 350 E",
+      "label": "GLE"
+     },
+     {
+      "make": "MERCEDES-BENZ",
+      "model": "AMG GLE53",
+      "label": "GLE"
+     },
+     {
+      "make": "MERCEDES-BENZ",
+      "model": "AMG GLE63",
+      "label": "GLE"
+     },
+     {
+      "make": "MERCEDES-BENZ",
+      "model": "GLE 350 4MATIC",
+      "label": "GLE"
+     },
+     {
+      "make": "MERCEDES-BENZ",
+      "model": "GLE 450 4MATIC",
+      "label": "GLE"
+     }
+    ],
+    "verified": false,
+    "evidence": "campaignNumber 21V058000 lists GLE 350 2020-2021, GLE 450 2020-2021, GLE 580 2020, GLE 350 E 2021, AMG GLE53 2021, AMG GLE63 2020-2021; accessed 2026-12-03",
+    "missing": "2022-2023 names not confirmed by a campaign"
+   },
+   {
+    "from": 2024,
+    "to": 2026,
+    "queries": [
+     {
+      "make": "MERCEDES-BENZ",
+      "model": "GLE 350 4MATIC",
+      "label": "GLE"
+     },
+     {
+      "make": "MERCEDES-BENZ",
+      "model": "GLE 350",
+      "label": "GLE"
+     },
+     {
+      "make": "MERCEDES-BENZ",
+      "model": "GLE 450 4MATIC",
+      "label": "GLE"
+     },
+     {
+      "make": "MERCEDES-BENZ",
+      "model": "GLE 450 4MATIC COUPE",
+      "label": "GLE"
+     },
+     {
+      "make": "MERCEDES-BENZ",
+      "model": "GLE 450E 4MATIC",
+      "label": "GLE"
+     },
+     {
+      "make": "MERCEDES-BENZ",
+      "model": "GLE 580 4MATIC",
+      "label": "GLE"
+     },
+     {
+      "make": "MERCEDES-BENZ",
+      "model": "AMG GLE53 4MATIC",
+      "label": "GLE"
+     },
+     {
+      "make": "MERCEDES-BENZ",
+      "model": "AMG GLE53 4MATIC+",
+      "label": "GLE"
+     },
+     {
+      "make": "MERCEDES-BENZ",
+      "model": "AMG GLE63 S 4MATIC+",
+      "label": "GLE"
+     }
+    ],
+    "verified": true,
+    "evidence": "campaignNumber 25V325000 lists GLE 350 4MATIC 2024, GLE 450 4MATIC, GLE 450 4MATIC COUPE, GLE 450E 4MATIC, AMG GLE53 4MATIC 2025; 26V199000 and 26V353000 list GLE 350, GLE 350 4MATIC, GLE 450 4MATIC, GLE 450E 4MATIC, GLE 580 4MATIC, AMG GLE53 4MATIC(+), AMG GLE63 S 4MATIC(+) for 2026; recallsByVehicle GLE 350 4MATIC 2025 Count 1 (25V864), GLE 450 4MATIC 2026 Count 2; accessed 2026-12-03"
    }
   ],
   "mercedes-benz-slk-slc": [
@@ -1276,6 +1581,62 @@
     "verified": false,
     "evidence": "products/vehicle/models 2007 MERCEDES-BENZ issueType=r lists SLK-CLASS; products/vehicle/models 2012 MERCEDES-BENZ issueType=r lists SLK-CLASS; products/vehicle/models 2016 MERCEDES-BENZ issueType=r lists SLK-CLASS; SLC-CLASS first appears 2017 (outside site range) so it was dropped; accessed 2026-11-21",
     "missing": "1998 not confirmed (1998 list showed only C230, ML-CLASS); MB recall queries all failed"
+   },
+   {
+    "from": 2017,
+    "to": 2017,
+    "queries": [
+     {
+      "make": "MERCEDES-BENZ",
+      "model": "SLC300",
+      "label": "SLC"
+     },
+     {
+      "make": "MERCEDES-BENZ",
+      "model": "SLC 43 AMG",
+      "label": "SLC"
+     },
+     {
+      "make": "MERCEDES-BENZ",
+      "model": "SLC 300",
+      "label": "SLC"
+     }
+    ],
+    "verified": true,
+    "evidence": "recallsByVehicle MERCEDES-BENZ SLC300 2017 Count 2 (21V058000, 17V308000); campaignNumber 21V058000 lists SLC300 2017 and SLC 43 AMG 2017-2018; accessed 2026-12-03"
+   },
+   {
+    "from": 2018,
+    "to": 2020,
+    "queries": [
+     {
+      "make": "MERCEDES-BENZ",
+      "model": "SLC 300",
+      "label": "SLC"
+     },
+     {
+      "make": "MERCEDES-BENZ",
+      "model": "SLC 43 AMG",
+      "label": "SLC"
+     },
+     {
+      "make": "MERCEDES-BENZ",
+      "model": "AMG SLC43",
+      "label": "SLC"
+     },
+     {
+      "make": "MERCEDES-BENZ",
+      "model": "AMG SLC 43",
+      "label": "SLC"
+     },
+     {
+      "make": "MERCEDES-BENZ",
+      "model": "SLC300",
+      "label": "SLC"
+     }
+    ],
+    "verified": true,
+    "evidence": "recallsByVehicle MERCEDES-BENZ SLC 300 2019 Count 2 (21V058000, 22V365000); campaignNumber 21V058000 lists SLC 300 2018-2020, SLC 43 AMG 2018, AMG SLC 43 2019, AMG SLC43 2020; accessed 2026-12-03"
    }
   ],
   "nissan-350z-370z": [
@@ -1400,6 +1761,19 @@
    }
   ],
   "pontiac-montana": [
+   {
+    "from": 1996,
+    "to": 1996,
+    "queries": [
+     {
+      "make": "PONTIAC",
+      "model": "TRANS SPORT",
+      "label": "Trans Sport"
+     }
+    ],
+    "verified": true,
+    "evidence": "recallsByVehicle PONTIAC TRANS SPORT 1996 Count 2 (07E021000, 02V286000); accessed 2026-12-03"
+   },
    {
     "from": 1997,
     "to": 1999,
@@ -1796,6 +2170,39 @@
     "verified": false,
     "evidence": "products/vehicle/models 2017 VOLVO issueType=r lists S90 T5, S90 T6, V90 CC; products/vehicle/models 2018 VOLVO issueType=r lists S90 T5, S90 T6, S90 T8, V90 T5, V90 T6, V90 CC, V90CC; recallsByVehicle 2018 VOLVO S90 Count 2; recallsByVehicle 2018 VOLVO V90 Count 1; products/vehicle/models 2023 VOLVO issueType=r lists S90 B6, S90PHEV; recallsByVehicle 2018 S90 T6 HTTP 4xx; accessed 2026-11-21",
     "missing": "trim-level names vary by year; V90 wagon end year and 2019-2022 names not enumerated; trim-name recall queries failed while plain S90/V90 worked"
+   },
+   {
+    "from": 2024,
+    "to": 2025,
+    "queries": [
+     {
+      "make": "VOLVO",
+      "model": "S90",
+      "label": "S90"
+     },
+     {
+      "make": "VOLVO",
+      "model": "V90CC",
+      "label": "V90"
+     },
+     {
+      "make": "VOLVO",
+      "model": "V90 CC",
+      "label": "V90"
+     },
+     {
+      "make": "VOLVO",
+      "model": "S90 T8",
+      "label": "S90"
+     },
+     {
+      "make": "VOLVO",
+      "model": "S90 B6",
+      "label": "S90"
+     }
+    ],
+    "verified": true,
+    "evidence": "campaignNumber 25V908000 lists VOLVO S90 and V90CC for 2022-2025 (V90 wagon only 2022); accessed 2026-12-03"
    }
   ],
   "volvo-v70-xc70": [
@@ -1898,6 +2305,19 @@
      }
     ],
     "evidence": "products/vehicle/models 2019 CHEVROLET issueType=c lists BLAZER; products/vehicle/models 2020 CHEVROLET issueType=c lists BLAZER; products/vehicle/models 2021 CHEVROLET issueType=c lists BLAZER; products/vehicle/models 2022 CHEVROLET issueType=c lists BLAZER; products/vehicle/models 2023 CHEVROLET issueType=c lists BLAZER; products/vehicle/models 2024 CHEVROLET issueType=c lists BLAZER; accessed 2026-11-21"
+   },
+   {
+    "from": 2025,
+    "to": 2026,
+    "queries": [
+     {
+      "make": "CHEVROLET",
+      "model": "BLAZER",
+      "label": "Blazer"
+     }
+    ],
+    "verified": true,
+    "evidence": "products/vehicle/models 2025 CHEVROLET issueType=r lists BLAZER; products/vehicle/models 2026 CHEVROLET issueType=r lists BLAZER; accessed 2026-12-03"
    }
   ],
   "chevrolet-blazer-ev": [
@@ -1913,6 +2333,32 @@
      }
     ],
     "evidence": "products/vehicle/models 2024 CHEVROLET issueType=c lists BLAZER EV; accessed 2026-11-21"
+   },
+   {
+    "from": 2025,
+    "to": 2025,
+    "queries": [
+     {
+      "make": "CHEVROLET",
+      "model": "BLAZER EV",
+      "label": "Blazer EV"
+     }
+    ],
+    "verified": true,
+    "evidence": "products/vehicle/models 2025 CHEVROLET issueType=r lists BLAZER EV; accessed 2026-12-03"
+   },
+   {
+    "from": 2026,
+    "to": 2027,
+    "queries": [
+     {
+      "make": "CHEVROLET",
+      "model": "BLAZER EV",
+      "label": "Blazer EV"
+     }
+    ],
+    "verified": true,
+    "evidence": "campaign 26V717000 lists CHEVROLET BLAZER EV 2024, 2025, 2026 and 2027; campaign 26V114000 lists BLAZER EV 2026; accessed 2026-12-03"
    }
   ],
   "chevrolet-bolt-ev": [
@@ -1928,6 +2374,19 @@
      }
     ],
     "evidence": "products/vehicle/models 2017 CHEVROLET issueType=c lists BOLT EV; products/vehicle/models 2018 CHEVROLET issueType=c lists BOLT EV; products/vehicle/models 2019 CHEVROLET issueType=c lists BOLT EV; products/vehicle/models 2020 CHEVROLET issueType=c lists BOLT EV; products/vehicle/models 2021 CHEVROLET issueType=c lists BOLT EV; products/vehicle/models 2022 CHEVROLET issueType=c lists BOLT EV; products/vehicle/models 2023 CHEVROLET issueType=c lists BOLT EV; accessed 2026-11-21"
+   },
+   {
+    "from": 2027,
+    "to": 2027,
+    "queries": [
+     {
+      "make": "CHEVROLET",
+      "model": "BOLT EV",
+      "label": "Bolt"
+     }
+    ],
+    "verified": true,
+    "evidence": "products/vehicle/models 2027 CHEVROLET issueType=r lists BOLT EV; recallsByVehicle BOLT EV 2027 Count 1 (26V114000); accessed 2026-12-03"
    }
   ],
   "chevrolet-camaro": [
@@ -2085,6 +2544,80 @@
      }
     ],
     "evidence": "products/vehicle/models 2010 CHEVROLET issueType=c lists CORVETTE; products/vehicle/models 2011 CHEVROLET issueType=c lists CORVETTE; products/vehicle/models 2012 CHEVROLET issueType=c lists CORVETTE; products/vehicle/models 2013 CHEVROLET issueType=c lists CORVETTE; products/vehicle/models 2014 CHEVROLET issueType=c lists CORVETTE; products/vehicle/models 2015 CHEVROLET issueType=c lists CORVETTE; products/vehicle/models 2016 CHEVROLET issueType=c lists CORVETTE; products/vehicle/models 2017 CHEVROLET issueType=c lists CORVETTE; products/vehicle/models 2018 CHEVROLET issueType=c lists CORVETTE; products/vehicle/models 2019 CHEVROLET issueType=c lists CORVETTE; products/vehicle/models 2020 CHEVROLET issueType=c lists CORVETTE; products/vehicle/models 2021 CHEVROLET issueType=c lists CORVETTE; products/vehicle/models 2022 CHEVROLET issueType=c lists CORVETTE; products/vehicle/models 2023 CHEVROLET issueType=c lists CORVETTE; products/vehicle/models 2024 CHEVROLET issueType=c lists CORVETTE; accessed 2026-11-21"
+   },
+   {
+    "from": 2025,
+    "to": 2025,
+    "queries": [
+     {
+      "make": "CHEVROLET",
+      "model": "CORVETTE STINGRAY",
+      "label": "Corvette"
+     },
+     {
+      "make": "CHEVROLET",
+      "model": "CORVETTE Z06",
+      "label": "Corvette"
+     },
+     {
+      "make": "CHEVROLET",
+      "model": "CORVETTE ZR1",
+      "label": "Corvette"
+     }
+    ],
+    "verified": true,
+    "evidence": "products/vehicle/models 2025 CHEVROLET issueType=r lists CORVETTE STINGRAY (also misspelled CORVETTE STRINGRAY), CORVETTE Z06, CORVETTE ZR1; recallsByVehicle not tried; accessed 2026-12-03"
+   },
+   {
+    "from": 2026,
+    "to": 2026,
+    "queries": [
+     {
+      "make": "CHEVROLET",
+      "model": "CORVETTE",
+      "label": "Corvette"
+     },
+     {
+      "make": "CHEVROLET",
+      "model": "CORVETTE E-RAY",
+      "label": "Corvette"
+     },
+     {
+      "make": "CHEVROLET",
+      "model": "CORVETTE ZR1",
+      "label": "Corvette"
+     },
+     {
+      "make": "CHEVROLET",
+      "model": "CORVETTE COUPE",
+      "label": "Corvette"
+     },
+     {
+      "make": "CHEVROLET",
+      "model": "CORVETTE CONVERTIBLE",
+      "label": "Corvette"
+     },
+     {
+      "make": "CHEVROLET",
+      "model": "CORVETTE CONVERTIBLE E-RAY",
+      "label": "Corvette"
+     }
+    ],
+    "verified": true,
+    "evidence": "products/vehicle/models 2026 CHEVROLET issueType=r lists CORVETTE, CORVETTE E-RAY, CORVETTE ZR1; campaign 26V114000 lists CORVETTE COUPE, CORVETTE CONVERTIBLE, CORVETTE CONVERTIBLE E-RAY for 2026; accessed 2026-12-03"
+   },
+   {
+    "from": 2027,
+    "to": 2027,
+    "queries": [
+     {
+      "make": "CHEVROLET",
+      "model": "CORVETTE GRAND SPORT COUPE",
+      "label": "Corvette"
+     }
+    ],
+    "verified": true,
+    "evidence": "products/vehicle/models 2027 CHEVROLET issueType=r lists CORVETTE GRAND SPORT COUPE; vehicles/byYmmt shows 0 recalls so far; accessed 2026-12-03"
    }
   ],
   "chevrolet-cruze": [
@@ -2209,6 +2742,19 @@
     ],
     "verified": true,
     "evidence": "recallsByVehicle EQUINOX 2024 Count 1, EQUINOX EV 2024 Count 1; EQUINOX 2025 HTTP 400, EQUINOX EV 2025 Count 6; EQUINOX 2026 Count 1, EQUINOX EV 2026 Count 3; accessed 2026-11-27 | site merge: Equinox EV has its own page, so EQUINOX EV is left out here"
+   },
+   {
+    "from": 2027,
+    "to": 2027,
+    "queries": [
+     {
+      "make": "CHEVROLET",
+      "model": "EQUINOX",
+      "label": "Equinox"
+     }
+    ],
+    "verified": true,
+    "evidence": "products/vehicle/models 2027 CHEVROLET issueType=r lists EQUINOX; recallsByVehicle EQUINOX 2027 HTTP 400 (no recall filed yet for 2027); accessed 2026-12-03"
    }
   ],
   "chevrolet-equinox-ev": [
@@ -2224,6 +2770,33 @@
      }
     ],
     "evidence": "products/vehicle/models 2024 CHEVROLET issueType=c lists EQUINOX EV; accessed 2026-11-21"
+   },
+   {
+    "from": 2025,
+    "to": 2026,
+    "queries": [
+     {
+      "make": "CHEVROLET",
+      "model": "EQUINOX EV",
+      "label": "Equinox EV"
+     }
+    ],
+    "verified": true,
+    "evidence": "campaign 26V114000 lists CHEVROLET EQUINOX EV 2025 and 2026; accessed 2026-12-03"
+   },
+   {
+    "from": 2027,
+    "to": 2027,
+    "queries": [
+     {
+      "make": "CHEVROLET",
+      "model": "EQUINOX EV",
+      "label": "Equinox EV"
+     }
+    ],
+    "verified": false,
+    "evidence": "vehicles/byYmmt 2027 CHEVROLET EQUINOX EV has a record with 0 recalls; not in products/vehicle/models 2027 issueType=r; accessed 2026-12-03",
+    "missing": "2027: no recalls filed yet"
    }
   ],
   "chevrolet-express": [
@@ -2252,6 +2825,33 @@
      }
     ],
     "evidence": "products/vehicle/models 2023 CHEVROLET issueType=c lists EXPRESS; products/vehicle/models 2024 CHEVROLET issueType=c lists EXPRESS; accessed 2026-11-21"
+   },
+   {
+    "from": 2025,
+    "to": 2025,
+    "queries": [
+     {
+      "make": "CHEVROLET",
+      "model": "EXPRESS",
+      "label": "Express"
+     }
+    ],
+    "verified": false,
+    "evidence": "campaign 26V399000 covers 2025-2026 Chevrolet Express; vehicles/byYmmt 2025 CHEVROLET EXPRESS returned no record; accessed 2026-12-03",
+    "missing": "2025: byYmmt EXPRESS 2025 returned total 0; NHTSA may file 2025 vans under a body-style name"
+   },
+   {
+    "from": 2026,
+    "to": 2026,
+    "queries": [
+     {
+      "make": "CHEVROLET",
+      "model": "EXPRESS",
+      "label": "Express"
+     }
+    ],
+    "verified": true,
+    "evidence": "vehicles/byYmmt 2026 CHEVROLET EXPRESS lists 4 recalls (26V718000, 26V399000, 26V345000, 26V127000); accessed 2026-12-03"
    }
   ],
   "chevrolet-hhr": [
@@ -2270,6 +2870,19 @@
    }
   ],
   "chevrolet-impala": [
+   {
+    "from": 1996,
+    "to": 1996,
+    "queries": [
+     {
+      "make": "CHEVROLET",
+      "model": "IMPALA",
+      "label": "Impala"
+     }
+    ],
+    "verified": true,
+    "evidence": "recallsByVehicle IMPALA 1996 Count 1 (06E026000, aftermarket lamps); accessed 2026-12-03"
+   },
    {
     "from": 2000,
     "to": 2015,
@@ -2537,6 +3150,47 @@
      }
     ],
     "evidence": "products/vehicle/models 2024 CHEVROLET issueType=c lists SILVERADO EV; accessed 2026-11-21"
+   },
+   {
+    "from": 2025,
+    "to": 2025,
+    "queries": [
+     {
+      "make": "CHEVROLET",
+      "model": "SILVERADO EV",
+      "label": "Silverado EV"
+     }
+    ],
+    "verified": false,
+    "evidence": "not checked for 2025; spelling SILVERADO EV taken from campaign 26V114000 (2026); accessed 2026-12-03",
+    "missing": "2025: not queried"
+   },
+   {
+    "from": 2026,
+    "to": 2026,
+    "queries": [
+     {
+      "make": "CHEVROLET",
+      "model": "SILVERADO EV",
+      "label": "Silverado EV"
+     }
+    ],
+    "verified": true,
+    "evidence": "campaign 26V114000 lists CHEVROLET SILVERADO EV 2026; accessed 2026-12-03"
+   },
+   {
+    "from": 2027,
+    "to": 2027,
+    "queries": [
+     {
+      "make": "CHEVROLET",
+      "model": "SILVERADO EV",
+      "label": "Silverado EV"
+     }
+    ],
+    "verified": false,
+    "evidence": "vehicles/byYmmt 2027 CHEVROLET SILVERADO EV has a record with 0 recalls; accessed 2026-12-03",
+    "missing": "2027: no recalls filed yet"
    }
   ],
   "chevrolet-sonic": [
@@ -2757,6 +3411,20 @@
     ],
     "verified": true,
     "evidence": "products/vehicle/models 2024 CHEVROLET issueType=r lists TRAILBLAZER; recallsByVehicle 2024 TRAILBLAZER Count 1; products/vehicle/models 2025 CHEVROLET issueType=r does not list it; recallsByVehicle 2025 TRAILBLAZER Count 1; products/vehicle/models 2026 CHEVROLET issueType=r does not list it; recallsByVehicle 2026 TRAILBLAZER Count 1; accessed 2026-11-27"
+   },
+   {
+    "from": 2027,
+    "to": 2027,
+    "queries": [
+     {
+      "make": "CHEVROLET",
+      "model": "TRAILBLAZER",
+      "label": "TrailBlazer"
+     }
+    ],
+    "verified": false,
+    "evidence": "products/vehicle/models 2027 CHEVROLET issueType=r does not list TRAILBLAZER (lists only BOLT EV, CORVETTE GRAND SPORT COUPE, EQUINOX, TRAVERSE); campaign 26V539000 uses the spelling TRAILBLAZER for 2024-2026; accessed 2026-12-03",
+    "missing": "2027: not listed by NHTSA yet; TRAILBLAZER spelling taken from campaign 26V539000"
    }
   ],
   "chevrolet-traverse": [
@@ -2945,6 +3613,32 @@
     ],
     "verified": true,
     "evidence": "products/vehicle/models issueType=r DODGE lists CHARGER in every year 2015-2023 (also CHARGER SRT 2016-2023, CHARGER PURSUIT 2015,2018-2023); recallsByVehicle 2016 DODGE CHARGER Count 6; CHARGER SRT (2016, 2017, 2018; also tried CHARGER-SRT, CHARGERSRT, lowercase, +) and CHARGER PURSUIT (2018) returned HTTP client errors and are excluded; accessed 2026-11-27"
+   },
+   {
+    "from": 2024,
+    "to": 2025,
+    "queries": [
+     {
+      "make": "DODGE",
+      "model": "CHARGER EV",
+      "label": "Charger EV (Daytona)"
+     }
+    ],
+    "verified": true,
+    "evidence": "products/vehicle/models issueType=r DODGE: 2024 lists CHARGER and CHARGER EV, 2025 lists CHARGER EV only; recallsByVehicle CHARGER EV 2024 Count 3 and 2025 Count 3 (25V389, 25V574, 26V262); recallsByVehicle CHARGER 2024 and 2025 returned client errors and is not used; accessed 2026-12-03"
+   },
+   {
+    "from": 2026,
+    "to": 2026,
+    "queries": [
+     {
+      "make": "DODGE",
+      "model": "CHARGER",
+      "label": "Charger"
+     }
+    ],
+    "verified": true,
+    "evidence": "products/vehicle/models issueType=r DODGE 2026 lists CHARGER ICE and CHARGER DAYTONA BEV, but recallsByVehicle with those names (spaces, + and lowercase tried) returns client errors; recallsByVehicle CHARGER 2026 Count 1 (26V531); CHARGER 2027 also Count 1 (26V531) if the range is extended later; accessed 2026-12-03"
    }
   ],
   "dodge-dart": [
@@ -3423,21 +4117,65 @@
     ],
     "verified": true,
     "evidence": "recallsByVehicle FORD F-150 Count: 2022 23 (no Lightning/BEV recalls among them), 2023 13, 2026 8; recallsByVehicle FORD F-150 LIGHTNING BEV Count: 2022 9, 2023 9, 2024 4, 2025 3, 2026 1; F-150 LIGHTNING, F-150 HEV, F-150 SUPER CREW HEV (2022) rejected with HTTP 4xx; products/vehicle/models FORD issueType=r 2022/2024/2025 list cab-style F-150 names incl. F-150 (SUPER CREW) LIGHTNING BEV and F-150 (SUPER CREW) HEV; 2026 lists cab-style F-150 names; accessed 2026-11-27 | site merge: F-150 Lightning has its own page, so its names are left out here"
+   },
+   {
+    "from": 2027,
+    "to": 2027,
+    "queries": [
+     {
+      "make": "FORD",
+      "model": "F-150",
+      "label": "F-150"
+     }
+    ],
+    "verified": true,
+    "evidence": "recallsByVehicle FORD F-150 2027 Count 1 (26V578000); campaignNumber 26V578000 lists F-150 2023-2027; campaignNumber 26V689000 lists F-150 2026 and 2027; products/vehicle/models 2027 FORD (issueType r and c) returned Count 0 (not yet populated); accessed 2026-12-03"
    }
   ],
   "ford-f-150-lightning": [
    {
+    "from": 2022,
+    "to": 2022,
+    "queries": [
+     {
+      "make": "FORD",
+      "model": "F-150 LIGHTNING BEV",
+      "label": "F-150 Lightning"
+     }
+    ],
+    "verified": true,
+    "evidence": "recallsByVehicle FORD F-150 LIGHTNING BEV 2026 Count 1 (25V863000); campaignNumber 25V863000 lists F-150 LIGHTNING BEV for 2022, 2023, 2024, 2025 and 2026; ford-f-150 map evidence of 2026-11-27: F-150 LIGHTNING BEV Count 2022 9, 2023 9, 2024 4, 2025 3, 2026 1, and F-150 LIGHTNING rejected (4xx) for 2022; accessed 2026-12-03"
+   },
+   {
     "from": 2023,
     "to": 2023,
-    "verified": true,
     "queries": [
+     {
+      "make": "FORD",
+      "model": "F-150 LIGHTNING BEV",
+      "label": "F-150 Lightning"
+     },
      {
       "make": "FORD",
       "model": "F-150 LIGHTNING",
       "label": "F-150 Lightning"
      }
     ],
-    "evidence": "recallsByVehicle 2023 FORD F-150 LIGHTNING Count 2; accessed 2026-11-21"
+    "verified": true,
+    "evidence": "recallsByVehicle FORD F-150 LIGHTNING BEV 2026 Count 1 (25V863000); campaignNumber 25V863000 lists F-150 LIGHTNING BEV for 2022, 2023, 2024, 2025 and 2026; ford-f-150 map evidence of 2026-11-27: F-150 LIGHTNING BEV Count 2022 9, 2023 9, 2024 4, 2025 3, 2026 1, and F-150 LIGHTNING rejected (4xx) for 2022; accessed 2026-12-03 | F-150 LIGHTNING 2023 Count 2 kept from the existing map (accessed 2026-11-21)"
+   },
+   {
+    "from": 2024,
+    "to": 2026,
+    "queries": [
+     {
+      "make": "FORD",
+      "model": "F-150 LIGHTNING BEV",
+      "label": "F-150 Lightning"
+     }
+    ],
+    "verified": true,
+    "evidence": "recallsByVehicle FORD F-150 LIGHTNING BEV 2026 Count 1 (25V863000); campaignNumber 25V863000 lists F-150 LIGHTNING BEV for 2022, 2023, 2024, 2025 and 2026; ford-f-150 map evidence of 2026-11-27: F-150 LIGHTNING BEV Count 2022 9, 2023 9, 2024 4, 2025 3, 2026 1, and F-150 LIGHTNING rejected (4xx) for 2022; accessed 2026-12-03"
    }
   ],
   "ford-f-250-super-duty": [
@@ -4136,13 +4874,41 @@
       "make": "GMC",
       "model": "YUKON",
       "label": "Yukon"
+     },
+     {
+      "make": "GMC",
+      "model": "SUBURBAN",
+      "label": "GMC Suburban"
      }
     ],
     "verified": true,
-    "evidence": "recallsByVehicle GMC YUKON 1996 Count 4, 1997 Count 1, 1998 Count 3; accessed 2026-11-27"
+    "evidence": "recallsByVehicle GMC YUKON 1996 Count 4, 1997 Count 1, 1998 Count 3; accessed 2026-11-27; round 3: recallsByVehicle GMC SUBURBAN 1996 Count 4 (06E043000, 03V159000, 96V057000, 98V150001), 1997 Count 3 (06E043000, 03V159000, 03V093000); 1998 SUBURBAN not individually checked (bracketed); accessed 2026-12-03"
    },
    {
     "from": 1999,
+    "to": 1999,
+    "queries": [
+     {
+      "make": "GMC",
+      "model": "YUKON",
+      "label": "Yukon"
+     },
+     {
+      "make": "GMC",
+      "model": "DENALI",
+      "label": "Yukon Denali"
+     },
+     {
+      "make": "GMC",
+      "model": "SUBURBAN",
+      "label": "GMC Suburban"
+     }
+    ],
+    "verified": true,
+    "evidence": "recallsByVehicle GMC YUKON 1999 Count 2, 2000 Count 9; recallsByVehicle GMC DENALI 1999 Count 1 (00V122000), 2000 Count 1 (02V253000); YUKON DENALI 1999 HTTP 400 (also 1997, 2019 HTTP 400), so plain DENALI used (the 1999-2000 model was sold as GMC Denali); accessed 2026-11-27; round 3: recallsByVehicle GMC SUBURBAN 1999 Count 2 (06E043000, 00V122000); accessed 2026-12-03"
+   },
+   {
+    "from": 2000,
     "to": 2000,
     "queries": [
      {
@@ -4154,10 +4920,15 @@
       "make": "GMC",
       "model": "DENALI",
       "label": "Yukon Denali"
+     },
+     {
+      "make": "GMC",
+      "model": "YUKON XL",
+      "label": "Yukon XL"
      }
     ],
     "verified": true,
-    "evidence": "recallsByVehicle GMC YUKON 1999 Count 2, 2000 Count 9; recallsByVehicle GMC DENALI 1999 Count 1 (00V122000), 2000 Count 1 (02V253000); YUKON DENALI 1999 HTTP 400 (also 1997, 2019 HTTP 400), so plain DENALI used (the 1999-2000 model was sold as GMC Denali); accessed 2026-11-27"
+    "evidence": "recallsByVehicle GMC YUKON 1999 Count 2, 2000 Count 9; recallsByVehicle GMC DENALI 1999 Count 1 (00V122000), 2000 Count 1 (02V253000); YUKON DENALI 1999 HTTP 400 (also 1997, 2019 HTTP 400), so plain DENALI used (the 1999-2000 model was sold as GMC Denali); accessed 2026-11-27; round 3: recallsByVehicle GMC YUKON XL 2000 Count 7 (05V155000, 05V005000, 07E106000, 00V345000, 00V343000, 05V379000, 02V178000; several not returned under YUKON); accessed 2026-12-03"
    },
    {
     "from": 2001,
@@ -4167,10 +4938,15 @@
       "make": "GMC",
       "model": "YUKON",
       "label": "Yukon"
+     },
+     {
+      "make": "GMC",
+      "model": "YUKON XL",
+      "label": "Yukon XL"
      }
     ],
     "verified": true,
-    "evidence": "recallsByVehicle GMC YUKON 2001 Count 8, 2002 Count 5, 2003 Count 6, 2004 Count 4, 2005 Count 5, 2006 Count 3, 2007 Count 4, 2008 Count 4, 2009 Count 5, 2010 Count 4, 2011 Count 5, 2012 Count 3, 2013 Count 4, 2014 Count 3, 2015 Count 10, 2016 Count 5, 2017 Count 3, 2018 Count 3, 2019 Count 2, 2020 Count 4 (round 1), 2021 Count 13, 2022 Count 5, 2023 Count 4, 2024 Count 3, 2025 Count 2, 2026 Count 3; DENALI 2001 and 2002 Count 1 each but only 02V253000, already under YUKON, so not added; YUKON DENALI 2019 HTTP 400; 2026 base name YUKON works (list spelling YUKON ICE not used); accessed 2026-11-27"
+    "evidence": "recallsByVehicle GMC YUKON 2001 Count 8, 2002 Count 5, 2003 Count 6, 2004 Count 4, 2005 Count 5, 2006 Count 3, 2007 Count 4, 2008 Count 4, 2009 Count 5, 2010 Count 4, 2011 Count 5, 2012 Count 3, 2013 Count 4, 2014 Count 3, 2015 Count 10, 2016 Count 5, 2017 Count 3, 2018 Count 3, 2019 Count 2, 2020 Count 4 (round 1), 2021 Count 13, 2022 Count 5, 2023 Count 4, 2024 Count 3, 2025 Count 2, 2026 Count 3; DENALI 2001 and 2002 Count 1 each but only 02V253000, already under YUKON, so not added; YUKON DENALI 2019 HTTP 400; 2026 base name YUKON works (list spelling YUKON ICE not used); accessed 2026-11-27; round 3: recallsByVehicle GMC YUKON XL 2008 Count 4, 2015 Count 2 (16V651000, 17V437000), 2021 Count 12, 2025 Count 1 (26V304000); campaignNumber 26V289000 lists GMC Yukon XL 2018, 2019, 2026 and campaignNumber 26V114000 lists Yukon XL 2026 as separate NHTSA model; accessed 2026-12-03"
    }
   ],
   "honda-accord": [
@@ -4646,6 +5422,19 @@
      }
     ],
     "evidence": "recallsByVehicle 2024 HONDA PROLOGUE Count 3; accessed 2026-11-21"
+   },
+   {
+    "from": 2025,
+    "to": 2025,
+    "queries": [
+     {
+      "make": "HONDA",
+      "model": "PROLOGUE",
+      "label": "Prologue"
+     }
+    ],
+    "verified": true,
+    "evidence": "recallsByVehicle 2025 HONDA PROLOGUE Count 1 (26V-306); accessed 2026-12-03"
    }
   ],
   "honda-ridgeline": [
@@ -4883,10 +5672,15 @@
       "make": "HYUNDAI",
       "model": "ELANTRA N",
       "label": "Elantra N"
+     },
+     {
+      "make": "HYUNDAI",
+      "model": "ELANTRA HYBRID",
+      "label": "Elantra Hybrid"
      }
     ],
-    "verified": true,
-    "evidence": "products/vehicle/models HYUNDAI issueType=r 2026 lists ELANTRA, ELANTRA N; recallsByVehicle ELANTRA 2026 Count 3, ELANTRA N 2026 Count 1; accessed 2026-11-27"
+    "verified": false,
+    "evidence": "products/vehicle/models HYUNDAI issueType=r 2026 lists ELANTRA, ELANTRA N; recallsByVehicle ELANTRA 2026 Count 3, ELANTRA N 2026 Count 1; accessed 2026-11-27 | 2026-12-03: added ELANTRA HYBRID because NHTSA recall report 26V-308 covers 2024-2026 Elantra Hybrid (https://static.nhtsa.gov/odi/rcl/2026/RCLRPT-26V308-8651.pdf); spelling taken from the 2025 slice; 2026 ELANTRA HYBRID not checked against the products endpoint"
    }
   ],
   "hyundai-equus": [
@@ -5441,6 +6235,19 @@
     ],
     "verified": true,
     "evidence": "recallsByVehicle CHEROKEE 2014 Count 13, 2015 Count 11, 2016 Count 9, 2017 Count 6, 2018 Count 7, 2019 Count 11, 2020 Count 3, 2021 Count 4, 2022 Count 3, 2023 Count 1; accessed 2026-11-27"
+   },
+   {
+    "from": 2026,
+    "to": 2026,
+    "queries": [
+     {
+      "make": "JEEP",
+      "model": "CHEROKEE",
+      "label": "Cherokee"
+     }
+    ],
+    "verified": true,
+    "evidence": "products/vehicle/models issueType=r JEEP 2026 lists CHEROKEE; recallsByVehicle CHEROKEE 2026 Count 4 (26V059, 26V223, 26V531, 26V559); JEEP 2027 list empty; accessed 2026-12-03"
    }
   ],
   "jeep-commander": [
@@ -5892,6 +6699,19 @@
      }
     ],
     "evidence": "products/vehicle/models 2021 KIA issueType=c lists NIRO; products/vehicle/models 2022 KIA issueType=c lists NIRO; products/vehicle/models 2023 KIA issueType=c lists NIRO; products/vehicle/models 2024 KIA issueType=c lists NIRO; accessed 2026-11-21"
+   },
+   {
+    "from": 2025,
+    "to": 2025,
+    "queries": [
+     {
+      "make": "KIA",
+      "model": "NIRO",
+      "label": "Niro"
+     }
+    ],
+    "verified": false,
+    "evidence": "cars.com 2025 Kia Niro recall page lists NHTSA 25V024000 (2023-2025 Niro hybrid, PHEV and EV); dealerrater Kia Niro recalls list SC332 under 2025; api.nhtsa.gov and the products/vehicle/models endpoint were not reachable from this agent (proxy 403 / WebFetch refused), so not checked against NHTSA directly; accessed 2026-12-03"
    }
   ],
   "kia-optima": [
@@ -6253,6 +7073,24 @@
      }
     ],
     "evidence": "products/vehicle/models 2020 KIA issueType=c lists TELLURIDE; products/vehicle/models 2021 KIA issueType=c lists TELLURIDE; products/vehicle/models 2022 KIA issueType=c lists TELLURIDE; products/vehicle/models 2023 KIA issueType=c lists TELLURIDE; products/vehicle/models 2024 KIA issueType=c lists TELLURIDE; products/vehicle/models 2025 KIA issueType=c lists TELLURIDE; accessed 2026-11-21"
+   },
+   {
+    "from": 2027,
+    "to": 2027,
+    "queries": [
+     {
+      "make": "KIA",
+      "model": "TELLURIDE",
+      "label": "Telluride"
+     },
+     {
+      "make": "KIA",
+      "model": "TELLURIDE HYBRID",
+      "label": "Telluride Hybrid"
+     }
+    ],
+    "verified": false,
+    "evidence": "Existing recall-map kia-sorento 2027 evidence line (accessed 2026-11-27) says products/vehicle/models KIA issueType=r 2027 lists TELLURIDE and TELLURIDE HYBRID; cars.com Telluride recall page lists 26V356000 and 26V135000 for the 2027 Telluride; not re-checked by this agent (api.nhtsa.gov and the products/vehicle/models endpoint were not reachable from this agent (proxy 403 / WebFetch refused), so not checked against NHTSA directly); accessed 2026-12-03"
    }
   ],
   "mazda-cx-3": [
@@ -6301,6 +7139,20 @@
    },
    {
     "from": 2020,
+    "to": 2024,
+    "queries": [
+     {
+      "make": "MAZDA",
+      "model": "CX-5",
+      "label": "CX-5"
+     }
+    ],
+    "verified": false,
+    "evidence": "products/vehicle/models MAZDA issueType=r lists CX-5 every year 2020-2026 (2020 and 2022 rechecked with max=1000); recallsByVehicle CX-5 2020, 2021, 2023, 2024, 2025, 2026 HTTP 400 (round 1) and 2022 HTTP 400; CX-5 2019 still answers (Count 2) and MAZDA CX-30 2020 answers (Count 3), so the query itself works; accessed 2026-11-27",
+    "missing": "no recall-query name found for 2020-2026: tried CX-5 in every year 2020-2026, CX5 2022 and 2024, 'CX 5' 2024, lowercase cx-5 2024, 'CX-5 ' (trailing space) 2022, all HTTP 400"
+   },
+   {
+    "from": 2025,
     "to": 2026,
     "queries": [
      {
@@ -7222,6 +8074,20 @@
      }
     ],
     "evidence": "products/vehicle/models 2015 RAM issueType=c lists 3500; products/vehicle/models 2016 RAM issueType=c lists 3500; products/vehicle/models 2017 RAM issueType=c lists 3500; products/vehicle/models 2018 RAM issueType=c lists 3500; products/vehicle/models 2019 RAM issueType=c lists 3500; products/vehicle/models 2020 RAM issueType=c lists 3500; products/vehicle/models 2021 RAM issueType=c lists 3500; products/vehicle/models 2022 RAM issueType=c lists 3500; products/vehicle/models 2023 RAM issueType=c lists 3500; products/vehicle/models 2024 RAM issueType=c lists 3500; products/vehicle/models 2025 RAM issueType=c lists 3500; accessed 2026-11-21"
+   },
+   {
+    "from": 2026,
+    "to": 2027,
+    "queries": [
+     {
+      "make": "RAM",
+      "model": "3500",
+      "label": "3500"
+     }
+    ],
+    "verified": false,
+    "evidence": "Name carried from 2015-2025 rows. carwhere.com/recalls/ram/3500 lists 2026 campaigns 25V530000, 25V826000, 26V059000, 26V225000 for Ram 3500; no 2027 campaign seen. api.nhtsa.gov and nhtsa.gov were not reachable from this session (proxy 403 / permission timeout), so products/vehicle/models and recallsByVehicle were not run; accessed 2026-12-03",
+    "missing": "2026 and 2027 RAM 3500 names not confirmed against products/vehicle/models"
    }
   ],
   "ram-promaster": [
@@ -7280,6 +8146,19 @@
      }
     ],
     "evidence": "products/vehicle/models 2019 SUBARU issueType=c lists ASCENT; products/vehicle/models 2020 SUBARU issueType=c lists ASCENT; products/vehicle/models 2021 SUBARU issueType=c lists ASCENT; products/vehicle/models 2022 SUBARU issueType=c lists ASCENT; products/vehicle/models 2023 SUBARU issueType=c lists ASCENT; products/vehicle/models 2024 SUBARU issueType=c lists ASCENT; products/vehicle/models 2025 SUBARU issueType=c lists ASCENT; accessed 2026-11-21"
+   },
+   {
+    "from": 2026,
+    "to": 2026,
+    "queries": [
+     {
+      "make": "SUBARU",
+      "model": "ASCENT",
+      "label": "Ascent"
+     }
+    ],
+    "verified": true,
+    "evidence": "api.nhtsa.gov/products/vehicle/models?modelYear=2026&make=SUBARU&issueType=r lists Ascent (checked 2026-12-03)"
    }
   ],
   "subaru-brz": [
@@ -7312,6 +8191,19 @@
   ],
   "subaru-crosstrek": [
    {
+    "from": 2013,
+    "to": 2014,
+    "queries": [
+     {
+      "make": "SUBARU",
+      "model": "XV CROSSTREK",
+      "label": "XV Crosstrek"
+     }
+    ],
+    "verified": false,
+    "evidence": "Not checked live; the 2015 entry is verified as XV CROSSTREK and the model was sold under that name from 2013."
+   },
+   {
     "from": 2015,
     "to": 2015,
     "verified": true,
@@ -7336,6 +8228,24 @@
      }
     ],
     "evidence": "products/vehicle/models 2016 SUBARU issueType=c lists CROSSTREK; products/vehicle/models 2017 SUBARU issueType=c lists CROSSTREK; products/vehicle/models 2018 SUBARU issueType=c lists CROSSTREK; products/vehicle/models 2019 SUBARU issueType=c lists CROSSTREK; products/vehicle/models 2020 SUBARU issueType=c lists CROSSTREK; products/vehicle/models 2021 SUBARU issueType=c lists CROSSTREK; products/vehicle/models 2022 SUBARU issueType=c lists CROSSTREK; products/vehicle/models 2023 SUBARU issueType=c lists CROSSTREK; products/vehicle/models 2024 SUBARU issueType=c lists CROSSTREK; products/vehicle/models 2025 SUBARU issueType=c lists CROSSTREK; accessed 2026-11-21"
+   },
+   {
+    "from": 2026,
+    "to": 2026,
+    "queries": [
+     {
+      "make": "SUBARU",
+      "model": "CROSSTREK",
+      "label": "Crosstrek"
+     },
+     {
+      "make": "SUBARU",
+      "model": "CROSSTREK WILDERNESS",
+      "label": "Crosstrek Wilderness"
+     }
+    ],
+    "verified": true,
+    "evidence": "api.nhtsa.gov/products/vehicle/models?modelYear=2026&make=SUBARU&issueType=r lists Crosstrek and Crosstrek Wilderness (checked 2026-12-03)"
    }
   ],
   "subaru-forester": [
@@ -7530,6 +8440,19 @@
      }
     ],
     "evidence": "recallsByVehicle 2020 TESLA MODEL S Count 11; accessed 2026-11-21"
+   },
+   {
+    "from": 2025,
+    "to": 2025,
+    "queries": [
+     {
+      "make": "TESLA",
+      "model": "MODEL S",
+      "label": "Model S"
+     }
+    ],
+    "verified": false,
+    "evidence": "cars.com 2025 Tesla Model S recall page lists 25V002000 and 24V967000; api.nhtsa.gov and the products/vehicle/models endpoint were not reachable from this agent (proxy 403 / WebFetch refused), so not checked against NHTSA directly; accessed 2026-12-03"
    }
   ],
   "tesla-model-x": [
@@ -7656,6 +8579,19 @@
      }
     ],
     "evidence": "products/vehicle/models 2023 TOYOTA issueType=c lists BZ4X; products/vehicle/models 2024 TOYOTA issueType=c lists BZ4X; products/vehicle/models 2025 TOYOTA issueType=c lists BZ4X; accessed 2026-11-21"
+   },
+   {
+    "from": 2026,
+    "to": 2026,
+    "verified": true,
+    "queries": [
+     {
+      "make": "TOYOTA",
+      "model": "BZ",
+      "label": "bZ"
+     }
+    ],
+    "evidence": "recallsByVehicle TOYOTA BZ 2026 returned 26V393000; products/vehicle/models 2026 TOYOTA issueType=r lists BZ; accessed 2026-12-03"
    }
   ],
   "toyota-c-hr": [
@@ -7833,7 +8769,7 @@
   "toyota-corolla-cross": [
    {
     "from": 2022,
-    "to": 2025,
+    "to": 2022,
     "verified": true,
     "queries": [
      {
@@ -7843,6 +8779,42 @@
      }
     ],
     "evidence": "products/vehicle/models 2022 TOYOTA issueType=c lists COROLLA CROSS; products/vehicle/models 2023 TOYOTA issueType=c lists COROLLA CROSS; products/vehicle/models 2024 TOYOTA issueType=c lists COROLLA CROSS; products/vehicle/models 2025 TOYOTA issueType=c lists COROLLA CROSS; accessed 2026-11-21"
+   },
+   {
+    "from": 2023,
+    "to": 2025,
+    "verified": false,
+    "queries": [
+     {
+      "make": "TOYOTA",
+      "model": "COROLLA CROSS",
+      "label": "Corolla Cross"
+     },
+     {
+      "make": "TOYOTA",
+      "model": "COROLLA CROSS HYBRID",
+      "label": "Corolla Cross Hybrid"
+     }
+    ],
+    "evidence": "COROLLA CROSS 2023-2025: products/vehicle/models 2022 TOYOTA issueType=c lists COROLLA CROSS; products/vehicle/models 2023 TOYOTA issueType=c lists COROLLA CROSS; products/vehicle/models 2024 TOYOTA issueType=c lists COROLLA CROSS; products/vehicle/models 2025 TOYOTA issueType=c lists COROLLA CROSS; accessed 2026-11-21. COROLLA CROSS HYBRID 2023-2025 not re-checked this round (name taken from the nhtsa.gov/vehicle/<year>/TOYOTA/COROLLA%20CROSS%20HYBRID pages cited in the deep file)"
+   },
+   {
+    "from": 2026,
+    "to": 2026,
+    "verified": true,
+    "queries": [
+     {
+      "make": "TOYOTA",
+      "model": "COROLLA CROSS",
+      "label": "Corolla Cross"
+     },
+     {
+      "make": "TOYOTA",
+      "model": "COROLLA CROSS HYBRID",
+      "label": "Corolla Cross Hybrid"
+     }
+    ],
+    "evidence": "recallsByVehicle TOYOTA COROLLA CROSS HYBRID 2026 returned 25V869000 (accessed 2026-12-03). COROLLA CROSS 2026 not checked."
    }
   ],
   "toyota-crown": [
@@ -7858,6 +8830,32 @@
      }
     ],
     "evidence": "recallsByVehicle 2023 TOYOTA CROWN Count 4; accessed 2026-11-21"
+   },
+   {
+    "from": 2024,
+    "to": 2025,
+    "verified": false,
+    "queries": [
+     {
+      "make": "TOYOTA",
+      "model": "CROWN",
+      "label": "Crown"
+     }
+    ],
+    "evidence": "not re-checked this round; deep file cites nhtsa.gov/vehicle/2024/TOYOTA/CROWN and /2025/TOYOTA/CROWN"
+   },
+   {
+    "from": 2026,
+    "to": 2026,
+    "verified": true,
+    "queries": [
+     {
+      "make": "TOYOTA",
+      "model": "CROWN",
+      "label": "Crown"
+     }
+    ],
+    "evidence": "recallsByVehicle TOYOTA CROWN 2026 returned 25V744000; accessed 2026-12-03"
    }
   ],
   "toyota-fj-cruiser": [
@@ -8065,6 +9063,19 @@
      }
     ],
     "evidence": "products/vehicle/models 2016 TOYOTA issueType=c lists MIRAI; products/vehicle/models 2017 TOYOTA issueType=c lists MIRAI; products/vehicle/models 2018 TOYOTA issueType=c lists MIRAI; products/vehicle/models 2019 TOYOTA issueType=c lists MIRAI; products/vehicle/models 2020 TOYOTA issueType=c lists MIRAI; products/vehicle/models 2021 TOYOTA issueType=c lists MIRAI; products/vehicle/models 2022 TOYOTA issueType=c lists MIRAI; products/vehicle/models 2023 TOYOTA issueType=c lists MIRAI; accessed 2026-11-21"
+   },
+   {
+    "from": 2024,
+    "to": 2025,
+    "verified": true,
+    "queries": [
+     {
+      "make": "TOYOTA",
+      "model": "MIRAI",
+      "label": "Mirai"
+     }
+    ],
+    "evidence": "recallsByVehicle TOYOTA MIRAI 2024 returned 25V744000 and 26V341000; MIRAI 2025 returned 25V744000; accessed 2026-12-03"
    }
   ],
   "toyota-prius": [
@@ -8598,6 +9609,19 @@
      }
     ],
     "evidence": "products/vehicle/models 2018 VOLKSWAGEN issueType=c lists ATLAS; products/vehicle/models 2019 VOLKSWAGEN issueType=c lists ATLAS; products/vehicle/models 2020 VOLKSWAGEN issueType=c lists ATLAS; products/vehicle/models 2021 VOLKSWAGEN issueType=c lists ATLAS; products/vehicle/models 2022 VOLKSWAGEN issueType=c lists ATLAS; products/vehicle/models 2023 VOLKSWAGEN issueType=c lists ATLAS; products/vehicle/models 2024 VOLKSWAGEN issueType=c lists ATLAS; products/vehicle/models 2025 VOLKSWAGEN issueType=c lists ATLAS; accessed 2026-11-21"
+   },
+   {
+    "from": 2026,
+    "to": 2026,
+    "queries": [
+     {
+      "make": "VOLKSWAGEN",
+      "model": "ATLAS",
+      "label": "Atlas"
+     }
+    ],
+    "verified": true,
+    "evidence": "campaignNumber 25V835000 lists VOLKSWAGEN Atlas 2026; accessed 2026-12-03"
    }
   ],
   "volkswagen-atlas-cross-sport": [
@@ -8613,6 +9637,19 @@
      }
     ],
     "evidence": "products/vehicle/models 2020 VOLKSWAGEN issueType=c lists ATLAS CROSS SPORT; products/vehicle/models 2021 VOLKSWAGEN issueType=c lists ATLAS CROSS SPORT; products/vehicle/models 2022 VOLKSWAGEN issueType=c lists ATLAS CROSS SPORT; products/vehicle/models 2023 VOLKSWAGEN issueType=c lists ATLAS CROSS SPORT; products/vehicle/models 2024 VOLKSWAGEN issueType=c lists ATLAS CROSS SPORT; products/vehicle/models 2025 VOLKSWAGEN issueType=c lists ATLAS CROSS SPORT; accessed 2026-11-21"
+   },
+   {
+    "from": 2026,
+    "to": 2026,
+    "queries": [
+     {
+      "make": "VOLKSWAGEN",
+      "model": "ATLAS CROSS SPORT",
+      "label": "Atlas Cross Sport"
+     }
+    ],
+    "verified": true,
+    "evidence": "recallsByVehicle VOLKSWAGEN ATLAS CROSS SPORT 2026 Count 2 (25V835000, 26V473000); accessed 2026-12-03"
    }
   ],
   "volkswagen-beetle": [
@@ -8675,6 +9712,29 @@
     "evidence": "products/vehicle/models 2015 VOLKSWAGEN issueType=c lists GOLF; products/vehicle/models 2016 VOLKSWAGEN issueType=c lists GOLF; products/vehicle/models 2017 VOLKSWAGEN issueType=c lists GOLF; products/vehicle/models 2018 VOLKSWAGEN issueType=c lists GOLF; products/vehicle/models 2019 VOLKSWAGEN issueType=c lists GOLF; products/vehicle/models 2020 VOLKSWAGEN issueType=c lists GOLF; products/vehicle/models 2021 VOLKSWAGEN issueType=c lists GOLF; accessed 2026-11-21"
    },
    {
+    "from": 2022,
+    "to": 2022,
+    "queries": [
+     {
+      "make": "VOLKSWAGEN",
+      "model": "GOLF GTI",
+      "label": "GTI"
+     },
+     {
+      "make": "VOLKSWAGEN",
+      "model": "GTI",
+      "label": "GTI"
+     },
+     {
+      "make": "VOLKSWAGEN",
+      "model": "GOLF R",
+      "label": "Golf R"
+     }
+    ],
+    "verified": true,
+    "evidence": "products/vehicle/models VOLKSWAGEN 2022 issueType=c lists GOLF GTI and GOLF R (audit/recalls/single/raw-models.txt); accessed 2026-12-03"
+   },
+   {
     "from": 2023,
     "to": 2023,
     "verified": true,
@@ -8683,9 +9743,70 @@
       "make": "VOLKSWAGEN",
       "model": "GOLF",
       "label": "Golf"
+     },
+     {
+      "make": "VOLKSWAGEN",
+      "model": "GOLF GTI",
+      "label": "GTI"
+     },
+     {
+      "make": "VOLKSWAGEN",
+      "model": "GTI",
+      "label": "GTI"
+     },
+     {
+      "make": "VOLKSWAGEN",
+      "model": "GOLF R",
+      "label": "Golf R"
      }
     ],
-    "evidence": "products/vehicle/models 2023 VOLKSWAGEN issueType=c lists GOLF; accessed 2026-11-21"
+    "evidence": "products/vehicle/models 2023 VOLKSWAGEN issueType=c lists GOLF; accessed 2026-11-21 | products 2023 VOLKSWAGEN lists GOLF GTI and GOLF R; accessed 2026-12-03"
+   },
+   {
+    "from": 2024,
+    "to": 2024,
+    "queries": [
+     {
+      "make": "VOLKSWAGEN",
+      "model": "GOLF GTI",
+      "label": "GTI"
+     },
+     {
+      "make": "VOLKSWAGEN",
+      "model": "GTI",
+      "label": "GTI"
+     },
+     {
+      "make": "VOLKSWAGEN",
+      "model": "GOLF R",
+      "label": "Golf R"
+     }
+    ],
+    "verified": true,
+    "evidence": "products/vehicle/models VOLKSWAGEN 2024 issueType=c lists GOLF GTI and GOLF R (audit/recalls/single/raw-models.txt); accessed 2026-12-03"
+   },
+   {
+    "from": 2025,
+    "to": 2025,
+    "queries": [
+     {
+      "make": "VOLKSWAGEN",
+      "model": "GTI",
+      "label": "GTI"
+     },
+     {
+      "make": "VOLKSWAGEN",
+      "model": "GOLF R",
+      "label": "Golf R"
+     },
+     {
+      "make": "VOLKSWAGEN",
+      "model": "GOLF GTI",
+      "label": "GTI"
+     }
+    ],
+    "verified": true,
+    "evidence": "campaignNumber 25V638000 lists VOLKSWAGEN GTI and GOLF R 2025; recallsByVehicle GTI 2025 Count 1; accessed 2026-12-03"
    }
   ],
   "volkswagen-id4": [
@@ -8701,6 +9822,19 @@
      }
     ],
     "evidence": "products/vehicle/models 2021 VOLKSWAGEN issueType=c lists ID.4; products/vehicle/models 2022 VOLKSWAGEN issueType=c lists ID.4; products/vehicle/models 2023 VOLKSWAGEN issueType=c lists ID.4; products/vehicle/models 2024 VOLKSWAGEN issueType=c lists ID.4; products/vehicle/models 2025 VOLKSWAGEN issueType=c lists ID.4; accessed 2026-11-21"
+   },
+   {
+    "from": 2026,
+    "to": 2026,
+    "queries": [
+     {
+      "make": "VOLKSWAGEN",
+      "model": "ID.4",
+      "label": "ID.4"
+     }
+    ],
+    "verified": true,
+    "evidence": "recallsByVehicle VOLKSWAGEN ID.4 2026 Count 2 (25V835000, 26V630000); accessed 2026-12-03"
    }
   ],
   "volkswagen-jetta": [
@@ -8908,6 +10042,19 @@
      }
     ],
     "evidence": "products/vehicle/models 2022 VOLKSWAGEN issueType=c lists TAOS; products/vehicle/models 2023 VOLKSWAGEN issueType=c lists TAOS; products/vehicle/models 2024 VOLKSWAGEN issueType=c lists TAOS; products/vehicle/models 2025 VOLKSWAGEN issueType=c lists TAOS; accessed 2026-11-21"
+   },
+   {
+    "from": 2026,
+    "to": 2026,
+    "queries": [
+     {
+      "make": "VOLKSWAGEN",
+      "model": "TAOS",
+      "label": "Taos"
+     }
+    ],
+    "verified": true,
+    "evidence": "recallsByVehicle VOLKSWAGEN TAOS 2026 Count 1 (26V258000); accessed 2026-12-03"
    }
   ],
   "volkswagen-tiguan": [
@@ -8977,6 +10124,20 @@
     ],
     "verified": true,
     "evidence": "recallsByVehicle 2018 CHRYSLER PACIFICA HYBRID Count 4 (18V740, 19V143, 20V334, 22V077); recallsByVehicle 2018 CHRYSLER PACIFICA PLUG-IN HYBRID Count 2 (24V536, 18V524); products/vehicle/models 2018 CHRYSLER issueType=r lists PACIFICA; accessed 2026-11-24"
+   },
+   {
+    "from": 2027,
+    "to": 2027,
+    "queries": [
+     {
+      "make": "CHRYSLER",
+      "model": "PACIFICA",
+      "label": "Pacifica"
+     }
+    ],
+    "verified": false,
+    "evidence": "NHTSA Part 573 report for recall 26V531 (static.nhtsa.gov/odi/rcl/2026/RCLRPT-26V531-7817.pdf) lists Chrysler Pacifica model years 2026-2027 (no 2027 plug-in hybrid). api.nhtsa.gov was not reachable from this session (proxy 403), so the products/recallsByVehicle lookup was not run; accessed 2026-12-03",
+    "missing": "products/vehicle/models 2027 CHRYSLER and recallsByVehicle 2027 PACIFICA not checked"
    }
   ],
   "lexus-is": [
@@ -9817,10 +10978,35 @@
       "make": "MERCEDES-BENZ",
       "model": "C300",
       "label": "C300"
+     },
+     {
+      "make": "MERCEDES-BENZ",
+      "model": "C350E",
+      "label": "C300"
+     },
+     {
+      "make": "MERCEDES-BENZ",
+      "model": "C400",
+      "label": "C300"
+     },
+     {
+      "make": "MERCEDES-BENZ",
+      "model": "C450",
+      "label": "C300"
+     },
+     {
+      "make": "MERCEDES-BENZ",
+      "model": "AMG C43",
+      "label": "C300"
+     },
+     {
+      "make": "MERCEDES-BENZ",
+      "model": "AMG C63",
+      "label": "C300"
      }
     ],
     "verified": true,
-    "evidence": "products/vehicle/models MERCEDES-BENZ lists C-CLASS each year 2015-2017 (plus C-CLASS SAB 2015, C-CLASS PHEV 2016, C-CLASS HYBRID 2017, all untested); recallsByVehicle C300 2015 Count 11, 2016 Count 13, 2017 Count 15; 'C 300' 2015/2016/2017 returned HTTP 4xx; accessed 2026-11-27"
+    "evidence": "products/vehicle/models MERCEDES-BENZ lists C-CLASS each year 2015-2017 (plus C-CLASS SAB 2015, C-CLASS PHEV 2016, C-CLASS HYBRID 2017, all untested); recallsByVehicle C300 2015 Count 11, 2016 Count 13, 2017 Count 15; 'C 300' 2015/2016/2017 returned HTTP 4xx; accessed 2026-11-27 | campaignNumber 21V197000 lists C300 2015-2017, C400 2015, C450 2016, C350E 2016-2017, AMG C43 2017, AMG C63 2015-2017; 21V058000 lists C300 2016-2017, C350E 2017; accessed 2026-12-03"
    },
    {
     "from": 2018,
@@ -9830,10 +11016,30 @@
       "make": "MERCEDES-BENZ",
       "model": "C 300",
       "label": "C 300"
+     },
+     {
+      "make": "MERCEDES-BENZ",
+      "model": "AMG C43",
+      "label": "C 300"
+     },
+     {
+      "make": "MERCEDES-BENZ",
+      "model": "AMG C63",
+      "label": "C 300"
+     },
+     {
+      "make": "MERCEDES-BENZ",
+      "model": "C 350 E",
+      "label": "C 300"
+     },
+     {
+      "make": "MERCEDES-BENZ",
+      "model": "C300",
+      "label": "C 300"
      }
     ],
     "verified": true,
-    "evidence": "products/vehicle/models MERCEDES-BENZ lists C-CLASS each year 2018-2020 (plus C-CLASS PHEV 2018, C-CLASS CABRIOLET 2019-2020); recallsByVehicle 'C 300' 2018 Count 18, 2020 Count 9; C300 2020 and C-CLASS 2020 returned HTTP 4xx (AMG C43 not tried in these years); accessed 2026-11-27"
+    "evidence": "products/vehicle/models MERCEDES-BENZ lists C-CLASS each year 2018-2020 (plus C-CLASS PHEV 2018, C-CLASS CABRIOLET 2019-2020); recallsByVehicle 'C 300' 2018 Count 18, 2020 Count 9; C300 2020 and C-CLASS 2020 returned HTTP 4xx (AMG C43 not tried in these years); accessed 2026-11-27 | campaignNumber 21V058000 lists AMG C43 2017-2021, AMG C63 2017-2020, C 350 E 2018-2020; recallsByVehicle C300 2019 Count 5 (18V909, 18V761, 18V839, 20V608, 20V449); C 300 2018 Count 18, 2019 Count 12, 2020 Count 9; accessed 2026-12-03"
    },
    {
     "from": 2021,
@@ -9866,10 +11072,25 @@
       "make": "MERCEDES-BENZ",
       "model": "C 300",
       "label": "C 300"
+     },
+     {
+      "make": "MERCEDES-BENZ",
+      "model": "C 300 4MATIC",
+      "label": "C 300"
+     },
+     {
+      "make": "MERCEDES-BENZ",
+      "model": "AMG C43 4MATIC",
+      "label": "C 300"
+     },
+     {
+      "make": "MERCEDES-BENZ",
+      "model": "AMG C63 S E PERFORMANCE 4MATIC+",
+      "label": "C 300"
      }
     ],
     "verified": true,
-    "evidence": "products/vehicle/models MERCEDES-BENZ lists C-CLASS in 2022, 2023, 2024 (plus COUPE/CABRIOLET 2022-2023, PHEV 2024); 2025 and 2026 lists contain no C-Class name; recallsByVehicle 'C 300' 2024 Count 3, 2025 Count 2, 2026 Count 1; accessed 2026-11-27"
+    "evidence": "products/vehicle/models MERCEDES-BENZ lists C-CLASS in 2022, 2023, 2024 (plus COUPE/CABRIOLET 2022-2023, PHEV 2024); 2025 and 2026 lists contain no C-Class name; recallsByVehicle 'C 300' 2024 Count 3, 2025 Count 2, 2026 Count 1; accessed 2026-11-27 | campaignNumber 26V481000 lists C 300 and C 300 4MATIC 2022-2023, AMG C43 4MATIC 2023; 26V281000 lists C 300, C 300 4MATIC, AMG C43 4MATIC, AMG C63 S E PERFORMANCE 4MATIC+ for 2025-2026; recallsByVehicle C 300 2025 Count 2; accessed 2026-12-03"
    }
   ],
   "buick-enclave": [
@@ -10490,18 +11711,8 @@
     "queries": [
      {
       "make": "CADILLAC",
-      "model": "ESCALADE IQ",
-      "label": "ESCALADE IQ"
-     },
-     {
-      "make": "CADILLAC",
       "model": "ESCALADE",
       "label": "ESCALADE"
-     },
-     {
-      "make": "CADILLAC",
-      "model": "ESCALADE IQL",
-      "label": "ESCALADE IQL"
      },
      {
       "make": "CADILLAC",
@@ -10510,7 +11721,7 @@
      }
     ],
     "verified": true,
-    "evidence": "products/vehicle/models CADILLAC lists ESCALADE ESV ICE, ESCALADE ICE, ESCALADE IQ, ESCALADE IQL (2026); recallsByVehicle CADILLAC ESCALADE IQ: 2026 Count 2; recallsByVehicle CADILLAC ESCALADE: 2026 Count 3; recallsByVehicle CADILLAC ESCALADE IQL: 2026 Count 2; recallsByVehicle CADILLAC ESCALADE ESV: 2026 Count 3; list spelling ESCALADE ICE returned HTTP 4xx (2026), so base names ESCALADE/ESCALADE ESV used; accessed 2026-11-27"
+    "evidence": "products/vehicle/models CADILLAC lists ESCALADE ESV ICE, ESCALADE ICE, ESCALADE IQ, ESCALADE IQL (2026); recallsByVehicle CADILLAC ESCALADE IQ: 2026 Count 2; recallsByVehicle CADILLAC ESCALADE: 2026 Count 3; recallsByVehicle CADILLAC ESCALADE IQL: 2026 Count 2; recallsByVehicle CADILLAC ESCALADE ESV: 2026 Count 3; list spelling ESCALADE ICE returned HTTP 4xx (2026), so base names ESCALADE/ESCALADE ESV used; accessed 2026-11-27; ESCALADE IQ/IQL queries moved to cadillac-escalade-iq (2026-12-03)"
    },
    {
     "from": 2027,
@@ -10523,7 +11734,7 @@
      }
     ],
     "verified": false,
-    "evidence": "recallsByVehicle CADILLAC ESCALADE 2027 HTTP 400, ESCALADE ESV 2027 HTTP 400, ESCALADE IQ 2027 HTTP 400; accessed 2026-11-27",
+    "evidence": "recallsByVehicle CADILLAC ESCALADE 2027 HTTP 400, ESCALADE ESV 2027 HTTP 400, ESCALADE IQ 2027 HTTP 400; accessed 2026-11-27; recheck 2026-12-03: products/vehicle/models 2027 CADILLAC issueType=r lists ESCALADE, but recallsByVehicle CADILLAC ESCALADE 2027 still HTTP 4xx",
     "missing": "2027: tried ESCALADE, ESCALADE ESV, ESCALADE IQ, all HTTP 400 (likely nothing filed yet for 2027); products list (round 1) shows ESCALADE"
    }
   ],
@@ -10989,6 +12200,2209 @@
     "verified": false,
     "evidence": "products/vehicle/models BMW 2026 issueType=r lists 3 SERIES SEDAN; recallsByVehicle 2026 330I, 330E, M340I, M3, 3 SERIES, 3 SERIES SEDAN each HTTP 400; accessed 2026-11-27",
     "missing": "2026: every spelling tried returned HTTP 400 (330I, 330E, M340I, M3, 3 SERIES, 3 SERIES SEDAN); likely no 2026 recalls filed yet"
+   }
+  ],
+  "alfa-romeo-tonale": [
+   {
+    "from": 2024,
+    "to": 2026,
+    "queries": [
+     {
+      "make": "ALFA ROMEO",
+      "model": "TONALE",
+      "label": "Tonale"
+     }
+    ],
+    "verified": false,
+    "evidence": "Part 573 report RCLRPT-26V510-6191 (static.nhtsa.gov) lists Alfa Romeo Tonale 2023-2026; clearvin 2026 Tonale page lists 26V510000. api.nhtsa.gov and nhtsa.gov were not reachable from this session (proxy 403 / permission timeout), so products/vehicle/models and recallsByVehicle were not run; accessed 2026-12-03",
+    "missing": "TONALE spelling not confirmed in products/vehicle/models"
+   }
+  ],
+  "audi-a5": [
+   {
+    "from": 2008,
+    "to": 2024,
+    "queries": [
+     {
+      "make": "AUDI",
+      "model": "A5",
+      "label": "A5"
+     },
+     {
+      "make": "AUDI",
+      "model": "S5",
+      "label": "S5"
+     },
+     {
+      "make": "AUDI",
+      "model": "RS5",
+      "label": "RS5"
+     }
+    ],
+    "verified": false,
+    "evidence": "A5 is the plain NHTSA name; S5/RS5 added as variant names (Audi files A4 and S4 separately in some years); accessed 2026-12-03",
+    "missing": "S5/RS5 per-year spellings not confirmed"
+   },
+   {
+    "from": 2025,
+    "to": 2025,
+    "queries": [
+     {
+      "make": "AUDI",
+      "model": "A5",
+      "label": "A5"
+     },
+     {
+      "make": "AUDI",
+      "model": "S5",
+      "label": "S5"
+     }
+    ],
+    "verified": true,
+    "evidence": "campaignNumber 25V638000 lists AUDI A5 and S5 for 2025; accessed 2026-12-03"
+   }
+  ],
+  "audi-q4-e-tron": [
+   {
+    "from": 2022,
+    "to": 2025,
+    "queries": [
+     {
+      "make": "AUDI",
+      "model": "Q4 E-TRON",
+      "label": "Q4 e-tron"
+     },
+     {
+      "make": "AUDI",
+      "model": "Q4 SPORTBACK E-TRON",
+      "label": "Q4 Sportback e-tron"
+     }
+    ],
+    "verified": false,
+    "evidence": "campaignNumber 25V638000 uses AUDI Q4 E-TRON and Q4 SPORTBACK E-TRON (2026); same spellings assumed for earlier years; accessed 2026-12-03",
+    "missing": "2022-2025 spellings not confirmed by a campaign record"
+   },
+   {
+    "from": 2026,
+    "to": 2026,
+    "queries": [
+     {
+      "make": "AUDI",
+      "model": "Q4 E-TRON",
+      "label": "Q4 e-tron"
+     },
+     {
+      "make": "AUDI",
+      "model": "Q4 SPORTBACK E-TRON",
+      "label": "Q4 Sportback e-tron"
+     }
+    ],
+    "verified": true,
+    "evidence": "campaignNumber 25V638000 lists AUDI Q4 E-TRON and Q4 SPORTBACK E-TRON for 2026; accessed 2026-12-03"
+   }
+  ],
+  "bmw-4-series": [
+   {
+    "from": 2014,
+    "to": 2016,
+    "queries": [
+     {
+      "make": "BMW",
+      "model": "428I",
+      "label": "4 Series"
+     },
+     {
+      "make": "BMW",
+      "model": "428XI",
+      "label": "4 Series"
+     },
+     {
+      "make": "BMW",
+      "model": "435I",
+      "label": "4 Series"
+     },
+     {
+      "make": "BMW",
+      "model": "435XI",
+      "label": "4 Series"
+     },
+     {
+      "make": "BMW",
+      "model": "M4",
+      "label": "4 Series"
+     }
+    ],
+    "verified": true,
+    "evidence": "campaignNumber 26V733000 lists BMW 428I and 428XI for 2014-2016; accessed 2026-12-03",
+    "missing": "435I/435XI/M4 not confirmed by a campaign"
+   },
+   {
+    "from": 2017,
+    "to": 2020,
+    "queries": [
+     {
+      "make": "BMW",
+      "model": "430I",
+      "label": "4 Series"
+     },
+     {
+      "make": "BMW",
+      "model": "430XI",
+      "label": "4 Series"
+     },
+     {
+      "make": "BMW",
+      "model": "440I",
+      "label": "4 Series"
+     },
+     {
+      "make": "BMW",
+      "model": "440XI",
+      "label": "4 Series"
+     },
+     {
+      "make": "BMW",
+      "model": "M4",
+      "label": "4 Series"
+     }
+    ],
+    "verified": true,
+    "evidence": "campaignNumber 18V465000 lists BMW 430I and 440I for 2019; accessed 2026-12-03",
+    "missing": "xDrive and M4 names not confirmed"
+   },
+   {
+    "from": 2021,
+    "to": 2022,
+    "queries": [
+     {
+      "make": "BMW",
+      "model": "430I",
+      "label": "4 Series"
+     },
+     {
+      "make": "BMW",
+      "model": "M440I",
+      "label": "4 Series"
+     },
+     {
+      "make": "BMW",
+      "model": "M4",
+      "label": "4 Series"
+     }
+    ],
+    "verified": true,
+    "evidence": "campaignNumber 23V584000 lists BMW 430I and M440I for 2021-2022; accessed 2026-12-03"
+   },
+   {
+    "from": 2023,
+    "to": 2026,
+    "queries": [
+     {
+      "make": "BMW",
+      "model": "430I",
+      "label": "4 Series"
+     },
+     {
+      "make": "BMW",
+      "model": "M440I",
+      "label": "4 Series"
+     },
+     {
+      "make": "BMW",
+      "model": "M4",
+      "label": "4 Series"
+     }
+    ],
+    "verified": false,
+    "evidence": "same names as 2021-2022; recall 25V202000 summary mentions the 2025 4 Series; accessed 2026-12-03",
+    "missing": "2023-2026 names not confirmed by a campaign record"
+   }
+  ],
+  "bmw-5-series": [
+   {
+    "from": 1997,
+    "to": 2003,
+    "queries": [
+     {
+      "make": "BMW",
+      "model": "528I",
+      "label": "5 Series"
+     },
+     {
+      "make": "BMW",
+      "model": "540I",
+      "label": "5 Series"
+     },
+     {
+      "make": "BMW",
+      "model": "525I",
+      "label": "5 Series"
+     },
+     {
+      "make": "BMW",
+      "model": "530I",
+      "label": "5 Series"
+     },
+     {
+      "make": "BMW",
+      "model": "M5",
+      "label": "5 Series"
+     },
+     {
+      "make": "BMW",
+      "model": "5 SERIES",
+      "label": "5 Series"
+     }
+    ],
+    "verified": false,
+    "evidence": "BMW recalls are filed under trim names (see 3 Series map: 323I, 328I, 325I ...); accessed 2026-12-03",
+    "missing": "no 5 Series campaign checked for these years"
+   },
+   {
+    "from": 2004,
+    "to": 2010,
+    "queries": [
+     {
+      "make": "BMW",
+      "model": "525I",
+      "label": "5 Series"
+     },
+     {
+      "make": "BMW",
+      "model": "525XI",
+      "label": "5 Series"
+     },
+     {
+      "make": "BMW",
+      "model": "528I",
+      "label": "5 Series"
+     },
+     {
+      "make": "BMW",
+      "model": "528XI",
+      "label": "5 Series"
+     },
+     {
+      "make": "BMW",
+      "model": "530I",
+      "label": "5 Series"
+     },
+     {
+      "make": "BMW",
+      "model": "530XI",
+      "label": "5 Series"
+     },
+     {
+      "make": "BMW",
+      "model": "535I",
+      "label": "5 Series"
+     },
+     {
+      "make": "BMW",
+      "model": "535XI",
+      "label": "5 Series"
+     },
+     {
+      "make": "BMW",
+      "model": "545I",
+      "label": "5 Series"
+     },
+     {
+      "make": "BMW",
+      "model": "550I",
+      "label": "5 Series"
+     },
+     {
+      "make": "BMW",
+      "model": "M5",
+      "label": "5 Series"
+     }
+    ],
+    "verified": false,
+    "evidence": "trim-name guesses following the 3 Series pattern; accessed 2026-12-03",
+    "missing": "no 5 Series campaign checked for these years"
+   },
+   {
+    "from": 2011,
+    "to": 2016,
+    "queries": [
+     {
+      "make": "BMW",
+      "model": "528I",
+      "label": "5 Series"
+     },
+     {
+      "make": "BMW",
+      "model": "528XI",
+      "label": "5 Series"
+     },
+     {
+      "make": "BMW",
+      "model": "535I",
+      "label": "5 Series"
+     },
+     {
+      "make": "BMW",
+      "model": "535XI",
+      "label": "5 Series"
+     },
+     {
+      "make": "BMW",
+      "model": "535D",
+      "label": "5 Series"
+     },
+     {
+      "make": "BMW",
+      "model": "550I",
+      "label": "5 Series"
+     },
+     {
+      "make": "BMW",
+      "model": "ACTIVEHYBRID 5",
+      "label": "5 Series"
+     },
+     {
+      "make": "BMW",
+      "model": "M5",
+      "label": "5 Series"
+     }
+    ],
+    "verified": true,
+    "evidence": "campaignNumber 26V733000 lists BMW 528I and 528XI for 2012-2016; 21V586000 and 21V907000 list BMW 535D for 2014-2016; accessed 2026-12-03",
+    "missing": "2011 and the 535I/550I/M5 names not confirmed"
+   },
+   {
+    "from": 2017,
+    "to": 2023,
+    "queries": [
+     {
+      "make": "BMW",
+      "model": "530I",
+      "label": "5 Series"
+     },
+     {
+      "make": "BMW",
+      "model": "530XI",
+      "label": "5 Series"
+     },
+     {
+      "make": "BMW",
+      "model": "530E",
+      "label": "5 Series"
+     },
+     {
+      "make": "BMW",
+      "model": "540I",
+      "label": "5 Series"
+     },
+     {
+      "make": "BMW",
+      "model": "540XI",
+      "label": "5 Series"
+     },
+     {
+      "make": "BMW",
+      "model": "540D",
+      "label": "5 Series"
+     },
+     {
+      "make": "BMW",
+      "model": "M550I",
+      "label": "5 Series"
+     },
+     {
+      "make": "BMW",
+      "model": "M5",
+      "label": "5 Series"
+     }
+    ],
+    "verified": true,
+    "evidence": "campaignNumber 18V465000 lists BMW 530I, 530E, 540I, 540D for 2018; recallsByVehicle 330I 2022 shows 22V070000 covering the 2022 530i; accessed 2026-12-03",
+    "missing": "2019-2023 names not individually confirmed"
+   },
+   {
+    "from": 2024,
+    "to": 2025,
+    "queries": [
+     {
+      "make": "BMW",
+      "model": "530I",
+      "label": "5 Series"
+     },
+     {
+      "make": "BMW",
+      "model": "540I",
+      "label": "5 Series"
+     },
+     {
+      "make": "BMW",
+      "model": "I5",
+      "label": "5 Series"
+     },
+     {
+      "make": "BMW",
+      "model": "550E",
+      "label": "5 Series"
+     },
+     {
+      "make": "BMW",
+      "model": "M5",
+      "label": "5 Series"
+     }
+    ],
+    "verified": false,
+    "evidence": "recall 25V202000 summary covers the 2025 530i; accessed 2026-12-03",
+    "missing": "2024-2025 names not confirmed by a campaign record"
+   }
+  ],
+  "buick-park-avenue": [
+   {
+    "from": 1996,
+    "to": 1996,
+    "queries": [
+     {
+      "make": "BUICK",
+      "model": "PARK AVENUE",
+      "label": "Park Avenue"
+     }
+    ],
+    "verified": true,
+    "evidence": "recallsByVehicle BUICK PARK AVENUE 1996 Count 3 (96V044000, 96V116000, 95V204000); accessed 2026-12-03"
+   },
+   {
+    "from": 1997,
+    "to": 2005,
+    "queries": [
+     {
+      "make": "BUICK",
+      "model": "PARK AVENUE",
+      "label": "Park Avenue"
+     }
+    ],
+    "verified": false,
+    "evidence": "Not re-checked this round; same NHTSA spelling as 1996 and as the carcomplaints recall pages cited in the deep file; accessed 2026-12-03"
+   }
+  ],
+  "cadillac-escalade-iq": [
+   {
+    "from": 2025,
+    "to": 2025,
+    "queries": [
+     {
+      "make": "CADILLAC",
+      "model": "ESCALADE IQ",
+      "label": "ESCALADE IQ"
+     }
+    ],
+    "verified": true,
+    "evidence": "products/vehicle/models 2025 CADILLAC issueType=r lists ESCALADE IQ; recallsByVehicle CADILLAC ESCALADE IQ 2025 HTTP 4xx (vehicleflaws.com shows 0 recalls for 2025); accessed 2026-12-03"
+   },
+   {
+    "from": 2026,
+    "to": 2026,
+    "queries": [
+     {
+      "make": "CADILLAC",
+      "model": "ESCALADE IQ",
+      "label": "ESCALADE IQ"
+     },
+     {
+      "make": "CADILLAC",
+      "model": "ESCALADE IQL",
+      "label": "ESCALADE IQL"
+     }
+    ],
+    "verified": true,
+    "evidence": "products/vehicle/models 2026 CADILLAC issueType=r lists ESCALADE IQ, ESCALADE IQL; recallsByVehicle CADILLAC ESCALADE IQ 2026 Count 2 (26V114000, 26V494000); ESCALADE IQL 2026 Count 2 (26V114000, 26V494000); accessed 2026-12-03"
+   }
+  ],
+  "cadillac-optiq": [
+   {
+    "from": 2025,
+    "to": 2027,
+    "queries": [
+     {
+      "make": "CADILLAC",
+      "model": "OPTIQ",
+      "label": "OPTIQ"
+     }
+    ],
+    "verified": true,
+    "evidence": "recallsByVehicle CADILLAC OPTIQ: 2025 Count 3 (25V704000, 26V114000, 26V612000), 2026 Count 3, 2027 Count 1 (26V612000); products/vehicle/models CADILLAC issueType=r lists OPTIQ BEV and OPTIQ-V BEV (2026) and OPTIQ (2027); OPTIQ-V 2026 recallsByVehicle HTTP 4xx, so base name OPTIQ used; accessed 2026-12-03"
+   }
+  ],
+  "cadillac-vistiq": [
+   {
+    "from": 2026,
+    "to": 2027,
+    "queries": [
+     {
+      "make": "CADILLAC",
+      "model": "VISTIQ",
+      "label": "VISTIQ"
+     }
+    ],
+    "verified": true,
+    "evidence": "recallsByVehicle CADILLAC VISTIQ: 2026 Count 5 (25V483000, 25V819000, 26V114000, 26V394000, 26V717000), 2027 Count 1 (26V717000); products/vehicle/models CADILLAC issueType=r lists VISTIQ BEV (2026) and VISTIQ (2027); accessed 2026-12-03"
+   }
+  ],
+  "chevrolet-c-k-pickup": [
+   {
+    "from": 1996,
+    "to": 1996,
+    "queries": [
+     {
+      "make": "CHEVROLET",
+      "model": "C10",
+      "label": "C/K 1500"
+     },
+     {
+      "make": "CHEVROLET",
+      "model": "K10",
+      "label": "K1500"
+     },
+     {
+      "make": "CHEVROLET",
+      "model": "C20",
+      "label": "C/K 2500"
+     },
+     {
+      "make": "CHEVROLET",
+      "model": "K20",
+      "label": "K2500"
+     },
+     {
+      "make": "CHEVROLET",
+      "model": "C30",
+      "label": "C/K 3500"
+     },
+     {
+      "make": "CHEVROLET",
+      "model": "K30",
+      "label": "K3500"
+     }
+    ],
+    "verified": true,
+    "evidence": "recallsByVehicle CHEVROLET 1996 C10 Count 11, C20 Count 5, C30 Count 6 (96V057000, 96V082000, 95V243000, 97V037000, 98V150001, 98V187000, 96V117000); K10, K20, K30 1996 are listed as models in campaignNumber 96V082000 and 96V057000 (recallsByVehicle not run for K models); NHTSA codes the 1996-1999 C/K pickups as C10/C20/C30 (K10/K20/K30), e.g. campaignNumber 98V033000 lists CHEVROLET C10/C20/C30 1998; accessed 2026-12-03"
+   },
+   {
+    "from": 1997,
+    "to": 1998,
+    "queries": [
+     {
+      "make": "CHEVROLET",
+      "model": "C10",
+      "label": "C/K 1500"
+     },
+     {
+      "make": "CHEVROLET",
+      "model": "C20",
+      "label": "C/K 2500"
+     },
+     {
+      "make": "CHEVROLET",
+      "model": "C30",
+      "label": "C/K 3500"
+     }
+    ],
+    "verified": true,
+    "evidence": "recallsByVehicle CHEVROLET C10 1997 Count 7 (98V187000, 97V176000, 97V037000 plus aftermarket lamps), C20 1997 Count 2 (97V176000, 97V037000), C10 1998 Count 6 (98V187000, 98V033000), C20 1998 Count 1 (98V033000), C30 1998 Count 1 (98V033000); C30 1997 listed in campaignNumber 97V037000; products/vehicle/models 1997 CHEVROLET issueType=r also lists C/K (a name with a slash that recallsByVehicle rejects); accessed 2026-12-03"
+   },
+   {
+    "from": 1999,
+    "to": 1999,
+    "queries": [
+     {
+      "make": "CHEVROLET",
+      "model": "C10",
+      "label": "C/K 1500"
+     }
+    ],
+    "verified": true,
+    "evidence": "recallsByVehicle CHEVROLET C10 1999 Count 1 (00V122000, which campaignNumber lists for 1999 C10, Tahoe, Suburban, Sierra 1500); C20 1999 and C30 1999 return HTTP 400; products/vehicle/models 1999 lists C/K PICKUPS, C/K SERIES, C/K CHASSIS CAB, C/K 3500 (slash names rejected by recallsByVehicle); accessed 2026-12-03",
+    "missing": "1999 2500/3500: C20 and C30 return HTTP 400; NHTSA files them under C/K names that the API cannot query"
+   }
+  ],
+  "chevrolet-silverado-4500hd-5500hd": [
+   {
+    "from": 2019,
+    "to": 2024,
+    "queries": [
+     {
+      "make": "CHEVROLET",
+      "model": "4500HD",
+      "label": "Silverado 4500HD"
+     },
+     {
+      "make": "CHEVROLET",
+      "model": "5500HD",
+      "label": "Silverado 5500HD"
+     },
+     {
+      "make": "CHEVROLET",
+      "model": "SILVERADO 4500",
+      "label": "Silverado 4500HD"
+     },
+     {
+      "make": "CHEVROLET",
+      "model": "SILVERADO 5500",
+      "label": "Silverado 5500HD"
+     }
+    ],
+    "verified": true,
+    "evidence": "NHTSA files the medium-duty Silverado under two names. recallsByVehicle CHEVROLET 5500HD returned 20V319/23V266 (2019), 22V874/23V266 (2021), 22V364/22V874/23V266 (2022), 23V266 (2023); 5500HD 2024 and 4500HD 2024 return HTTP 400. recallsByVehicle CHEVROLET SILVERADO 5500 returned 25V390/25V768 (2019, 2020), 25V390 (2021, 2024); SILVERADO 4500 returned 25V390/25V768 (2020), 25V390 (2023); SILVERADO 5500 2022 and SILVERADO 4500 2025 returned HTTP 400. products/vehicle/models 2021 CHEVROLET issueType=r lists 5500HD, 4500HD; 2024 lists SILVERADO 5500. CAUTION: 5500HD 2019 also returns Isuzu-built Low Cab Forward recalls 19V835 and 21V194, which do not apply to the Silverado. Accessed 2026-12-03."
+   }
+  ],
+  "chevrolet-tracker": [
+   {
+    "from": 1996,
+    "to": 1996,
+    "queries": [
+     {
+      "make": "GEO",
+      "model": "TRACKER",
+      "label": "Geo Tracker"
+     }
+    ],
+    "verified": true,
+    "evidence": "recallsByVehicle GEO TRACKER 1996 Count 1 (96V121001); accessed 2026-12-03"
+   },
+   {
+    "from": 1997,
+    "to": 1997,
+    "queries": [
+     {
+      "make": "GEO",
+      "model": "TRACKER",
+      "label": "Geo Tracker"
+     }
+    ],
+    "verified": false,
+    "evidence": "recallsByVehicle GEO TRACKER 1997 HTTP 400 (likely no recalls on file); accessed 2026-12-03",
+    "missing": "1997: GEO TRACKER returned HTTP 400"
+   },
+   {
+    "from": 1998,
+    "to": 1998,
+    "queries": [
+     {
+      "make": "CHEVROLET",
+      "model": "TRACKER",
+      "label": "Tracker"
+     }
+    ],
+    "verified": false,
+    "evidence": "not checked against the NHTSA products list; CarComplaints lists the 1998 model as Chevrolet Tracker; accessed 2026-12-03",
+    "missing": "1998: CHEVROLET TRACKER not queried"
+   }
+  ],
+  "dodge-caravan": [
+   {
+    "from": 1996,
+    "to": 2007,
+    "queries": [
+     {
+      "make": "DODGE",
+      "model": "CARAVAN",
+      "label": "Caravan"
+     }
+    ],
+    "verified": true,
+    "evidence": "recallsByVehicle DODGE CARAVAN returned Count 18 (1996), 15 (1997), 14 (1998), 14 (1999), 13 (2000), 10 (2001), 10 (2002), 9 (2003), 8 (2004), 9 (2005), 6 (2006), 4 (2007; aftermarket equipment only); products/vehicle/models issueType=r lists CARAVAN separately from GRAND CARAVAN for DODGE 2003 and 2009; accessed 2026-12-03"
+   }
+  ],
+  "fiat-500": [
+   {
+    "from": 2024,
+    "to": 2025,
+    "queries": [
+     {
+      "make": "FIAT",
+      "model": "500E",
+      "label": "500e"
+     }
+    ],
+    "verified": false,
+    "evidence": "Part 573 report RCLRPT-25V715-6325 (static.nhtsa.gov) names 2024-2025 FIAT 500e; cars.com 500e recall list shows 25V715000 (2024-2025) and 24V510000 (2024). api.nhtsa.gov and nhtsa.gov were not reachable from this session (proxy 403 / permission timeout), so products/vehicle/models and recallsByVehicle were not run; accessed 2026-12-03",
+    "missing": "500E spelling not confirmed in products/vehicle/models for 2024 or 2025; 2012-2019 rows not written (fallback FIAT 500 kept; first-gen 500e recalls may be filed under 500E or 500 EV)"
+   }
+  ],
+  "fisker-ocean": [
+   {
+    "from": 2023,
+    "to": 2024,
+    "queries": [
+     {
+      "make": "FISKER",
+      "model": "OCEAN",
+      "label": "Ocean"
+     }
+    ],
+    "verified": true,
+    "evidence": "products/vehicle/models 2023 FISKER issueType=r lists OCEAN; for 2024 the products endpoint returned 0 models, but recallsByVehicle FISKER OCEAN 2024 returned 24V466000, 24V499000, 24V623000, 24V865000; accessed 2026-12-03"
+   }
+  ],
+  "ford-f-250-f-350-heavy-duty": [
+   {
+    "from": 1996,
+    "to": 1996,
+    "queries": [
+     {
+      "make": "FORD",
+      "model": "F-250",
+      "label": "F-250"
+     },
+     {
+      "make": "FORD",
+      "model": "F-350",
+      "label": "F-350"
+     },
+     {
+      "make": "FORD",
+      "model": "F SUPER DUTY",
+      "label": "F-Super Duty"
+     }
+    ],
+    "verified": true,
+    "evidence": "recallsByVehicle FORD F-250 1996: Count 5 (96V161, 96V146, 05V388, 06V286, 06E049); F-350 1996: Count 4 (06V286, 06E049, 96V146, 96V161); campaignNumber 96V146000 lists model F SUPER DUTY for 1996 (F SUPER DUTY 1996 recallsByVehicle not run); accessed 2026-12-03"
+   },
+   {
+    "from": 1997,
+    "to": 1997,
+    "queries": [
+     {
+      "make": "FORD",
+      "model": "F-250",
+      "label": "F-250"
+     },
+     {
+      "make": "FORD",
+      "model": "F-350",
+      "label": "F-350"
+     },
+     {
+      "make": "FORD",
+      "model": "F SUPER DUTY",
+      "label": "F-Super Duty"
+     }
+    ],
+    "verified": true,
+    "evidence": "recallsByVehicle FORD F-250 1997: Count 14, F-350 1997: Count 4, F SUPER DUTY 1997: Count 3 (97V187, 97V209, 96V177); NHTSA 'F-250' also covers the F-150-based light-duty F-250 in 1997, so several F-250 results (11V385, 05V388, 03V196, 98V095, 97V171, 00V231) are for that truck, not the old-body F-250 HD; accessed 2026-12-03"
+   },
+   {
+    "from": 1998,
+    "to": 1998,
+    "queries": [
+     {
+      "make": "FORD",
+      "model": "F-250",
+      "label": "F-250 HD"
+     }
+    ],
+    "verified": true,
+    "evidence": "recallsByVehicle FORD F-250 1998: Count 9 (11V385, 06V286, 06E067, 05V388, 07E066, 06E052, 00V284, 98V095, 97V171); most are for the light-duty F-250, which shares the NHTSA name; F-350 left out for 1998 because Haynes says the F-350 went on hiatus for MY1998 (NHTSA F-350 1998 returns only the broad 06V286 model list); accessed 2026-12-03"
+   }
+  ],
+  "gmc-c-k-pickup": [
+   {
+    "from": 1996,
+    "to": 1996,
+    "queries": [
+     {
+      "make": "GMC",
+      "model": "SIERRA",
+      "label": "Sierra"
+     },
+     {
+      "make": "GMC",
+      "model": "C15",
+      "label": "Sierra C1500"
+     },
+     {
+      "make": "GMC",
+      "model": "K15",
+      "label": "Sierra K1500"
+     },
+     {
+      "make": "GMC",
+      "model": "C35",
+      "label": "Sierra C3500"
+     },
+     {
+      "make": "GMC",
+      "model": "K35",
+      "label": "Sierra K3500"
+     }
+    ],
+    "verified": true,
+    "evidence": "recallsByVehicle GMC SIERRA 1996 Count 2 (96V057000, 98V150001); campaignNumber 96V082000 lists GMC C15, K15, C25, K25, C35, K35 1996; 96V057000 and 95V243000 list GMC C15, C35 1996; 98V187000 lists GMC C15 1996 (recallsByVehicle not run for C15/K15/C35/K35); GMC C1500 1996 returns HTTP 400 and K3500 1996 returns only aftermarket recalls, so not used; 2500 names left out because gmc-sierra-2500hd covers the 1996-2000 Sierra 2500; accessed 2026-12-03"
+   },
+   {
+    "from": 1997,
+    "to": 1998,
+    "queries": [
+     {
+      "make": "GMC",
+      "model": "SIERRA 1500",
+      "label": "Sierra 1500"
+     },
+     {
+      "make": "GMC",
+      "model": "SIERRA 3500",
+      "label": "Sierra 3500"
+     }
+    ],
+    "verified": true,
+    "evidence": "recallsByVehicle GMC SIERRA 1500 1997 Count 5 (98V187000, 97V037000, 97V176000 plus aftermarket filters), SIERRA 1500 1998 Count 4 (98V187000, 98V033000), SIERRA 3500 1997 Count 3 (97V037000), SIERRA 3500 1998 Count 4 (98V033000); GMC SIERRA 1997 returns HTTP 400; accessed 2026-12-03"
+   },
+   {
+    "from": 1999,
+    "to": 1999,
+    "queries": [
+     {
+      "make": "GMC",
+      "model": "SIERRA 1500",
+      "label": "Sierra 1500"
+     },
+     {
+      "make": "GMC",
+      "model": "SIERRA 3500",
+      "label": "Sierra 3500"
+     }
+    ],
+    "verified": true,
+    "evidence": "recallsByVehicle GMC SIERRA 1500 1999 Count 4 (00V122000 plus aftermarket); SIERRA 3500 1999 Count 3 (aftermarket/upfitter only); SIERRA 1500 1999 also returns the new-body Sierra 1500 (same NHTSA name), so results are not limited to the Sierra Classic; accessed 2026-12-03"
+   },
+   {
+    "from": 2000,
+    "to": 2000,
+    "queries": [
+     {
+      "make": "GMC",
+      "model": "SIERRA 3500",
+      "label": "Sierra Classic 3500"
+     }
+    ],
+    "verified": true,
+    "evidence": "recallsByVehicle GMC SIERRA 3500 2000 Count 3 (04V562000 upfitter wheelchair retractor, 06E043000, 07E088000 aftermarket filters; no GM factory recall); accessed 2026-12-03"
+   }
+  ],
+  "hyundai-ioniq-9": [
+   {
+    "from": 2026,
+    "to": 2026,
+    "queries": [
+     {
+      "make": "HYUNDAI",
+      "model": "IONIQ 9",
+      "label": "Ioniq 9"
+     }
+    ],
+    "verified": true,
+    "evidence": "products/vehicle/models 2026 HYUNDAI issueType=r lists IONIQ 9; recallsByVehicle HYUNDAI IONIQ 9 2026 returned 26V068000, 26V314000, 26V588000; accessed 2026-12-03"
+   }
+  ],
+  "land-rover-discovery-sport": [
+   {
+    "from": 2015,
+    "to": 2025,
+    "queries": [
+     {
+      "make": "LAND ROVER",
+      "model": "DISCOVERY SPORT",
+      "label": "Discovery Sport"
+     }
+    ],
+    "verified": true,
+    "evidence": "recallsByVehicle make 'LAND ROVER' model 'DISCOVERY SPORT': 2015 Count 2, 2016 Count 2, 2017 Count 2, 2018 Count 1, 2020 Count 5, 2021 Count 2, 2022 Count 2, 2023 Count 3, 2024 Count 3, 2025 Count 1; products/vehicle/models 2016 LAND ROVER issueType=r lists DISCOVERY SPORT (5 SEAT) and DISCOVERY SPORT (7 SEAT); accessed 2026-12-03",
+    "missing": "2019 recallsByVehicle returned HTTP 4xx (probably no 2019-only recalls); 2026 returned HTTP 4xx and products 2026 LAND ROVER issueType=r has no DISCOVERY SPORT"
+   }
+  ],
+  "land-rover-range-rover-velar": [
+   {
+    "from": 2018,
+    "to": 2024,
+    "queries": [
+     {
+      "make": "LAND ROVER",
+      "model": "RANGE ROVER VELAR",
+      "label": "Range Rover Velar"
+     }
+    ],
+    "verified": true,
+    "evidence": "products/vehicle/models 2018, 2020 and 2024 LAND ROVER issueType=r list RANGE ROVER VELAR; recallsByVehicle RANGE ROVER VELAR counts 2018:3, 2019:2, 2020:2, 2021:3, 2022:4, 2023:3, 2024:4; accessed 2026-12-03. 2025 not in the 2025 models list (no 2025 Velar recalls); 2026 Velar has 26V297000 but 2025-2026 are outside the site range for now"
+   }
+  ],
+  "mercedes-benz-cla": [
+   {
+    "from": 2014,
+    "to": 2017,
+    "queries": [
+     {
+      "make": "MERCEDES-BENZ",
+      "model": "CLA250",
+      "label": "CLA"
+     },
+     {
+      "make": "MERCEDES-BENZ",
+      "model": "CLA 250",
+      "label": "CLA"
+     },
+     {
+      "make": "MERCEDES-BENZ",
+      "model": "AMG CLA45",
+      "label": "CLA"
+     },
+     {
+      "make": "MERCEDES-BENZ",
+      "model": "CLA45 AMG",
+      "label": "CLA"
+     }
+    ],
+    "verified": true,
+    "evidence": "campaignNumber 21V197000 lists CLA250 2014-2017 and AMG CLA45 2014-2018; 21V058000 lists CLA250 2016-2017 and AMG CLA45 2017-2019; accessed 2026-12-03"
+   },
+   {
+    "from": 2018,
+    "to": 2019,
+    "queries": [
+     {
+      "make": "MERCEDES-BENZ",
+      "model": "CLA 250",
+      "label": "CLA"
+     },
+     {
+      "make": "MERCEDES-BENZ",
+      "model": "CLA250",
+      "label": "CLA"
+     },
+     {
+      "make": "MERCEDES-BENZ",
+      "model": "AMG CLA45",
+      "label": "CLA"
+     }
+    ],
+    "verified": true,
+    "evidence": "campaignNumber 21V058000 lists CLA 250 2018-2021 and AMG CLA45 2017-2019; accessed 2026-12-03"
+   },
+   {
+    "from": 2020,
+    "to": 2021,
+    "queries": [
+     {
+      "make": "MERCEDES-BENZ",
+      "model": "CLA 250",
+      "label": "CLA"
+     },
+     {
+      "make": "MERCEDES-BENZ",
+      "model": "CLA 250 4MATIC",
+      "label": "CLA"
+     },
+     {
+      "make": "MERCEDES-BENZ",
+      "model": "AMG CLA35",
+      "label": "CLA"
+     },
+     {
+      "make": "MERCEDES-BENZ",
+      "model": "AMG CLA45",
+      "label": "CLA"
+     }
+    ],
+    "verified": true,
+    "evidence": "campaignNumber 26V481000 lists CLA 250, CLA 250 4MATIC, AMG CLA35, AMG CLA45 for 2020-2021; accessed 2026-12-03"
+   },
+   {
+    "from": 2022,
+    "to": 2023,
+    "queries": [
+     {
+      "make": "MERCEDES-BENZ",
+      "model": "CLA 250",
+      "label": "CLA"
+     },
+     {
+      "make": "MERCEDES-BENZ",
+      "model": "CLA 250 4MATIC",
+      "label": "CLA"
+     },
+     {
+      "make": "MERCEDES-BENZ",
+      "model": "AMG CLA35",
+      "label": "CLA"
+     },
+     {
+      "make": "MERCEDES-BENZ",
+      "model": "AMG CLA45",
+      "label": "CLA"
+     }
+    ],
+    "verified": false,
+    "evidence": "names carried over from 2020-2021; recallsByVehicle CLA 250 and CLA250 2023 returned HTTP 400 (no campaigns under those names); accessed 2026-12-03",
+    "missing": "2022-2023 names not confirmed by a campaign record"
+   }
+  ],
+  "mercedes-benz-e-class": [
+   {
+    "from": 1996,
+    "to": 2002,
+    "queries": [
+     {
+      "make": "MERCEDES BENZ",
+      "model": "E CLASS",
+      "label": "E-Class"
+     },
+     {
+      "make": "MERCEDES BENZ",
+      "model": "E320",
+      "label": "E-Class"
+     },
+     {
+      "make": "MERCEDES BENZ",
+      "model": "E300",
+      "label": "E-Class"
+     },
+     {
+      "make": "MERCEDES BENZ",
+      "model": "E420",
+      "label": "E-Class"
+     },
+     {
+      "make": "MERCEDES BENZ",
+      "model": "E430",
+      "label": "E-Class"
+     },
+     {
+      "make": "MERCEDES BENZ",
+      "model": "E55 AMG",
+      "label": "E-Class"
+     }
+    ],
+    "verified": false,
+    "evidence": "C-Class map shows MERCEDES BENZ make with C CLASS (1996-1999) and trim names (2001+); E-Class names follow that pattern; accessed 2026-12-03",
+    "missing": "no E-Class campaign checked for these years"
+   },
+   {
+    "from": 2003,
+    "to": 2009,
+    "queries": [
+     {
+      "make": "MERCEDES BENZ",
+      "model": "E320",
+      "label": "E-Class"
+     },
+     {
+      "make": "MERCEDES BENZ",
+      "model": "E350",
+      "label": "E-Class"
+     },
+     {
+      "make": "MERCEDES BENZ",
+      "model": "E500",
+      "label": "E-Class"
+     },
+     {
+      "make": "MERCEDES BENZ",
+      "model": "E550",
+      "label": "E-Class"
+     },
+     {
+      "make": "MERCEDES BENZ",
+      "model": "E55 AMG",
+      "label": "E-Class"
+     },
+     {
+      "make": "MERCEDES BENZ",
+      "model": "E63 AMG",
+      "label": "E-Class"
+     },
+     {
+      "make": "MERCEDES BENZ",
+      "model": "E320 CDI",
+      "label": "E-Class"
+     },
+     {
+      "make": "MERCEDES BENZ",
+      "model": "E320 BLUETEC",
+      "label": "E-Class"
+     }
+    ],
+    "verified": false,
+    "evidence": "trim-name guesses following the C-Class pattern; accessed 2026-12-03",
+    "missing": "no E-Class campaign checked for these years"
+   },
+   {
+    "from": 2010,
+    "to": 2013,
+    "queries": [
+     {
+      "make": "MERCEDES BENZ",
+      "model": "E350",
+      "label": "E-Class"
+     },
+     {
+      "make": "MERCEDES BENZ",
+      "model": "E550",
+      "label": "E-Class"
+     },
+     {
+      "make": "MERCEDES BENZ",
+      "model": "E63 AMG",
+      "label": "E-Class"
+     },
+     {
+      "make": "MERCEDES BENZ",
+      "model": "E350 BLUETEC",
+      "label": "E-Class"
+     },
+     {
+      "make": "MERCEDES-BENZ",
+      "model": "E350",
+      "label": "E-Class"
+     },
+     {
+      "make": "MERCEDES-BENZ",
+      "model": "E550",
+      "label": "E-Class"
+     },
+     {
+      "make": "MERCEDES-BENZ",
+      "model": "E63 AMG",
+      "label": "E-Class"
+     },
+     {
+      "make": "MERCEDES-BENZ",
+      "model": "E400 HYBRID",
+      "label": "E-Class"
+     }
+    ],
+    "verified": false,
+    "evidence": "trim-name guesses; C-Class 2010 used both MERCEDES BENZ and MERCEDES-BENZ; accessed 2026-12-03",
+    "missing": "no E-Class campaign checked for these years"
+   },
+   {
+    "from": 2014,
+    "to": 2016,
+    "queries": [
+     {
+      "make": "MERCEDES-BENZ",
+      "model": "E350",
+      "label": "E-Class"
+     },
+     {
+      "make": "MERCEDES-BENZ",
+      "model": "E400",
+      "label": "E-Class"
+     },
+     {
+      "make": "MERCEDES-BENZ",
+      "model": "E250",
+      "label": "E-Class"
+     },
+     {
+      "make": "MERCEDES-BENZ",
+      "model": "E550",
+      "label": "E-Class"
+     },
+     {
+      "make": "MERCEDES-BENZ",
+      "model": "E63",
+      "label": "E-Class"
+     },
+     {
+      "make": "MERCEDES-BENZ",
+      "model": "E63 AMG",
+      "label": "E-Class"
+     }
+    ],
+    "verified": true,
+    "evidence": "campaignNumber 16V899000 lists E350 2014-2016 and E400 2015-2016; 15V505000 lists E350, E400, E63 2016; recallsByVehicle MERCEDES-BENZ E350 2016 Count 5; accessed 2026-12-03"
+   },
+   {
+    "from": 2017,
+    "to": 2019,
+    "queries": [
+     {
+      "make": "MERCEDES-BENZ",
+      "model": "E300",
+      "label": "E-Class"
+     },
+     {
+      "make": "MERCEDES-BENZ",
+      "model": "E400",
+      "label": "E-Class"
+     },
+     {
+      "make": "MERCEDES-BENZ",
+      "model": "E450",
+      "label": "E-Class"
+     },
+     {
+      "make": "MERCEDES-BENZ",
+      "model": "E550",
+      "label": "E-Class"
+     },
+     {
+      "make": "MERCEDES-BENZ",
+      "model": "AMG E43",
+      "label": "E-Class"
+     },
+     {
+      "make": "MERCEDES-BENZ",
+      "model": "AMG E53",
+      "label": "E-Class"
+     },
+     {
+      "make": "MERCEDES-BENZ",
+      "model": "AMG E63",
+      "label": "E-Class"
+     },
+     {
+      "make": "MERCEDES-BENZ",
+      "model": "E 300",
+      "label": "E-Class"
+     },
+     {
+      "make": "MERCEDES-BENZ",
+      "model": "E 400",
+      "label": "E-Class"
+     },
+     {
+      "make": "MERCEDES-BENZ",
+      "model": "E 450",
+      "label": "E-Class"
+     }
+    ],
+    "verified": true,
+    "evidence": "recallsByVehicle MERCEDES-BENZ E300 2017 Count 16; campaignNumber 21V058000 lists E300 2017, E400 2017, E550 2017, AMG E43 2017-2018, AMG E63 2018-2019, AMG E53 2019, E 300 2018-2019, E 400 2018, E 450 2019; 20V449000 lists E300 2017-2019, E400 2018, E450 2019; accessed 2026-12-03"
+   },
+   {
+    "from": 2020,
+    "to": 2023,
+    "queries": [
+     {
+      "make": "MERCEDES-BENZ",
+      "model": "E 350",
+      "label": "E-Class"
+     },
+     {
+      "make": "MERCEDES-BENZ",
+      "model": "E 450",
+      "label": "E-Class"
+     },
+     {
+      "make": "MERCEDES-BENZ",
+      "model": "E 350 E",
+      "label": "E-Class"
+     },
+     {
+      "make": "MERCEDES-BENZ",
+      "model": "AMG E53",
+      "label": "E-Class"
+     },
+     {
+      "make": "MERCEDES-BENZ",
+      "model": "AMG E63",
+      "label": "E-Class"
+     },
+     {
+      "make": "MERCEDES-BENZ",
+      "model": "E350",
+      "label": "E-Class"
+     },
+     {
+      "make": "MERCEDES-BENZ",
+      "model": "E450",
+      "label": "E-Class"
+     }
+    ],
+    "verified": true,
+    "evidence": "recallsByVehicle MERCEDES-BENZ E 350 2021 Count 6, 2022 Count 2, 2023 Count 3; campaignNumber 21V058000 lists E 350 2020-2021, E 450 2019-2021, E 350 E 2021, AMG E53 2019-2021, AMG E63 2020-2021; 21V230000 lists E350, E450, AMG E53 2021; accessed 2026-12-03"
+   },
+   {
+    "from": 2024,
+    "to": 2026,
+    "queries": [
+     {
+      "make": "MERCEDES-BENZ",
+      "model": "E 350",
+      "label": "E-Class"
+     },
+     {
+      "make": "MERCEDES-BENZ",
+      "model": "E 350 4MATIC",
+      "label": "E-Class"
+     },
+     {
+      "make": "MERCEDES-BENZ",
+      "model": "E 450 4MATIC",
+      "label": "E-Class"
+     },
+     {
+      "make": "MERCEDES-BENZ",
+      "model": "E 450 4MATIC ALL-TERRAIN",
+      "label": "E-Class"
+     },
+     {
+      "make": "MERCEDES-BENZ",
+      "model": "AMG E 53 E 4MATIC+",
+      "label": "E-Class"
+     },
+     {
+      "make": "MERCEDES-BENZ",
+      "model": "AMG E 53 4MATIC+",
+      "label": "E-Class"
+     },
+     {
+      "make": "MERCEDES-BENZ",
+      "model": "AMG E 53 4MATIC+ WAGON",
+      "label": "E-Class"
+     }
+    ],
+    "verified": true,
+    "evidence": "campaignNumber 26V281000 lists E 350 4MATIC, E 450 4MATIC, E 450 4MATIC ALL-TERRAIN 2024-2026, E 350 2025-2026, AMG E 53 E 4MATIC+ 2025, AMG E 53 4MATIC+ and WAGON 2026; recallsByVehicle E 350 2025 Count 2; accessed 2026-12-03"
+   }
+  ],
+  "mercedes-benz-gla": [
+   {
+    "from": 2015,
+    "to": 2016,
+    "queries": [
+     {
+      "make": "MERCEDES-BENZ",
+      "model": "GLA250",
+      "label": "GLA"
+     },
+     {
+      "make": "MERCEDES-BENZ",
+      "model": "GLA 250",
+      "label": "GLA"
+     },
+     {
+      "make": "MERCEDES-BENZ",
+      "model": "AMG GLA45",
+      "label": "GLA"
+     },
+     {
+      "make": "MERCEDES-BENZ",
+      "model": "GLA45 AMG",
+      "label": "GLA"
+     }
+    ],
+    "verified": true,
+    "evidence": "campaignNumber 21V197000 lists AMG GLA45 2015-2016; accessed 2026-12-03",
+    "missing": "GLA250 spelling for 2015-2016 not confirmed"
+   },
+   {
+    "from": 2017,
+    "to": 2019,
+    "queries": [
+     {
+      "make": "MERCEDES-BENZ",
+      "model": "GLA 250",
+      "label": "GLA"
+     },
+     {
+      "make": "MERCEDES-BENZ",
+      "model": "GLA250",
+      "label": "GLA"
+     },
+     {
+      "make": "MERCEDES-BENZ",
+      "model": "AMG GLA45",
+      "label": "GLA"
+     }
+    ],
+    "verified": true,
+    "evidence": "campaignNumber 21V058000 lists GLA 250 2017-2021 and AMG GLA45 2017-2020; accessed 2026-12-03"
+   },
+   {
+    "from": 2021,
+    "to": 2023,
+    "queries": [
+     {
+      "make": "MERCEDES-BENZ",
+      "model": "GLA 250",
+      "label": "GLA"
+     },
+     {
+      "make": "MERCEDES-BENZ",
+      "model": "GLA 250 4MATIC",
+      "label": "GLA"
+     },
+     {
+      "make": "MERCEDES-BENZ",
+      "model": "AMG GLA35",
+      "label": "GLA"
+     },
+     {
+      "make": "MERCEDES-BENZ",
+      "model": "AMG GLA45",
+      "label": "GLA"
+     }
+    ],
+    "verified": true,
+    "evidence": "campaignNumber 26V481000 lists GLA 250, GLA 250 4MATIC 2021-2025, AMG GLA35 and AMG GLA45 2021-2023; accessed 2026-12-03"
+   },
+   {
+    "from": 2024,
+    "to": 2025,
+    "queries": [
+     {
+      "make": "MERCEDES-BENZ",
+      "model": "GLA 250",
+      "label": "GLA"
+     },
+     {
+      "make": "MERCEDES-BENZ",
+      "model": "GLA 250 4MATIC",
+      "label": "GLA"
+     },
+     {
+      "make": "MERCEDES-BENZ",
+      "model": "AMG GLA 35",
+      "label": "GLA"
+     },
+     {
+      "make": "MERCEDES-BENZ",
+      "model": "AMG GLA35 4MATIC",
+      "label": "GLA"
+     }
+    ],
+    "verified": true,
+    "evidence": "campaignNumber 26V481000 lists GLA 250, GLA 250 4MATIC and AMG GLA 35 for 2024-2025; recallsByVehicle GLA 250 2024 Count 2; accessed 2026-12-03"
+   }
+  ],
+  "mercedes-benz-glb": [
+   {
+    "from": 2020,
+    "to": 2025,
+    "queries": [
+     {
+      "make": "MERCEDES-BENZ",
+      "model": "GLB 250",
+      "label": "GLB"
+     },
+     {
+      "make": "MERCEDES-BENZ",
+      "model": "GLB 250 4MATIC",
+      "label": "GLB"
+     },
+     {
+      "make": "MERCEDES-BENZ",
+      "model": "AMG GLB35",
+      "label": "GLB"
+     }
+    ],
+    "verified": true,
+    "evidence": "campaignNumber 26V481000 lists GLB 250 and GLB 250 4MATIC 2020-2026 and AMG GLB35 2021-2025; 21V058000 lists GLB 250 2020-2021; accessed 2026-12-03"
+   },
+   {
+    "from": 2026,
+    "to": 2026,
+    "queries": [
+     {
+      "make": "MERCEDES-BENZ",
+      "model": "GLB 250",
+      "label": "GLB"
+     },
+     {
+      "make": "MERCEDES-BENZ",
+      "model": "GLB 250 4MATIC",
+      "label": "GLB"
+     },
+     {
+      "make": "MERCEDES-BENZ",
+      "model": "AMG GLB35 4MATIC",
+      "label": "GLB"
+     }
+    ],
+    "verified": true,
+    "evidence": "campaignNumber 26V481000 lists GLB 250, GLB 250 4MATIC and AMG GLB35 4MATIC for 2026; recallsByVehicle GLB 250 2026 Count 1; accessed 2026-12-03"
+   }
+  ],
+  "mercedes-benz-glc": [
+   {
+    "from": 2016,
+    "to": 2017,
+    "queries": [
+     {
+      "make": "MERCEDES-BENZ",
+      "model": "GLC300",
+      "label": "GLC"
+     },
+     {
+      "make": "MERCEDES-BENZ",
+      "model": "GLC 300",
+      "label": "GLC"
+     },
+     {
+      "make": "MERCEDES-BENZ",
+      "model": "AMG GLC43",
+      "label": "GLC"
+     },
+     {
+      "make": "MERCEDES-BENZ",
+      "model": "GLC350E",
+      "label": "GLC"
+     }
+    ],
+    "verified": true,
+    "evidence": "campaignNumber 21V058000 lists GLC300 2016-2017 and AMG GLC43 2017; 21V197000 lists GLC300 2016-2017; accessed 2026-12-03"
+   },
+   {
+    "from": 2018,
+    "to": 2021,
+    "queries": [
+     {
+      "make": "MERCEDES-BENZ",
+      "model": "GLC 300",
+      "label": "GLC"
+     },
+     {
+      "make": "MERCEDES-BENZ",
+      "model": "GLC 350",
+      "label": "GLC"
+     },
+     {
+      "make": "MERCEDES-BENZ",
+      "model": "GLC300",
+      "label": "GLC"
+     },
+     {
+      "make": "MERCEDES-BENZ",
+      "model": "GLC350E",
+      "label": "GLC"
+     },
+     {
+      "make": "MERCEDES-BENZ",
+      "model": "AMG GLC43",
+      "label": "GLC"
+     },
+     {
+      "make": "MERCEDES-BENZ",
+      "model": "AMG GLC63",
+      "label": "GLC"
+     },
+     {
+      "make": "MERCEDES-BENZ",
+      "model": "AMG GLC63 S",
+      "label": "GLC"
+     }
+    ],
+    "verified": true,
+    "evidence": "campaignNumber 21V058000 lists GLC 300 2018-2021, GLC 350 2018-2020, AMG GLC43 2017-2021, AMG GLC63 2018-2021; 21V230000 lists GLC300, AMG GLC43, AMG GLC63, AMG GLC63 S 2021; 21V197000 lists GLC350E 2019; accessed 2026-12-03"
+   },
+   {
+    "from": 2022,
+    "to": 2022,
+    "queries": [
+     {
+      "make": "MERCEDES-BENZ",
+      "model": "GLC 300",
+      "label": "GLC"
+     },
+     {
+      "make": "MERCEDES-BENZ",
+      "model": "GLC300",
+      "label": "GLC"
+     },
+     {
+      "make": "MERCEDES-BENZ",
+      "model": "GLC 300 4MATIC",
+      "label": "GLC"
+     },
+     {
+      "make": "MERCEDES-BENZ",
+      "model": "AMG GLC43",
+      "label": "GLC"
+     },
+     {
+      "make": "MERCEDES-BENZ",
+      "model": "AMG GLC63",
+      "label": "GLC"
+     }
+    ],
+    "verified": false,
+    "evidence": "names carried over from 2021 and 2023; accessed 2026-12-03",
+    "missing": "2022 names not confirmed by a campaign record"
+   },
+   {
+    "from": 2023,
+    "to": 2024,
+    "queries": [
+     {
+      "make": "MERCEDES-BENZ",
+      "model": "GLC 300",
+      "label": "GLC"
+     },
+     {
+      "make": "MERCEDES-BENZ",
+      "model": "GLC 300 4MATIC",
+      "label": "GLC"
+     },
+     {
+      "make": "MERCEDES-BENZ",
+      "model": "GLC 300 4MATIC COUPE",
+      "label": "GLC"
+     },
+     {
+      "make": "MERCEDES-BENZ",
+      "model": "AMG GLC43 4MATIC",
+      "label": "GLC"
+     },
+     {
+      "make": "MERCEDES-BENZ",
+      "model": "AMG GLC43",
+      "label": "GLC"
+     },
+     {
+      "make": "MERCEDES-BENZ",
+      "model": "AMG GLC63",
+      "label": "GLC"
+     }
+    ],
+    "verified": true,
+    "evidence": "campaignNumber 26V481000 lists GLC 300 and GLC 300 4MATIC 2023-2024, GLC 300 4MATIC COUPE and AMG GLC43 4MATIC 2024; accessed 2026-12-03"
+   },
+   {
+    "from": 2025,
+    "to": 2026,
+    "queries": [
+     {
+      "make": "MERCEDES-BENZ",
+      "model": "GLC 300",
+      "label": "GLC"
+     },
+     {
+      "make": "MERCEDES-BENZ",
+      "model": "GLC 300 4MATIC",
+      "label": "GLC"
+     },
+     {
+      "make": "MERCEDES-BENZ",
+      "model": "GLC 300 4MATIC COUPE",
+      "label": "GLC"
+     },
+     {
+      "make": "MERCEDES-BENZ",
+      "model": "GLC 350 E 4MATIC",
+      "label": "GLC"
+     },
+     {
+      "make": "MERCEDES-BENZ",
+      "model": "AMG GLC43",
+      "label": "GLC"
+     },
+     {
+      "make": "MERCEDES-BENZ",
+      "model": "AMG GLC43 4MATIC COUPE",
+      "label": "GLC"
+     },
+     {
+      "make": "MERCEDES-BENZ",
+      "model": "AMG GLC43 COUPE",
+      "label": "GLC"
+     },
+     {
+      "make": "MERCEDES-BENZ",
+      "model": "AMG GLC63 S E 4MATIC+",
+      "label": "GLC"
+     }
+    ],
+    "verified": true,
+    "evidence": "campaignNumber 26V281000 lists GLC 300 4MATIC, GLC 300 4MATIC COUPE, GLC 350 E 4MATIC, AMG GLC43, AMG GLC63 S E 4MATIC+ for 2025-2026; recallsByVehicle GLC 300 4MATIC 2026 Count 3; products 2025 list GLC 300; accessed 2026-12-03"
+   }
+  ],
+  "mercedes-benz-glk": [
+   {
+    "from": 2010,
+    "to": 2012,
+    "queries": [
+     {
+      "make": "MERCEDES BENZ",
+      "model": "GLK350",
+      "label": "GLK350"
+     }
+    ],
+    "verified": true,
+    "evidence": "recallsByVehicle make 'MERCEDES BENZ' model GLK350: 2010 Count 5, 2011 Count 4, 2012 Count 4; products/vehicle/models 2010 MERCEDES-BENZ issueType=r lists GLK-CLASS, but recallsByVehicle 'MERCEDES-BENZ'/'MERCEDES BENZ' GLK-CLASS returned HTTP 4xx; accessed 2026-12-03"
+   },
+   {
+    "from": 2013,
+    "to": 2015,
+    "queries": [
+     {
+      "make": "MERCEDES BENZ",
+      "model": "GLK350",
+      "label": "GLK350"
+     },
+     {
+      "make": "MERCEDES BENZ",
+      "model": "GLK250",
+      "label": "GLK250 BlueTEC"
+     }
+    ],
+    "verified": true,
+    "evidence": "recallsByVehicle make 'MERCEDES BENZ' GLK350: 2013 Count 6, 2014 Count 5, 2015 Count 4; GLK250 2015 Count 2 (14V762000, 15V351000); campaignNumber 21V539000 lists 2013 MERCEDES BENZ GLK250; accessed 2026-12-03",
+    "missing": "recallsByVehicle GLK250 not run for 2013 and 2014 (14V762000 summary covers 2014 GLK250)"
+   }
+  ],
+  "mercedes-benz-sprinter": [
+   {
+    "from": 2003,
+    "to": 2006,
+    "queries": [
+     {
+      "make": "DODGE",
+      "model": "SPRINTER 2500",
+      "label": "Dodge Sprinter 2500"
+     },
+     {
+      "make": "DODGE",
+      "model": "SPRINTER 3500",
+      "label": "Dodge Sprinter 3500"
+     },
+     {
+      "make": "FREIGHTLINER",
+      "model": "SPRINTER 2500",
+      "label": "Freightliner Sprinter 2500"
+     },
+     {
+      "make": "FREIGHTLINER",
+      "model": "SPRINTER 3500",
+      "label": "Freightliner Sprinter 3500"
+     }
+    ],
+    "verified": true,
+    "evidence": "campaignNumber 16V833000 lists DODGE and FREIGHTLINER SPRINTER 2500 and SPRINTER 3500 for 2003-2006; accessed 2026-12-03"
+   },
+   {
+    "from": 2007,
+    "to": 2009,
+    "queries": [
+     {
+      "make": "DODGE",
+      "model": "SPRINTER 2500",
+      "label": "Dodge Sprinter 2500"
+     },
+     {
+      "make": "DODGE",
+      "model": "SPRINTER 3500",
+      "label": "Dodge Sprinter 3500"
+     },
+     {
+      "make": "FREIGHTLINER",
+      "model": "SPRINTER 2500",
+      "label": "Freightliner Sprinter 2500"
+     },
+     {
+      "make": "FREIGHTLINER",
+      "model": "SPRINTER 3500",
+      "label": "Freightliner Sprinter 3500"
+     }
+    ],
+    "verified": true,
+    "evidence": "campaignNumber 16V077000 lists DODGE and FREIGHTLINER SPRINTER 2500/3500 for 2007-2009; accessed 2026-12-03"
+   },
+   {
+    "from": 2010,
+    "to": 2014,
+    "queries": [
+     {
+      "make": "MERCEDES-BENZ",
+      "model": "SPRINTER 2500",
+      "label": "Sprinter 2500"
+     },
+     {
+      "make": "MERCEDES-BENZ",
+      "model": "SPRINTER 3500",
+      "label": "Sprinter 3500"
+     },
+     {
+      "make": "FREIGHTLINER",
+      "model": "SPRINTER 2500",
+      "label": "Freightliner Sprinter 2500"
+     },
+     {
+      "make": "FREIGHTLINER",
+      "model": "SPRINTER 3500",
+      "label": "Freightliner Sprinter 3500"
+     }
+    ],
+    "verified": true,
+    "evidence": "campaignNumber 16V077000 lists MERCEDES-BENZ and FREIGHTLINER SPRINTER 2500/3500 for 2010-2014; 21V042000 lists both makes SPRINTER 3500 2012-2018; accessed 2026-12-03"
+   },
+   {
+    "from": 2015,
+    "to": 2018,
+    "queries": [
+     {
+      "make": "MERCEDES-BENZ",
+      "model": "SPRINTER 1500",
+      "label": "Sprinter 1500"
+     },
+     {
+      "make": "MERCEDES-BENZ",
+      "model": "SPRINTER 2500",
+      "label": "Sprinter 2500"
+     },
+     {
+      "make": "MERCEDES-BENZ",
+      "model": "SPRINTER 3500",
+      "label": "Sprinter 3500"
+     },
+     {
+      "make": "MERCEDES-BENZ",
+      "model": "SPRINTER 4500",
+      "label": "Sprinter 4500"
+     },
+     {
+      "make": "FREIGHTLINER",
+      "model": "SPRINTER 1500",
+      "label": "Freightliner Sprinter 1500"
+     },
+     {
+      "make": "FREIGHTLINER",
+      "model": "SPRINTER 2500",
+      "label": "Freightliner Sprinter 2500"
+     },
+     {
+      "make": "FREIGHTLINER",
+      "model": "SPRINTER 3500",
+      "label": "Freightliner Sprinter 3500"
+     },
+     {
+      "make": "FREIGHTLINER",
+      "model": "SPRINTER 4500",
+      "label": "Freightliner Sprinter 4500"
+     }
+    ],
+    "verified": true,
+    "evidence": "campaignNumber 20V663000 lists MERCEDES-BENZ and FREIGHTLINER SPRINTER 1500/2500/3500/4500 for 2015-2020; accessed 2026-12-03"
+   },
+   {
+    "from": 2019,
+    "to": 2022,
+    "queries": [
+     {
+      "make": "MERCEDES-BENZ",
+      "model": "SPRINTER 1500",
+      "label": "Sprinter 1500"
+     },
+     {
+      "make": "MERCEDES-BENZ",
+      "model": "SPRINTER 2500",
+      "label": "Sprinter 2500"
+     },
+     {
+      "make": "MERCEDES-BENZ",
+      "model": "SPRINTER 3500",
+      "label": "Sprinter 3500"
+     },
+     {
+      "make": "MERCEDES-BENZ",
+      "model": "SPRINTER 4500",
+      "label": "Sprinter 4500"
+     },
+     {
+      "make": "FREIGHTLINER",
+      "model": "SPRINTER 1500",
+      "label": "Freightliner Sprinter 1500"
+     },
+     {
+      "make": "FREIGHTLINER",
+      "model": "SPRINTER 2500",
+      "label": "Freightliner Sprinter 2500"
+     },
+     {
+      "make": "FREIGHTLINER",
+      "model": "SPRINTER 3500",
+      "label": "Freightliner Sprinter 3500"
+     },
+     {
+      "make": "FREIGHTLINER",
+      "model": "SPRINTER 4500",
+      "label": "Freightliner Sprinter 4500"
+     }
+    ],
+    "verified": true,
+    "evidence": "campaignNumber 22V796000 lists MERCEDES-BENZ and FREIGHTLINER SPRINTER 1500/2500/3500/4500 for 2019-2022; recallsByVehicle MERCEDES-BENZ SPRINTER 2500 2019 Count 42; accessed 2026-12-03"
+   },
+   {
+    "from": 2023,
+    "to": 2023,
+    "queries": [
+     {
+      "make": "MERCEDES-BENZ",
+      "model": "SPRINTER 1500",
+      "label": "Sprinter 1500"
+     },
+     {
+      "make": "MERCEDES-BENZ",
+      "model": "SPRINTER 2500",
+      "label": "Sprinter 2500"
+     },
+     {
+      "make": "MERCEDES-BENZ",
+      "model": "SPRINTER 3500",
+      "label": "Sprinter 3500"
+     },
+     {
+      "make": "MERCEDES-BENZ",
+      "model": "SPRINTER 4500",
+      "label": "Sprinter 4500"
+     }
+    ],
+    "verified": true,
+    "evidence": "campaignNumber 24V517000 and 24V166000 list MERCEDES-BENZ SPRINTER 1500/2500/3500/4500 for 2023 (no FREIGHTLINER); accessed 2026-12-03"
+   },
+   {
+    "from": 2024,
+    "to": 2024,
+    "queries": [
+     {
+      "make": "MERCEDES-BENZ",
+      "model": "SPRINTER 1500",
+      "label": "Sprinter 1500"
+     },
+     {
+      "make": "MERCEDES-BENZ",
+      "model": "SPRINTER 2500",
+      "label": "Sprinter 2500"
+     },
+     {
+      "make": "MERCEDES-BENZ",
+      "model": "SPRINTER 3500",
+      "label": "Sprinter 3500"
+     },
+     {
+      "make": "MERCEDES-BENZ",
+      "model": "SPRINTER 4500",
+      "label": "Sprinter 4500"
+     },
+     {
+      "make": "MERCEDES-BENZ",
+      "model": "ESPRINTER",
+      "label": "eSprinter"
+     }
+    ],
+    "verified": true,
+    "evidence": "campaignNumber 24V517000 lists MERCEDES-BENZ SPRINTER 1500/2500/3500/4500 for 2024; recallsByVehicle MERCEDES-BENZ ESPRINTER 2024 Count 2 (24V316, 25V090); accessed 2026-12-03"
+   },
+   {
+    "from": 2025,
+    "to": 2025,
+    "queries": [
+     {
+      "make": "MERCEDES-BENZ",
+      "model": "SPRINTER 1500",
+      "label": "Sprinter 1500"
+     },
+     {
+      "make": "MERCEDES-BENZ",
+      "model": "SPRINTER 2500",
+      "label": "Sprinter 2500"
+     },
+     {
+      "make": "MERCEDES-BENZ",
+      "model": "SPRINTER 3500",
+      "label": "Sprinter 3500"
+     },
+     {
+      "make": "MERCEDES-BENZ",
+      "model": "SPRINTER 4500",
+      "label": "Sprinter 4500"
+     },
+     {
+      "make": "MERCEDES-BENZ",
+      "model": "ESPRINTER",
+      "label": "eSprinter"
+     }
+    ],
+    "verified": false,
+    "evidence": "recallsByVehicle MERCEDES-BENZ SPRINTER 2500 2025 Count 1 (25V712); ESPRINTER 2025 Count 1 (26V099); SPRINTER 3500 and 4500 2025 returned HTTP 400 (no campaigns filed yet under those names); accessed 2026-12-03",
+    "missing": "SPRINTER 1500/3500/4500 2025 names not confirmed by a campaign"
+   }
+  ],
+  "porsche-panamera": [
+   {
+    "from": 2010,
+    "to": 2010,
+    "queries": [
+     {
+      "make": "PORSCHE",
+      "model": "PANAMERA",
+      "label": "Panamera"
+     },
+     {
+      "make": "PORSCHE",
+      "model": "PANAMERA S",
+      "label": "Panamera S"
+     },
+     {
+      "make": "PORSCHE",
+      "model": "PANAMERA 4S",
+      "label": "Panamera 4S"
+     },
+     {
+      "make": "PORSCHE",
+      "model": "PANAMERA TURBO",
+      "label": "Panamera Turbo"
+     }
+    ],
+    "verified": true,
+    "evidence": "products/vehicle/models 2010 PORSCHE issueType=r lists PANAMERA, PANAMERA S, PANAMERA 4S, PANAMERA TURBO; recallsByVehicle 2010 PANAMERA Count 1 (10V141000 only, so the trim names are needed for 17V368/19V322/19V446); accessed 2026-12-03"
+   },
+   {
+    "from": 2011,
+    "to": 2021,
+    "queries": [
+     {
+      "make": "PORSCHE",
+      "model": "PANAMERA",
+      "label": "Panamera"
+     }
+    ],
+    "verified": true,
+    "evidence": "recallsByVehicle PANAMERA counts 2011:5, 2012:5, 2013:3, 2014:3, 2015:3, 2016:4, 2017:4, 2018:6, 2019:1, 2020:1, 2021:3; products/vehicle/models 2012 lists PANAMERA (also PANAMERA TURBO, TURBO S, S E-HYBRID) and 2017 lists PANAMERA plus 4, 4S, TURBO, E-HYBRID and EXECUTIVE names; accessed 2026-12-03"
+   },
+   {
+    "from": 2022,
+    "to": 2023,
+    "queries": [
+     {
+      "make": "PORSCHE",
+      "model": "PANAMERA",
+      "label": "Panamera"
+     }
+    ],
+    "verified": false,
+    "evidence": "recallsByVehicle PANAMERA 2022 and 2023 returned a client error (likely no recalls); products/vehicle/models 2023 lists PANAMERA; accessed 2026-12-03"
+   },
+   {
+    "from": 2024,
+    "to": 2026,
+    "queries": [
+     {
+      "make": "PORSCHE",
+      "model": "PANAMERA",
+      "label": "Panamera"
+     }
+    ],
+    "verified": true,
+    "evidence": "products/vehicle/models 2024 PORSCHE issueType=r lists PANAMERA; recallsByVehicle PANAMERA counts 2024:2, 2025:2, 2026:2; accessed 2026-12-03"
+   }
+  ],
+  "ram-4500-5500": [
+   {
+    "from": 2008,
+    "to": 2009,
+    "queries": [
+     {
+      "make": "DODGE",
+      "model": "RAM 4500",
+      "label": "Ram 4500"
+     },
+     {
+      "make": "DODGE",
+      "model": "RAM 5500",
+      "label": "Ram 5500"
+     }
+    ],
+    "verified": true,
+    "evidence": "recallsByVehicle DODGE RAM 5500 Count 3 (2008: 16V352, 15V313, 13V527) and Count 3 (2009); DODGE RAM 4500 2008 Count 3 (same campaigns); accessed 2026-12-03"
+   },
+   {
+    "from": 2010,
+    "to": 2010,
+    "queries": [
+     {
+      "make": "DODGE",
+      "model": "RAM 4500",
+      "label": "Ram 4500"
+     },
+     {
+      "make": "DODGE",
+      "model": "RAM 5500",
+      "label": "Ram 5500"
+     },
+     {
+      "make": "RAM",
+      "model": "4500",
+      "label": "4500"
+     },
+     {
+      "make": "RAM",
+      "model": "5500",
+      "label": "5500"
+     }
+    ],
+    "verified": true,
+    "evidence": "recallsByVehicle 2010 DODGE RAM 5500 Count 1 (19V018) and 2010 RAM 5500 Count 6 (18V021, 16V739, 13V527, 15V313, 16V352, 14V635): NHTSA files 2010 under both makes; 4500 names assumed parallel (not fetched for 2010); accessed 2026-12-03"
+   },
+   {
+    "from": 2011,
+    "to": 2026,
+    "queries": [
+     {
+      "make": "RAM",
+      "model": "4500",
+      "label": "4500"
+     },
+     {
+      "make": "RAM",
+      "model": "5500",
+      "label": "5500"
+     }
+    ],
+    "verified": true,
+    "evidence": "products/vehicle/models 2016 RAM issueType=r lists 4500 and 5500; recallsByVehicle RAM 5500 Count 9 (2012), 10 (2014), 7 (2017), 10 (2019), 5 (2021), 3 (2023), 4 (2025), 4 (2026); RAM 4500 2020 Count 10; 2011 not fetched; accessed 2026-12-03"
+   }
+  ],
+  "volvo-v60": [
+   {
+    "from": 2015,
+    "to": 2022,
+    "queries": [
+     {
+      "make": "VOLVO",
+      "model": "V60",
+      "label": "V60"
+     },
+     {
+      "make": "VOLVO",
+      "model": "V60CC",
+      "label": "V60 Cross Country"
+     },
+     {
+      "make": "VOLVO",
+      "model": "V60 CROSS COUNTRY",
+      "label": "V60 Cross Country"
+     }
+    ],
+    "verified": false,
+    "evidence": "V60 is the plain NHTSA name; campaignNumber 25V908000 files the Cross Country separately as V60CC (2023-2025); accessed 2026-12-03",
+    "missing": "V60CC/V60 CROSS COUNTRY spelling before 2023 not confirmed"
+   },
+   {
+    "from": 2023,
+    "to": 2025,
+    "queries": [
+     {
+      "make": "VOLVO",
+      "model": "V60",
+      "label": "V60"
+     },
+     {
+      "make": "VOLVO",
+      "model": "V60CC",
+      "label": "V60 Cross Country"
+     }
+    ],
+    "verified": true,
+    "evidence": "campaignNumber 25V908000 lists VOLVO V60 and V60CC for 2023-2025; recallsByVehicle V60 2025 Count 2; accessed 2026-12-03"
    }
   ]
  },
