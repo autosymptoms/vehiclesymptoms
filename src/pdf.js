@@ -1,10 +1,9 @@
 // Builds the "Download this page" PDF for a vehicle page: snapshot, every documented problem with its
 // sources, the manufacturer's known fixes (bulletins) and safety recalls. Loaded only when a visitor taps the download button.
 (function(){
-const SEV={high:'Stop soon',med:'Get checked',low:'Monitor'};
-const STOP_FIRST=/\b(?:pull over|stop driving|don['’]?t drive|do not drive|turn (?:the engine|it) off|turn off the engine|shut (?:the engine|it) off|have it towed|don['’]?t start|do not start)\b/i;
-const sevLabel=i=>i.sev==='high'&&STOP_FIRST.test(String(i.next||'').split(/(?<=[.!])\s/)[0])?'Stop now':SEV[i.sev];
-const SEVC={high:[198,47,55],med:[168,100,0],low:[24,128,74]};
+// Same urgency labels as the page (src/urgency.js, loaded with guide.js).
+const urgOf=i=>window.VS_URGENCY.forIssue(i);
+const SEVC={high:[198,47,55],med:[168,100,0],info:[11,87,184],low:[75,89,102]};
 const TEXT=[22,34,46],MUTED=[86,99,111],BODY=[46,59,71],BLUE=[11,99,206],LINE=[221,227,234],TILE=[243,246,249],GREEN=[24,128,74];
 // The built-in PDF font only covers Western characters, so swap or drop anything else.
 const clean=s=>String(s==null?'':s).replace(/[‘’]/g,"'").replace(/[“”]/g,'"').replace(/→/g,'->').replace(/…/g,'...').replace(/—/g,'-').replace(/\s+/g,' ').replace(/[^\x20-\x7E -ÿ–]/g,'').trim();
@@ -66,10 +65,10 @@ window.VS_PDF=function(ctx){
   if(ctx.note){y+=2;para(ctx.note,{size:8,color:MUTED,after:2})}
 
   // Known problems: everything for this year and engine, most serious first
-  const SR={high:0,med:1,low:2},sorted=list.slice().sort((a,b)=>SR[a.sev]-SR[b.sev]);
-  h2('Known problems'+(year?' for the '+name:''),list.length?list.length+' documented issue'+(list.length>1?'s':'')+(year?' apply to '+year:' across all years')+(ctx.ename?' with the '+ctx.ename:'')+', most serious first.':"We haven't documented model-specific issues for this year yet. This is not a reliability rating.");
+  const SR={high:0,med:1,low:2},sorted=list.slice().sort((a,b)=>urgOf(a).rank-urgOf(b).rank||SR[a.sev]-SR[b.sev]);
+  h2('Known problems'+(year?' for the '+name:''),list.length?list.length+' documented issue'+(list.length>1?'s':'')+(year?' apply to '+year:' across all years')+(ctx.ename?' with the '+ctx.ename:'')+', most urgent first.':"We haven't documented model-specific issues for this year yet. This is not a reliability rating.");
   sorted.forEach((i,k)=>{need(96);
-    const sv=clean(sevLabel(i)).toUpperCase();font('bold',8,SEVC[i.sev]);doc.text(sv,M,y,{baseline:'top'});const sw=doc.getTextWidth(sv);
+    const u=urgOf(i),sv=clean(u.label).toUpperCase();font('bold',8,SEVC[u.cls]);doc.text(sv,M,y,{baseline:'top'});const sw=doc.getTextWidth(sv);
     font('normal',8,MUTED);doc.text(clean('· '+yrs(i)+' · '+i.sys+(i.eng?' · '+i.eng:'')),M+sw+6,y,{baseline:'top'});y+=13;
     para(i.t,{size:11.5,style:'bold',color:TEXT,lh:1.25,after:5});
     [["What you'll notice",i.sym],['Why it happens',i.why],['What to do',i.next]].forEach(p=>{if(!p[1])return;label(p[0]);para(p[1],{after:6})});

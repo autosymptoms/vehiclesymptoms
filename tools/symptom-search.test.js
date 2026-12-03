@@ -19,7 +19,7 @@ window.VEHICLES = [{id:'honda-civic', make:'Honda', model:'Civic', years:[1996,2
   {id:'chevrolet-spark', make:'Chevrolet', model:'Spark', years:[2013,2022]},
   {id:'ram-1500', make:'Ram', model:'1500', years:[2011,2026]}];
 const context = vm.createContext({window, document, Option, localStorage, location, URLSearchParams});
-for(const name of ['guide','app'])vm.runInContext(fs.readFileSync(path.join(src, name+'.js'),'utf8'),context);
+for(const name of ['urgency','guide','app'])vm.runInContext(fs.readFileSync(path.join(src, name+'.js'),'utf8'),context);
 
 function submit(query){
   location.href='';
@@ -445,7 +445,7 @@ for(const q of ['mercedes c300 shakes','c 300 shaking','my 2012 honda civic has 
  const d2=new JSDOM(fs.readFileSync(path.join(src,'template.html'),'utf8'),{url:'https://www.vehiclesymptoms.com/?q=car+wont+brake'});
  const l2={pathname:'/',hash:'',search:'?q=car+wont+brake',href:''};d2.window.GUIDE_INDEX=window.GUIDE_INDEX;d2.window.VEHICLES=window.VEHICLES;
  const c2=vm.createContext({window:d2.window,document:d2.window.document,Option:d2.window.Option,localStorage:d2.window.localStorage,location:l2,URLSearchParams});
- for(const name of ['guide','app'])vm.runInContext(fs.readFileSync(path.join(src,name+'.js'),'utf8'),c2);
+ for(const name of ['urgency','guide','app'])vm.runInContext(fs.readFileSync(path.join(src,name+'.js'),'utf8'),c2);
  assert.equal(d2.window.document.getElementById('helpInput').value,'car wont brake','the typed words are kept');
  assert.ok(d2.window.document.getElementById('helpResults').firstElementChild.classList.contains('urgentnow'),'and the search runs: brake step first');
  d2.window.close();}

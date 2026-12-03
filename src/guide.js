@@ -3,14 +3,19 @@
 const G=window.GUIDE_INDEX||[];
 const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const GROUPS={start:"Won't start",light:"Warning light",noise:"Noise",shake:"Shaking",leaksmell:"Leak, smell or smoke",hot:"Running hot",drive:"Driving & handling"};
-const URG={
-  stop:{label:"Stop — don't drive it",cls:"high",line:"Don't drive it until it's checked."},
-  soon:{label:"Get it checked in the next few days",cls:"med",line:"Drive only if you must, gently and close to home."},
-  check:{label:"Book a check when convenient",cls:"info",line:"Not an emergency, but don't ignore it."},
-  diy:{label:"Check it yourself first",cls:"low",line:"Start with the simple checks below."}
-};
+// Urgency labels come from the site-wide scale (src/urgency.js, shipped at the top of /guide.js as window.VS_URGENCY).
+// Read when used, so this file still loads on its own. Journey results use stop / soon / check / diy.
+const URG={};
+for(const k of ['stop','soon','check','diy'])Object.defineProperty(URG,k,{enumerable:true,get(){const l=window.VS_URGENCY.level(k);return{label:l.label,cls:l.cls,line:l.means}}});
 window.VS_GUIDES={G,GROUPS,URG,esc,search,emergency,exactGuide,clarifySearch,noticeFirst:()=>noticeFirst,askFollow:k=>askFollow[k]||null,forIssue,matchesGuide,gurl:id=>'/symptoms/'+id+'/',
   safeAsk,lights:lightMatches,lightQuery,fuelLight,lightGuides:id=>LIGHT_GUIDES[id]||[],track};
+// Email errors in plain, kind words. The server's technical reason stays in the console, never on screen.
+function sendError(status,msg){
+  if(status===400&&/email address/i.test(msg||''))return 'Please check the email address and try again.';
+  if(status===400)return "This guide was updated while you had it open. Please start it again, and we'll send your result.";
+  if(status===429)return "That's a lot of emails in a short time. Please wait a few minutes and try again.";
+  return "We couldn't send that just now. Your result is still on this page. You can copy it, print it or try again in a minute.";
+}
 // Anonymous analytics (Vercel Web Analytics, as in pwa.js). Never send what the person typed.
 function track(name,props){try{if(window.va)window.va('event',Object.assign({name},props||{}))}catch(e){}}
 
@@ -634,7 +639,8 @@ const LIGHT_FALLBACK=[
  ['key-battery-light','Key fob battery low','amber','info','key fob remote battery not detected low'],
  ['high-beam-light','High beam indicator','blue','info','high beam headlight brights'],
  ['cruise-control-light','Cruise control indicator','green','info','cruise control speedometer arrow adaptive']];
-const LIGHT_SEV={stop:'Stop driving as soon as it’s safe',soon:'Get it checked soon',check:'Check it when you can',info:'Information only'};
+// The built index carries each light's own badge text; the fallback rows carry a level key (stop/soon/check/info).
+const lightSev=k=>{try{return window.VS_URGENCY.level(k).label}catch(e){return k||''}};
 // The symptom guide that covers the same light: when it is the top guide match, the guide answers the search as before.
 const LIGHT_GUIDES={'check-engine-light':['check-engine-light-on','check-engine-light-flashing'],'oil-pressure-light':['oil-pressure-light-on'],
   'engine-temperature-light':['engine-overheating'],'battery-light':['battery-light-on'],'brake-warning-light':['brake-warning-light-on'],
@@ -666,7 +672,7 @@ function fuelLight(q){const t=literalSymptom(q);
 function lightMatches(q){
   const {words,colors}=lightWords(q);
   const rows=(Array.isArray(window.LIGHT_INDEX)&&window.LIGHT_INDEX.length?window.LIGHT_INDEX:LIGHT_FALLBACK)
-    .map(r=>({id:r[0],n:r[1],c:r[2],s:LIGHT_SEV[r[3]]||r[3]||'',k:lightNorm(r[4]||'').split(' ')}));
+    .map(r=>({id:r[0],n:r[1],c:r[2],s:lightSev(r[3]),k:lightNorm(r[4]||'').split(' ')}));
   const grp=c=>c==='green'||c==='blue'?'info':c;
   // Only "blue light" or "green light": the few blue or green indicators (a red or amber color alone gets the symbol question).
   if(!words.length)return colors.length===1&&colors[0]==='info'?rows.filter(r=>/\bblue\b/.test(lightNorm(q))?r.c==='blue':r.c==='green'||r.c==='blue'):[];
@@ -792,7 +798,7 @@ if(J&&root){
     const u=URG[r.urgency];
     track('guide_result',{guide:J.id,urgency:r.urgency});
     root.innerHTML=`${top}<div class="result card">
-      <div class="urg ${u.cls}" id="resultUrgency"><span class="sr-only">How urgent: </span><span>${esc(u.label)}</span></div>
+      <div class="urg ${u.cls}" id="resultUrgency"><span class="sr-only">How urgent: </span><span>${esc(u.label)}</span></div>${window.VS_URGENCY.keyHtml()}
       <h2 class="rt" tabindex="-1" aria-describedby="resultUrgency">${esc(r.title)}</h2>
       <section class="rsec"><h3>What to do next</h3><p>${esc(r.now)}</p>${(r.links||[]).filter(l=>l&&/^\/[a-z0-9\/#-]*$/.test(l.u)).map(l=>`<p><a class="rs-jump" href="${esc(l.u)}">${esc(l.t)} →</a></p>`).join('')}
         <div class="row-btns"><button type="button" class="btn sm" id="shareResult">Text this result</button><span class="muted" id="shareStatus" role="status"></span>
@@ -842,7 +848,7 @@ if(J&&root){
     document.getElementById('print').onclick=()=>{root.querySelectorAll('details.rmore').forEach(d=>d.open=true);try{window.print()}catch(e){}};
     const ef=document.getElementById('emailForm');if(ef)ef.onsubmit=async e=>{e.preventDefault();const m=document.getElementById('emailMsg'),btn=ef.querySelector('button');btn.disabled=true;m.textContent='Sending…';
       try{const rs=await fetch('/api/send-summary/',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({email:document.getElementById('emailIn').value,website:document.getElementById('hp').value,guide:J.id,answers:path.map(p=>p.i),vehicle:veh?veh.id:'',year:vyear||''})});
-        const d=await rs.json().catch(()=>({}));if(rs.ok){m.textContent='Sent! Check your inbox (and spam folder, just in case).';ef.reset()}else{m.textContent=(d.error||'Could not send right now. (code '+rs.status+')')+(d.detail?' — '+d.detail:'');btn.disabled=false}}catch(err){m.textContent='Could not send right now. (code browser)';btn.disabled=false}};
+        const d=await rs.json().catch(()=>({}));if(rs.ok){m.textContent='Sent! Check your inbox (and spam folder, just in case).';ef.reset()}else{console.warn('send-summary',rs.status,d.error||'');m.textContent=sendError(rs.status,d.error);btn.disabled=false}}catch(err){console.warn('send-summary','browser',err);m.textContent=sendError(0);btn.disabled=false}};
   }
   draw();
   const ensure=()=>{if(veh&&!veh._full&&window.VS_LOAD)window.VS_LOAD(veh.id).then(()=>{const g=document.getElementById('gvm');if(g)g.innerHTML=vehicleSection()})};ensure();

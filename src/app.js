@@ -1,8 +1,7 @@
 // Site script: homepage search, vehicle pages, VIN decoder. Guide helpers come from guide.js (window.VS_GUIDES).
-const SEV={high:"Stop soon",med:"Get checked",low:"Monitor"};
-// A high-severity issue whose first instruction is to stop says "Stop now", so the badge matches the first action.
-const STOP_FIRST=/\b(?:pull over|stop driving|don['’]?t drive|do not drive|turn (?:the engine|it) off|turn off the engine|shut (?:the engine|it) off|have it towed|don['’]?t start|do not start)\b/i;
-const sevLabel=i=>i.sev==='high'&&STOP_FIRST.test(String(i.next||'').split(/(?<=[.!])\s/)[0])?'Stop now':SEV[i.sev];
+// Vehicle problem badges use the site-wide urgency scale (src/urgency.js, loaded with guide.js): severity plus explicit
+// stop signals (stop-first advice, do-not-drive or park-outside recall warnings) decide the label. See VS_URGENCY.forIssue.
+const urgOf=i=>window.VS_URGENCY.forIssue(i);
 const {esc,search:searchGuides,forIssue,gurl}=window.VS_GUIDES;
 // mark the tab you're on, and scroll the phone tab strip to it
 (function(){const nav=document.getElementById('links');if(!nav)return;const p=location.pathname;
@@ -199,14 +198,14 @@ function resetSection(v,year,name){
 function issueInYear(v,i,y){if(!(y>=i.y[0]&&y<=i.y[1]))return false;const tags=i.engs||[],E=v.engines||[];
   if(!tags.length||!E.length||!tags.every(t=>E.some(e=>e.k===t)))return true;
   return E.some(e=>tags.includes(e.k)&&y>=e.y[0]&&y<=e.y[1])}
-function issueCard(i){return `<div class="issue"${i._k!=null?` id="iss-${i._k}"`:''}><div class="meta"><span class="sev ${i.sev}">${sevLabel(i)}</span><span class="pill">${i.y[0]===i.y[1]?i.y[0]:i.y[0]+'–'+i.y[1]}</span><span class="pill">${esc(i.sys)}</span>${i.eng?`<span class="pill">${esc(i.eng)}</span>`:''}</div>
+function issueCard(i){return `<div class="issue"${i._k!=null?` id="iss-${i._k}"`:''}><div class="meta">${(u=>`<span class="sev ${u.cls}">${esc(u.label)}</span>`)(urgOf(i))}<span class="pill">${i.y[0]===i.y[1]?i.y[0]:i.y[0]+'–'+i.y[1]}</span><span class="pill">${esc(i.sys)}</span>${i.eng?`<span class="pill">${esc(i.eng)}</span>`:''}</div>
 <h3>${esc(i.t)}</h3><dl><div><dt>What you'll notice</dt><dd>${esc(i.sym)}</dd></div><div><dt>Why it happens</dt><dd>${esc(i.why)}</dd></div><div><dt>What to do</dt><dd>${esc(i.next)}</dd></div></dl>${issueFoot(i)}${i.animation?`<a class="mv-issue" href="${esc(i.animation.href)}">Repair animation · ${esc(i.animation.title)}</a>`:''}${(g=>g?`<a class="walk" href="${gurl(g.id)}#v=${i._v||''}${i._y?'&y='+i._y:''}">Walk through this symptom: ${esc(g.title)} →</a>`:'')(forIssue(i))}</div>`}
 
 // Phone-first "At a glance" card right under the title (T-05, calm version, Nov 2026): plain counts, the serious problems
 // named as links (recall-related first), and the recall count. Neutral card: the coloured severity tags stay on the problem cards.
 function yearSummary(keyed,name,ename){
   const n=keyed.length,rec=keyed.filter(isRecallIssue).length;
-  const high=keyed.filter(i=>i.sev==='high').sort((a,b)=>(isRecallIssue(b)?1:0)-(isRecallIssue(a)?1:0)),top=high.slice(0,4);
+  const high=keyed.filter(i=>urgOf(i).rank<=1).sort((a,b)=>urgOf(a).rank-urgOf(b).rank||(isRecallIssue(b)?1:0)-(isRecallIssue(a)?1:0)),top=high.slice(0,4);
   const link=i=>`<a href="#iss-${i._k}" data-iss="${i._k}" style="color:var(--blue2);text-decoration:underline">${esc(i.t)}</a>`;
   const who=`the ${esc(name)}${ename?' with the '+esc(ename):''}`;
   const recs=!rec?'.':n===1?'. It is a recall.':rec===n?', all of them recalls.':`, ${rec} of them ${rec>1?'recalls':'a recall'}.`;
@@ -214,7 +213,7 @@ function yearSummary(keyed,name,ename){
   const calm=`<p style="margin:6px 0 0">This is not a safety check of your car. If a warning light is on or the car feels wrong, <a href="/symptoms/">start with what it is doing</a>.</p>`;
   return `<section class="livebox vsum" id="vsum" aria-label="Summary for the ${esc(name)}" style="margin:0 0 14px"><p class="vsum-h">At a glance</p><p class="vsum-n">${count}</p>`+
     (high.length?`<p style="margin:6px 0 0">Worth reading first: ${top.map(link).join(' · ')}${high.length>top.length?`, and ${high.length-top.length} more in the list below`:''}.</p><p style="margin:6px 0 0">Not every car has these problems. Tap one to see the signs and what to do.</p>`
-      :n?`<p style="margin:6px 0 0">None of them is rated “Stop soon” or “Stop now”. Not every car has these problems.</p>${calm}`:calm)+
+      :n?`<p style="margin:6px 0 0">None of them is rated “Stop — don't drive it” or “Get it checked soon”. Not every car has these problems.</p>${calm}`:calm)+
     `<p id="vsumRec" role="status" style="margin:10px 0 0"><strong>Safety recalls:</strong> checking NHTSA… · ${vinLink('summary')}</p></section>`;
 }
 function renderVehicle(v,year){
@@ -233,7 +232,7 @@ function renderVehicle(v,year){
   let yopts='<option value="">All years</option>';for(let y=v.years[1];y>=v.years[0];y--)if(soldY(v,y))yopts+=`<option ${y===year?'selected':''}>${y}</option>`;
   const name=(year?year+' '+v.make+' '+modelAt(v,year):v.make+' '+v.model);
   const general=state.q?searchGuides(state.q,3):[];
-  const SR={high:0,med:1,low:2},SN=i=>sevLabel(i)==='Stop now'?0:1;const sorted=shown.slice().sort((a,b)=>SR[a.sev]-SR[b.sev]||SN(a)-SN(b));
+  const SR={high:0,med:1,low:2};const sorted=shown.slice().sort((a,b)=>urgOf(a).rank-urgOf(b).rank||SR[a.sev]-SR[b.sev]);
   const mslug=v.make.toLowerCase().replace(/[^a-z0-9]+/g,'-');
   // Stable anchors for the summary links, and the manufacturer bulletins that fit this year and engine.
   const keyed=list.map((i,k)=>Object.assign({},i,{_k:k,_v:v.id,_y:year}));
@@ -248,7 +247,8 @@ function renderVehicle(v,year){
   <div class="yearbar"><label for="vy" style="color:var(--muted);font-size:14px">Model year</label><select id="vy">${yopts}</select>${engs.length>1?`<label for="ve" style="color:var(--muted);font-size:14px;margin-left:6px">Engine</label><select id="ve"><option value="">All engines</option>${engs.map(e=>`<option value="${e.k}" ${e.k===esel?'selected':''}>${esc(e.name)}</option>`).join('')}</select>`:''}</div>${engs.length>1&&!esel&&list.some(i=>i.engs)?`<p class="enghint">Pick your engine to hide problems that only affect other engines. Not sure? It is on the sticker under the hood or in the owner's manual.</p>`:''}${esel?`<p class="enghint on">Showing problems for the <b>${esc(ename)}</b> plus everything that applies to every ${esc(v.model)}${allN>list.length?' ('+(allN-list.length)+' other-engine issue'+(allN-list.length>1?'s':'')+' hidden)':''}.</p>`:''}
   ${general.length?`<h2 style="font-size:20px">Walk through your symptom</h2><div class="glist" style="margin:10px 0 26px">${general.map(g=>`<a class="gcard" href="${gurl(g.id)}#v=${v.id}${year?'&y='+year:''}"><b>${esc(g.title)}</b><span>${esc(g.h1)}</span></a>`).join('')}</div>`:''}
   <h2 style="font-size:22px">${shown.length?'Known problems'+(year?' for your '+esc(name):''):'We haven\'t documented model-specific issues for this year yet'}</h2>
-  <p class="lead">${list.length?list.length+' documented issue'+(list.length>1?'s':'')+(year?' apply to '+year:' across all years')+(esel?' with the '+esc(ename):'')+', most serious first.':'This is not a reliability rating. We simply haven\'t researched this year in depth yet. If something\'s wrong, start with what the car is doing: our symptom guides work for every vehicle.'}</p>
+  <p class="lead">${list.length?list.length+' documented issue'+(list.length>1?'s':'')+(year?' apply to '+year:' across all years')+(esel?' with the '+esc(ename):'')+', most urgent first.':'This is not a reliability rating. We simply haven\'t researched this year in depth yet. If something\'s wrong, start with what the car is doing: our symptom guides work for every vehicle.'}</p>
+  ${list.length?window.VS_URGENCY.keyHtml({id:'ukey'}):''}
   ${cats.length>2?`<div class="tabs">${cats.map(c=>`<button class="tab ${c===state.tab?'on':''}" data-tab="${c}">${c}</button>`).join('')}</div>`:''}
   ${sorted.map(i=>issueCard(Object.assign({},keyed[list.indexOf(i)],{_b:bulletins}))).join('')}
   ${bulletinCard(v,bulletins)}
