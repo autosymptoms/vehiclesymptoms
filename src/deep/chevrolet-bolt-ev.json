@@ -4,12 +4,12 @@
  "model": "Bolt EV",
  "years": [
   2017,
-  2023
+  2027
  ],
  "wmi": [
   "1G1"
  ],
- "alt": "Production paused after the 2023 model year; a redesigned Bolt returned later.",
+ "alt": "Bolt EV and Bolt EUV 2017-2023. Production paused for 2024-2026; the redesigned Bolt (LFP battery, NACS port) returned for 2027.",
  "engines": [
   {
    "k": "ev",
@@ -17,6 +17,14 @@
    "y": [
     2017,
     2023
+   ]
+  },
+  {
+   "k": "ev-2027",
+   "name": "Electric, 65 kWh LFP battery (2027 redesign)",
+   "y": [
+    2027,
+    2027
    ]
   }
  ],
@@ -397,6 +405,76 @@
    "src": [
     "https://static.nhtsa.gov/odi/tsbs/2022/MC-10213237-0001.pdf",
     "https://static.nhtsa.gov/odi/tsbs/2022/MC-10220312-0001.pdf"
+   ]
+  },
+  {
+   "y": [
+    2027,
+    2027
+   ],
+   "sys": "Electrical",
+   "cat": "Warning Lights",
+   "sev": "low",
+   "t": "Electronic owner's manual may not download (recall)",
+   "sym": "The owner's manual is missing from the touchscreen.",
+   "why": "On some new GM vehicles, including the 2027 Bolt, the radio was not set correctly at the factory, so the electronic owner's manual may not download to the screen. NHTSA counts that as a safety-standard miss, because drivers may not have the vehicle's safety instructions.",
+   "next": "Check your VIN for recall 26V-114. A dealer resets the radio for free so the manual downloads.",
+   "src": [
+    "NHTSA recall 26V-114",
+    "https://api.nhtsa.gov/recalls/recallsByVehicle?make=CHEVROLET&model=BOLT%20EV&modelYear=2027",
+    "https://api.nhtsa.gov/recalls/campaignNumber?campaignNumber=26V114000"
+   ]
+  },
+  {
+   "y": [
+    2027,
+    2027
+   ],
+   "sys": "Hybrid/EV",
+   "cat": "Starting Problems",
+   "sev": "med",
+   "t": "High-voltage and 12-volt batteries drain while parked (software update)",
+   "eng": "2027 redesign",
+   "engs": [
+    "ev-2027"
+   ],
+   "sym": "Range drops more than expected while the car sits, or the 12-volt battery goes flat and the car will not power up.",
+   "why": "GM found that the software that looks after the battery pack on some 2027 Bolts can drain both the main battery and the 12-volt battery. GM Service Update N262559000 reprograms the battery energy control module and then has the car charged to 100% to reset cell balancing. No battery parts are replaced.",
+   "next": "Ask a Chevrolet EV dealer to check your VIN for Service Update N262559000. If the car will not power up, a jump or charge of the 12-volt battery usually gets it to the dealer.",
+   "src": [
+    "https://gmauthority.com/blog/2026/09/some-2027-chevy-bolt-units-need-a-battery-energy-control-module-update/"
+   ]
+  },
+  {
+   "y": [
+    2027,
+    2027
+   ],
+   "sys": "Electrical",
+   "cat": "Warning Lights",
+   "sev": "med",
+   "t": "Center screen and digital gauges go blank",
+   "sym": "The touchscreen and the digital gauge cluster both go dark, or the map stays blank and voice commands stop working.",
+   "why": "Edmunds' long-term 2027 Bolt lost both screens at 15 miles, and a dealer hard reset fixed it. A later blank map and lost data link turned out to be an OnStar Basics plan that was never activated at delivery. Other owners have reported similar screen problems.",
+   "next": "If the gauges go blank while driving, slow down, keep a safe distance and pull over where it is safe. Try a restart once parked. If it keeps happening, have a dealer reset or update the system under warranty, and make sure your OnStar Basics plan is active.",
+   "src": [
+    "https://www.edmunds.com/car-news/2027-chevy-bolt-tech-issues.html"
+   ]
+  },
+  {
+   "y": [
+    2027,
+    2027
+   ],
+   "sys": "Body",
+   "cat": "Leaks",
+   "sev": "low",
+   "t": "Water gets into the taillights",
+   "sym": "Water droplets or fog inside a taillight lens.",
+   "why": "On some 2027 Bolts the rubber grommet for the taillight wiring may not be fully seated in the body, letting water seep into the lamp. GM told dealers to water-test and reseat the grommet on cars still on their lots.",
+   "next": "If you see water inside a taillight, ask a Chevrolet dealer to water-test it and reseat the grommet under warranty before the lamp or its wiring corrodes.",
+   "src": [
+    "https://www.carscoops.com/2026/10/2027-chevy-bolt-service-notice-water-leak/"
    ]
   }
  ]
