@@ -1166,7 +1166,7 @@
   ]
  },
  "hybrid-system-light": {
-  "look": "An amber outline of a car with an exclamation mark above it or inside it, usually in the main gauge cluster. Toyota and Lexus often show no picture at all and instead print CHECK HYBRID SYSTEM across the screen. Ford and Honda may use a wrench, or a car with a lightning bolt, and many electric cars add a turtle symbol when power has been cut back.",
+  "look": "An outline of a car with an exclamation mark above it or inside it, usually in the main gauge cluster. On GM electric vehicles it is red, with messages such as Service Battery Fault Vehicle Won't Restart, Reduced Acceleration Drive With Care, Charge Vehicle Soon or Service High Voltage System. On many hybrids it is amber. Toyota and Lexus often show no picture at all and instead print CHECK HYBRID SYSTEM across the screen. Ford and Honda may use a wrench, or a car with a lightning bolt, and many electric cars add a turtle symbol when power has been cut back.",
   "diy": [
    {
     "t": "Write down the exact words on the screen",
@@ -1255,6 +1255,10 @@
   },
   "faqs": [
    {
+    "q": "What if the light is red?",
+    "a": "Treat it as serious. GM's red EV warning light can mean the high-voltage battery needs service, and GM says to park in a safe location first because the car may not restart after you turn it off. Power may be cut back and regenerative braking switched off. Follow the message on the screen, and if it won't go into Drive, have it towed."
+   },
+   {
     "q": "Will the hybrid warning light fail my inspection?",
     "a": "In states that read the car's computer for the emissions test, a hybrid fault often lights the check engine light too, and that fails. Where the test is only a visual check, a lit warning can still be written up. Have the fault read before you book the test."
    },
@@ -1273,7 +1277,8 @@
   ],
   "src": [
    "https://recharged.com/articles/hybrid-mechanic",
-   "https://ownersmanual.kia.com/full_webhelp/CV1/2026/en_US/topics/t00304.html"
+   "https://ownersmanual.kia.com/full_webhelp/CV1/2026/en_US/topics/t00304.html",
+   "https://www.gmc.com/support/vehicle/dashboard-lights-signals/ev-warning-light"
   ]
  },
  "key-battery-light": {
@@ -3476,7 +3481,9 @@
    }
   ],
   "src": [
-   "https://www.yourmechanic.com/estimates/chevrolet/silverado-2500-hd/glow-plugs-replacement"
+   "https://www.yourmechanic.com/estimates/chevrolet/silverado-2500-hd/glow-plugs-replacement",
+   "https://www.manualowl.com/am/Ford/2001-F250/Manual/1916?page=7",
+   "https://www.manualslib.com/manual/738402/Ram-3500.html?page=61"
   ]
  },
  "high-beam-light": {
@@ -5320,6 +5327,307 @@
   ],
   "src": [
    "https://ownersmanual.kia.com/full_webhelp/CV1/2026/en_US/topics/t00304.html"
+  ]
+ },
+ "amber-brake-warning-light": {
+  "look": "The same symbol as the red brake light, an exclamation mark in a circle with a curved line on each side, but lit in yellow or amber. Toyota hybrids use it for faults in the regenerative and electronically controlled brakes. Kia electric cars call it the regenerative brake warning light, and it can come on together with the red brake light. On some cars, such as some Toyota RAV4 models, the yellow brake light means a fault in the parking brake system instead, so check the warning light list in your owner's manual.",
+  "diy": [
+   {
+    "t": "See which brake lights are on",
+    "how": "With the car parked somewhere safe, look across the gauge cluster. Is the red brake light on as well, or a yellow P or ABS light? Write down any message on the screen word for word. If the red brake light is on or a message mentions brake fluid, don't drive until it's checked.",
+    "mins": "2 minutes",
+    "tools": "None"
+   },
+   {
+    "t": "Look at the brake fluid level",
+    "how": "With the car off, find the see-through brake fluid tank under the hood (your owner's manual shows where). The fluid should sit between the MIN and MAX marks. Just look; don't open the cap. Low fluid points to worn pads or a leak and needs checking before you drive.",
+    "mins": "5 minutes",
+    "tools": "A flashlight helps"
+   },
+   {
+    "t": "Note how the brakes feel",
+    "how": "Think back to your last few stops. Did the pedal need a harder push, travel further, or did the car take longer to stop? Did the car slow down less than usual when you lifted off the gas? Tell the shop exactly what you noticed.",
+    "mins": "2 minutes",
+    "tools": "None"
+   }
+  ],
+  "dont": [
+   "Don't treat it as a reminder. It means part of the braking system has a fault.",
+   "Don't keep driving if the red brake light comes on with it, or the pedal feels soft, sinks or goes hard.",
+   "Don't follow closely or brake late. Stopping can take longer than you expect.",
+   "Don't let anyone just clear the code without finding the cause."
+  ],
+  "causes2": [
+   {
+    "name": "Regenerative braking fault",
+    "tell": "The car may slow down less than usual when you lift off the gas, and the brake pedal may need more effort. On Kia electric cars the red brake light can come on at the same time.",
+    "fix": "A shop with a scan tool that can read the hybrid and brake computers finds which part set the fault and repairs it."
+   },
+   {
+    "name": "Electronically controlled brake system fault",
+    "tell": "Toyota hybrids use an electronically controlled brake system. The pedal may feel different from normal, and other brake or stability lights may come on with it.",
+    "fix": "The shop reads the brake system codes and repairs the part they point to."
+   },
+   {
+    "name": "Parking brake system fault (some cars)",
+    "tell": "On some cars the yellow brake light is the parking brake system warning, not a hybrid fault. A yellow P symbol or a parking brake message often comes with it. Your owner's manual's warning light list says which it is on your car.",
+    "fix": "See the electric parking brake fault light. A shop reads the parking brake codes and repairs the switch, motor or wiring they point to."
+   }
+  ],
+  "shop": "They connect a scan tool that can read the brake and hybrid computers, not just engine codes, check the brake fluid level and how the pedal feels, then follow the stored code to the part that failed.",
+  "reset": {
+   "real": false,
+   "how": "No. This light goes out when the problem is fixed. Clearing the code without a repair only hides it for a while; the braking fault is still there."
+  },
+  "faqs": [
+   {
+    "q": "Is the amber brake light the same as the red one?",
+    "a": "No. Toyota's manuals say the red brake light means low brake fluid or a brake system problem, and to stop in a safe place. The amber or yellow one on a hybrid points to the regenerative or electronically controlled brakes, and the manual says to have the car inspected immediately. Both need checking, but if the red one comes on, treat it as the more serious warning."
+   },
+   {
+    "q": "Will my brakes still work with the amber light on?",
+    "a": "Kia's manual says brake pedal effort may be heavier than normal and stopping distances may be longer. Leave extra room and have it checked right away. If the pedal feels soft, sinks or goes hard, or the red brake light comes on, stop driving when it's safe."
+   },
+   {
+    "q": "Why are the red and amber brake lights on at the same time?",
+    "a": "On some electric cars and hybrids, both come on when the regenerative brakes stop working. Because the red light can also mean low brake fluid or a brake fault, don't drive until it's checked."
+   }
+  ],
+  "src": [
+   "https://www.manualslib.com/manual/967439/Toyota-Camry.html?page=444",
+   "https://ownersmanual.kia.com/full_webhelp/SV1M/2027/en_US/topics/t00151.html",
+   "https://www.manualslib.com/manual/2082514/Toyota-Rav4.html?page=561"
+  ]
+ },
+ "service-stabilitrak-light": {
+  "look": "On GM cars and trucks (Chevrolet, GMC, Buick, Cadillac) the words SERVICE STABILITRAK appear in the driver information display, and the amber traction control light, a car with wavy skid lines under it, comes on with them. GM uses similar messages such as SERVICE TRACTION CONTROL and STABILITRAK OFF.",
+  "flash": "A flashing skid-car light while you drive, with no SERVICE message, is normal: StabiliTrak is working on a slippery road, so ease off the gas. The SERVICE STABILITRAK message with a steady light means the system has a fault and is off.",
+  "diy": [
+   {
+    "t": "Restart the car once",
+    "how": "Stop somewhere safe, put it in Park and turn the engine off. Wait about 30 seconds, then start it again. This is the first step in GM's manuals. If the message stays away, it may have been a one-time glitch. If it comes back, the system needs service.",
+    "mins": "2 minutes",
+    "tools": "None"
+   },
+   {
+    "t": "Look at all four tires",
+    "how": "With the car parked, look at each tire and check the pressures against the sticker in the driver's door opening. A low tire, a spare, or tires of different sizes make the wheels turn at different speeds. GM's manuals say the wrong tire size can keep StabiliTrak from starting up properly.",
+    "mins": "10 minutes",
+    "tools": "Tire pressure gauge"
+   },
+   {
+    "t": "Write down every other light and message",
+    "how": "Scroll through the driver information display and note everything that's on. GM's manuals say StabiliTrak can switch off when the engine or another part of the car has a problem, so a check engine light or REDUCED ENGINE POWER message is a big clue for the shop.",
+    "mins": "3 minutes",
+    "tools": "None"
+   }
+  ],
+  "dont": [
+   "Don't count on skid help until it's fixed. Slow down in rain, snow and on gravel.",
+   "Don't keep driving in fast traffic if the car has lost power. Get off busy roads when it's safe.",
+   "Don't pull fuses or disconnect the battery to clear it. The fault stays stored and comes back.",
+   "Don't ignore it if the ABS or red brake light is on too."
+  ],
+  "causes2": [
+   {
+    "name": "Engine or throttle fault",
+    "tell": "The check engine light is on too, and on many GM trucks the display also says REDUCED ENGINE POWER. GM's manuals say stability control can turn off when an engine problem is found. A GM service bulletin for 2008 to 2011 trucks and SUVs covers a check engine light with REDUCED ENGINE POWER and code P2135 from the throttle position sensor.",
+    "fix": "The shop fixes the engine fault first. For the bulletin above, the throttle body is cleaned and its sensor cover replaced, or the throttle body is replaced, and the engine computer is updated. The StabiliTrak message clears with the engine fault."
+   },
+   {
+    "name": "Wheel speed sensor fault",
+    "tell": "The ABS light often comes on at the same time, and the stored code names one wheel.",
+    "fix": "A shop replaces the sensor the code points to, and sometimes its wiring."
+   },
+   {
+    "name": "Steering angle sensor needs calibration or has failed",
+    "tell": "Often shows up right after a wheel alignment or steering work. The stored code names the steering angle sensor.",
+    "fix": "The sensor is recalibrated with a scan tool, or replaced and then calibrated."
+   },
+   {
+    "name": "Brake pedal switch fault",
+    "tell": "The brake lights may not work, or cruise control won't set.",
+    "fix": "The switch on the brake pedal is replaced and adjusted."
+   },
+   {
+    "name": "Tires not matched",
+    "tell": "A low tire, the spare, or tires of different sizes. GM's manuals say STABILITRAK INITIALIZING can stay on with the wrong tire size.",
+    "fix": "Set the pressures and fit matching tires of the size on the door sticker."
+   }
+  ],
+  "shop": "They read codes from every computer in the car, not only the engine, because a StabiliTrak fault is often stored in the brake (ABS) computer or caused by an engine fault. Then they test the part the code points to and recalibrate the steering angle sensor if needed.",
+  "reset": {
+   "real": false,
+   "how": "No. This light goes out when the problem is fixed. GM's manuals do say to stop, turn the engine off and start it again: if the fault was a one-time glitch, the message may not come back. If it returns, the system has a real fault and needs service. Clearing the code with a scan tool doesn't fix it."
+  },
+  "faqs": [
+   {
+    "q": "Can I drive with Service StabiliTrak on?",
+    "a": "The car still brakes and steers, but you have no skid help. GM's manuals differ: some say to pull off the road and stop carefully when it first appears, others say you can drive on carefully without StabiliTrak. Stop when it's safe and restart; if it comes back, drive gently and get it checked soon. If the car has lost power or the red brake light is on, don't keep driving in traffic."
+   },
+   {
+    "q": "Why did Service StabiliTrak come on with the check engine light?",
+    "a": "StabiliTrak works partly by cutting engine power, so GM switches it off when the engine has a fault. Get the engine code read; fixing the engine fault usually clears the StabiliTrak message too."
+   },
+   {
+    "q": "Is StabiliTrak the same as traction control?",
+    "a": "StabiliTrak is GM's name for its stability control. It includes traction control, which stops the wheels from spinning, and it also helps keep the car going where you steer if it starts to slide."
+   }
+  ],
+  "src": [
+   "https://www.manualslib.com/manual/538185/Cadillac-Cts.html?page=163",
+   "https://www.manualslib.com/manual/143471/Saab-9-7x.html?page=169",
+   "https://www.manualslib.com/manual/900789/Gmc-Yukon-2012.html?page=177",
+   "https://static.nhtsa.gov/odi/tsbs/2012/MC-10137449-9999.pdf",
+   "https://www.slashgear.com/1653790/service-stabilitrak-light-car-meaning"
+  ]
+ },
+ "passenger-airbag-off-light": {
+  "look": "Usually a small amber light or text in the middle of the dash or in the overhead console near the mirror that reads PASSENGER AIR BAG OFF, sometimes with a picture of a seated person and an airbag. It's separate from the airbag (SRS) warning light in the gauge cluster, which means the airbag system has a fault.",
+  "diy": [
+   {
+    "t": "Seat the passenger properly",
+    "how": "Turn the car off. Have the passenger sit upright with the seatback upright, centered on the cushion, belted, legs comfortably out and feet on the floor. Start the car again and have them stay that way. If the light still shows OFF, carmakers say to move the passenger to the back seat.",
+    "mins": "2 minutes",
+    "tools": "None"
+   },
+   {
+    "t": "Clear the seat",
+    "how": "Take bags, laptops, water bottles and anything heavy off the seat and out of its seatback pocket. Remove thick cushions, blankets or an aftermarket seat cover. These can confuse the sensor in the seat.",
+    "mins": "3 minutes",
+    "tools": "None"
+   },
+   {
+    "t": "Make sure the seat is dry",
+    "how": "A spilled drink or a wet seat can upset the sensor and even turn on the airbag warning light. Let the seat dry completely before relying on it.",
+    "mins": "Varies",
+    "tools": "A towel"
+   },
+   {
+    "t": "Move children to the back",
+    "how": "NHTSA says children under 13 should ride in the back seat, and a rear-facing child seat should never be in front of an active airbag. If a child is up front and the light doesn't show OFF, move the child to the back.",
+    "mins": "2 minutes",
+    "tools": "None"
+   }
+  ],
+  "dont": [
+   "Don't let an adult ride up front while it shows OFF after you've tried the steps; move them to the back.",
+   "Never put a rear-facing child seat in the front seat in front of an active airbag.",
+   "Don't put heavy bags, laptops or water bottles on the passenger seat or in its seatback pocket.",
+   "Don't add aftermarket seat covers, cushions or seat heaters to that seat, or have it worked on outside a dealer."
+  ],
+  "causes2": [
+   {
+    "name": "Working as designed",
+    "tell": "The seat is empty, or a child or child seat is on it. The airbag is switched off on purpose. Kia's manual says it's normal for the light to switch on and off with a child aged 1 to 12 in the seat.",
+    "fix": "Nothing to fix. Children under 13 should still ride in the back."
+   },
+   {
+    "name": "How the passenger is sitting or dressed",
+    "tell": "An adult leaning on the door or console, sitting on the front edge, with feet on the dash, the seat reclined, or wearing very thick clothing. Hyundai's manual says a smaller adult may also turn the light on.",
+    "fix": "Sit upright and centered, then restart the car. If it still shows OFF, move the passenger to the back seat."
+   },
+   {
+    "name": "Something on the seat, or a wet seat",
+    "tell": "A bag, laptop, water bottle or heavy load on the seat or in the seatback pocket, a thick cushion or seat cover, or a damp seat.",
+    "fix": "Clear the seat, remove the cover and let it dry, then restart."
+   },
+   {
+    "name": "Occupant sensing system fault",
+    "tell": "The airbag (SRS) warning light is on as well, or it still shows the wrong status with the seat clear and the passenger sitting properly.",
+    "fix": "A dealer or a shop with an airbag-capable scan tool checks the seat sensor and airbag computer."
+   }
+  ],
+  "shop": "They read the airbag computer's codes with an airbag-capable scan tool and check the sensor in the passenger seat. Carmakers warn against changing or repairing that seat outside a dealer, because the sensor is part of the seat.",
+  "faqs": [
+   {
+    "q": "Why does the passenger airbag light say OFF when nobody is in the seat?",
+    "a": "That's normal on many cars. With nothing on the seat, the car switches the passenger airbag off so it won't go off for no reason in a crash."
+   },
+   {
+    "q": "Why does it say OFF with an adult in the seat?",
+    "a": "The sensor in the seat may be reading them as a child, often because of how they are sitting, something on the seat, a seat cover or a wet seat. Turn the car off, have them sit upright and centered, and restart. If it still says OFF, move them to the back seat and have the system checked. NHTSA says that when the light doesn't show what you expect, check your owner's manual."
+   },
+   {
+    "q": "Can a child sit in the front if the airbag says OFF?",
+    "a": "NHTSA says children under 13 should ride in the back seat. The sensor can misread who is in the seat, so don't rely on the light to make the front seat safe for a child."
+   },
+   {
+    "q": "Is this the same as the airbag warning light?",
+    "a": "No. The airbag (SRS) warning light in the gauge cluster means the airbag system has a fault, and you should have it checked right away. The passenger OFF light only shows whether the passenger airbag is switched off."
+   }
+  ],
+  "src": [
+   "https://www.nhtsa.gov/vehicle-safety/air-bags",
+   "https://ownersmanual.hyundai.com/full_webhelp/CN7/2024/en_US/id3049997ded6.html",
+   "https://ownersmanual.kia.com/full_webhelp/MQ4a/2026/en_US/topics/t00171.html"
+  ]
+ },
+ "service-vehicle-soon-light": {
+  "look": "Many GM cars and trucks from the 2000s have a SERVICE VEHICLE SOON light in the gauge cluster, or show it as a message in the driver information center. GM electric vehicles can show Service Vehicle Soon as a message with the red EV warning light. Don't mix it up with SERVICE ENGINE SOON, which is GM's name for the check engine light in the US.",
+  "diy": [
+   {
+    "t": "Write down every light and message",
+    "how": "Scroll through the driver information center with the steering wheel or dash buttons and copy every message. This light doesn't say what's wrong by itself; other messages often do.",
+    "mins": "3 minutes",
+    "tools": "None"
+   },
+   {
+    "t": "Note when it comes on",
+    "how": "Does it come on at every start, only in cold or wet weather, or after a bump? Does anything else stop working at the same time, like the heat, A/C or a light? These details help the shop find an intermittent fault.",
+    "mins": "2 minutes",
+    "tools": "None"
+   },
+   {
+    "t": "Electric GM vehicle: try GM's restart steps",
+    "how": "Parked somewhere safe, GM's steps for this message on its electric vehicles are: turn the car off, open and close the driver's door, wait 30 seconds and turn it back on. If the light and a heat or A/C problem are still there after a few hours, GM says to book service.",
+    "mins": "5 minutes",
+    "tools": "None"
+   }
+  ],
+  "dont": [
+   "Don't mix it up with the check engine light. A basic engine code reader may not show the fault.",
+   "Don't ignore it just because the car drives fine. GM says to have it serviced as soon as possible.",
+   "Don't keep driving if a red light comes on with it or the car loses power."
+  ],
+  "causes2": [
+   {
+    "name": "A fault stored in another computer",
+    "tell": "Look for another light or message that came on with it or soon after. The Service Vehicle Soon light itself is a general alert.",
+    "fix": "A shop scans all the car's computers to find the stored code, then repairs the part it points to."
+   },
+   {
+    "name": "Battery cooling problem (GM electric vehicles)",
+    "tell": "The message shows with the red EV warning light, sometimes with Unable to Charge or Service High Voltage System, and the heat or A/C may stop working.",
+    "fix": "Try GM's restart steps. If it stays, the dealer checks the battery cooling system."
+   },
+   {
+    "name": "A glitch between the car's computers (GM electric vehicles)",
+    "tell": "GM says some of its EV warning messages come from communication errors between systems, and a reset can fix them. The message goes away after GM's restart steps and doesn't come back.",
+    "fix": "No repair if it stays away. If it comes back, have it checked."
+   }
+  ],
+  "shop": "They connect a scan tool that can read all of the car's computers, such as body, brakes, steering and transmission, because this light covers faults outside the engine's emissions codes. Then they test the part the code points to.",
+  "reset": {
+   "real": false,
+   "how": "No. This light goes out when the problem is fixed. On cars that show it as a message, pressing a button on the driver information center clears it from the screen, but that only hides it. The fault is still there."
+  },
+  "faqs": [
+   {
+    "q": "Is Service Vehicle Soon the same as Service Engine Soon?",
+    "a": "No. On GM vehicles, Service Engine Soon is the check engine light, which is about the engine and emissions. Service Vehicle Soon is for faults outside the emissions system."
+   },
+   {
+    "q": "What does Service Vehicle Soon mean on a GM electric vehicle?",
+    "a": "GM says it can show with the red EV warning light when the battery cooling system has a problem, or from a cooling glitch the car may fix itself. Park in a safe place first, because the car may not restart after you turn it off. Then try GM's restart steps, and book service if it stays."
+   }
+  ],
+  "src": [
+   "https://www.manualowl.com/am/Chevrolet/2005-Uplander/Manual/487?page=216",
+   "https://audio.manualsonline.com/manuals/mfg/chevrolet_1/2007.html?p=272",
+   "https://babycare.manualsonline.com/manuals/mfg/pontiac/2002_1.html?p=153",
+   "https://www.manualowl.com/am/GMC/2003-Envoy/Manual/623?page=166",
+   "https://www.gmc.com/support/vehicle/dashboard-lights-signals/ev-warning-light"
   ]
  }
 }

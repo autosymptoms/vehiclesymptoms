@@ -86,9 +86,9 @@ for (const [q, id, word] of [['yellow oil can', 'oil-level-light', 'can'], ['oil
 }
 
 // Search audit Dec 2 (warning-lights H1, H5): names and shapes drivers type, from the keywords in src/lights.js.
-for (const [q, id] of [['stabilitrak', 'traction-control-light'], ['service stabilitrak', 'traction-control-light'], ['wait to start', 'glow-plug-light'],
-  ['e brake', 'parking-brake-light'], ['ebrake', 'parking-brake-light'], ['passenger airbag off', 'airbag-light'], ['lightning bolt', 'epc-light'],
-  ['service vehicle soon', 'master-warning-light'], ['aladdin lamp', 'oil-pressure-light'], ['teapot', 'oil-pressure-light'], ['genie lamp', 'oil-pressure-light'],
+for (const [q, id] of [['stabilitrak', 'traction-control-light'], ['stabilitrak', 'service-stabilitrak-light'], ['service stabilitrak', 'service-stabilitrak-light'], ['wait to start', 'glow-plug-light'],
+  ['e brake', 'parking-brake-light'], ['ebrake', 'parking-brake-light'], ['passenger airbag off', 'passenger-airbag-off-light'], ['lightning bolt', 'epc-light'],
+  ['service vehicle soon', 'service-vehicle-soon-light'], ['aladdin lamp', 'oil-pressure-light'], ['teapot', 'oil-pressure-light'], ['genie lamp', 'oil-pressure-light'],
   ['at oil temp', 'transmission-warning-light'], ['low battery', 'battery-light']]) {
   const r = search(q);
   assert.ok(r.shown.includes(id), `"${q}" should show ${id}, showed ${r.shown.join(', ') || 'nothing'}`);
@@ -96,6 +96,97 @@ for (const [q, id] of [['stabilitrak', 'traction-control-light'], ['service stab
 // "Low battery" puts the red charging light ahead of the key fob light.
 search('low battery light');
 assert.equal(firstShown()[0], 'battery-light', 'low battery light: the red battery light first');
+
+// Round 4 (Dec 3): new lights and messages, each found by the words drivers type.
+for (const [q, id] of [['service stabilitrak', 'service-stabilitrak-light'], ['service traction control', 'service-stabilitrak-light'], ['svs', 'service-vehicle-soon-light'],
+  ['service vehicle soon light', 'service-vehicle-soon-light'], ['passenger airbag off', 'passenger-airbag-off-light'], ['airbag off', 'passenger-airbag-off-light'],
+  ['passenger air bag off light', 'passenger-airbag-off-light'], ['yellow brake light', 'amber-brake-warning-light'], ['regenerative brake', 'amber-brake-warning-light'],
+  ['regen brake light', 'amber-brake-warning-light'], ['wait to start', 'glow-plug-light'], ['wait to start light', 'glow-plug-light'], ['high voltage', 'hybrid-system-light'],
+  ['check hybrid system', 'hybrid-system-light'], ['ev warning light', 'hybrid-system-light']]) {
+  search(q);
+  assert.equal(firstShown()[0], id, `"${q}" should show ${id} first, showed ${firstShown().join(', ') || 'nothing'}`);
+}
+// The Service StabiliTrak message no longer hides behind the traction light, and SVS is not the master warning triangle.
+assert.ok(!search('service stabilitrak').shown.includes('traction-control-light'), '"service stabilitrak" is the GM message page');
+assert.ok(!search('service vehicle soon').shown.includes('master-warning-light'), '"service vehicle soon" is not the master warning');
+// "Airbag off" is the passenger status light, not the SRS fault light; "airbag light" still shows the SRS fault light first (red).
+assert.ok(!search('airbag off').shown.includes('airbag-light'), '"airbag off" shows the passenger OFF indicator only');
+search('airbag light');
+assert.equal(firstShown()[0], 'airbag-light', '"airbag light": the SRS fault light first');
+// A red brake search keeps the red light first; the amber hybrid/EV brake light is offered after it.
+search('red brake light');
+assert.equal(firstShown()[0], 'brake-warning-light', 'red brake light first');
+assert.ok(search('brake light').shown.includes('amber-brake-warning-light'), '"brake light" also offers the amber brake light');
+// "Low battery light": the red charging light first, the key fob light still offered.
+assert.ok(search('low battery light').shown.includes('key-battery-light'), 'low battery light: the key fob light is still listed');
+assert.equal(firstShown()[0], 'battery-light', 'low battery light: the red battery light first');
+// The red hybrid/EV light sits with the red lights on the hub.
+{
+  const card = document.querySelector('#lgrid .lcard[href^="/warning-lights/hybrid-system-light/"]');
+  assert.equal(card.dataset.c, 'red', 'hybrid/EV system light card is red');
+  assert.match(card.textContent, /If it's red, park somewhere safe/, 'hybrid/EV card badge');
+  const o = [...document.querySelectorAll('#lgrid .lcard')].map(a => a.getAttribute('href').split('/')[2]);
+  assert.ok(o.indexOf('hybrid-system-light') < o.indexOf('abs-light'), 'hybrid/EV system light before amber lights');
+}
+
+// ---- Light pages (Round 4) ----
+const page = id => new JSDOM(fs.readFileSync(path.join(root, 'dist', 'warning-lights', id, 'index.html'), 'utf8')).window.document;
+const notYour = d => [...d.querySelectorAll('section.csec')].find(s => /Not your light\?/.test(s.textContent));
+const seeIds = d => { const s = notYour(d); return s ? [...s.querySelectorAll('a.lr')].map(a => a.getAttribute('href').split('/')[2]) : []; };
+// Battery light and key fob light point at each other.
+assert.ok(seeIds(page('battery-light')).includes('key-battery-light'), 'battery light: key fob light under "Not your light?"');
+assert.ok(seeIds(page('key-battery-light')).includes('battery-light'), 'key fob light: battery light under "Not your light?"');
+{ // ...and the battery chip shows the battery light's own badge, not a lower one.
+  const chip = [...notYour(page('key-battery-light')).querySelectorAll('a.lr')].find(a => /battery-light\/$/.test(a.getAttribute('href')) && !/key-/.test(a.getAttribute('href')));
+  assert.match(chip.querySelector('.lsev').className, /high/, 'battery chip uses the red (high) badge');
+}
+// New pages: full depth, the right urgency, sources and "Not your light?" links.
+const deep = JSON.parse(fs.readFileSync(path.join(root, 'src', 'lights-deep.json'), 'utf8'));
+for (const [id, cls, see] of [['amber-brake-warning-light', 'high', 'brake-warning-light'], ['service-stabilitrak-light', 'med', 'traction-control-light'],
+  ['service-vehicle-soon-light', 'med', 'check-engine-light'], ['passenger-airbag-off-light', 'med', 'airbag-light']]) {
+  const d = page(id);
+  assert.ok(d.querySelector('.lhead svg.licon'), id + ': icon');
+  assert.match(d.querySelector('.urg').className, new RegExp('\\b' + cls + '\\b'), id + ': urgency class ' + cls);
+  assert.ok(d.querySelector('.urg-stopif'), id + ': "Stop if" line in the urgency box');
+  assert.ok(d.querySelector('.ldiy') && d.querySelector('.ldont'), id + ': DIY checks and what not to do');
+  assert.ok(d.querySelectorAll('details.faq').length >= 4, id + ': questions');
+  assert.ok(d.querySelector('.lsrc') && deep[id].src.length >= 2, id + ': at least two sources');
+  assert.ok(seeIds(d).includes(see), id + ': "Not your light?" links ' + see);
+  assert.ok(seeIds(page(see)).includes(id), see + ': links back to ' + id);
+}
+// The amber brake light never reads as milder than the red one: the red light stays "stop" and its stop line is kept.
+{ const red = page('brake-warning-light'), amb = page('amber-brake-warning-light');
+  assert.match(red.querySelector('.urg').className, /high/);
+  assert.match(amb.querySelector('.urg-stopif').textContent, /red brake light comes on too/, 'amber brake: red light means stop'); }
+// Passenger airbag OFF: the problem case (adult in the seat) is in the urgency box; children belong in the back.
+{ const d = page('passenger-airbag-off-light');
+  assert.match(d.querySelector('.urg-stopif').textContent, /adult is in the front passenger seat and it shows OFF/);
+  assert.match(d.querySelector('.drivebox').textContent, /children under 13 should ride in the back/);
+  assert.match(d.querySelector('.drivebox').textContent, /Never put a rear-facing child seat in front of an active airbag/); }
+// Red EV/hybrid warning: red, "park somewhere safe" first, and the may-not-restart warning before any "drive gently" advice.
+{ const d = page('hybrid-system-light'), drive = d.querySelector('.drivebox p').textContent;
+  assert.match(d.querySelector('.eyebrow').textContent, /^Red/, 'hybrid/EV page: red eyebrow');
+  assert.match(d.querySelector('.urg').className, /high/, 'hybrid/EV page: high urgency');
+  assert.match(drive, /^If the light is red/, 'hybrid/EV page: red case first');
+  assert.ok(drive.indexOf('may not restart') > -1 && drive.indexOf('may not restart') < drive.indexOf('drive gently'), 'hybrid/EV page: may-not-restart before drive gently');
+  assert.match(d.querySelector('.urg-next').textContent, /park somewhere safe off the road/, 'hybrid/EV page: first step is to park safely'); }
+// Glow plug page is also the WAIT TO START page.
+assert.match(page('glow-plug-light').querySelector('h1').textContent, /Wait to start/);
+// Reset jump link: right under the urgency box on every light with real reset steps, and on no other light.
+{ let withLink = 0;
+  for (const id of Object.keys(deep)) {
+    if (!fs.existsSync(path.join(root, 'dist', 'warning-lights', id, 'index.html'))) continue;
+    const d = page(id), a = d.querySelector('.ljump a[href="#reset"]');
+    if (deep[id].reset && deep[id].reset.real) {
+      withLink++;
+      assert.ok(a, id + ': "How to reset this light" link near the top');
+      assert.ok(d.getElementById('reset'), id + ': link target exists');
+      const urg = d.querySelector('.urg');
+      assert.ok(urg.compareDocumentPosition(a) & 4, id + ': the jump link comes after the urgency box');
+      assert.ok(a.compareDocumentPosition(d.querySelector('.lead2')) & 4, id + ': the jump link comes before "What it means"');
+    } else assert.equal(a, null, id + ': no reset link when there are no reset steps');
+  }
+  assert.ok(withLink >= 6, 'reset links on the resettable lights'); }
 
 // Nothing matched: a next step is always shown, with the red-light rule and the color filters.
 for (const q of ['purple unicorn', 'weird light', 'blinking thing near speedometer']) {
