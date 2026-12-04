@@ -37,6 +37,7 @@ const searches = [
   ['shimmies when slowing down','car-shakes-when-braking'],['my brakes sound like metal on metal','grinding-brakes'],
   ['my car shakes when I step on the gas','car-shakes-when-accelerating'],['shaking on the freeway','vibration-at-highway-speed'],
   ['it makes a clicking sound when I try to start it','car-wont-start'],['smells like rotten eggs','rotten-egg-smell'],
+  ['screeching when i brake','squealing-brakes'],['Screaching noise when I start it','squeal-on-startup'],
   ['check engine light blinking','check-engine-light-flashing'],['check engine light is not flashing','check-engine-light-on']
 ];
 for(const [query,id] of searches){

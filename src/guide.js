@@ -47,6 +47,8 @@ const searchWords = {
   wobbles:'shake', wobble:'shake', wobbling:'shake', brakes:'brake', braking:'brake',
   noises:'noise', sounds:'sound', smells:'smell', eggs:'egg', grinding:'grind', grinds:'grind',
   squealing:'squeal', squeals:'squeal', squeaking:'squeak', squeaks:'squeak',
+  // "screech" and its common misspellings mean a high-pitched squeal.
+  screech:'squeal', screeches:'squeal', screeching:'squeal', screechy:'squeal', screach:'squeal', screaches:'squeal', screaching:'squeal', screetch:'squeal', screetching:'squeal', scretching:'squeal', screaming:'squeal', screams:'squeal',
   starts:'start', starting:'start', clicks:'click', clicking:'click', clicked:'click',
   leaks:'leak', leaking:'leak', turns:'turn', turning:'turn', accelerating:'accelerate',
   freeway:'highway', interstate:'highway', motor:'engine', quit:'stalls', quits:'stalls',
